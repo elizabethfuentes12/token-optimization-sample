@@ -1,0 +1,51 @@
+# AGENTS.md
+
+## What this is
+
+A 3-hour PyCon-style tutorial repository on token economics for Python AI agents. It consolidates the author's public repositories (see `docs/sources.md`) into 7 modules. Each module has an offline part (pure Python, no key) and a live part (real agent, OpenAI by default, open models optional).
+
+## Structure
+
+```text
+src/token_lab/   llm.py (get_model, provider config), tokens.py (count_tokens, usage_from_result, TokenLedger),
+                 pointer_store.py, debounce.py, semantic_cache.py, embeddings.py, tool_select.py
+modules/NN-*/    README.md, offline_demo.py or notebook Part A, live notebook/script, exercise
+                 01, 03, 04 keep original files plus DEEP_DIVE.md (original README); 02, 05, 06 are new code
+solutions/       exercise solutions, covered by tests/test_solutions.py
+tests/           offline pytest suite
+scripts/check_setup.py   setup check, --live makes one model call
+docs/            open-models.md, instructor-guide.md, sources.md, pycon-notes.md, images/
+```
+
+## Commands
+
+```bash
+pip install -e .                    # offline helpers, standard library only
+pip install -r requirements.txt     # live demos (strands-agents[openai], mcp<2, jupyter, tiktoken)
+python scripts/check_setup.py [--live]
+pytest                              # offline, about 1 s
+cd modules/01-context-overflow && python offline_demo.py
+cd modules/04-mcp-async && python offline_demo.py     # about 30 s, local MCP server
+```
+
+Live notebooks and scripts must be run from inside their module directory (they import sibling files).
+
+## Environment variables (see `.env.example`; never commit `.env`)
+
+`LLM_PROVIDER` (openai default, ollama, vllm, llamacpp, hf, openai_compatible, bedrock), `LLM_MODEL`, `LLM_BASE_URL`, `LLM_API_KEY` or `OPENAI_API_KEY`, `LLM_TEMPERATURE` (default 0), `EMBED_PROVIDER`, `EMBED_MODEL`, `EMBED_BASE_URL`, `PRICE_IN_PER_MTOK`, `PRICE_OUT_PER_MTOK`.
+
+## Conventions and gotchas
+
+- All model construction goes through `token_lab.get_model()`. Do not hard-code `OpenAIModel` in modules.
+- MEASURED (provider usage) and ESTIMATED (`count_tokens`) numbers must be labelled and never mixed.
+- Never write a measured result into prose unless a run produced it. READMEs state what to measure, not invented outcomes. Numbers inside `DEEP_DIVE.md` and `docs/images` are the author's earlier runs.
+- `mcp` is pinned `<2`: module 04 imports `mcp.server.FastMCP`, which is not available in mcp 2.x.
+- PyCon rules shaped the design: no mandatory paid tools, no large pre-installs, offline-capable. Keep every new module's offline part working with only the standard library.
+- PyCon rejects LLM-written proposals. Do not generate proposal text in this repo.
+- Notebooks: tool table in cell 0, print token usage, run real before/after comparisons, no invented numbers.
+- Style: no em dashes in prose, inclusive language, TRK params (`?trk=87c4c426-cddf-4799-a299-273337552ad8&sc_channel=el`) on AWS, Strands and Kiro links in READMEs.
+- License MIT-0, `Copyright Amazon`; keep LICENSE, CONTRIBUTING and CODE_OF_CONDUCT.
+
+## Current state
+
+Initial version. Offline parts and `pytest` (21 tests) verified. Live parts (OpenAI, Ollama) are NOT yet run end-to-end with a real model: run each live notebook once and record your own numbers before teaching. Open questions are listed in `docs/pycon-notes.md`.

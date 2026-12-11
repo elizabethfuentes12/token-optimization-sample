@@ -1,0 +1,100 @@
+# Token Economics for Python AI Agents: 3-Hour Hands-On Tutorial
+
+Cut AI agent token costs with measured experiments: keep big data out of the context window, send only the tools a request needs, stop reasoning loops, avoid blocking MCP tools, cache repeated answers and prove each saving. Every module runs offline first, then against OpenAI (default) or a free open model such as Ollama.
+
+> Code in this repository is provided "as is" and is not officially supported by Amazon. This sample works with [Strands Agents](https://strandsagents.com/?trk=87c4c426-cddf-4799-a299-273337552ad8&sc_channel=el) and, optionally, [Amazon Bedrock](https://aws.amazon.com/bedrock/?trk=87c4c426-cddf-4799-a299-273337552ad8&sc_channel=el). The patterns apply to LangGraph, PydanticAI, AutoGen and other agent frameworks.
+
+[![Python](https://img.shields.io/badge/Python-3.10+-green.svg)](https://python.org) [![License: MIT-0](https://img.shields.io/badge/License-MIT--0-blue.svg)](LICENSE) [![Model](https://img.shields.io/badge/Model-OpenAI%20default%20%7C%20Ollama%20%7C%20vLLM%20%7C%20llama.cpp-412991.svg)](docs/open-models.md)
+
+This repository consolidates the token-economics work published across the author's public repositories (see [docs/sources.md](docs/sources.md)) into one structured tutorial. It is designed for a 3-hour, instructor-led or self-paced session.
+
+---
+
+## Modules
+
+| # | Module | Problem it solves | Minutes | Offline part | Live part |
+|:-:|--------|-------------------|--------:|:------------:|:---------:|
+| 00 | [Setup and token basics](modules/00-setup-and-token-basics/) | You cannot cut what you do not measure | 20 | yes | 1 call |
+| 01 | [Context overflow](modules/01-context-overflow/) | A tool result of hundreds of KB is billed on every later call | 30 | yes | yes |
+| 02 | [Tool selection](modules/02-tool-selection/) | 33 tool definitions are sent with every request | 25 | yes | yes |
+| 03 | [Reasoning loops](modules/03-reasoning-loops/) | Retries re-send the whole conversation | 25 | yes | yes |
+| 04 | [MCP async handles](modules/04-mcp-async/) | A slow MCP tool blocks the agent and invites retries | 20 | yes | yes |
+| 05 | [Semantic cache](modules/05-semantic-cache/) | The same question, paraphrased, is paid for again | 25 | yes | yes |
+| 06 | [Cost report capstone](modules/06-observability-and-cost/) | Prove a saving with measured tokens and a correctness check | 25 | no | yes |
+
+A 10-minute break sits between modules 02 and 03. Full schedule, buffers and connectivity plan: [docs/instructor-guide.md](docs/instructor-guide.md).
+
+## How do I get started?
+
+You need Python 3.10 or newer. The offline parts need nothing else.
+
+```bash
+git clone https://github.com/elizabethfuentes12/token-optimization-sample.git
+cd token-optimization-sample
+python -m venv .venv && source .venv/bin/activate     # Windows: .venv\Scripts\activate
+pip install -e .                                       # standard library only
+python scripts/check_setup.py                          # offline checks
+```
+
+For the live agent demos:
+
+```bash
+pip install -r requirements.txt
+cp .env.example .env                                   # then edit it
+python scripts/check_setup.py --live                   # one tiny model call
+```
+
+## Which model does it use?
+
+OpenAI `gpt-4o-mini` by default, with `OPENAI_API_KEY` in `.env`. To use a free open model, change one line:
+
+| Provider | `.env` |
+|----------|--------|
+| OpenAI (default) | `LLM_PROVIDER=openai` and `OPENAI_API_KEY=...` |
+| Ollama | `LLM_PROVIDER=ollama` and `LLM_MODEL=llama3.2` |
+| vLLM, llama.cpp, Hugging Face TGI, any OpenAI-compatible server | see [docs/open-models.md](docs/open-models.md) |
+| Amazon Bedrock | `LLM_PROVIDER=bedrock` (uses AWS credentials) |
+
+## How is each module structured?
+
+1. **Idea** (5 minutes): the problem and the fix, with the source paper or repository.
+2. **Offline experiment**: pure Python, no key, no cost, no network.
+3. **Live experiment**: the same comparison with a real agent. Tokens come from `result.metrics` and are labelled MEASURED. Pre-call numbers from `count_tokens` are labelled ESTIMATE.
+4. **Exercise**: one task, with a solution in [solutions/](solutions/) to check afterwards.
+
+## What does it mean when the numbers differ from the old READMEs?
+
+Each `DEEP_DIVE.md` keeps the author's earlier results for reference. Model output varies between runs and providers, so run each comparison more than once (`python modules/06-observability-and-cost/run_cost_report.py --runs 3`) and report the spread, not one number.
+
+## Repository layout
+
+```text
+src/token_lab/        shared helpers: get_model, token counting, pointer store, debounce guard, semantic cache, tool selector
+modules/              00 to 06, each with README, offline demo and notebook
+solutions/            exercise solutions (tested)
+tests/                offline tests, no network
+scripts/check_setup.py
+docs/                 open-models, instructor guide, sources, PyCon notes, images
+```
+
+## FAQ
+
+**Do I need a paid API key?** No. Every module has an offline part, and the live parts run on open models through Ollama or another OpenAI-compatible server.
+
+**Why not use a framework-specific token counter?** `result.metrics.accumulated_usage` is provider-reported and the most reliable; `count_tokens` is only for estimates before a call.
+
+**Can I run the tests?** `pytest` runs the offline suite in about a second.
+
+**Where is the proposal text for PyCon?** Not here on purpose. See [docs/pycon-notes.md](docs/pycon-notes.md) for requirements and a checklist; the proposal must be written by the author.
+
+## Contributing
+
+Contributions are welcome! See [CONTRIBUTING](CONTRIBUTING.md) for more information.
+
+## Security
+
+If you discover a potential security issue in this project, notify AWS/Amazon Security via the [vulnerability reporting page](http://aws.amazon.com/security/vulnerability-reporting/). Please do **not** create a public GitHub issue.
+
+## License
+
+This library is licensed under the MIT-0 License. See the [LICENSE](LICENSE) file for details.

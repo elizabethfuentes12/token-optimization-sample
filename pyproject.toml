@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "token-lab"
+version = "0.1.0"
+description = "Helpers for the Token Economics for Python Agents tutorial"
+requires-python = ">=3.10"
+license = { text = "MIT-0" }
+# The offline helpers use only the standard library. Agent demos need the extras below.
+dependencies = []
+
+[project.optional-dependencies]
+agents = [
+  "strands-agents[openai]>=1.27.0",
+  "strands-agents-tools>=0.1.0",
+  "python-dotenv>=1.0.0",
+  "tiktoken>=0.7.0",
+  "mcp>=1.30,<2",
+]
+notebooks = ["jupyter>=1.0.0", "matplotlib>=3.8"]
+dev = ["pytest>=8.0"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
