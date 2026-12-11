@@ -33,13 +33,12 @@ def main():
     ok &= check("token_lab installed (pip install -e .)", lambda: importlib.import_module("token_lab").__name__)
 
     def offline_roundtrip():
-        from token_lab import HashingEmbedder, PointerStore, SemanticCache, count_tokens, counter_name
+        from token_lab import HashingEmbedder, PointerStore, count_tokens, counter_name
 
         assert count_tokens("hello world") >= 1
         assert "pointer" in PointerStore(threshold_chars=5).put("k", {"a": "x" * 50})
-        c = SemanticCache(HashingEmbedder(), threshold=0.8)
-        c.store("hi there", "x")
-        assert c.lookup("hi there")[0] == "x"
+        e = HashingEmbedder()
+        assert len(e.embed("hi there")) > 0
         return f"token counter = {counter_name()}"
 
     ok &= check("offline helpers work", offline_roundtrip)

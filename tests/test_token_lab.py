@@ -3,8 +3,8 @@
 import pytest
 
 from token_lab import (
-    ConfigError, DebounceGuard, HashingEmbedder, PointerStore, SemanticCache, ToolSelector,
-    cached_call, count_tokens, replay, resolve_config, tool_spec,
+    ConfigError, DebounceGuard, HashingEmbedder, PointerStore, ToolSelector,
+    count_tokens, replay, resolve_config, tool_spec,
 )
 
 
@@ -74,37 +74,6 @@ def test_replay_counts_loop():
     calls = [("check_price", "h1")] * 7
     r = replay(calls)
     assert r["allowed"] == 2 and r["blocked"] == 5
-
-
-# ── semantic cache ────────────────────────────────────────────────────────────
-def test_cache_hits_on_paraphrase_and_misses_on_unrelated():
-    cache = SemanticCache(HashingEmbedder(), threshold=0.6)
-    cache.store("What is the refund policy for flights?", "Refunds within 24 hours.")
-    ans, sim = cache.lookup("what's the refund policy for flights")
-    assert ans == "Refunds within 24 hours." and sim >= 0.6
-    ans2, _ = cache.lookup("How do I reset my password?")
-    assert ans2 is None
-
-
-def test_cached_call_only_calls_model_on_miss():
-    calls = []
-    cache = SemanticCache(HashingEmbedder(), threshold=0.8)
-
-    def model(q):
-        calls.append(q)
-        return "A"
-
-    assert cached_call(cache, "capital of France?", model) == ("A", False)
-    assert cached_call(cache, "capital of France?", model) == ("A", True)
-    assert len(calls) == 1 and cache.stats()["hit_rate"] == 0.5
-
-
-def test_ttl_expires_entries():
-    now = [0.0]
-    cache = SemanticCache(HashingEmbedder(), threshold=0.8, ttl_seconds=10, clock=lambda: now[0])
-    cache.store("weather in Madrid today", "sunny")
-    now[0] = 11
-    assert cache.lookup("weather in Madrid today")[0] is None
 
 
 # ── tool selection ────────────────────────────────────────────────────────────

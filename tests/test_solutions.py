@@ -34,10 +34,3 @@ def test_budget_blocks_even_distinct_calls():
     g = load("03_total_call_budget").BudgetedGuard(max_calls=3)
     results = [g.check("t", i)[0] for i in range(5)]
     assert results == [True, True, True, False, False]
-
-
-def test_namespaced_cache_does_not_leak():
-    c = load("05_namespaced_cache").NamespacedCache(HashingEmbedder(), threshold=0.8)
-    c.store("alice", "what is my balance", "100 USD")
-    assert c.lookup("alice", "what is my balance")[0] == "100 USD"
-    assert c.lookup("bob", "what is my balance")[0] is None

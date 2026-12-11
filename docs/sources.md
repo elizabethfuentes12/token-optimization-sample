@@ -8,8 +8,8 @@ All source repositories are by Elizabeth Fuentes (elizabethfuentes12), MIT-0 lic
 | 02 Tool selection | [why-agents-fail-sample-for-amazon-agentcore](https://github.com/elizabethfuentes12/why-agents-fail-sample-for-amazon-agentcore) `02-semantic-tools-demo` | the 33 tool descriptions, the SemanticToolHook idea | rewritten without Bedrock, Neo4j or FAISS |
 | 03 Reasoning loops | [stop-wasting-tokens-sample-for-aws](https://github.com/elizabethfuentes12/stop-wasting-tokens-sample-for-aws) `03-reasoning-loops-demo` | tools, hooks, tests, notebook | model from `get_model()`, offline replay added |
 | 04 MCP async | [stop-wasting-tokens-sample-for-aws](https://github.com/elizabethfuentes12/stop-wasting-tokens-sample-for-aws) `02-mcp-timeout-demo` | MCP server, tests, notebook | model from `get_model()`, offline timing added; `mcp<2` pin |
-| 05 Semantic cache | [agent-semantic-cache-sample-for-aws](https://github.com/elizabethfuentes12/agent-semantic-cache-sample-for-aws) | the concept and threshold trade-off | in-memory rewrite, no Valkey or DynamoDB |
-| 06 Cost report | [observability-for-agents-sample-for-aws](https://github.com/elizabethfuentes12/observability-for-agents-sample-for-aws) `01-agent-metrics`, [how-to-evaluate-ai-agents-sample-for-aws](https://github.com/elizabethfuentes12/how-to-evaluate-ai-agents-sample-for-aws) | `result.metrics` approach, ledger idea | local deterministic tools replace the Duffel API |
+| 05 Cost report | [observability-for-agents-sample-for-aws](https://github.com/elizabethfuentes12/observability-for-agents-sample-for-aws) `01-agent-metrics`, [how-to-evaluate-ai-agents-sample-for-aws](https://github.com/elizabethfuentes12/how-to-evaluate-ai-agents-sample-for-aws) | `result.metrics` approach, ledger idea | local deterministic tools replace the Duffel API |
+| 06 Open-model lab | [how-to-evaluate-ai-agents-sample-for-aws](https://github.com/elizabethfuentes12/how-to-evaluate-ai-agents-sample-for-aws) | the variance-first measurement idea | new harness (`token_lab.bench`), reuses module 05 scenario |
 
 ## Related repositories to point attendees to
 

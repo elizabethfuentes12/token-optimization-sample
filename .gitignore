@@ -11,3 +11,4 @@ venv/
 .DS_Store
 build/
 dist/
+modules/06-open-model-lab/results/

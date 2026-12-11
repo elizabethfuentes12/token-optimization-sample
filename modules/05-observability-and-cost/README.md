@@ -1,4 +1,4 @@
-# Module 06: See the cost, then cut it (capstone)
+# Module 05: See the cost, then cut it (capstone)
 
 **Time: 25 minutes** (10 min guided run, 10 min exercise, 5 min wrap-up)
 
@@ -15,12 +15,12 @@ All previous modules, or at least their offline parts.
 ## Run it
 
 ```bash
-cd modules/06-observability-and-cost
+cd modules/05-observability-and-cost
 python run_cost_report.py            # one pair of runs
 python run_cost_report.py --runs 3   # see run-to-run variance before you trust a difference
 ```
 
-Open `test_agent_metrics.ipynb` for the same flow cell by cell.
+Open `05_cost_report.ipynb` for the same flow cell by cell.
 
 ## Tools used
 
@@ -42,6 +42,10 @@ Set `PRICE_IN_PER_MTOK` and `PRICE_OUT_PER_MTOK` from your provider's pricing pa
 ## Sources
 
 Adapted from [observability-for-agents-sample-for-aws](https://github.com/elizabethfuentes12/observability-for-agents-sample-for-aws) (01-agent-metrics) and the measurement approach in [how-to-evaluate-ai-agents-sample-for-aws](https://github.com/elizabethfuentes12/how-to-evaluate-ai-agents-sample-for-aws). Strands metrics docs: [strandsagents.com metrics guide](https://strandsagents.com/docs/user-guide/observability-evaluation/metrics/?trk=87c4c426-cddf-4799-a299-273337552ad8&sc_channel=el).
+
+## Next
+
+[Module 06](../06-open-model-lab/) repeats this comparison on an open model with a recorded protocol.
 
 ## Stretch exercise (for fast finishers)
 

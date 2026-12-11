@@ -29,9 +29,13 @@ python scripts/check_setup.py --live
 3. **Results will differ.** Small models loop more, pick wrong tools more often and answer less consistently. That is useful for Modules 02 and 03, but do not compare absolute token counts across providers. Compare before and after on the same provider.
 4. **Temperature.** `LLM_TEMPERATURE` defaults to 0 so your before/after runs are as repeatable as the server allows.
 
-## Embeddings for Modules 02 and 05
+## Embeddings for Module 02
 
 The default `HashingEmbedder` is offline. For real embeddings set `EMBED_PROVIDER=openai`, `ollama` (default model `nomic-embed-text`, run `ollama pull nomic-embed-text` first) or `openai_compatible` with `EMBED_BASE_URL`.
+
+## Tested so far
+
+Only `qwen2.5:3b` on Ollama 0.40.22 (see [validation-plan.md](validation-plan.md)). Install note for locked-down machines: the Ollama Linux tarball can be extracted without root; set `HOME` and `OLLAMA_MODELS` to writable folders before `ollama serve`.
 
 ## Credits and free tiers
 

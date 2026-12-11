@@ -27,7 +27,7 @@ PyCon US states that proposals written solely, or to a large extent, with text g
 | Measure tokens and set up | 00 | 20 |
 | Shrink what goes into the context window | 01, 02 | 55 |
 | Stop agents from wasting calls | 03, 04 (plus 10 min break) | 55 |
-| Reuse answers and prove savings | 05, 06 | 50 |
+| Prove savings with measured tokens and open models | 05, 06 | 50 |
 
 ## Proposal checklist (you write the answers)
 
@@ -36,7 +36,7 @@ PyCon US states that proposals written solely, or to a large extent, with text g
 - [ ] Audience level: **Advance experience** (decided with the author; the form defines it as attendees must know the material to follow the session). State the background you expect: solid Python including async, prior LLM API use with tool calling, comfort with a virtual environment. Say what you do not teach (what a token is, what an agent is).
 - [ ] Format: how much is lecture, exercises, discussion.
 - [ ] Outline with timings and detail. "Too little detail" is a common rejection reason.
-- [ ] Learning goals attendees can verify (for example: reproduce a measured token reduction, choose a cache threshold with evidence).
+- [ ] Learning goals attendees can verify (for example: reproduce a measured token reduction, show a token saving whose gap is larger than the run-to-run spread).
 - [ ] Buffer plan: what you cut if slow and what you add if fast.
 - [ ] Internet plan before and during the tutorial.
 - [ ] Past experience and a sample presentation link.
@@ -46,4 +46,4 @@ PyCon US states that proposals written solely, or to a large extent, with text g
 
 1. ~~Which audience level do you want to target?~~ **Resolved: advanced.** README, module prerequisites, stretch exercises and the instructor guide reflect it. Keep the 180 minute total. Note the tension with PyCon's "no required pre-install" guidance: advanced does not mean mandatory prep, keep the offline-first path.
 2. Do you want OpenAI as the default in the proposal, or lead with open models because of the no-paid-tools guidance? The code supports both; `OPENAI_API_KEY` goes in `.env`. See [credits.md](credits.md): no attendee credits are confirmed, so recommended framing is offline-first with Ollama as the free live path and OpenAI as optional.
-3. Should module 06 stay as the capstone, or do you prefer a memory module (see `stop-ai-agents-losing-memory-sample-for-aws`)?
+3. Should module 05 stay as the capstone, or do you prefer a memory module (see `stop-ai-agents-losing-memory-sample-for-aws`)?

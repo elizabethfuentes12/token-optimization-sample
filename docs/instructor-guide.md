@@ -19,8 +19,8 @@ The target audience is advanced (PyCon option "Advance experience"). Attendees a
 | 1:15 | Break | 10 | |
 | 1:25 | [03 Reasoning loops](../modules/03-reasoning-loops/) | 25 | replay, live comparison, exercise |
 | 1:50 | [04 MCP async](../modules/04-mcp-async/) | 20 | offline timing, live agent |
-| 2:10 | [05 Semantic cache](../modules/05-semantic-cache/) | 25 | threshold sweep, exercise |
-| 2:35 | [06 Cost report capstone](../modules/06-observability-and-cost/) | 25 | measured before/after |
+| 2:10 | [05 Cost report capstone](../modules/05-observability-and-cost/) | 25 | measured before/after |
+| 2:35 | [06 Open-model benchmarking lab](../modules/06-open-model-lab/) | 25 | N runs, record, read the spread |
 | 3:00 | End | | |
 
 Split by activity: about 30% talk and discussion, 70% hands-on (offline experiments, live runs, exercises).
@@ -28,9 +28,9 @@ Split by activity: about 30% talk and discussion, 70% hands-on (offline experime
 ## Buffers
 
 - Running slow: skip the multi-agent notebook in Module 01 and the exercise in Module 04 (together about 15 minutes).
-- Running fast: do the `--runs 3` variance run in Module 06 and the namespaced-cache exercise in Module 05.
+- Running fast: do the `--runs 3` variance run in Module 05 and the second-model exercise in Module 06.
 - Fast room: assign the stretch exercises instead of adding content.
-- Module 01, 03 and 06 live runs each make a handful of model calls. Budget a few cents per attendee on `gpt-4o-mini` at current prices (check the provider's price page; the repo hard-codes no prices).
+- Module 01, 03, 05 and 06 live runs each make a handful of model calls. Budget a few cents per attendee on `gpt-4o-mini` at current prices (check the provider's price page; the repo hard-codes no prices).
 
 ## Connectivity plan (conference Wi-Fi can be under 1 Mbps per person)
 
@@ -41,6 +41,8 @@ Split by activity: about 30% talk and discussion, 70% hands-on (offline experime
 5. tiktoken downloads its vocabulary on first use; if offline, `count_tokens` falls back to chars / 4 and `counter_name()` says so.
 
 ## Before you teach
+
+Only the module 05 scenario has been run on a real model (one small open model). Follow [validation-plan.md](validation-plan.md) first and teach only what you measured.
 
 - [ ] Run `pytest` and every `offline_demo.py`.
 - [ ] Run each live notebook once on your chosen provider and keep your own numbers; do not quote numbers from the old READMEs as if they were this run.

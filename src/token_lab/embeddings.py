@@ -1,4 +1,4 @@
-"""Embedders used by the semantic cache and the tool selector.
+"""Embedders used by the tool selector (module 02).
 
 * ``HashingEmbedder``: offline, zero cost, no download. Character n-gram hashing into a
   fixed-size vector. Good enough to teach the mechanics; it is NOT as accurate as a real model.
