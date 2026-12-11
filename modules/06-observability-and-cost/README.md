@@ -2,6 +2,10 @@
 
 **Time: 25 minutes** (10 min guided run, 10 min exercise, 5 min wrap-up)
 
+## Prerequisites (advanced audience)
+
+All previous modules, or at least their offline parts.
+
 ## What you will do
 
 1. Read what the Strands SDK already measures for you: `result.metrics.get_summary()` returns token usage, reasoning cycles and per-tool timings with no extra setup.
@@ -38,3 +42,7 @@ Set `PRICE_IN_PER_MTOK` and `PRICE_OUT_PER_MTOK` from your provider's pricing pa
 ## Sources
 
 Adapted from [observability-for-agents-sample-for-aws](https://github.com/elizabethfuentes12/observability-for-agents-sample-for-aws) (01-agent-metrics) and the measurement approach in [how-to-evaluate-ai-agents-sample-for-aws](https://github.com/elizabethfuentes12/how-to-evaluate-ai-agents-sample-for-aws). Strands metrics docs: [strandsagents.com metrics guide](https://strandsagents.com/docs/user-guide/observability-evaluation/metrics/?trk=87c4c426-cddf-4799-a299-273337552ad8&sc_channel=el).
+
+## Stretch exercise (for fast finishers)
+
+Run `--runs 3` and report mean and spread, not a single run. Add a third variant of your own and decide with the numbers whether the saving is larger than the run-to-run noise.

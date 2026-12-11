@@ -46,9 +46,17 @@ def main():
     ok &= check("strands-agents importable (needed for live agent demos)", lambda: importlib.import_module("strands").__name__, required=False)
     ok &= check("mcp importable (module 04)", lambda: importlib.import_module("mcp").__name__, required=False)
 
-    from token_lab import describe
+    from token_lab import ConfigError, describe, resolve_config
+    from token_lab.llm import load_env
 
-    print("\nModel configuration:", describe())
+    print("\n.env file loaded:", "yes" if load_env() else "no (using shell environment only)")
+    print("Model configuration:", describe())
+    try:
+        cfg = resolve_config()
+        print("[ok]   model credentials: " + ("not needed for this provider" if cfg.get("api_key") in (None, "not-needed") else "an API key is set (value not shown)"))
+    except ConfigError as exc:
+        print(f"[warn] model credentials: {exc}")
+        print("       The offline half of every module still works. Live parts need a key or a local model.")
 
     if args.live:
         def live():

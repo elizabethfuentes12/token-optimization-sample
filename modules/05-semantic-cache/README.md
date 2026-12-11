@@ -2,6 +2,10 @@
 
 **Time: 25 minutes** (5 min idea, 10 min threshold sweep, 5 min live run, 5 min exercise)
 
+## Prerequisites (advanced audience)
+
+Vector similarity and cache invalidation. You should have an opinion about TTLs before you arrive.
+
 ## The problem
 
 Users ask the same thing in different words. Each phrasing triggers a full model call.
@@ -21,3 +25,7 @@ Hit rate and wrong hits move together. A threshold is a product decision. Measur
 ## Exercise
 
 A cache keyed only by meaning can return user A's answer to user B. Add a namespace so entries are scoped per user. Check yourself against `solutions/05_namespaced_cache.py`.
+
+## Stretch exercise (for fast finishers)
+
+Evaluate the threshold on traffic you write yourself, including near-miss questions with different intent. Report hit rate and wrong-hit rate, and propose a per-intent threshold.

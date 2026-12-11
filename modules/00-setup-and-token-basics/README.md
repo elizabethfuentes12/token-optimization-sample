@@ -1,6 +1,10 @@
 # Module 00: Setup and token basics
 
-**Time: 20 minutes** (5 min check-in and setup, 10 min guided notebook, 5 min discussion)
+**Time: 20 minutes** (5 min check-in and key or model check, 10 min measurement notebook, 5 min discussion; token basics are a quick refresher, not a lecture)
+
+## Prerequisites (advanced audience)
+
+Python 3.10+, virtual environments, and having used an LLM API. Skim the notebook Part A on your own if you already know tokenization.
 
 ## You will learn
 
@@ -12,7 +16,7 @@
 
 ```bash
 python scripts/check_setup.py          # offline checks, no key needed
-python scripts/check_setup.py --live   # also makes one tiny model call
+python scripts/check_setup.py --live   # also makes one tiny model call (needs OPENAI_API_KEY in .env or a local model)
 ```
 
 Then open `00_token_basics.ipynb`. Parts A and B are offline. Part C needs a provider.
@@ -32,3 +36,7 @@ Paste one of your own prompts, a JSON payload and a stack trace into Part A. Ran
 ## Facilitator note
 
 If a participant has no key and no local model, they can finish Parts A and B of every module, which cover the mechanics offline.
+
+## Stretch exercise (for fast finishers)
+
+Compare `count_tokens` estimates with provider MEASURED usage for the same prompt. How large is the gap, and why does it differ for JSON versus prose?

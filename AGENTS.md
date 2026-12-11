@@ -12,9 +12,9 @@ src/token_lab/   llm.py (get_model, provider config), tokens.py (count_tokens, u
 modules/NN-*/    README.md, offline_demo.py or notebook Part A, live notebook/script, exercise
                  01, 03, 04 keep original files plus DEEP_DIVE.md (original README); 02, 05, 06 are new code
 solutions/       exercise solutions, covered by tests/test_solutions.py
-tests/           offline pytest suite
+tests/           offline pytest suite; fake_openai_server.py + test_live_wiring.py (wiring smoke test, needs strands-agents, skipped otherwise)
 scripts/check_setup.py   setup check, --live makes one model call
-docs/            open-models.md, instructor-guide.md, sources.md, pycon-notes.md, images/
+docs/            open-models.md, credits.md, instructor-guide.md, sources.md, pycon-notes.md, images/
 ```
 
 ## Commands
@@ -23,7 +23,7 @@ docs/            open-models.md, instructor-guide.md, sources.md, pycon-notes.md
 pip install -e .                    # offline helpers, standard library only
 pip install -r requirements.txt     # live demos (strands-agents[openai], mcp<2, jupyter, tiktoken)
 python scripts/check_setup.py [--live]
-pytest                              # offline, about 1 s
+pytest                              # offline, about 1 s (pythonpath=src, no install needed)
 cd modules/01-context-overflow && python offline_demo.py
 cd modules/04-mcp-async && python offline_demo.py     # about 30 s, local MCP server
 ```
@@ -33,6 +33,12 @@ Live notebooks and scripts must be run from inside their module directory (they 
 ## Environment variables (see `.env.example`; never commit `.env`)
 
 `LLM_PROVIDER` (openai default, ollama, vllm, llamacpp, hf, openai_compatible, bedrock), `LLM_MODEL`, `LLM_BASE_URL`, `LLM_API_KEY` or `OPENAI_API_KEY`, `LLM_TEMPERATURE` (default 0), `EMBED_PROVIDER`, `EMBED_MODEL`, `EMBED_BASE_URL`, `PRICE_IN_PER_MTOK`, `PRICE_OUT_PER_MTOK`.
+
+## Audience and key handling
+
+- Audience is ADVANCED (confirmed by the user). Assume solid Python, async, and prior LLM tool-calling. Do not add basics; add stretch exercises instead. Total stays 180 minutes.
+- `OPENAI_API_KEY` is read from the environment or `.env` (`token_lab.llm.load_env`, real env vars win). `.env` is git-ignored; `.env.example` holds only a placeholder, which counts as missing. `check_setup.py` reports a missing key clearly and never prints it. Never commit, log or show a key.
+- Credits: none confirmed. See `docs/credits.md` before promising any to attendees. GitHub Models is retired.
 
 ## Conventions and gotchas
 
@@ -48,4 +54,6 @@ Live notebooks and scripts must be run from inside their module directory (they 
 
 ## Current state
 
-Initial version. Offline parts and `pytest` (21 tests) verified. Live parts (OpenAI, Ollama) are NOT yet run end-to-end with a real model: run each live notebook once and record your own numbers before teaching. Open questions are listed in `docs/pycon-notes.md`.
+Offline parts and `pytest` (24 tests) verified. `tests/test_live_wiring.py` runs a real Strands agent against a FAKE local server, so it proves wiring (`get_model`, tool round trip, usage read, key header) and nothing about real model behavior. Live parts (OpenAI, Ollama) are NOT yet run end-to-end with a real model: run each live notebook once and record your own numbers before teaching. Open questions are listed in `docs/pycon-notes.md`.
+
+Recent change: advanced audience applied (prerequisites and stretch exercises in every module README), explicit API key handling, `docs/credits.md` added.

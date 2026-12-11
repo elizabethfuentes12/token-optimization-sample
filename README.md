@@ -6,6 +6,8 @@ Cut AI agent token costs with measured experiments: keep big data out of the con
 
 [![Python](https://img.shields.io/badge/Python-3.10+-green.svg)](https://python.org) [![License: MIT-0](https://img.shields.io/badge/License-MIT--0-blue.svg)](LICENSE) [![Model](https://img.shields.io/badge/Model-OpenAI%20default%20%7C%20Ollama%20%7C%20vLLM%20%7C%20llama.cpp-412991.svg)](docs/open-models.md)
 
+**Audience: advanced.** You should be comfortable with Python (async, decorators, typing, virtual environments), have called an LLM API with tool calling before, and know what a token and a context window are. The tutorial does not teach those basics. It teaches how to measure and cut token cost, with stretch exercises for those who finish early.
+
 This repository consolidates the token-economics work published across the author's public repositories (see [docs/sources.md](docs/sources.md)) into one structured tutorial. It is designed for a 3-hour, instructor-led or self-paced session.
 
 ---
@@ -40,9 +42,17 @@ For the live agent demos:
 
 ```bash
 pip install -r requirements.txt
-cp .env.example .env                                   # then edit it
-python scripts/check_setup.py --live                   # one tiny model call
+cp .env.example .env                                   # .env is git-ignored; never commit it
 ```
+
+Then put your OpenAI key in `.env` as `OPENAI_API_KEY=...` (or run `export OPENAI_API_KEY=...` in your shell; a real environment variable wins over `.env`). Do not paste the key into notebooks, slides or chat.
+
+```bash
+python scripts/check_setup.py                          # says clearly if the key is missing; never prints it
+python scripts/check_setup.py --live                   # one tiny model call (costs a fraction of a cent)
+```
+
+No key? Every module still has an offline part, and `LLM_PROVIDER=ollama` runs the live parts on a free local model. Whether attendees can get credits is covered in [docs/credits.md](docs/credits.md). Live paths have not been run against a real model yet (see that file); run each once before relying on it.
 
 ## Which model does it use?
 
@@ -74,12 +84,14 @@ modules/              00 to 06, each with README, offline demo and notebook
 solutions/            exercise solutions (tested)
 tests/                offline tests, no network
 scripts/check_setup.py
-docs/                 open-models, instructor guide, sources, PyCon notes, images
+docs/                 open-models, credits, instructor guide, sources, PyCon notes, images
 ```
 
 ## FAQ
 
-**Do I need a paid API key?** No. Every module has an offline part, and the live parts run on open models through Ollama or another OpenAI-compatible server.
+**Do I need a paid API key?** No. Every module has an offline part, and the live parts run on open models through Ollama or another OpenAI-compatible server. OpenAI is the default for live parts: set `OPENAI_API_KEY` in `.env`.
+
+**Are credits available for attendees?** None are confirmed. See [docs/credits.md](docs/credits.md) for what was checked and the recommended plan.
 
 **Why not use a framework-specific token counter?** `result.metrics.accumulated_usage` is provider-reported and the most reliable; `count_tokens` is only for estimates before a call.
 

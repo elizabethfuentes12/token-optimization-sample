@@ -2,6 +2,10 @@
 
 **Time: 25 minutes** (5 min idea, 10 min offline sweep, 10 min live check)
 
+## Prerequisites (advanced audience)
+
+Embeddings and cosine similarity. Skip the idea section if you have built retrieval before.
+
 ## The problem
 
 Each tool definition is input tokens on every request. A pool of 33 overlapping tools costs about 1,800 estimated tokens per request before the user says a word, and many similar tools also confuse small models.
@@ -23,3 +27,7 @@ Open `02_tool_selection.ipynb`. Parts A and B are offline (estimates and recall)
 ## Why the offline embedder is only a teaching tool
 
 `HashingEmbedder` matches shared character patterns. It cannot tell that "reimbursement" means "refund". Use a real embedding model in production and keep a recall test like Part B.
+
+## Stretch exercise (for fast finishers)
+
+Add a fallback: when the top score is below a threshold, send the full pool. Measure recall and tokens against top-k only, and report where the fallback is worth its cost.
