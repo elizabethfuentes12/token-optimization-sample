@@ -8,13 +8,13 @@ A 3-hour PyCon-style tutorial repository on token economics for Python AI agents
 
 ```text
 src/token_lab/   llm.py (get_model, provider config), tokens.py (count_tokens, usage_from_result, TokenLedger),
-                 pointer_store.py, debounce.py, semantic_cache.py, embeddings.py, tool_select.py
+                 pointer_store.py, debounce.py, embeddings.py, tool_select.py, bench.py (validation records)
 modules/NN-*/    README.md, offline_demo.py or notebook Part A, live notebook/script, exercise
-                 01, 03, 04 keep original files plus DEEP_DIVE.md (original README); 02, 05, 06 are new code
+                 01, 03, 04 keep original files plus DEEP_DIVE.md (original README); 02, 05, 06 are new code (05 = cost report, 06 = open-model lab)
 solutions/       exercise solutions, covered by tests/test_solutions.py
 tests/           offline pytest suite; fake_openai_server.py + test_live_wiring.py (wiring smoke test, needs strands-agents, skipped otherwise)
 scripts/check_setup.py   setup check, --live makes one model call
-docs/            open-models.md, credits.md, instructor-guide.md, sources.md, pycon-notes.md, images/
+docs/            open-models.md, validation-plan.md, validation-results/, credits.md, instructor-guide.md, sources.md, pycon-notes.md, images/
 ```
 
 ## Commands
@@ -54,6 +54,6 @@ Live notebooks and scripts must be run from inside their module directory (they 
 
 ## Current state
 
-Offline parts and `pytest` (24 tests) verified. `tests/test_live_wiring.py` runs a real Strands agent against a FAKE local server, so it proves wiring (`get_model`, tool round trip, usage read, key header) and nothing about real model behavior. Live parts (OpenAI, Ollama) are NOT yet run end-to-end with a real model: run each live notebook once and record your own numbers before teaching. Open questions are listed in `docs/pycon-notes.md`.
+Offline parts and `pytest` (22 tests, 21 without strands installed) verified. `tests/test_live_wiring.py` runs a real Strands agent against a FAKE local server, so it proves wiring (`get_model`, tool round trip, usage read, key header) and nothing about real model behavior. Only the module 05 scenario was run on a real model (qwen2.5:3b, Ollama 0.40.22, N=5; record in `docs/validation-results/`). Other live parts are NOT run: follow `docs/validation-plan.md`, record with `modules/06-open-model-lab/benchmark.py`, and never write numbers that no record supports. Open questions are listed in `docs/pycon-notes.md`.
 
-Recent change: advanced audience applied (prerequisites and stretch exercises in every module README), explicit API key handling, `docs/credits.md` added.
+Recent change: the semantic cache module was removed because its source repo depends on AWS architecture (Valkey/DynamoDB). Cost report is now module 05; new module 06 is an open-model benchmarking lab (`token_lab.bench`). Timings: 20/30/25/25/20/25/25 + 10 min break = 180. No required path uses AWS; Bedrock is only an optional `LLM_PROVIDER`.
