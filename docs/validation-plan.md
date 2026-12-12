@@ -44,3 +44,4 @@ Reading: on this one small model, the naive variant used more tokens and the mod
 | 04 MCP async handle | | | | | | |
 | 05 flight search naive vs lean | a second, larger model | | | | | |
 | 06 lab with another model | | | | | | |
+| 05 or 06, optional instructor demo | Amazon Ergo (vLLM/SGLang or Bedrock) | | | | | NOT RUN. Left empty on purpose. See open-models.md |
