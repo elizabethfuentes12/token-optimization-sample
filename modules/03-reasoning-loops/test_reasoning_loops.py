@@ -28,6 +28,13 @@ from hooks import DebounceHook, LimitToolCounts
 
 MODEL = get_model()
 
+# Scenarios 1 and 2 use the exact same query and prompt. Only difference: hooks.
+BUDGET_QUERY = "Find me the cheapest flight from NYC to Paris under $400 and a hotel under $200/night for March 15"
+PERSISTENT_PROMPT = (
+    "You are a thorough travel agent. Keep searching until you are sure you found the absolute best price. "
+    "Prices change, so verify before you answer."
+)
+
 
 def count_tool_calls(agent):
     """Count tool calls from agent message history."""

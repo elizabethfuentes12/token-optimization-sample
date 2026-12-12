@@ -87,3 +87,12 @@ class TokenLedger:
                 f"{r['label']:<34}{r.get('inputTokens', 0):>9,}{r.get('outputTokens', 0):>9,}{total:>9,}{ratio:>10}"
             )
         return "\n".join(lines)
+
+
+def usage_or_estimate(result, estimated_tokens: int) -> dict:
+    """Return the number to PRINT for a run: the server-reported total when the provider gave one,
+    otherwise the caller's chars/4 estimate. ``source`` says which, so the two are never confused."""
+    usage = usage_from_result(result) if result is not None else {"totalTokens": 0}
+    if usage.get("totalTokens", 0) > 0:
+        return {**usage, "tokens": usage["totalTokens"], "source": "server-reported"}
+    return {**usage, "tokens": estimated_tokens, "source": "estimate (chars/4): server reported no usage"}

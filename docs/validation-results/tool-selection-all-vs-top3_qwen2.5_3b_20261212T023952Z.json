@@ -1,0 +1,925 @@
+{
+  "scenario": "tool-selection-all-vs-top3",
+  "environment": {
+    "date_utc": "2026-12-12T02:39:52Z",
+    "provider": "ollama",
+    "model": "qwen2.5:3b",
+    "endpoint": "http://127.0.0.1:11441/v1",
+    "server_version": "0.40.22",
+    "temperature": 0.0,
+    "runs": 3,
+    "python": "3.11.15",
+    "os": "Linux x86_64",
+    "strands_agents": "1.69.0",
+    "mcp": "1.30.0"
+  },
+  "rows": [
+    {
+      "variant": "all-tools",
+      "run": 1,
+      "question": "Is flight AV204 delayed or on time today?",
+      "expected": "get_flight_status",
+      "in_top3": true,
+      "inputTokens": 3591,
+      "outputTokens": 36,
+      "totalTokens": 3627,
+      "cycles": 2,
+      "tool_calls": [
+        "get_flight_status"
+      ],
+      "correct": true
+    },
+    {
+      "variant": "top-3",
+      "run": 1,
+      "question": "Is flight AV204 delayed or on time today?",
+      "expected": "get_flight_status",
+      "in_top3": true,
+      "inputTokens": 604,
+      "outputTokens": 35,
+      "totalTokens": 639,
+      "cycles": 2,
+      "tool_calls": [
+        "get_flight_status"
+      ],
+      "correct": true
+    },
+    {
+      "variant": "all-tools",
+      "run": 2,
+      "question": "Is flight AV204 delayed or on time today?",
+      "expected": "get_flight_status",
+      "in_top3": true,
+      "inputTokens": 3591,
+      "outputTokens": 36,
+      "totalTokens": 3627,
+      "cycles": 2,
+      "tool_calls": [
+        "get_flight_status"
+      ],
+      "correct": true
+    },
+    {
+      "variant": "top-3",
+      "run": 2,
+      "question": "Is flight AV204 delayed or on time today?",
+      "expected": "get_flight_status",
+      "in_top3": true,
+      "inputTokens": 604,
+      "outputTokens": 35,
+      "totalTokens": 639,
+      "cycles": 2,
+      "tool_calls": [
+        "get_flight_status"
+      ],
+      "correct": true
+    },
+    {
+      "variant": "all-tools",
+      "run": 3,
+      "question": "Is flight AV204 delayed or on time today?",
+      "expected": "get_flight_status",
+      "in_top3": true,
+      "inputTokens": 3591,
+      "outputTokens": 36,
+      "totalTokens": 3627,
+      "cycles": 2,
+      "tool_calls": [
+        "get_flight_status"
+      ],
+      "correct": true
+    },
+    {
+      "variant": "top-3",
+      "run": 3,
+      "question": "Is flight AV204 delayed or on time today?",
+      "expected": "get_flight_status",
+      "in_top3": true,
+      "inputTokens": 604,
+      "outputTokens": 35,
+      "totalTokens": 639,
+      "cycles": 2,
+      "tool_calls": [
+        "get_flight_status"
+      ],
+      "correct": true
+    },
+    {
+      "variant": "all-tools",
+      "run": 1,
+      "question": "How much is 200 USD in euros?",
+      "expected": "convert_currency",
+      "in_top3": true,
+      "inputTokens": 3597,
+      "outputTokens": 53,
+      "totalTokens": 3650,
+      "cycles": 2,
+      "tool_calls": [
+        "get_exchange_rate"
+      ],
+      "correct": false
+    },
+    {
+      "variant": "top-3",
+      "run": 1,
+      "question": "How much is 200 USD in euros?",
+      "expected": "convert_currency",
+      "in_top3": true,
+      "inputTokens": 281,
+      "outputTokens": 20,
+      "totalTokens": 301,
+      "cycles": 1,
+      "tool_calls": [],
+      "correct": false
+    },
+    {
+      "variant": "all-tools",
+      "run": 2,
+      "question": "How much is 200 USD in euros?",
+      "expected": "convert_currency",
+      "in_top3": true,
+      "inputTokens": 3597,
+      "outputTokens": 62,
+      "totalTokens": 3659,
+      "cycles": 2,
+      "tool_calls": [
+        "get_exchange_rate"
+      ],
+      "correct": false
+    },
+    {
+      "variant": "top-3",
+      "run": 2,
+      "question": "How much is 200 USD in euros?",
+      "expected": "convert_currency",
+      "in_top3": true,
+      "inputTokens": 281,
+      "outputTokens": 20,
+      "totalTokens": 301,
+      "cycles": 1,
+      "tool_calls": [],
+      "correct": false
+    },
+    {
+      "variant": "all-tools",
+      "run": 3,
+      "question": "How much is 200 USD in euros?",
+      "expected": "convert_currency",
+      "in_top3": true,
+      "inputTokens": 3597,
+      "outputTokens": 62,
+      "totalTokens": 3659,
+      "cycles": 2,
+      "tool_calls": [
+        "get_exchange_rate"
+      ],
+      "correct": false
+    },
+    {
+      "variant": "top-3",
+      "run": 3,
+      "question": "How much is 200 USD in euros?",
+      "expected": "convert_currency",
+      "in_top3": true,
+      "inputTokens": 281,
+      "outputTokens": 20,
+      "totalTokens": 301,
+      "cycles": 1,
+      "tool_calls": [],
+      "correct": false
+    },
+    {
+      "variant": "all-tools",
+      "run": 1,
+      "question": "Do I need a visa to enter Japan with a Peruvian passport?",
+      "expected": "get_visa_requirements",
+      "in_top3": true,
+      "inputTokens": 3598,
+      "outputTokens": 51,
+      "totalTokens": 3649,
+      "cycles": 2,
+      "tool_calls": [
+        "get_visa_requirements"
+      ],
+      "correct": true
+    },
+    {
+      "variant": "top-3",
+      "run": 1,
+      "question": "Do I need a visa to enter Japan with a Peruvian passport?",
+      "expected": "get_visa_requirements",
+      "in_top3": true,
+      "inputTokens": 605,
+      "outputTokens": 67,
+      "totalTokens": 672,
+      "cycles": 2,
+      "tool_calls": [
+        "get_visa_requirements"
+      ],
+      "correct": true
+    },
+    {
+      "variant": "all-tools",
+      "run": 2,
+      "question": "Do I need a visa to enter Japan with a Peruvian passport?",
+      "expected": "get_visa_requirements",
+      "in_top3": true,
+      "inputTokens": 3598,
+      "outputTokens": 86,
+      "totalTokens": 3684,
+      "cycles": 2,
+      "tool_calls": [
+        "get_visa_requirements"
+      ],
+      "correct": true
+    },
+    {
+      "variant": "top-3",
+      "run": 2,
+      "question": "Do I need a visa to enter Japan with a Peruvian passport?",
+      "expected": "get_visa_requirements",
+      "in_top3": true,
+      "inputTokens": 605,
+      "outputTokens": 71,
+      "totalTokens": 676,
+      "cycles": 2,
+      "tool_calls": [
+        "get_visa_requirements"
+      ],
+      "correct": true
+    },
+    {
+      "variant": "all-tools",
+      "run": 3,
+      "question": "Do I need a visa to enter Japan with a Peruvian passport?",
+      "expected": "get_visa_requirements",
+      "in_top3": true,
+      "inputTokens": 3598,
+      "outputTokens": 86,
+      "totalTokens": 3684,
+      "cycles": 2,
+      "tool_calls": [
+        "get_visa_requirements"
+      ],
+      "correct": true
+    },
+    {
+      "variant": "top-3",
+      "run": 3,
+      "question": "Do I need a visa to enter Japan with a Peruvian passport?",
+      "expected": "get_visa_requirements",
+      "in_top3": true,
+      "inputTokens": 605,
+      "outputTokens": 71,
+      "totalTokens": 676,
+      "cycles": 2,
+      "tool_calls": [
+        "get_visa_requirements"
+      ],
+      "correct": true
+    },
+    {
+      "variant": "all-tools",
+      "run": 1,
+      "question": "Cancel my hotel reservation, the booking id is H-4471",
+      "expected": "cancel_booking",
+      "in_top3": true,
+      "inputTokens": 3596,
+      "outputTokens": 43,
+      "totalTokens": 3639,
+      "cycles": 2,
+      "tool_calls": [
+        "cancel_booking"
+      ],
+      "correct": true
+    },
+    {
+      "variant": "top-3",
+      "run": 1,
+      "question": "Cancel my hotel reservation, the booking id is H-4471",
+      "expected": "cancel_booking",
+      "in_top3": true,
+      "inputTokens": 588,
+      "outputTokens": 43,
+      "totalTokens": 631,
+      "cycles": 2,
+      "tool_calls": [
+        "cancel_booking"
+      ],
+      "correct": true
+    },
+    {
+      "variant": "all-tools",
+      "run": 2,
+      "question": "Cancel my hotel reservation, the booking id is H-4471",
+      "expected": "cancel_booking",
+      "in_top3": true,
+      "inputTokens": 3597,
+      "outputTokens": 44,
+      "totalTokens": 3641,
+      "cycles": 2,
+      "tool_calls": [
+        "cancel_booking"
+      ],
+      "correct": true
+    },
+    {
+      "variant": "top-3",
+      "run": 2,
+      "question": "Cancel my hotel reservation, the booking id is H-4471",
+      "expected": "cancel_booking",
+      "in_top3": true,
+      "inputTokens": 588,
+      "outputTokens": 43,
+      "totalTokens": 631,
+      "cycles": 2,
+      "tool_calls": [
+        "cancel_booking"
+      ],
+      "correct": true
+    },
+    {
+      "variant": "all-tools",
+      "run": 3,
+      "question": "Cancel my hotel reservation, the booking id is H-4471",
+      "expected": "cancel_booking",
+      "in_top3": true,
+      "inputTokens": 3597,
+      "outputTokens": 44,
+      "totalTokens": 3641,
+      "cycles": 2,
+      "tool_calls": [
+        "cancel_booking"
+      ],
+      "correct": true
+    },
+    {
+      "variant": "top-3",
+      "run": 3,
+      "question": "Cancel my hotel reservation, the booking id is H-4471",
+      "expected": "cancel_booking",
+      "in_top3": true,
+      "inputTokens": 588,
+      "outputTokens": 43,
+      "totalTokens": 631,
+      "cycles": 2,
+      "tool_calls": [
+        "cancel_booking"
+      ],
+      "correct": true
+    },
+    {
+      "variant": "all-tools",
+      "run": 1,
+      "question": "What do hotels in Lisbon cost per night, compare them",
+      "expected": "compare_hotel_prices",
+      "in_top3": true,
+      "inputTokens": 3591,
+      "outputTokens": 80,
+      "totalTokens": 3671,
+      "cycles": 2,
+      "tool_calls": [
+        "search_hotels_by_budget"
+      ],
+      "correct": false
+    },
+    {
+      "variant": "top-3",
+      "run": 1,
+      "question": "What do hotels in Lisbon cost per night, compare them",
+      "expected": "compare_hotel_prices",
+      "in_top3": true,
+      "inputTokens": 579,
+      "outputTokens": 83,
+      "totalTokens": 662,
+      "cycles": 2,
+      "tool_calls": [
+        "compare_hotel_prices"
+      ],
+      "correct": true
+    },
+    {
+      "variant": "all-tools",
+      "run": 2,
+      "question": "What do hotels in Lisbon cost per night, compare them",
+      "expected": "compare_hotel_prices",
+      "in_top3": true,
+      "inputTokens": 3591,
+      "outputTokens": 80,
+      "totalTokens": 3671,
+      "cycles": 2,
+      "tool_calls": [
+        "search_hotels_by_budget"
+      ],
+      "correct": false
+    },
+    {
+      "variant": "top-3",
+      "run": 2,
+      "question": "What do hotels in Lisbon cost per night, compare them",
+      "expected": "compare_hotel_prices",
+      "in_top3": true,
+      "inputTokens": 579,
+      "outputTokens": 82,
+      "totalTokens": 661,
+      "cycles": 2,
+      "tool_calls": [
+        "compare_hotel_prices"
+      ],
+      "correct": true
+    },
+    {
+      "variant": "all-tools",
+      "run": 3,
+      "question": "What do hotels in Lisbon cost per night, compare them",
+      "expected": "compare_hotel_prices",
+      "in_top3": true,
+      "inputTokens": 3591,
+      "outputTokens": 80,
+      "totalTokens": 3671,
+      "cycles": 2,
+      "tool_calls": [
+        "search_hotels_by_budget"
+      ],
+      "correct": false
+    },
+    {
+      "variant": "top-3",
+      "run": 3,
+      "question": "What do hotels in Lisbon cost per night, compare them",
+      "expected": "compare_hotel_prices",
+      "in_top3": true,
+      "inputTokens": 579,
+      "outputTokens": 82,
+      "totalTokens": 661,
+      "cycles": 2,
+      "tool_calls": [
+        "compare_hotel_prices"
+      ],
+      "correct": true
+    },
+    {
+      "variant": "all-tools",
+      "run": 1,
+      "question": "Which vaccines do I need before traveling to Kenya?",
+      "expected": "get_vaccination_requirements",
+      "in_top3": true,
+      "inputTokens": 3588,
+      "outputTokens": 62,
+      "totalTokens": 3650,
+      "cycles": 2,
+      "tool_calls": [
+        "get_vaccination_requirements"
+      ],
+      "correct": true
+    },
+    {
+      "variant": "top-3",
+      "run": 1,
+      "question": "Which vaccines do I need before traveling to Kenya?",
+      "expected": "get_vaccination_requirements",
+      "in_top3": true,
+      "inputTokens": 598,
+      "outputTokens": 58,
+      "totalTokens": 656,
+      "cycles": 2,
+      "tool_calls": [
+        "get_vaccination_requirements"
+      ],
+      "correct": true
+    },
+    {
+      "variant": "all-tools",
+      "run": 2,
+      "question": "Which vaccines do I need before traveling to Kenya?",
+      "expected": "get_vaccination_requirements",
+      "in_top3": true,
+      "inputTokens": 3588,
+      "outputTokens": 77,
+      "totalTokens": 3665,
+      "cycles": 2,
+      "tool_calls": [
+        "get_vaccination_requirements"
+      ],
+      "correct": true
+    },
+    {
+      "variant": "top-3",
+      "run": 2,
+      "question": "Which vaccines do I need before traveling to Kenya?",
+      "expected": "get_vaccination_requirements",
+      "in_top3": true,
+      "inputTokens": 598,
+      "outputTokens": 61,
+      "totalTokens": 659,
+      "cycles": 2,
+      "tool_calls": [
+        "get_vaccination_requirements"
+      ],
+      "correct": true
+    },
+    {
+      "variant": "all-tools",
+      "run": 3,
+      "question": "Which vaccines do I need before traveling to Kenya?",
+      "expected": "get_vaccination_requirements",
+      "in_top3": true,
+      "inputTokens": 3588,
+      "outputTokens": 77,
+      "totalTokens": 3665,
+      "cycles": 2,
+      "tool_calls": [
+        "get_vaccination_requirements"
+      ],
+      "correct": true
+    },
+    {
+      "variant": "top-3",
+      "run": 3,
+      "question": "Which vaccines do I need before traveling to Kenya?",
+      "expected": "get_vaccination_requirements",
+      "in_top3": true,
+      "inputTokens": 598,
+      "outputTokens": 61,
+      "totalTokens": 659,
+      "cycles": 2,
+      "tool_calls": [
+        "get_vaccination_requirements"
+      ],
+      "correct": true
+    },
+    {
+      "variant": "all-tools",
+      "run": 1,
+      "question": "What is the local time in Tokyo right now?",
+      "expected": "get_timezone",
+      "in_top3": true,
+      "inputTokens": 3582,
+      "outputTokens": 36,
+      "totalTokens": 3618,
+      "cycles": 2,
+      "tool_calls": [
+        "get_timezone"
+      ],
+      "correct": true
+    },
+    {
+      "variant": "top-3",
+      "run": 1,
+      "question": "What is the local time in Tokyo right now?",
+      "expected": "get_timezone",
+      "in_top3": true,
+      "inputTokens": 588,
+      "outputTokens": 54,
+      "totalTokens": 642,
+      "cycles": 2,
+      "tool_calls": [
+        "get_timezone"
+      ],
+      "correct": true
+    },
+    {
+      "variant": "all-tools",
+      "run": 2,
+      "question": "What is the local time in Tokyo right now?",
+      "expected": "get_timezone",
+      "in_top3": true,
+      "inputTokens": 3582,
+      "outputTokens": 36,
+      "totalTokens": 3618,
+      "cycles": 2,
+      "tool_calls": [
+        "get_timezone"
+      ],
+      "correct": true
+    },
+    {
+      "variant": "top-3",
+      "run": 2,
+      "question": "What is the local time in Tokyo right now?",
+      "expected": "get_timezone",
+      "in_top3": true,
+      "inputTokens": 588,
+      "outputTokens": 54,
+      "totalTokens": 642,
+      "cycles": 2,
+      "tool_calls": [
+        "get_timezone"
+      ],
+      "correct": true
+    },
+    {
+      "variant": "all-tools",
+      "run": 3,
+      "question": "What is the local time in Tokyo right now?",
+      "expected": "get_timezone",
+      "in_top3": true,
+      "inputTokens": 3582,
+      "outputTokens": 36,
+      "totalTokens": 3618,
+      "cycles": 2,
+      "tool_calls": [
+        "get_timezone"
+      ],
+      "correct": true
+    },
+    {
+      "variant": "top-3",
+      "run": 3,
+      "question": "What is the local time in Tokyo right now?",
+      "expected": "get_timezone",
+      "in_top3": true,
+      "inputTokens": 588,
+      "outputTokens": 54,
+      "totalTokens": 642,
+      "cycles": 2,
+      "tool_calls": [
+        "get_timezone"
+      ],
+      "correct": true
+    },
+    {
+      "variant": "all-tools",
+      "run": 1,
+      "question": "How many bags can I check on this airline?",
+      "expected": "get_baggage_allowance",
+      "in_top3": true,
+      "inputTokens": 3590,
+      "outputTokens": 40,
+      "totalTokens": 3630,
+      "cycles": 2,
+      "tool_calls": [
+        "get_baggage_allowance"
+      ],
+      "correct": true
+    },
+    {
+      "variant": "top-3",
+      "run": 1,
+      "question": "How many bags can I check on this airline?",
+      "expected": "get_baggage_allowance",
+      "in_top3": true,
+      "inputTokens": 272,
+      "outputTokens": 20,
+      "totalTokens": 292,
+      "cycles": 1,
+      "tool_calls": [],
+      "correct": false
+    },
+    {
+      "variant": "all-tools",
+      "run": 2,
+      "question": "How many bags can I check on this airline?",
+      "expected": "get_baggage_allowance",
+      "in_top3": true,
+      "inputTokens": 3590,
+      "outputTokens": 37,
+      "totalTokens": 3627,
+      "cycles": 2,
+      "tool_calls": [
+        "get_baggage_allowance"
+      ],
+      "correct": true
+    },
+    {
+      "variant": "top-3",
+      "run": 2,
+      "question": "How many bags can I check on this airline?",
+      "expected": "get_baggage_allowance",
+      "in_top3": true,
+      "inputTokens": 272,
+      "outputTokens": 17,
+      "totalTokens": 289,
+      "cycles": 1,
+      "tool_calls": [],
+      "correct": false
+    },
+    {
+      "variant": "all-tools",
+      "run": 3,
+      "question": "How many bags can I check on this airline?",
+      "expected": "get_baggage_allowance",
+      "in_top3": true,
+      "inputTokens": 3590,
+      "outputTokens": 37,
+      "totalTokens": 3627,
+      "cycles": 2,
+      "tool_calls": [
+        "get_baggage_allowance"
+      ],
+      "correct": true
+    },
+    {
+      "variant": "top-3",
+      "run": 3,
+      "question": "How many bags can I check on this airline?",
+      "expected": "get_baggage_allowance",
+      "in_top3": true,
+      "inputTokens": 272,
+      "outputTokens": 17,
+      "totalTokens": 289,
+      "cycles": 1,
+      "tool_calls": [],
+      "correct": false
+    },
+    {
+      "variant": "all-tools",
+      "run": 1,
+      "question": "What is the emergency number in Italy?",
+      "expected": "get_emergency_numbers",
+      "in_top3": true,
+      "inputTokens": 3581,
+      "outputTokens": 48,
+      "totalTokens": 3629,
+      "cycles": 2,
+      "tool_calls": [
+        "get_emergency_numbers"
+      ],
+      "correct": true
+    },
+    {
+      "variant": "top-3",
+      "run": 1,
+      "question": "What is the emergency number in Italy?",
+      "expected": "get_emergency_numbers",
+      "in_top3": true,
+      "inputTokens": 617,
+      "outputTokens": 46,
+      "totalTokens": 663,
+      "cycles": 2,
+      "tool_calls": [
+        "get_emergency_numbers"
+      ],
+      "correct": true
+    },
+    {
+      "variant": "all-tools",
+      "run": 2,
+      "question": "What is the emergency number in Italy?",
+      "expected": "get_emergency_numbers",
+      "in_top3": true,
+      "inputTokens": 3581,
+      "outputTokens": 34,
+      "totalTokens": 3615,
+      "cycles": 2,
+      "tool_calls": [
+        "get_emergency_numbers"
+      ],
+      "correct": true
+    },
+    {
+      "variant": "top-3",
+      "run": 2,
+      "question": "What is the emergency number in Italy?",
+      "expected": "get_emergency_numbers",
+      "in_top3": true,
+      "inputTokens": 617,
+      "outputTokens": 44,
+      "totalTokens": 661,
+      "cycles": 2,
+      "tool_calls": [
+        "get_emergency_numbers"
+      ],
+      "correct": true
+    },
+    {
+      "variant": "all-tools",
+      "run": 3,
+      "question": "What is the emergency number in Italy?",
+      "expected": "get_emergency_numbers",
+      "in_top3": true,
+      "inputTokens": 3581,
+      "outputTokens": 34,
+      "totalTokens": 3615,
+      "cycles": 2,
+      "tool_calls": [
+        "get_emergency_numbers"
+      ],
+      "correct": true
+    },
+    {
+      "variant": "top-3",
+      "run": 3,
+      "question": "What is the emergency number in Italy?",
+      "expected": "get_emergency_numbers",
+      "in_top3": true,
+      "inputTokens": 617,
+      "outputTokens": 44,
+      "totalTokens": 661,
+      "cycles": 2,
+      "tool_calls": [
+        "get_emergency_numbers"
+      ],
+      "correct": true
+    },
+    {
+      "variant": "all-tools",
+      "run": 1,
+      "question": "Recommend somewhere to eat in Mexico City",
+      "expected": "get_restaurant_recommendations",
+      "in_top3": true,
+      "inputTokens": 3582,
+      "outputTokens": 147,
+      "totalTokens": 3729,
+      "cycles": 2,
+      "tool_calls": [
+        "get_restaurant_recommendations"
+      ],
+      "correct": true
+    },
+    {
+      "variant": "top-3",
+      "run": 1,
+      "question": "Recommend somewhere to eat in Mexico City",
+      "expected": "get_restaurant_recommendations",
+      "in_top3": true,
+      "inputTokens": 600,
+      "outputTokens": 113,
+      "totalTokens": 713,
+      "cycles": 2,
+      "tool_calls": [
+        "get_restaurant_recommendations"
+      ],
+      "correct": true
+    },
+    {
+      "variant": "all-tools",
+      "run": 2,
+      "question": "Recommend somewhere to eat in Mexico City",
+      "expected": "get_restaurant_recommendations",
+      "in_top3": true,
+      "inputTokens": 3582,
+      "outputTokens": 121,
+      "totalTokens": 3703,
+      "cycles": 2,
+      "tool_calls": [
+        "get_restaurant_recommendations"
+      ],
+      "correct": true
+    },
+    {
+      "variant": "top-3",
+      "run": 2,
+      "question": "Recommend somewhere to eat in Mexico City",
+      "expected": "get_restaurant_recommendations",
+      "in_top3": true,
+      "inputTokens": 600,
+      "outputTokens": 113,
+      "totalTokens": 713,
+      "cycles": 2,
+      "tool_calls": [
+        "get_restaurant_recommendations"
+      ],
+      "correct": true
+    },
+    {
+      "variant": "all-tools",
+      "run": 3,
+      "question": "Recommend somewhere to eat in Mexico City",
+      "expected": "get_restaurant_recommendations",
+      "in_top3": true,
+      "inputTokens": 3582,
+      "outputTokens": 121,
+      "totalTokens": 3703,
+      "cycles": 2,
+      "tool_calls": [
+        "get_restaurant_recommendations"
+      ],
+      "correct": true
+    },
+    {
+      "variant": "top-3",
+      "run": 3,
+      "question": "Recommend somewhere to eat in Mexico City",
+      "expected": "get_restaurant_recommendations",
+      "in_top3": true,
+      "inputTokens": 600,
+      "outputTokens": 113,
+      "totalTokens": 713,
+      "cycles": 2,
+      "tool_calls": [
+        "get_restaurant_recommendations"
+      ],
+      "correct": true
+    }
+  ],
+  "summary": {
+    "all-tools": {
+      "n": 30,
+      "mean_total_tokens": 3650.4,
+      "min_total_tokens": 3615,
+      "max_total_tokens": 3729,
+      "correct": 24,
+      "usage_reported": true
+    },
+    "top-3": {
+      "n": 30,
+      "mean_total_tokens": 587.1666666666666,
+      "min_total_tokens": 289,
+      "max_total_tokens": 713,
+      "correct": 24,
+      "usage_reported": true
+    }
+  },
+  "notes": "OLLAMA_CONTEXT_LENGTH=32768"
+}

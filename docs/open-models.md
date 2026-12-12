@@ -21,7 +21,7 @@ Download sizes come from the [Ollama library tag pages](https://ollama.com/libra
 | Tier | Model | Download | Tools (per Ollama library) | Measured here | Use it for |
 |---|---|--:|:-:|---|---|
 | Tiny | `llama3.2:1b` | 1.3 GB | yes | no | old laptops; expect more loops and wrong tools |
-| **Small (default)** | **`qwen2.5:3b`** | **1.9 GB** | yes | **yes**: module 05 (N=5), module 07 LLM router (N=3) | every live part |
+| **Small (default)** | **`qwen2.5:3b`** | **1.9 GB** | yes | **yes**: modules 01 to 06 (see validation-plan), module 07 LLM router (N=3) | every live part |
 | Small | `llama3.2` (3B) | 2.0 GB | yes | no | a second model for module 06 |
 | Medium | `gemma4:e2b` | 4.6 GB to 7.5 GB | yes (native function calling, per the library page) | no | better tool use on a 16 GB laptop |
 | Medium | `gemma4:e4b` | 6.6 GB to 9.5 GB | yes | no | the larger edge model |
@@ -30,6 +30,31 @@ Download sizes come from the [Ollama library tag pages](https://ollama.com/libra
 Anything bigger (Gemma 4 26B and 31B, Qwen 2.5 14B and up, every decider above E2B) is a workstation or GPU-server model, not an attendee-laptop model. The decider model card lists E4B for one 40 GB GPU and the larger sizes for 48 to 80 GB GPUs.
 
 **Sandbox used for every measurement in this repository:** a Linux x86_64 container with 8 vCPUs (Intel Xeon Platinum 8488C), 30 GB RAM and no GPU. It is not a laptop. Laptop timings will differ; memory needs should be close for the same files, but that was not measured on a laptop.
+
+## Smallest model: download and context size
+
+The tutorial is about the harness, so it uses the smallest model that worked in our runs. Nothing here publishes a model; you pull it from the Ollama library.
+
+| Model | Download | RAM measured here | Use |
+|---|--:|---|---|
+| `qwen2.5:3b` | 1.9 GB | model runner about 2.3 GB resident at 4096 context, about 3.3 GB at 32768 (CPU sandbox, after one tiny request; larger prompts use more) | the default for every live part |
+| `qwen2.5:7b` (optional) | 4.7 GB | not measured | compare model sizes (modules 05 and 06) |
+
+**Context size.** Ollama defaults to 4096 tokens and truncates longer prompts without an error. Module 01's naive agent sends about 19,000 tokens, and module 05/06's naive variant about 4,300, so set the context before you trust a "naive is wrong" result:
+
+```bash
+OLLAMA_CONTEXT_LENGTH=32768 ollama serve              # for the whole server
+ollama ps                                             # the CONTEXT column shows what the loaded model uses
+# or bake it into a model variant (verified to load with CONTEXT 32768):
+printf 'FROM qwen2.5:3b\nPARAMETER num_ctx 32768\n' > Modelfile
+ollama create qwen2.5:3b-32k -f Modelfile             # then LLM_MODEL=qwen2.5:3b-32k
+```
+
+The OpenAI-compatible endpoint this repository uses has no per-request context setting here, so it is set on the server or the model. `scripts/check_setup.py` prints this reminder when `LLM_PROVIDER=ollama`.
+
+## From open-model tokens to a metered bill
+
+An open model has no per-token price, so the records in [validation-plan.md](validation-plan.md) are in tokens. Those counts are what a metered API would bill, so the same harness change lowers the bill there and also lowers latency. `python scripts/tokens_to_cost.py <record.json> --price-in <USD per Mtok> --price-out <USD per Mtok>` multiplies the recorded input and output tokens by prices you copy from the provider's pricing page (none are hard-coded). Different models tokenize the same text differently, so treat it as an estimate. No metered model was run for this repository.
 
 ## Ollama in three commands
 
@@ -65,7 +90,7 @@ The default `HashingEmbedder` is offline. For real embeddings set `EMBED_PROVIDE
 
 ## Tested so far
 
-`qwen2.5:3b` on Ollama 0.40.22 (modules 05 and 07) and Strands Decider E2B v2 on CPU (module 07). See [validation-plan.md](validation-plan.md). Install note for locked-down machines: the Ollama Linux tarball can be extracted without root; set `HOME` and `OLLAMA_MODELS` to writable folders before `ollama serve`.
+`qwen2.5:3b` on Ollama 0.40.22 (modules 01 to 07; module 03 partial) and `qwen2.5:7b` (modules 00, 05, 06), plus Strands Decider E2B v2 on CPU (module 07). See [validation-plan.md](validation-plan.md). Install note for locked-down machines: the Ollama Linux tarball can be extracted without root; set `HOME` and `OLLAMA_MODELS` to writable folders before `ollama serve`.
 
 ## Amazon Ergo: allowed, but not for laptops
 

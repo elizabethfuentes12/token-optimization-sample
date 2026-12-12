@@ -30,6 +30,40 @@ Store the payload outside the model context, return a short pointer, and let lat
 | `analyze_error_patterns` | Reads logs by pointer | Returns a small JSON of error counts by service |
 | `detect_latency_anomalies`, `generate_incident_report` | More pointer readers | Same pointer, no data copied into the prompt |
 
+## Run the live part on the smallest model
+
+The tutorial is about the harness, not the model, so the live parts are written for the smallest model that did the job in our runs. Download it once (with [Ollama](https://ollama.com)):
+
+```bash
+ollama pull qwen2.5:3b        # 1.9 GB download
+printf 'LLM_PROVIDER=ollama\nLLM_MODEL=qwen2.5:3b\n' > .env
+python scripts/check_setup.py --live
+```
+
+Memory measured on our CPU sandbox: the model runner used about 2.3 GB resident at Ollama's default 4096-token context and about 3.3 GB at 32768. Optional second model to compare sizes: `ollama pull qwen2.5:7b` (4.7 GB). Details: [docs/open-models.md](../../docs/open-models.md#smallest-model-download-and-context-size).
+
+### Ollama context size (module 01 needs 32768)
+
+Ollama's default context is 4096 tokens. The naive agent here sends about 19,000 tokens of raw logs, so at the default the server truncates the prompt silently and the naive answer is wrong for a reason that has nothing to do with the technique. Start the server with a bigger context and check it with `ollama ps` (CONTEXT column):
+
+```bash
+OLLAMA_CONTEXT_LENGTH=32768 ollama serve
+# or keep your normal server and make a 32k variant of the model:
+printf 'FROM qwen2.5:3b\nPARAMETER num_ctx 32768\n' > Modelfile
+ollama create qwen2.5:3b-32k -f Modelfile      # then LLM_MODEL=qwen2.5:3b-32k
+```
+
+The script prints whether its token numbers are server-reported or an estimate.
+
+## Measured so far (`qwen2.5:3b`, Ollama 0.40.22, context 32768, N=3 per variant)
+
+| Variant | Mean total tokens (server-reported) | Correct |
+|---|--:|--:|
+| naive raw JSON | 19,070 | 0/3 |
+| memory pointer | 2,284 | 3/3 |
+
+About 8.3x fewer tokens, one model, one query, one sandbox. The naive answers were wrong or only echoed the data, which is a property of a 3B model reading 200 raw events; the token gap is not. The `qwen2.5:7b` model was not run for this module. Record: [validation-plan.md](../../docs/validation-plan.md).
+
 ## Exercise
 
 1. Run `solutions/01_pointer_threshold.py` only after you try it yourself: find the smallest payload size where the pointer is cheaper than the raw data.

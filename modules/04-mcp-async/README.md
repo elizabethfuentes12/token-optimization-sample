@@ -33,6 +33,22 @@ Return a job id immediately (`start_long_job`), let the agent poll (`check_job_s
 | `failing_api` | Raises a 424-style error after 5 s | Tests how the agent handles failure |
 | `start_long_job` / `check_job_status` | Return a handle, then poll | Immediate response, result later |
 
+## Run the live part on the smallest model
+
+The tutorial is about the harness, not the model, so the live parts are written for the smallest model that did the job in our runs. Download it once (with [Ollama](https://ollama.com)):
+
+```bash
+ollama pull qwen2.5:3b        # 1.9 GB download
+printf 'LLM_PROVIDER=ollama\nLLM_MODEL=qwen2.5:3b\n' > .env
+python scripts/check_setup.py --live
+```
+
+Memory measured on our CPU sandbox: the model runner used about 2.3 GB resident at Ollama's default 4096-token context and about 3.3 GB at 32768. Optional second model to compare sizes: `ollama pull qwen2.5:7b` (4.7 GB). Details: [docs/open-models.md](../../docs/open-models.md#smallest-model-download-and-context-size).
+
+## What the handle pattern buys (and what it does not)
+
+Measured on `qwen2.5:3b`, N=3 per variant: the blocking tool held the agent for 15.0 s of tool time and used 965 tokens per run (3/3 correct). The handle pattern returned in 0.01 s but the agent then polled, so it used 4,366 / 4,320 / 4,376 tokens (about 4.5x MORE; 2/3 scored correct, the miss being a strict string check). **The handle pattern saves blocking time, not tokens.** Use it so a slow tool does not trigger a timeout and a retry, and budget for the polling. `check_job_status` keeps a completed job, so asking twice returns the same result.
+
 ## Exercise
 
 Write a client-side timeout wrapper around `call_tool_sync` in `offline_demo.py` (hint: `read_timeout_seconds`) and observe what `unresponsive_api` does with and without it.

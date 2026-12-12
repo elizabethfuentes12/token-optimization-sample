@@ -31,6 +31,12 @@ PyCon US states that proposals written solely, or to a large extent, with text g
 
 Framing decided with the author: the tutorial is about building a harness that controls agents deterministically in code and saves tokens, not about better prompts. Live content prefers models that run on attendee laptops (`qwen2.5:3b` on Ollama; optional Strands Decider E2B, 10.3 GB). This also answers PyCon's no-paid-tools guidance.
 
+## What the evidence supports (so the proposal does not overclaim)
+
+Claims you can make, each backed by a saved record in [validation-plan.md](validation-plan.md): a harness change (lean tool output) moved `qwen2.5:3b` and `qwen2.5:7b` from 0/5 to 5/5 correct with 5.4x and 6.5x fewer tokens; a pointer took the 3b model from 0/3 to 3/3 with 8.3x fewer tokens; top-3 tool filtering cut input tokens 6.7x with the same right-tool count. Wording to avoid: "model size does not matter". The data shows a harness change mattering more than 3B versus 7B for those scenarios, in one model family, a few scenarios and one machine.
+
+Negative and partial results you should state, not hide: the reasoning loop (module 03) did not reproduce on the 3b model, so hooks are tested by a scripted-model mechanism test only; the MCP handle pattern (module 04) saves tool blocking time (15 s to 0.01 s), not tokens (about 4.5x more in our runs). Token savings matter for metered APIs; open models have no token price, so use `scripts/tokens_to_cost.py` to turn measured counts into an estimate for a metered model. Attendees download `qwen2.5:3b` themselves (1.9 GB); no model is distributed with the repository.
+
 ## Proposal checklist (you write the answers)
 
 - [ ] Title that describes the focus.

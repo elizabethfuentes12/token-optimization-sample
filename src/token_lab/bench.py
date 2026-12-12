@@ -98,3 +98,36 @@ def write_record(record: dict, directory: str | Path) -> Path:
     path = d / f"{record['scenario']}_{safe_model}_{stamp}.json"
     path.write_text(json.dumps(record, indent=2) + "\n")
     return path
+
+
+class IncrementalRecord:
+    """Writes the record to disk after EVERY row, so a run that is stopped or times out keeps what it measured.
+
+    ``record["complete"]`` is False until ``finish()`` is called; a partial file is never presented as a
+    finished benchmark.
+    """
+
+    def __init__(self, scenario: str, environment: dict, directory: str | Path):
+        self.record = {"scenario": scenario, "environment": environment, "rows": [], "summary": {}, "complete": False}
+        self.directory = directory
+        self.path = self._write()
+
+    def _write(self) -> Path:
+        if self.record["rows"]:
+            self.record["summary"] = summarize(self.record["rows"])
+        return write_record(self.record, self.directory)
+
+    def add(self, row: dict) -> Path:
+        self.record["rows"].append(row)
+        return self._write()
+
+    def finish(self) -> Path:
+        self.record["complete"] = True
+        return self._write()
+
+
+def cost_usd(input_tokens: int, output_tokens: int, price_in_per_mtok: float, price_out_per_mtok: float) -> float:
+    """Convert MEASURED token counts to dollars for a METERED API. Prices are USD per million tokens and
+    must come from the provider's pricing page; nothing is hard-coded. A local open model has no per-token
+    price, so for it this number is only a what-if for the same token counts."""
+    return (input_tokens * price_in_per_mtok + output_tokens * price_out_per_mtok) / 1e6

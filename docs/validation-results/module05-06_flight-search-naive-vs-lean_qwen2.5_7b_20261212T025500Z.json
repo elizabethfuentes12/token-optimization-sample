@@ -1,0 +1,127 @@
+{
+  "scenario": "flight-search-naive-vs-lean",
+  "environment": {
+    "date_utc": "2026-12-12T02:55:02Z",
+    "provider": "ollama",
+    "model": "qwen2.5:7b",
+    "endpoint": "http://127.0.0.1:11444/v1",
+    "server_version": "0.40.22 (recorded manually: server was stopped when the record was assembled)",
+    "temperature": 0.0,
+    "runs": 5,
+    "python": "3.11.15",
+    "os": "Linux x86_64",
+    "strands_agents": "1.69.0",
+    "mcp": "1.30.0",
+    "note": "rows produced by a resumable driver with the same loop as modules/06-open-model-lab/benchmark.py, run in separate commands; Ollama default n_ctx 4096 truncated the naive prompt"
+  },
+  "rows": [
+    {
+      "variant": "lean",
+      "run": 1,
+      "inputTokens": 776,
+      "outputTokens": 98,
+      "totalTokens": 874,
+      "cycles": 2,
+      "correct": true
+    },
+    {
+      "variant": "lean",
+      "run": 2,
+      "inputTokens": 776,
+      "outputTokens": 98,
+      "totalTokens": 874,
+      "cycles": 2,
+      "correct": true
+    },
+    {
+      "variant": "lean",
+      "run": 3,
+      "inputTokens": 776,
+      "outputTokens": 98,
+      "totalTokens": 874,
+      "cycles": 2,
+      "correct": true
+    },
+    {
+      "variant": "lean",
+      "run": 4,
+      "inputTokens": 776,
+      "outputTokens": 98,
+      "totalTokens": 874,
+      "cycles": 2,
+      "correct": true
+    },
+    {
+      "variant": "lean",
+      "run": 5,
+      "inputTokens": 776,
+      "outputTokens": 98,
+      "totalTokens": 874,
+      "cycles": 2,
+      "correct": true
+    },
+    {
+      "variant": "naive",
+      "run": 1,
+      "inputTokens": 4295,
+      "outputTokens": 1343,
+      "totalTokens": 5638,
+      "cycles": 2,
+      "correct": false
+    },
+    {
+      "variant": "naive",
+      "run": 2,
+      "inputTokens": 4295,
+      "outputTokens": 1343,
+      "totalTokens": 5638,
+      "cycles": 2,
+      "correct": false
+    },
+    {
+      "variant": "naive",
+      "run": 3,
+      "inputTokens": 4295,
+      "outputTokens": 1343,
+      "totalTokens": 5638,
+      "cycles": 2,
+      "correct": false
+    },
+    {
+      "variant": "naive",
+      "run": 4,
+      "inputTokens": 4295,
+      "outputTokens": 1343,
+      "totalTokens": 5638,
+      "cycles": 2,
+      "correct": false
+    },
+    {
+      "variant": "naive",
+      "run": 5,
+      "inputTokens": 4295,
+      "outputTokens": 1343,
+      "totalTokens": 5638,
+      "cycles": 2,
+      "correct": false
+    }
+  ],
+  "summary": {
+    "lean": {
+      "n": 5,
+      "mean_total_tokens": 874,
+      "min_total_tokens": 874,
+      "max_total_tokens": 874,
+      "correct": 5,
+      "usage_reported": true
+    },
+    "naive": {
+      "n": 5,
+      "mean_total_tokens": 5638,
+      "min_total_tokens": 5638,
+      "max_total_tokens": 5638,
+      "correct": 0,
+      "usage_reported": true
+    }
+  }
+}

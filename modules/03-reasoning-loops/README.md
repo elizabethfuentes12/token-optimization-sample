@@ -32,6 +32,22 @@ The offline trace is a simulation. Only the notebook measures a real model.
 | `check_hotel_price` | Checks a hotel price | Ambiguous: "prices fluctuate" |
 | `book_flight`, `book_hotel` | Book an option | Clear: return `SUCCESS` or `FAILED`, so the agent can stop |
 
+## Run the live part on the smallest model
+
+The tutorial is about the harness, not the model, so the live parts are written for the smallest model that did the job in our runs. Download it once (with [Ollama](https://ollama.com)):
+
+```bash
+ollama pull qwen2.5:3b        # 1.9 GB download
+printf 'LLM_PROVIDER=ollama\nLLM_MODEL=qwen2.5:3b\n' > .env
+python scripts/check_setup.py --live
+```
+
+Memory measured on our CPU sandbox: the model runner used about 2.3 GB resident at Ollama's default 4096-token context and about 3.3 GB at 32768. Optional second model to compare sizes: `ollama pull qwen2.5:7b` (4.7 GB). Details: [docs/open-models.md](../../docs/open-models.md#smallest-model-download-and-context-size).
+
+## Measured so far: PARTIAL, the loop did not reproduce
+
+On `qwen2.5:3b` (N=1 per variant) the model called the ambiguous tool twice and stopped, with and without the persistent prompt. `DebounceHook` blocked 0 calls and cost slightly more tokens (974 vs 922), so **no saving is claimed**. The hooks were not shown cancelling a call on a live model. To test them anyway, `tests/test_hooks_mechanism.py` drives the real hooks with a scripted fake model that repeats the same tool call. That is a mechanism test, not model behavior: it proves the hooks cancel calls as designed, not how often real models loop. To see a real loop you need a model or prompt that retries; that is open work.
+
 ## Exercise
 
 Make `DebounceGuard` also stop endless calls with different arguments. Try before reading `solutions/03_total_call_budget.py`.
