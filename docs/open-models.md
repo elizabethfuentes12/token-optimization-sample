@@ -68,6 +68,10 @@ Not required. The required path stays offline parts plus a small Ollama model. E
 
 Any Ergo result goes through the same protocol as every other model: record it with `modules/06-open-model-lab/benchmark.py` and add a row in [validation-plan.md](validation-plan.md). No Ergo run has been done for this repository.
 
+## Strands decision models and open models
+
+Read from the installed `strands` package source (not run in this repo): a decision model is an SDK primitive for closed questions, not a model with its own weights. `strands.decisions.LLMDecisionModel` wraps any `Model` and answers through one forced structured-output call, so the model returned by `token_lab.get_model()` (for example a small Ollama model) can back it. `strands.models.routing` has a classifier strategy that can use a decision model to pick among candidate models, which relates to token cost (send easy requests to a cheaper model). The package also contains `SageMakerDecisionModel` and `DecisionsAPIDecisionModel`. This API looks new; check the Strands docs for its stability and exact usage before building an exercise. No module or test here uses it yet, and no result has been measured.
+
 ## Embeddings for Module 02
 
 The default `HashingEmbedder` is offline. For real embeddings set `EMBED_PROVIDER=openai`, `ollama` (default model `nomic-embed-text`, run `ollama pull nomic-embed-text` first) or `openai_compatible` with `EMBED_BASE_URL`.
