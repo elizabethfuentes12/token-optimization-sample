@@ -1,6 +1,6 @@
 # Module 01: Keep big data out of the context window
 
-**Time: 30 minutes** (5 min idea, 5 min offline demo, 10 min live agent comparison, 10 min exercise)
+**Time: 25 minutes** (5 min idea, 5 min offline demo, 10 min live agent comparison, 5 min exercise)
 
 ## Prerequisites (advanced audience)
 

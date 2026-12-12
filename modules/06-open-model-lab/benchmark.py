@@ -1,7 +1,7 @@
 """Open-model validation lab: run the module 05 comparison N times and record what really happened.
 
-    # 1. start a local OpenAI-compatible server, for example:  ollama pull llama3.2
-    # 2. in .env:  LLM_PROVIDER=ollama   LLM_MODEL=llama3.2
+    # 1. start a local OpenAI-compatible server, for example:  ollama pull qwen2.5:3b
+    # 2. in .env:  LLM_PROVIDER=ollama   LLM_MODEL=qwen2.5:3b
     python benchmark.py --runs 5
 
 Writes results/<scenario>_<model>_<timestamp>.json and prints a markdown table. Paste the table

@@ -1,6 +1,6 @@
 # Module 06: Open-model benchmarking lab
 
-**Time: 25 minutes** (5 min setup check, 15 min runs, 5 min reading the spread)
+**Time: 20 minutes** (3 min setup check, 12 min runs, 5 min reading the spread)
 
 ## Prerequisites (advanced audience)
 

@@ -1,0 +1,683 @@
+{
+  "scenario": "routing",
+  "n_requests": 24,
+  "runs": 3,
+  "labels": {
+    "small": 13,
+    "large": 11
+  },
+  "labels_reviewed_by_owner": false,
+  "routers": {
+    "llm": {
+      "summary": {
+        "decisions": 72,
+        "errors": 0,
+        "correct": 41,
+        "under_routed": 27,
+        "over_routed": 4,
+        "routed_large": 10,
+        "routing_tokens_total": 0,
+        "mean_seconds": 1.8825928131110838
+      },
+      "rows": [
+        {
+          "run": 0,
+          "module": "05",
+          "label": "small",
+          "pred": "large",
+          "routing_tokens": 0,
+          "seconds": 33.944360540999696,
+          "usage": {}
+        },
+        {
+          "run": 0,
+          "module": "05",
+          "label": "small",
+          "pred": "small",
+          "routing_tokens": 0,
+          "seconds": 1.4214874749995943,
+          "usage": {}
+        },
+        {
+          "run": 0,
+          "module": "05",
+          "label": "small",
+          "pred": "small",
+          "routing_tokens": 0,
+          "seconds": 1.4230407900004138,
+          "usage": {}
+        },
+        {
+          "run": 0,
+          "module": "05",
+          "label": "large",
+          "pred": "large",
+          "routing_tokens": 0,
+          "seconds": 1.5789660780001213,
+          "usage": {}
+        },
+        {
+          "run": 0,
+          "module": "05",
+          "label": "large",
+          "pred": "large",
+          "routing_tokens": 0,
+          "seconds": 1.7550351820000287,
+          "usage": {}
+        },
+        {
+          "run": 0,
+          "module": "01",
+          "label": "small",
+          "pred": "small",
+          "routing_tokens": 0,
+          "seconds": 1.376969826000277,
+          "usage": {}
+        },
+        {
+          "run": 0,
+          "module": "01",
+          "label": "small",
+          "pred": "small",
+          "routing_tokens": 0,
+          "seconds": 1.4446546709996255,
+          "usage": {}
+        },
+        {
+          "run": 0,
+          "module": "01",
+          "label": "large",
+          "pred": "small",
+          "routing_tokens": 0,
+          "seconds": 1.432729205999749,
+          "usage": {}
+        },
+        {
+          "run": 0,
+          "module": "01",
+          "label": "large",
+          "pred": "small",
+          "routing_tokens": 0,
+          "seconds": 1.7493531449999864,
+          "usage": {}
+        },
+        {
+          "run": 0,
+          "module": "02",
+          "label": "small",
+          "pred": "small",
+          "routing_tokens": 0,
+          "seconds": 1.186890585000583,
+          "usage": {}
+        },
+        {
+          "run": 0,
+          "module": "02",
+          "label": "small",
+          "pred": "small",
+          "routing_tokens": 0,
+          "seconds": 1.33304535499974,
+          "usage": {}
+        },
+        {
+          "run": 0,
+          "module": "02",
+          "label": "small",
+          "pred": "small",
+          "routing_tokens": 0,
+          "seconds": 1.8450756759993965,
+          "usage": {}
+        },
+        {
+          "run": 0,
+          "module": "02",
+          "label": "large",
+          "pred": "small",
+          "routing_tokens": 0,
+          "seconds": 1.4285562629993365,
+          "usage": {}
+        },
+        {
+          "run": 0,
+          "module": "02",
+          "label": "large",
+          "pred": "small",
+          "routing_tokens": 0,
+          "seconds": 1.5199779250006031,
+          "usage": {}
+        },
+        {
+          "run": 0,
+          "module": "03",
+          "label": "small",
+          "pred": "small",
+          "routing_tokens": 0,
+          "seconds": 1.425262359000044,
+          "usage": {}
+        },
+        {
+          "run": 0,
+          "module": "03",
+          "label": "small",
+          "pred": "small",
+          "routing_tokens": 0,
+          "seconds": 1.2492836609999358,
+          "usage": {}
+        },
+        {
+          "run": 0,
+          "module": "03",
+          "label": "large",
+          "pred": "small",
+          "routing_tokens": 0,
+          "seconds": 1.73914329299987,
+          "usage": {}
+        },
+        {
+          "run": 0,
+          "module": "03",
+          "label": "large",
+          "pred": "small",
+          "routing_tokens": 0,
+          "seconds": 1.3765262409997376,
+          "usage": {}
+        },
+        {
+          "run": 0,
+          "module": "04",
+          "label": "small",
+          "pred": "small",
+          "routing_tokens": 0,
+          "seconds": 1.3353724770004192,
+          "usage": {}
+        },
+        {
+          "run": 0,
+          "module": "04",
+          "label": "small",
+          "pred": "small",
+          "routing_tokens": 0,
+          "seconds": 1.340493271000014,
+          "usage": {}
+        },
+        {
+          "run": 0,
+          "module": "04",
+          "label": "large",
+          "pred": "small",
+          "routing_tokens": 0,
+          "seconds": 1.2232030440000017,
+          "usage": {}
+        },
+        {
+          "run": 0,
+          "module": "04",
+          "label": "large",
+          "pred": "small",
+          "routing_tokens": 0,
+          "seconds": 1.5102459310000995,
+          "usage": {}
+        },
+        {
+          "run": 0,
+          "module": "05",
+          "label": "small",
+          "pred": "large",
+          "routing_tokens": 0,
+          "seconds": 1.272567051999431,
+          "usage": {}
+        },
+        {
+          "run": 0,
+          "module": "05",
+          "label": "large",
+          "pred": "small",
+          "routing_tokens": 0,
+          "seconds": 1.4762534740002593,
+          "usage": {}
+        },
+        {
+          "run": 1,
+          "module": "05",
+          "label": "small",
+          "pred": "small",
+          "routing_tokens": 0,
+          "seconds": 1.4451142779998918,
+          "usage": {}
+        },
+        {
+          "run": 1,
+          "module": "05",
+          "label": "small",
+          "pred": "small",
+          "routing_tokens": 0,
+          "seconds": 1.3314455190002263,
+          "usage": {}
+        },
+        {
+          "run": 1,
+          "module": "05",
+          "label": "small",
+          "pred": "small",
+          "routing_tokens": 0,
+          "seconds": 1.3982860299993263,
+          "usage": {}
+        },
+        {
+          "run": 1,
+          "module": "05",
+          "label": "large",
+          "pred": "large",
+          "routing_tokens": 0,
+          "seconds": 1.4329116899998553,
+          "usage": {}
+        },
+        {
+          "run": 1,
+          "module": "05",
+          "label": "large",
+          "pred": "large",
+          "routing_tokens": 0,
+          "seconds": 1.7633899659995222,
+          "usage": {}
+        },
+        {
+          "run": 1,
+          "module": "01",
+          "label": "small",
+          "pred": "small",
+          "routing_tokens": 0,
+          "seconds": 1.3335808020001423,
+          "usage": {}
+        },
+        {
+          "run": 1,
+          "module": "01",
+          "label": "small",
+          "pred": "small",
+          "routing_tokens": 0,
+          "seconds": 1.4088857779997852,
+          "usage": {}
+        },
+        {
+          "run": 1,
+          "module": "01",
+          "label": "large",
+          "pred": "small",
+          "routing_tokens": 0,
+          "seconds": 1.4026092800004335,
+          "usage": {}
+        },
+        {
+          "run": 1,
+          "module": "01",
+          "label": "large",
+          "pred": "small",
+          "routing_tokens": 0,
+          "seconds": 1.7272024199992302,
+          "usage": {}
+        },
+        {
+          "run": 1,
+          "module": "02",
+          "label": "small",
+          "pred": "small",
+          "routing_tokens": 0,
+          "seconds": 1.288887209000677,
+          "usage": {}
+        },
+        {
+          "run": 1,
+          "module": "02",
+          "label": "small",
+          "pred": "small",
+          "routing_tokens": 0,
+          "seconds": 1.318840044999888,
+          "usage": {}
+        },
+        {
+          "run": 1,
+          "module": "02",
+          "label": "small",
+          "pred": "small",
+          "routing_tokens": 0,
+          "seconds": 1.2586384120004368,
+          "usage": {}
+        },
+        {
+          "run": 1,
+          "module": "02",
+          "label": "large",
+          "pred": "small",
+          "routing_tokens": 0,
+          "seconds": 1.4091679769999246,
+          "usage": {}
+        },
+        {
+          "run": 1,
+          "module": "02",
+          "label": "large",
+          "pred": "small",
+          "routing_tokens": 0,
+          "seconds": 1.4748320899998362,
+          "usage": {}
+        },
+        {
+          "run": 1,
+          "module": "03",
+          "label": "small",
+          "pred": "small",
+          "routing_tokens": 0,
+          "seconds": 1.3821134270001494,
+          "usage": {}
+        },
+        {
+          "run": 1,
+          "module": "03",
+          "label": "small",
+          "pred": "small",
+          "routing_tokens": 0,
+          "seconds": 1.255011616000047,
+          "usage": {}
+        },
+        {
+          "run": 1,
+          "module": "03",
+          "label": "large",
+          "pred": "small",
+          "routing_tokens": 0,
+          "seconds": 1.595439632000307,
+          "usage": {}
+        },
+        {
+          "run": 1,
+          "module": "03",
+          "label": "large",
+          "pred": "small",
+          "routing_tokens": 0,
+          "seconds": 1.3714416879993223,
+          "usage": {}
+        },
+        {
+          "run": 1,
+          "module": "04",
+          "label": "small",
+          "pred": "small",
+          "routing_tokens": 0,
+          "seconds": 1.3882728449998467,
+          "usage": {}
+        },
+        {
+          "run": 1,
+          "module": "04",
+          "label": "small",
+          "pred": "small",
+          "routing_tokens": 0,
+          "seconds": 1.5830649220006308,
+          "usage": {}
+        },
+        {
+          "run": 1,
+          "module": "04",
+          "label": "large",
+          "pred": "small",
+          "routing_tokens": 0,
+          "seconds": 1.2242348929994478,
+          "usage": {}
+        },
+        {
+          "run": 1,
+          "module": "04",
+          "label": "large",
+          "pred": "small",
+          "routing_tokens": 0,
+          "seconds": 1.5098307669995847,
+          "usage": {}
+        },
+        {
+          "run": 1,
+          "module": "05",
+          "label": "small",
+          "pred": "large",
+          "routing_tokens": 0,
+          "seconds": 1.2851836350000667,
+          "usage": {}
+        },
+        {
+          "run": 1,
+          "module": "05",
+          "label": "large",
+          "pred": "small",
+          "routing_tokens": 0,
+          "seconds": 1.461139312999876,
+          "usage": {}
+        },
+        {
+          "run": 2,
+          "module": "05",
+          "label": "small",
+          "pred": "small",
+          "routing_tokens": 0,
+          "seconds": 1.4178153429993472,
+          "usage": {}
+        },
+        {
+          "run": 2,
+          "module": "05",
+          "label": "small",
+          "pred": "small",
+          "routing_tokens": 0,
+          "seconds": 1.3423050319997856,
+          "usage": {}
+        },
+        {
+          "run": 2,
+          "module": "05",
+          "label": "small",
+          "pred": "small",
+          "routing_tokens": 0,
+          "seconds": 1.400980915999753,
+          "usage": {}
+        },
+        {
+          "run": 2,
+          "module": "05",
+          "label": "large",
+          "pred": "large",
+          "routing_tokens": 0,
+          "seconds": 1.399787156000457,
+          "usage": {}
+        },
+        {
+          "run": 2,
+          "module": "05",
+          "label": "large",
+          "pred": "large",
+          "routing_tokens": 0,
+          "seconds": 1.713710687999992,
+          "usage": {}
+        },
+        {
+          "run": 2,
+          "module": "01",
+          "label": "small",
+          "pred": "small",
+          "routing_tokens": 0,
+          "seconds": 1.7775328830002763,
+          "usage": {}
+        },
+        {
+          "run": 2,
+          "module": "01",
+          "label": "small",
+          "pred": "small",
+          "routing_tokens": 0,
+          "seconds": 1.3895070389999091,
+          "usage": {}
+        },
+        {
+          "run": 2,
+          "module": "01",
+          "label": "large",
+          "pred": "small",
+          "routing_tokens": 0,
+          "seconds": 1.392968065999412,
+          "usage": {}
+        },
+        {
+          "run": 2,
+          "module": "01",
+          "label": "large",
+          "pred": "small",
+          "routing_tokens": 0,
+          "seconds": 1.7214794800001982,
+          "usage": {}
+        },
+        {
+          "run": 2,
+          "module": "02",
+          "label": "small",
+          "pred": "small",
+          "routing_tokens": 0,
+          "seconds": 1.3453395549995548,
+          "usage": {}
+        },
+        {
+          "run": 2,
+          "module": "02",
+          "label": "small",
+          "pred": "small",
+          "routing_tokens": 0,
+          "seconds": 1.2998969880000004,
+          "usage": {}
+        },
+        {
+          "run": 2,
+          "module": "02",
+          "label": "small",
+          "pred": "small",
+          "routing_tokens": 0,
+          "seconds": 1.2488777480002682,
+          "usage": {}
+        },
+        {
+          "run": 2,
+          "module": "02",
+          "label": "large",
+          "pred": "small",
+          "routing_tokens": 0,
+          "seconds": 1.403155496999716,
+          "usage": {}
+        },
+        {
+          "run": 2,
+          "module": "02",
+          "label": "large",
+          "pred": "small",
+          "routing_tokens": 0,
+          "seconds": 1.4451039040004616,
+          "usage": {}
+        },
+        {
+          "run": 2,
+          "module": "03",
+          "label": "small",
+          "pred": "small",
+          "routing_tokens": 0,
+          "seconds": 1.380825041999742,
+          "usage": {}
+        },
+        {
+          "run": 2,
+          "module": "03",
+          "label": "small",
+          "pred": "small",
+          "routing_tokens": 0,
+          "seconds": 1.2501213070008816,
+          "usage": {}
+        },
+        {
+          "run": 2,
+          "module": "03",
+          "label": "large",
+          "pred": "small",
+          "routing_tokens": 0,
+          "seconds": 1.5970731959996556,
+          "usage": {}
+        },
+        {
+          "run": 2,
+          "module": "03",
+          "label": "large",
+          "pred": "small",
+          "routing_tokens": 0,
+          "seconds": 1.3774204119999922,
+          "usage": {}
+        },
+        {
+          "run": 2,
+          "module": "04",
+          "label": "small",
+          "pred": "small",
+          "routing_tokens": 0,
+          "seconds": 1.3546579690000726,
+          "usage": {}
+        },
+        {
+          "run": 2,
+          "module": "04",
+          "label": "small",
+          "pred": "small",
+          "routing_tokens": 0,
+          "seconds": 1.359887919999892,
+          "usage": {}
+        },
+        {
+          "run": 2,
+          "module": "04",
+          "label": "large",
+          "pred": "small",
+          "routing_tokens": 0,
+          "seconds": 1.2244066700004623,
+          "usage": {}
+        },
+        {
+          "run": 2,
+          "module": "04",
+          "label": "large",
+          "pred": "small",
+          "routing_tokens": 0,
+          "seconds": 1.4985746760003167,
+          "usage": {}
+        },
+        {
+          "run": 2,
+          "module": "05",
+          "label": "small",
+          "pred": "large",
+          "routing_tokens": 0,
+          "seconds": 1.2970107250002911,
+          "usage": {}
+        },
+        {
+          "run": 2,
+          "module": "05",
+          "label": "large",
+          "pred": "small",
+          "routing_tokens": 0,
+          "seconds": 1.470226577000176,
+          "usage": {}
+        }
+      ]
+    }
+  },
+  "environment": {
+    "python": "3.11.15",
+    "os": "Linux x86_64",
+    "cpus": 8,
+    "strands-agents": "1.69.0",
+    "strands-decider": null,
+    "torch": null,
+    "transformers": null
+  }
+}

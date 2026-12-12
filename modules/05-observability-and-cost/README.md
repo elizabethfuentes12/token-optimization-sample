@@ -1,6 +1,6 @@
 # Module 05: See the cost, then cut it (capstone)
 
-**Time: 25 minutes** (10 min guided run, 10 min exercise, 5 min wrap-up)
+**Time: 20 minutes** (10 min guided run, 7 min exercise, 3 min wrap-up)
 
 ## Prerequisites (advanced audience)
 

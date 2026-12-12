@@ -1,76 +1,63 @@
 # Using open models instead of OpenAI
 
-Every module calls `token_lab.get_model()`. The provider comes from `.env`, so no code changes are needed. OpenAI (`gpt-4o-mini`) is the default because it needs only an API key. Open models run for free on your machine and work without conference Wi-Fi.
+Every module calls `token_lab.get_model()`. The provider comes from `.env`, so no code changes are needed. OpenAI (`gpt-4o-mini`) stays the default external provider because it needs only an API key. **For live content in the room, prefer a model that runs on the attendee's laptop:** it is free, works without conference Wi-Fi, and keeps before/after comparisons on one machine. The recommended open-model default is `qwen2.5:3b` on Ollama, the open chat model this repository has run for real.
 
 ## Quick table
 
 | `LLM_PROVIDER` | Server | Default endpoint | Notes |
 |----------------|--------|------------------|-------|
 | `openai` | OpenAI API | api.openai.com | Needs `OPENAI_API_KEY`. Paid |
-| `ollama` | [Ollama](https://ollama.com) | `http://localhost:11434/v1` | Easiest local option. `ollama pull llama3.2` once, then work offline |
+| `ollama` | [Ollama](https://ollama.com) | `http://localhost:11434/v1` | Recommended laptop path. Default model `qwen2.5:3b`. `ollama pull qwen2.5:3b` once, then work offline |
 | `vllm` | [vLLM](https://docs.vllm.ai) | `http://localhost:8000/v1` | GPU server. Set `LLM_MODEL` to the exact model it serves |
 | `llamacpp` | [llama.cpp](https://github.com/ggml-org/llama.cpp) `llama-server` | `http://localhost:8080/v1` | Runs GGUF models on CPU |
 | `hf` | Hugging Face TGI or an Inference Endpoint | set `LLM_BASE_URL` | Uses the OpenAI-compatible Messages API; token in `LLM_API_KEY` |
 | `openai_compatible` | Any other server | set `LLM_BASE_URL` | LM Studio, LiteLLM proxy, a company gateway |
 | `bedrock` | Amazon Bedrock | AWS credentials | Optional. No key in `.env` |
 
+## Laptop model tiers
+
+Download sizes come from the [Ollama library tag pages](https://ollama.com/library) and the Hugging Face model card, read on 2026-12-12. For Gemma 4, Ollama shows a range (for example 4.6 GB to 7.5 GB); that is Ollama's own size and usage figure, not a RAM measurement made here. Only two rows have a number measured in this repository, and only on the sandbox described below.
+
+| Tier | Model | Download | Tools (per Ollama library) | Measured here | Use it for |
+|---|---|--:|:-:|---|---|
+| Tiny | `llama3.2:1b` | 1.3 GB | yes | no | old laptops; expect more loops and wrong tools |
+| **Small (default)** | **`qwen2.5:3b`** | **1.9 GB** | yes | **yes**: module 05 (N=5), module 07 LLM router (N=3) | every live part |
+| Small | `llama3.2` (3B) | 2.0 GB | yes | no | a second model for module 06 |
+| Medium | `gemma4:e2b` | 4.6 GB to 7.5 GB | yes (native function calling, per the library page) | no | better tool use on a 16 GB laptop |
+| Medium | `gemma4:e4b` | 6.6 GB to 9.5 GB | yes | no | the larger edge model |
+| Decision model | `StrandsAgents/strands-decider-E2B-gemma4-v2-2611` (Hugging Face, not Ollama) | 10.3 GB (bf16) | not a chat model | **yes**: module 07 on CPU, peak resident memory 4.2 GB | routing, classification, guardrail checks |
+
+Anything bigger (Gemma 4 26B and 31B, Qwen 2.5 14B and up, every decider above E2B) is a workstation or GPU-server model, not an attendee-laptop model. The decider model card lists E4B for one 40 GB GPU and the larger sizes for 48 to 80 GB GPUs.
+
+**Sandbox used for every measurement in this repository:** a Linux x86_64 container with 8 vCPUs (Intel Xeon Platinum 8488C), 30 GB RAM and no GPU. It is not a laptop. Laptop timings will differ; memory needs should be close for the same files, but that was not measured on a laptop.
+
 ## Ollama in three commands
 
 ```bash
-ollama pull llama3.2
-echo "LLM_PROVIDER=ollama" > .env
+ollama pull qwen2.5:3b
+printf 'LLM_PROVIDER=ollama\nLLM_MODEL=qwen2.5:3b\n' > .env
 python scripts/check_setup.py --live
 ```
 
 ## Things that differ with open models
 
 1. **Tool calling.** The agent demos need a model and a server that support tool calls. Pick a tool-capable model. For vLLM you usually must enable tool calling when you start the server (see the vLLM docs for `--enable-auto-tool-choice` and a tool-call parser). For `llama-server`, check the docs for the `--jinja` chat template option.
-2. **Usage numbers.** Strands reads token usage from the server response. If a server does not return usage, `totalTokens` prints 0. Use `count_tokens` estimates for that run and label them as estimates.
+2. **Usage numbers.** Strands reads token usage from the server response. If a server does not return usage, `totalTokens` prints 0. Use `count_tokens` estimates for that run and label them as estimates. In module 07, `LLMDecisionModel` on Ollama returned no usage, so that row has no token claim.
 3. **Results will differ.** Small models loop more, pick wrong tools more often and answer less consistently. That is useful for Modules 02 and 03, but do not compare absolute token counts across providers. Compare before and after on the same provider.
 4. **Temperature.** `LLM_TEMPERATURE` defaults to 0 so your before/after runs are as repeatable as the server allows.
 
-## Optional: Amazon Ergo (instructor demo or stretch exercise)
+## Strands decision models (Strands Decider)
 
-Not required. The required path stays offline parts plus a small Ollama model. Ergo is an AWS-linked model, so treat it as one more open-weight option, not as a recommendation to use AWS.
+Verified from the [E2B v2 model card](https://huggingface.co/StrandsAgents/strands-decider-E2B-gemma4-v2-2611), the [strands-decider repository](https://github.com/strands-labs/strands-decider), the [Strands SDK decision-model docs](https://strandsagents.com/docs/user-guide/sdk/decision-models/?trk=87c4c426-cddf-4799-a299-273337552ad8&sc_channel=el) and the installed packages `strands-decider 0.4.0` and `strands-agents 1.69.0`:
 
-**Verified facts** (from the [Hugging Face model card](https://huggingface.co/Amazon-FMR/Ergo) and the [AWS Ergo page](https://aws.amazon.com/products/ergo/?trk=87c4c426-cddf-4799-a299-273337552ad8&sc_channel=el), read on the day this section was written):
+- **What it is.** A decision model, not a chat model. You send a `state` (text) and typed questions: `choice` (2 to 255 options), `noul` (yes/no) or `score` (2 to 10 ordered levels). One forward pass returns a probability per option and a calibrated confidence. It generates no text. The card lists model routing, tool selection and argument checking, guardrails, evaluation and triage as direct uses.
+- **Models.** Official repos in the [StrandsAgents organization](https://huggingface.co/StrandsAgents): v1 `strands-decider-E2B-gemma4-v1-2610` (also in the `amazon` organization with the same name), and v2 `strands-decider-E2B-gemma4-v2-2611`, `-E4B-gemma4-v2-2611`, `-12B-gemma4-v2-2611`, `-26B-A4B-gemma4-v2-2611`, `-31B-gemma4-v2-2611`. Fine-tunes of `google/gemma-4-*-it`. A community 4-bit quantization of the 26B-A4B exists (`Broadnet/strands-decider-26B-A4B-gemma4-v2-2611-bnb-4bit`); it is unofficial and was not checked.
+- **Size and hardware (model card).** E2B v2: 2.3B effective parameters (5.1B with embeddings), 10.3 GB of bf16 weights, "one GPU with 24 GB of memory", and "This size also runs on a CPU, more slowly". E4B v2: 16 GB of weights, one 40 GB GPU.
+- **License.** Apache-2.0 (model and code).
+- **How to load it.** `pip install strands-decider` (pulls torch and transformers), then `strands_decider.decision.load_decision_engine(repo_or_path, device="cpu")` and `engine.evaluate(Request)`; or `strands-decider ask ...` on the command line; or `strands-decider serve ... --port 8000` for an HTTP endpoint (`POST /v1/systemone`, binds to 127.0.0.1, no authentication).
+- **Strands SDK integration.** `strands.decisions` exposes `DecisionModel`, `LLMDecisionModel` (wraps any `Model`, such as `get_model()`, with one forced structured-output call), `SageMakerDecisionModel` (a decider on a SageMaker endpoint) and `DecisionsAPIDecisionModel` (decisionapi.net, `JEV_API_KEY`). strands-agents 1.69.0 has no class that loads the local Hugging Face weights, so module 07 calls `strands-decider` directly. `strands.models.routing` has `ModelRouter` and `ClassifierStrategy`; the package docstring calls this API provisional.
 
-| Item | Value | Source |
-|---|---|---|
-| Developer | Amazon Frontier Model Research (FMR) | model card |
-| Release date | December 1, 2026 | model card |
-| Architecture | Mixture-of-experts transformer, 256 routed experts (8 active per token) plus 1 shared | model card |
-| Parameters | 1.1T total, 55B active per token | model card |
-| Context window / max output | 1M tokens (1,048,576) / 128K tokens | model card |
-| Input | Text only, always reasons (no setting to turn reasoning off) | model card |
-| Download size | MXFP4 626 GB (`Amazon-FMR/Ergo`), MXFP8 1.17 TB (`Amazon-FMR/Ergo-mxfp8`), BF16 2.22 TB (`Amazon-FMR/Ergo-bf16`) | model card |
-| Recommended sampling | temperature 1.0, top_p 0.99 | model card |
-| Self-hosting | SGLang and vLLM supported; use the BF16 checkpoint for Transformers | model card |
-| Bedrock price | $1 / $0.03 cached / $3 per million input / cached input / output tokens | model card |
-| License | Amazon Ergo Open-Weights License: free to download, run, fine-tune, modify, redistribute and use commercially under its Acceptable Use Policy. A separate written agreement is needed only for Model-as-a-Service businesses with combined gross revenue above US$20 million in any 12 months. On Bedrock, AWS Customer Agreement and Service Terms apply | AWS page |
-
-**Not verified** (the pages above do not state them; check before telling attendees): tool-calling support and the vLLM/SGLang tool parser to use, the exact Bedrock model id and the regions where it is available, and minimum GPU configuration. The model card's `temperature 1.0` differs from this repo's default `LLM_TEMPERATURE=0`; for Ergo set it explicitly and note that before/after comparisons stay valid only within one setting.
-
-**Hardware reality.** At 626 GB for the smallest official checkpoint, Ergo does not fit on attendee laptops or on a CPU-only sandbox. Self-hosting needs a multi-GPU server. Do not plan on running it in the room. Use a Bedrock endpoint or a pre-started server for an instructor demo.
-
-**Three access paths**
-
-1. Official weights on Hugging Face, served with vLLM or SGLang through an OpenAI-compatible endpoint. Works with the existing settings:
-   ```bash
-   LLM_PROVIDER=openai_compatible
-   LLM_BASE_URL=http://your-server:8000/v1
-   LLM_MODEL=<name your server registers, for example the repo id>
-   LLM_API_KEY=<only if your server requires one>
-   LLM_TEMPERATURE=1.0
-   ```
-2. Amazon Bedrock through the optional `bedrock` provider in `src/token_lab/llm.py` (`LLM_PROVIDER=bedrock`, `LLM_MODEL=<Bedrock model id>`, your own AWS credentials). Look up the model id in the Bedrock console; it is not recorded here. Bedrock usage is billed to your account.
-3. Community GGUF quantizations (for example `ggml-org/Ergo-GGUF`). These are UNOFFICIAL, were not checked for this repo, and may behave differently from the official weights. Even heavily quantized, a 1.1T-parameter model is far larger than a laptop. Their names and licenses are the uploaders' responsibility.
-
-Any Ergo result goes through the same protocol as every other model: record it with `modules/06-open-model-lab/benchmark.py` and add a row in [validation-plan.md](validation-plan.md). No Ergo run has been done for this repository.
-
-## Strands decision models and open models
-
-Read from the installed `strands` package source (not run in this repo): a decision model is an SDK primitive for closed questions, not a model with its own weights. `strands.decisions.LLMDecisionModel` wraps any `Model` and answers through one forced structured-output call, so the model returned by `token_lab.get_model()` (for example a small Ollama model) can back it. `strands.models.routing` has a classifier strategy that can use a decision model to pick among candidate models, which relates to token cost (send easy requests to a cheaper model). The package also contains `SageMakerDecisionModel` and `DecisionsAPIDecisionModel`. This API looks new; check the Strands docs for its stability and exact usage before building an exercise. No module or test here uses it yet, and no result has been measured.
+Measured in this repository (module 07, sandbox above, N=3): see [validation-plan.md](validation-plan.md). Latency and accuracy on a laptop or GPU have not been measured here.
 
 ## Embeddings for Module 02
 
@@ -78,7 +65,13 @@ The default `HashingEmbedder` is offline. For real embeddings set `EMBED_PROVIDE
 
 ## Tested so far
 
-Only `qwen2.5:3b` on Ollama 0.40.22 (see [validation-plan.md](validation-plan.md)). Install note for locked-down machines: the Ollama Linux tarball can be extracted without root; set `HOME` and `OLLAMA_MODELS` to writable folders before `ollama serve`.
+`qwen2.5:3b` on Ollama 0.40.22 (modules 05 and 07) and Strands Decider E2B v2 on CPU (module 07). See [validation-plan.md](validation-plan.md). Install note for locked-down machines: the Ollama Linux tarball can be extracted without root; set `HOME` and `OLLAMA_MODELS` to writable folders before `ollama serve`.
+
+## Amazon Ergo: allowed, but not for laptops
+
+Not part of any recommended or default path. Can it be used? Yes. The license file in the [Hugging Face repo](https://huggingface.co/Amazon-FMR/Ergo/blob/main/LICENSE.md) (repo revision `6c3135eb42c8ef2ae46eb693e1a503f57432ff26`) grants permission "to use, run, deploy, copy, fine-tune or otherwise modify, merge, publish, distribute, sublicense, and/or sell copies of the Model", and requires that use "adhere to the Acceptable Use Policy attached as Exhibit A". A Model as a Service business whose "aggregate gross revenue of Licensee and its affiliates exceeds US$20,000,000 (or the equivalent in other currencies) during any consecutive 12 month period" must "enter into a separate written agreement with Amazon"; that section "does not apply to (a) Licensee's internal use, research, or any commercial activity that is not part of a Model as a Service business".
+
+It is impractical for this tutorial: 1.1T parameters (55B active) and 626 GB for the smallest official checkpoint (MXFP4), per the [model card](https://huggingface.co/Amazon-FMR/Ergo), so it needs a multi-GPU server or Amazon Bedrock. No Ergo run has been done for this repository. For an instructor demo, point `LLM_PROVIDER=openai_compatible` at a server that already hosts it.
 
 ## Credits and free tiers
 
@@ -86,4 +79,4 @@ See [credits.md](credits.md) for verified findings on provider credits and free 
 
 ## Security
 
-Never commit `.env`. Local servers ignore the API key, so `token_lab` sends a dummy value. Do not expose a local model server to a public network without authentication.
+Never commit `.env`. Local servers ignore the API key, so `token_lab` sends a dummy value. Do not expose a local model server, or `strands-decider serve`, to a public network without authentication.
