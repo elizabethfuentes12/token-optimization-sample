@@ -1,6 +1,6 @@
 # Module 00: Setup and token basics
 
-**Time: 20 minutes** (5 min check-in and key or model check, 10 min measurement notebook, 5 min discussion; token basics are a quick refresher, not a lecture)
+**Time: 15 minutes** (5 min check-in and key or model check, 8 min measurement notebook, 2 min discussion; token basics are a quick refresher, not a lecture)
 
 ## Prerequisites (advanced audience)
 

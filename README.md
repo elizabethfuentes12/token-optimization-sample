@@ -1,6 +1,6 @@
 # Token Economics for Python AI Agents: 3-Hour Hands-On Tutorial
 
-Cut AI agent token costs with measured experiments: keep big data out of the context window, send only the tools a request needs, stop reasoning loops, avoid blocking MCP tools, cache repeated answers and prove each saving. Every module runs offline first, then against OpenAI (default) or a free open model such as Ollama.
+Cut AI agent token costs with measured experiments: keep big data out of the context window, send only the tools a request needs, stop reasoning loops, avoid blocking MCP tools and prove each saving. Every module runs offline first, then against OpenAI (default) or a free open model such as Ollama. No AWS service is required.
 
 > Code in this repository is provided "as is" and is not officially supported by Amazon. This sample works with [Strands Agents](https://strandsagents.com/?trk=87c4c426-cddf-4799-a299-273337552ad8&sc_channel=el) and, optionally, [Amazon Bedrock](https://aws.amazon.com/bedrock/?trk=87c4c426-cddf-4799-a299-273337552ad8&sc_channel=el). The patterns apply to LangGraph, PydanticAI, AutoGen and other agent frameworks.
 
@@ -16,13 +16,16 @@ This repository consolidates the token-economics work published across the autho
 
 | # | Module | Problem it solves | Minutes | Offline part | Live part |
 |:-:|--------|-------------------|--------:|:------------:|:---------:|
-| 00 | [Setup and token basics](modules/00-setup-and-token-basics/) | You cannot cut what you do not measure | 20 | yes | 1 call |
-| 01 | [Context overflow](modules/01-context-overflow/) | A tool result of hundreds of KB is billed on every later call | 30 | yes | yes |
+| 00 | [Setup and token basics](modules/00-setup-and-token-basics/) | You cannot cut what you do not measure | 15 | yes | 1 call |
+| 01 | [Context overflow](modules/01-context-overflow/) | A tool result of hundreds of KB is billed on every later call | 25 | yes | yes |
 | 02 | [Tool selection](modules/02-tool-selection/) | 33 tool definitions are sent with every request | 25 | yes | yes |
 | 03 | [Reasoning loops](modules/03-reasoning-loops/) | Retries re-send the whole conversation | 25 | yes | yes |
 | 04 | [MCP async handles](modules/04-mcp-async/) | A slow MCP tool blocks the agent and invites retries | 20 | yes | yes |
-| 05 | [Semantic cache](modules/05-semantic-cache/) | The same question, paraphrased, is paid for again | 25 | yes | yes |
-| 06 | [Cost report capstone](modules/06-observability-and-cost/) | Prove a saving with measured tokens and a correctness check | 25 | no | yes |
+| 05 | [Cost report capstone](modules/05-observability-and-cost/) | Prove a saving with measured tokens and a correctness check | 20 | no | yes |
+| 06 | [Open-model benchmarking lab](modules/06-open-model-lab/) | A claim is only real if the gap beats run-to-run spread on a model you can name | 20 | no | yes |
+| 07 | [Decision routing](modules/07-decision-routing/) | Every request goes to the large model, even one-lookup requests | 20 | yes | yes (laptop) |
+
+The thread through all modules: control the agent in code (pointers, tool filters, guards, typed decisions), not with longer prompts. Strands features for that are listed in [docs/strands-harness-features.md](docs/strands-harness-features.md).
 
 A 10-minute break sits between modules 02 and 03. Full schedule, buffers and connectivity plan: [docs/instructor-guide.md](docs/instructor-guide.md).
 
@@ -52,18 +55,18 @@ python scripts/check_setup.py                          # says clearly if the key
 python scripts/check_setup.py --live                   # one tiny model call (costs a fraction of a cent)
 ```
 
-No key? Every module still has an offline part, and `LLM_PROVIDER=ollama` runs the live parts on a free local model. Whether attendees can get credits is covered in [docs/credits.md](docs/credits.md). Live paths have not been run against a real model yet (see that file); run each once before relying on it.
+No key? Every module still has an offline part, and `LLM_PROVIDER=ollama` runs the live parts on a free local model. Whether attendees can get credits is covered in [docs/credits.md](docs/credits.md). **Status: two scenarios have been run against real models on a CPU sandbox: module 05 (`qwen2.5:3b` on Ollama, 5 runs) and module 07 routing (Strands Decider E2B and `qwen2.5:3b`, 3 passes over 24 requests).** Everything else is verified offline or against a fake local server (wiring). The remaining techniques will be validated with open models through an OpenAI-compatible endpoint (Ollama or vLLM). The protocol and an empty results table are in [docs/validation-plan.md](docs/validation-plan.md).
 
 ## Which model does it use?
 
-OpenAI `gpt-4o-mini` by default, with `OPENAI_API_KEY` in `.env`. To use a free open model, change one line:
+OpenAI `gpt-4o-mini` is the default external provider, with `OPENAI_API_KEY` in `.env`. For the room, the recommended path is a model that runs on your laptop: `qwen2.5:3b` on Ollama (1.9 GB download). Laptop tiers and sizes: [docs/open-models.md](docs/open-models.md#laptop-model-tiers).
 
 | Provider | `.env` |
 |----------|--------|
-| OpenAI (default) | `LLM_PROVIDER=openai` and `OPENAI_API_KEY=...` |
-| Ollama | `LLM_PROVIDER=ollama` and `LLM_MODEL=llama3.2` |
+| OpenAI (default external) | `LLM_PROVIDER=openai` and `OPENAI_API_KEY=...` |
+| Ollama (recommended laptop model) | `LLM_PROVIDER=ollama` and `LLM_MODEL=qwen2.5:3b` |
 | vLLM, llama.cpp, Hugging Face TGI, any OpenAI-compatible server | see [docs/open-models.md](docs/open-models.md) |
-| Amazon Bedrock | `LLM_PROVIDER=bedrock` (uses AWS credentials) |
+| Amazon Bedrock (optional, not used by any module by default) | `LLM_PROVIDER=bedrock` (uses AWS credentials) |
 
 ## How is each module structured?
 
@@ -74,17 +77,17 @@ OpenAI `gpt-4o-mini` by default, with `OPENAI_API_KEY` in `.env`. To use a free 
 
 ## What does it mean when the numbers differ from the old READMEs?
 
-Each `DEEP_DIVE.md` keeps the author's earlier results for reference. Model output varies between runs and providers, so run each comparison more than once (`python modules/06-observability-and-cost/run_cost_report.py --runs 3`) and report the spread, not one number.
+Each `DEEP_DIVE.md` keeps the author's earlier results for reference. Model output varies between runs and providers, so run each comparison more than once (`python modules/05-observability-and-cost/run_cost_report.py --runs 3`) and report the spread, not one number.
 
 ## Repository layout
 
 ```text
-src/token_lab/        shared helpers: get_model, token counting, pointer store, debounce guard, semantic cache, tool selector
-modules/              00 to 06, each with README, offline demo and notebook
+src/token_lab/        shared helpers: get_model, token counting, pointer store, debounce guard, tool selector, validation records
+modules/              00 to 07, each with README and an offline part (07: rule router; decider optional)
 solutions/            exercise solutions (tested)
 tests/                offline tests, no network
 scripts/check_setup.py
-docs/                 open-models, credits, instructor guide, sources, PyCon notes, images
+docs/                 open-models, validation plan, credits, instructor guide, sources, PyCon notes, images
 ```
 
 ## FAQ
