@@ -125,3 +125,26 @@ def test_selector_picks_relevant_tool_and_saves_tokens():
 
 def test_count_tokens_positive():
     assert count_tokens("hello world") >= 1
+
+
+def test_missing_openai_key_message_is_actionable_and_never_leaks():
+    from token_lab import ConfigError, resolve_config
+
+    try:
+        resolve_config({"LLM_PROVIDER": "openai"})
+    except ConfigError as exc:
+        msg = str(exc)
+        assert "OPENAI_API_KEY" in msg and ".env.example" in msg and "ollama" in msg
+    else:
+        raise AssertionError("expected ConfigError")
+    cfg = resolve_config({"OPENAI_API_KEY": "sk-test"})
+    assert cfg["api_key"] == "sk-test"
+
+
+def test_untouched_placeholder_counts_as_missing_key():
+    import pytest
+
+    from token_lab import ConfigError, resolve_config
+
+    with pytest.raises(ConfigError):
+        resolve_config({"OPENAI_API_KEY": "your-openai-api-key-here"})

@@ -2,6 +2,10 @@
 
 **Time: 25 minutes** (5 min idea, 5 min offline replay, 10 min live comparison, 5 min exercise)
 
+## Prerequisites (advanced audience)
+
+Agent loops and hook APIs. You should know how a tool result feeds the next model call.
+
 ## The problem
 
 When a tool never says "done", agents call it again and again ("More results may be available"). Each retry re-sends the whole conversation.
@@ -35,3 +39,7 @@ Make `DebounceGuard` also stop endless calls with different arguments. Try befor
 ## Deep dive and original results
 
 [DEEP_DIVE.md](DEEP_DIVE.md), copied from [stop-wasting-tokens-sample-for-aws](https://github.com/elizabethfuentes12/stop-wasting-tokens-sample-for-aws).
+
+## Stretch exercise (for fast finishers)
+
+Replace the duplicate-call guard with one that compares normalized arguments, not raw strings. Write three adversarial retry patterns that defeat the naive guard and show yours catches them.

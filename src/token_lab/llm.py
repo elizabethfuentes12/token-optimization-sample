@@ -12,7 +12,8 @@ Environment variables (all optional except the key for OpenAI):
                    for local servers that ignore the key)
     LLM_TEMPERATURE  float, default 0 (keeps before/after comparisons stable)
 
-No secrets live in the repository. Put keys in a local ``.env`` file (git-ignored).
+No secrets live in the repository. Put keys in a local ``.env`` file (git-ignored) or export them
+in your shell. Real environment variables win over ``.env`` values.
 """
 
 from __future__ import annotations
@@ -44,6 +45,19 @@ class ConfigError(RuntimeError):
     """Raised when the provider configuration is incomplete."""
 
 
+def load_env() -> bool:
+    """Load a local ``.env`` file (current directory upwards) if python-dotenv is installed.
+
+    Existing environment variables are NOT overridden. Returns True if a .env file was loaded.
+    """
+    try:
+        from dotenv import find_dotenv, load_dotenv
+    except ImportError:  # pragma: no cover
+        return False
+    path = find_dotenv(usecwd=True)
+    return bool(path) and load_dotenv(path)
+
+
 def resolve_config(env: dict[str, str] | None = None) -> dict:
     """Turn environment variables into a plain dict. Pure function, easy to test."""
     env = dict(os.environ) if env is None else env
@@ -64,11 +78,13 @@ def resolve_config(env: dict[str, str] | None = None) -> dict:
         raise ConfigError(f"LLM_PROVIDER={provider} requires LLM_BASE_URL (for example https://host/v1).")
 
     api_key = env.get("LLM_API_KEY") or env.get("OPENAI_API_KEY")
+    if api_key and api_key.startswith("your-"):  # the untouched .env.example placeholder is not a key
+        api_key = None
     if spec.needs_key and not api_key:
         raise ConfigError(
-            f"LLM_PROVIDER={provider} needs an API key. Set OPENAI_API_KEY (or LLM_API_KEY) in your "
-            ".env file, or switch to a free local model, for example: LLM_PROVIDER=ollama. "
-            "See docs/open-models.md."
+            f"OPENAI_API_KEY is not set (LLM_PROVIDER={provider}). Copy .env.example to .env and put your "
+            "key there, or run: export OPENAI_API_KEY=... (never commit it). No key? Use a free local "
+            "model with LLM_PROVIDER=ollama (docs/open-models.md) or run only the offline parts."
         )
     return {
         "provider": provider,
@@ -84,13 +100,7 @@ def get_model(**overrides):
 
     Keyword arguments override the environment (for example ``get_model(model="gpt-4o")``).
     """
-    try:  # load a local .env file if python-dotenv is installed
-        from dotenv import load_dotenv
-
-        load_dotenv()
-    except ImportError:  # pragma: no cover
-        pass
-
+    load_env()
     cfg = resolve_config()
     cfg.update({k: v for k, v in overrides.items() if v is not None})
 
@@ -113,6 +123,7 @@ def get_model(**overrides):
 
 def describe() -> str:
     """One-line description of the active configuration, safe to print (never shows the key)."""
+    load_env()
     try:
         cfg = resolve_config()
     except ConfigError as exc:

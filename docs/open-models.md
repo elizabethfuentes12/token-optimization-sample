@@ -33,6 +33,10 @@ python scripts/check_setup.py --live
 
 The default `HashingEmbedder` is offline. For real embeddings set `EMBED_PROVIDER=openai`, `ollama` (default model `nomic-embed-text`, run `ollama pull nomic-embed-text` first) or `openai_compatible` with `EMBED_BASE_URL`.
 
+## Credits and free tiers
+
+See [credits.md](credits.md) for verified findings on provider credits and free tiers.
+
 ## Security
 
 Never commit `.env`. Local servers ignore the API key, so `token_lab` sends a dummy value. Do not expose a local model server to a public network without authentication.

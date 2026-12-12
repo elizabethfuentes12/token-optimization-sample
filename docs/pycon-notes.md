@@ -33,7 +33,7 @@ PyCon US states that proposals written solely, or to a large extent, with text g
 
 - [ ] Title that describes the focus.
 - [ ] Description, about 300 words.
-- [ ] Audience level: Some experience. Define the Python and LLM background you expect.
+- [ ] Audience level: **Advance experience** (decided with the author; the form defines it as attendees must know the material to follow the session). State the background you expect: solid Python including async, prior LLM API use with tool calling, comfort with a virtual environment. Say what you do not teach (what a token is, what an agent is).
 - [ ] Format: how much is lecture, exercises, discussion.
 - [ ] Outline with timings and detail. "Too little detail" is a common rejection reason.
 - [ ] Learning goals attendees can verify (for example: reproduce a measured token reduction, choose a cache threshold with evidence).
@@ -44,6 +44,6 @@ PyCon US states that proposals written solely, or to a large extent, with text g
 
 ## Open questions for the author
 
-1. Which audience level do you want to target?
-2. Do you want OpenAI as the default in the proposal, or lead with open models because of the no-paid-tools guidance? The code supports both.
+1. ~~Which audience level do you want to target?~~ **Resolved: advanced.** README, module prerequisites, stretch exercises and the instructor guide reflect it. Keep the 180 minute total. Note the tension with PyCon's "no required pre-install" guidance: advanced does not mean mandatory prep, keep the offline-first path.
+2. Do you want OpenAI as the default in the proposal, or lead with open models because of the no-paid-tools guidance? The code supports both; `OPENAI_API_KEY` goes in `.env`. See [credits.md](credits.md): no attendee credits are confirmed, so recommended framing is offline-first with Ollama as the free live path and OpenAI as optional.
 3. Should module 06 stay as the capstone, or do you prefer a memory module (see `stop-ai-agents-losing-memory-sample-for-aws`)?
