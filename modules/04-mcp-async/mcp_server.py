@@ -86,9 +86,10 @@ async def check_job_status(job_id: str) -> str:
     if job["status"] == "processing":
         return f"PROCESSING: Job {job_id} still running"
     elif job["status"] == "completed":
-        result = job["result"]
-        del JOBS[job_id]  # cleanup — completed jobs don't need to stay in memory
-        return f"COMPLETED: {result}"
+        # The job stays in JOBS so asking again returns the same result. Deleting it on the first read made a
+        # second check (or a retry by a small model) answer "not found". A production server would expire old
+        # jobs by age instead (see test_completed_job_can_be_read_twice).
+        return f"COMPLETED: {job['result']}"
     else:
         return f"UNKNOWN: Job {job_id} in unknown state"
 

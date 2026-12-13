@@ -29,6 +29,18 @@ Then open `00_token_basics.ipynb`. Parts A and B are offline. Part C needs a pro
 | `usage_from_result` | Reads provider-reported usage | MEASURED value from `result.metrics` |
 | `get_model` | Builds the model from `.env` | OpenAI default, open models through `LLM_PROVIDER` |
 
+## Run the live part on the smallest model
+
+The tutorial is about the harness, not the model, so the live parts are written for the smallest model that did the job in our runs. Download it once (with [Ollama](https://ollama.com)):
+
+```bash
+ollama pull qwen2.5:3b        # 1.9 GB download
+printf 'LLM_PROVIDER=ollama\nLLM_MODEL=qwen2.5:3b\n' > .env
+python scripts/check_setup.py --live
+```
+
+Memory measured on our CPU sandbox: the model runner used about 2.3 GB resident at Ollama's default 4096-token context and about 3.3 GB at 32768. Optional second model to compare sizes: `ollama pull qwen2.5:7b` (4.7 GB). Details: [docs/open-models.md](../../docs/open-models.md#smallest-model-download-and-context-size).
+
 ## Exercise
 
 Paste one of your own prompts, a JSON payload and a stack trace into Part A. Rank them by tokens per character. Which surprised you?

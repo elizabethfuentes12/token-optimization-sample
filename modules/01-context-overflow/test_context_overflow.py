@@ -19,7 +19,7 @@ from datetime import datetime, timedelta
 from dotenv import load_dotenv
 from strands import Agent, tool
 # Using OpenAI-compatible interface via Strands SDK (not direct OpenAI usage)
-from token_lab import get_model
+from token_lab import get_model, usage_or_estimate
 from strands.agent.conversation_manager import SlidingWindowConversationManager
 from tools import fetch_application_logs, analyze_error_patterns
 
@@ -116,17 +116,18 @@ def run_test_2_pointer():
     start = time.time()
     response = agent(QUERY)
     elapsed = time.time() - start
-    tokens = count_context_tokens(agent)
+    shown = usage_or_estimate(response, count_context_tokens(agent))
+    tokens = shown["tokens"]
 
     pointer = "logs-api-gateway"
     stored = agent.state.get(pointer)
     data_size = len(json.dumps(stored)) if stored else 0
 
     print(f"\n⏱️  {elapsed:.1f}s")
-    print(f"📊 Tokens in context: {tokens:,}")
+    print(f"📊 Tokens: {tokens:,} ({shown['source']}; input {shown.get('inputTokens', 0):,}, cycles {shown.get('cycles', 0)})")
     if stored:
         print(f"📦 agent.state['{pointer}']: {data_size:,} bytes — never entered LLM context")
-    return {"tokens": tokens, "time": elapsed, "data_size": data_size}
+    return {"tokens": tokens, "time": elapsed, "data_size": data_size, "source": shown["source"]}
 
 
 # ── Comparison ───────────────────────────────────────────────────────────────
@@ -144,6 +145,11 @@ if __name__ == "__main__":
     print("  COMPARISON")
     print("=" * 70)
 
+    if r1["source"] != r2["source"]:
+        print("\n  WARNING: one column is server-reported and the other an estimate. Do not compare them.")
+    print(f"  Token source: {r1['source']}")
+    print("  Ollama users: the naive prompt is ~19k tokens. Start the server with OLLAMA_CONTEXT_LENGTH=32768, "
+          "otherwise the default 4096 context silently truncates it.")
     print(f"\n  {'Approach':<40} {'Tokens':>10} {'Time':>8} {'Data outside context':>22}")
     print("  " + "-" * 82)
     print(f"  {'Test 1 — Naive (no pointer)':<40} {r1['tokens']:>10,} {r1['time']:>6.1f}s {'—':>22}")

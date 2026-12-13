@@ -4,7 +4,8 @@
     # 2. in .env:  LLM_PROVIDER=ollama   LLM_MODEL=qwen2.5:3b
     python benchmark.py --runs 5
 
-Writes results/<scenario>_<model>_<timestamp>.json and prints a markdown table. Paste the table
+Writes results/<scenario>_<model>_<timestamp>.json after EVERY run (a stopped run keeps its rows,
+"complete": false) and prints a markdown table. Paste the table
 into docs/validation-plan.md. Do not edit numbers by hand: if a run fails, record the failure.
 """
 
@@ -16,13 +17,13 @@ HERE = Path(__file__).parent
 sys.path.insert(0, str(HERE.parent / "05-observability-and-cost"))
 
 from token_lab import describe, resolve_config  # noqa: E402
-from token_lab.bench import environment_info, summarize, to_markdown, write_record  # noqa: E402
+from token_lab.bench import IncrementalRecord, environment_info, to_markdown  # noqa: E402
 from token_lab.llm import load_env  # noqa: E402
 
 SCENARIO = "flight-search-naive-vs-lean"
 
 
-def run_benchmark(runs: int) -> dict:
+def run_benchmark(runs: int, out_dir: str | None = None) -> tuple[dict, Path]:
     from strands import Agent
 
     load_env()
@@ -35,7 +36,8 @@ def run_benchmark(runs: int) -> dict:
         f"Find flights from {route[0]} to {route[1]} on {route[2]} and tell me the offer_id of the "
         "cheapest one and its price. Answer in one sentence."
     )
-    rows = []
+    rec = IncrementalRecord(SCENARIO, environment_info(resolve_config(), runs), out_dir or str(HERE / "results"))
+    print(f"Rows are saved after every run: {rec.path} (complete=false until the end)")
     for i in range(runs):
         for variant, fn in (("naive", search_flights_naive), ("lean", search_flights_lean)):
             row = {"variant": variant, "run": i + 1}
@@ -48,15 +50,11 @@ def run_benchmark(runs: int) -> dict:
             except Exception as exc:  # record failures, never hide them
                 row.update(inputTokens=0, outputTokens=0, totalTokens=0, cycles=0, correct=False,
                            error=f"{type(exc).__name__}: {exc}"[:300])
-            rows.append(row)
+            rec.add(row)
             print(f"{variant:<6} run {i + 1}: {row['totalTokens']:>6,} tokens, correct={row['correct']}"
                   + (f"  ERROR {row['error']}" if "error" in row else ""))
-    return {
-        "scenario": SCENARIO,
-        "environment": environment_info(resolve_config(), runs),
-        "rows": rows,
-        "summary": summarize(rows),
-    }
+    rec.finish()
+    return rec.record, rec.path
 
 
 def main():
@@ -65,8 +63,7 @@ def main():
     ap.add_argument("--out", default=str(HERE / "results"))
     args = ap.parse_args()
     print(describe())
-    record = run_benchmark(args.runs)
-    path = write_record(record, args.out)
+    record, path = run_benchmark(args.runs, args.out)
     print()
     print(to_markdown(record))
     print(f"\nSaved {path}")

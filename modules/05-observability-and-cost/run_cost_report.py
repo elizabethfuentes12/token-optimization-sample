@@ -17,7 +17,7 @@ import statistics
 from strands import Agent
 
 from local_tools import cheapest_offer_id, search_flights_lean, search_flights_naive
-from token_lab import TokenLedger, describe, get_model, usage_from_result
+from token_lab import TokenLedger, cost_usd as tokens_to_usd, describe, get_model, usage_from_result
 
 ROUTE = ("JFK", "MIA", "2030-01-15")
 PROMPT = (
@@ -65,9 +65,14 @@ def main():
         for label, vals in totals.items():
             print(f"{label}: mean {statistics.mean(vals):,.0f}  min {min(vals):,}  max {max(vals):,}")
     rows_by = {r["label"]: r for r in ledger.rows}
-    c = cost_usd(rows_by["naive run 1"])
-    if c is not None:
-        print(f"naive run 1 cost: ${c:.5f} (using PRICE_* env vars)")
+    naive, lean = cost_usd(rows_by["naive run 1"]), cost_usd(rows_by["lean run 1"])
+    if naive is not None and lean is not None:
+        print(f"\nCost of the MEASURED tokens at your PRICE_* env vars (run 1): naive ${naive:.5f}, lean ${lean:.5f}")
+        print("Only meaningful for a metered API. A local open model has no per-token price; the token counts "
+              "still tell you the context and latency you saved.")
+    else:
+        print("\nSet PRICE_IN_PER_MTOK and PRICE_OUT_PER_MTOK (USD per million tokens, from your provider's pricing page) "
+              "to convert these measured tokens to dollars for a metered model.")
 
 
 if __name__ == "__main__":

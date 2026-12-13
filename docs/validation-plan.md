@@ -2,11 +2,11 @@
 
 ## Honest status
 
-The techniques in this tutorial are ideas adapted from the author's public repositories. Their earlier numbers (in each `DEEP_DIVE.md` and `docs/images`) come from earlier runs on other models and are not reproduced here. This repository was validated only as follows:
+The techniques in this tutorial are ideas adapted from the author's public repositories. Their earlier numbers (in each `DEEP_DIVE.md` and `docs/images`) come from earlier runs on other models and are not reproduced here. This repository was validated as follows:
 
-- Offline suite (`pytest`): passes. It tests helpers, not model behavior.
+- Offline suite (`pytest`): passes. It tests helpers and, with a scripted fake model, the module 03 hook mechanism. It tests no model behavior.
 - Wiring test against a FAKE local server: proves plumbing only.
-- Real open-model runs for module 05 and module 07 only (see "Measured so far"). Modules 01, 02 (live), 03 and 04 (live) have NOT been run against a real model.
+- Real open-model runs (see "Measured so far" and the matrix): modules 00, 01, 02, 03 (partial), 04, 05, 06 and 07, all on one CPU sandbox, mostly one model family (Qwen2.5, 3B and 7B). Module 03 is PARTIAL: the loop it targets did not reproduce on the live model, so no saving is claimed for it. Module 04's handle pattern saves tool latency, not tokens.
 
 No AWS service is needed for any of this. Amazon Bedrock stays only as an optional `LLM_PROVIDER`.
 
@@ -49,15 +49,53 @@ Environment (nothing estimated): Linux x86_64 container, 8 vCPU Intel Xeon Plati
 
 Reading: the 3 decider misses are one request repeated three times (confidence 0.86). The rule router scores 24/24 because it was written while looking at the labels, so it is not a result. The token saving downstream of routing (large-model tokens not spent on `small` requests) has NOT been measured; run module 05 on a `small` request to measure it.
 
-## Planned matrix (empty until run)
+## Matrix of live runs (2026-12-11 and 2026-12-12)
 
-| Module / scenario | Model | Server + version | Date | N | Result record | Notes |
-|---|---|---|---|--:|---|---|
-| 01 context overflow (pointer store) | | | | | | |
-| 02 tool selection (live) | | | | | | |
-| 03 reasoning loops (debounce) | | | | | | |
-| 04 MCP async handle | | | | | | |
-| 05 flight search naive vs lean | a second, larger model | | | | | |
-| 06 lab with another model | | | | | | |
-| 07 routing on a real laptop (decider E2B and gemma4:e2b) | | | | | | NOT RUN |
-| 07 downstream tokens saved per `small` route | | | | | | NOT RUN |
+Common environment, from the saved records: Ollama 0.40.22, Linux x86_64 CPU sandbox (not a laptop), Python 3.11.15, strands-agents 1.69.0, mcp 1.30.0, temperature 0. Tokens are server-reported (usage reported: yes) unless a row says otherwise. At temperature 0 repeated runs are often identical (zero spread), so N shows repeatability, not variance.
+
+| Module / scenario | Model | Context (`num_ctx`) | N | Result | Record | Notes |
+|---|---|---|--:|---|---|---|
+| 00 setup, `check_setup.py --live` | `qwen2.5:7b` | default | 1 | all required checks passed, reply `ready`, 36 tokens | none (console output) | the API-key message printed "an API key is set" for Ollama; fixed in code |
+| 01 context overflow: naive JSON vs pointer | `qwen2.5:3b` | 32768 | 3 per variant | naive mean 19,070 tokens (19,021 / 19,188 / 19,002), correct 0/3; pointer mean 2,284 (1,852 / 2,540 / 2,460), correct 3/3; 8.3x fewer tokens | [record](validation-results/context-overflow-naive-vs-pointer_qwen2.5_3b_20261212T015910Z.json) | one model, one query. N=3 not 5 (one naive run took about 15 min on a contended CPU). At Ollama's default 4096 context the naive prompt (about 19k tokens) is truncated, so the naive column needs 32768. 7b NOT run. "Correct" = the answer states the true ERROR count of the dataset the agent held. Naive answers were wrong or just echoed the data; in pointer runs 2 and 3 the model fetched twice |
+| 02 tool selection: all 33 tools vs top-3 (HashingEmbedder) | `qwen2.5:3b` | 32768 | 10 questions x 3 | mean input tokens 3,590 vs 533 (6.7x fewer); right tool called 24/30 in both | [record](validation-results/tool-selection-all-vs-top3_qwen2.5_3b_20261212T023952Z.json) | same count of right tools, NOT the same questions: top-3 fixed "Compare hotel prices in Lisbon" (0/3 to 3/3) and lost "How many bags can I check" (3/3 to 0/3, the model called no tool); "How much is 200 USD in euros" 0/3 in both. Repeats were identical, so effectively 10 independent questions. Expected tool was in the top-3 for 10/10 questions |
+| 03 reasoning loops (debounce, limits) | `qwen2.5:3b` | default | 1 per variant | **PARTIAL, loop NOT reproduced.** ambiguous 922 tokens, DebounceHook 974 (blocked 0 calls), clear states 773, limits unhooked 1,546 (6 calls); limits hooked never finished; all runs correct 1/1 | [record](validation-results/03-reasoning-loops_qwen2.5_3b_20261212T013800Z.json) | the model made 2 calls and stopped, so the hook had nothing to block and cost slightly more tokens. No saving can be claimed and hooks were NOT shown cancelling a call on a live model. N=1, not 5; 7b not run. The hook mechanism is covered by an offline test with a scripted fake model (`tests/test_hooks_mechanism.py`), which is a mechanism test, not model behavior |
+| 04 MCP async handle | `qwen2.5:3b` | default | 3 per variant | **tool latency, not tokens.** blocking: 965 tokens each, tool time 15.0 s, correct 3/3. handle: 4,366 / 4,320 / 4,376 tokens (mean 4,354, MORE than blocking), tool time 0.01 s, correct 2/3 | [record](validation-results/mcp-async-blocking-vs-handle_qwen2.5_3b_20261212T012557Z.json) | the handle pattern returns control in 0.01 s instead of 15 s but the agent then polls (8 cycles in run 1), which re-sends context, so it costs about 4.5x the tokens here. Its benefit is not blocking, not token saving. The handle variant is two prompts on one agent (start the job, then ask for the result). Run 2 scored wrong only because its answer ("the job has completed ... processed successfully") did not repeat the string "Processed: large dataset" the scorer looks for; the model did report completion. Runs 1 and 3 polled once, saw PROCESSING and said the job was still running (the job needs 10 s). `check_job_status` also deleted a job on its first COMPLETED read; that is not what caused the 2/3, but it is changed so a second check returns the same result. Wall-clock times were affected by CPU contention and are not quoted |
+| 05 flight search, naive vs lean | `qwen2.5:3b` | default (not stored in the record) | 5 per variant | naive 4,700 tokens each (in 4,295 / out 405), correct 0/5; lean 874 each (in 776 / out 98), correct 5/5; 5.4x fewer | [record](validation-results/flight-search-naive-vs-lean_qwen2.5_3b_20261211T235633Z.json) | `run_cost_report.py` itself was not run separately; `benchmark.py` uses the identical loop and tools |
+| 05 / 06 second, larger model | `qwen2.5:7b` | default 4096 | 5 per variant | naive 5,638 tokens each (in 4,295 / out 1,343), correct 0/5; lean 874 each, correct 5/5; 6.5x fewer | [record](validation-results/module05-06_flight-search-naive-vs-lean_qwen2.5_7b_20261212T025500Z.json) | the server log showed the naive prompt truncated at 4096 (`truncated = 1`), so the naive correctness gap is partly the context limit, not only model weakness; I did not retest with a larger context. Rows came from a resumable driver with the same loop (`benchmark.py` saved only at the end, which timed out; now fixed). `server_version` was filled in by hand in the record |
+| 06 lab on `qwen2.5:3b` | `qwen2.5:3b` | default | 5 per variant | reproduced the 05 numbers exactly: naive 4,700 vs lean 874, 0/5 vs 5/5 | [record](validation-results/module06_flight-search-naive-vs-lean_qwen2.5_3b_20261212T014022Z.json) | |
+| 07 routing, decider E2B | see above | n/a | 3 x 24 | 69/72 correct | see above | labels not reviewed by the owner |
+| 07 downstream tokens saved per `small` route | | | | NOT RUN | | |
+| `docs/strands-harness-features.md` | n/a | n/a | n/a | the doc has no runnable snippets, only import paths and an API table; every path imports and every named symbol exists (extras needed: `strands-agents[cost-estimator]`, `cedarpy`, `dogwood-aws`) | none | behavior on a real model was NOT run for any row |
+
+## What these records do and do not support
+
+Supported, for the models and scenarios above only:
+
+- The same harness change (lean tool output, module 05) moves `qwen2.5:3b` and `qwen2.5:7b` from 0/5 to 5/5 correct and cuts tokens 5.4x and 6.5x. The 7b model without the harness (0/5) did worse than the 3b model with it (5/5). Caveat: the naive variant was truncated by Ollama's 4096 default context on the 7b run.
+- A code-side pointer (module 01) took `qwen2.5:3b` from 0/3 to 3/3 correct and from a mean of 19,070 to 2,284 tokens. Only the 3b model was run.
+- Tool filtering (module 02) cut mean input tokens 6.7x with equal right-tool counts (24/30), with per-question changes in both directions.
+
+Not supported:
+
+- "Model size does not matter." Two sizes of one family on one scenario (modules 05 and 06) cannot show that. The records show that a harness change mattered more than going from 3B to 7B in that scenario.
+- Any token saving from module 03 hooks or module 04 handles. Module 03 did not reproduce the loop. Module 04 used more tokens.
+- Results on other model families, larger models, or a laptop. Timings were measured on a contended CPU and are not quoted.
+
+## Metered models: from measured tokens to money
+
+Open models run locally and have no per-token price, so the records above are in tokens, not dollars. The token counts are still the real consumption of each harness, so a metered API would bill for them (and a larger prompt also means more latency). To convert a saved record, with prices from your provider's pricing page:
+
+```bash
+python scripts/tokens_to_cost.py docs/validation-results/module06_flight-search-naive-vs-lean_qwen2.5_3b_20261212T014022Z.json --price-in <USD per Mtok> --price-out <USD per Mtok>
+```
+
+`run_cost_report.py` does the same live with `PRICE_IN_PER_MTOK` and `PRICE_OUT_PER_MTOK`. No metered model was run for this repository, and another model tokenizes differently, so the result is an estimate of cost, not a quote.
+
+## Still to run
+
+| Item | Why it is open |
+|---|---|
+| Module 03 with a model or prompt that really retries, N>=5, hooked and unhooked | the loop did not reproduce on `qwen2.5:3b` |
+| Module 01 on `qwen2.5:7b`, and 05/06 with a larger `num_ctx` | separates model size from context truncation |
+| Modules 02, 04 with N>=5 and a second model | N=3 / single model so far |
+| Module 07 on a real laptop (decider E2B and `gemma4:e2b`), downstream tokens saved per `small` route | NOT RUN |

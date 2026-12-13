@@ -31,13 +31,36 @@ Open `05_cost_report.ipynb` for the same flow cell by cell.
 
 Data is generated from a fixed seed in `local_tools.py`: no API key, no network.
 
+## Run the live part on the smallest model
+
+The tutorial is about the harness, not the model, so the live parts are written for the smallest model that did the job in our runs. Download it once (with [Ollama](https://ollama.com)):
+
+```bash
+ollama pull qwen2.5:3b        # 1.9 GB download
+printf 'LLM_PROVIDER=ollama\nLLM_MODEL=qwen2.5:3b\n' > .env
+python scripts/check_setup.py --live
+```
+
+Memory measured on our CPU sandbox: the model runner used about 2.3 GB resident at Ollama's default 4096-token context and about 3.3 GB at 32768. Optional second model to compare sizes: `ollama pull qwen2.5:7b` (4.7 GB). Details: [docs/open-models.md](../../docs/open-models.md#smallest-model-download-and-context-size).
+
+## Measured so far
+
+| Model | Variant | N | Total tokens per run | Correct |
+|---|---|--:|--:|--:|
+| `qwen2.5:3b` | naive | 5 | 4,700 | 0/5 |
+| `qwen2.5:3b` | lean | 5 | 874 | 5/5 |
+| `qwen2.5:7b` | naive | 5 | 5,638 | 0/5 |
+| `qwen2.5:7b` | lean | 5 | 874 | 5/5 |
+
+The same change to the tool output helps both sizes. Caveat: those runs used Ollama's default 4096 context and the 7b server log showed the naive prompt truncated, so part of the naive failure is the context limit. Two sizes of one family on one scenario is a data point, not a proof that model size is irrelevant.
+
 ## Exercise
 
 Add a third tool variant that returns only the single cheapest offer. Predict first whether it will beat `lean`, then measure with `--runs 3`. Does the answer stay correct? Write down the break-even: at what point does trimming hurt the agent's ability to decide?
 
 ## Turn tokens into money (optional)
 
-Set `PRICE_IN_PER_MTOK` and `PRICE_OUT_PER_MTOK` from your provider's pricing page. The repository does not hard-code prices because they change.
+A local open model has no per-token price, but the measured token counts are what a metered API would bill (and more input tokens also means more latency). Set `PRICE_IN_PER_MTOK` and `PRICE_OUT_PER_MTOK` (USD per million tokens, from your provider's pricing page) and `run_cost_report.py` prints the cost of the measured tokens. To convert a saved record instead: `python scripts/tokens_to_cost.py <record.json> --price-in X --price-out Y`. The repository hard-codes no prices, and no metered model was run here, so this is an estimate of cost, not a quote.
 
 ## Sources
 

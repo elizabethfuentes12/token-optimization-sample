@@ -1,0 +1,110 @@
+{
+  "scenario": "03-reasoning-loops",
+  "environment": {
+    "date_utc": "2026-12-12T01:38:00Z",
+    "provider": "ollama",
+    "model": "qwen2.5:3b",
+    "endpoint": "http://127.0.0.1:11442/v1",
+    "server_version": "0.40.22",
+    "temperature": 0.0,
+    "runs": 1,
+    "python": "3.11.15",
+    "os": "Linux x86_64",
+    "strands_agents": "1.69.0",
+    "mcp": "1.30.0"
+  },
+  "rows": [
+    {
+      "variant": "debounce",
+      "run": 1,
+      "inputTokens": 781,
+      "outputTokens": 193,
+      "totalTokens": 974,
+      "cycles": 2,
+      "tool_calls": 2,
+      "unique_calls": 2,
+      "cap_hit": false,
+      "blocked": 0,
+      "correct": true,
+      "answer": "Based on the information provided:\n\nFor flights from NYC to Paris under $400:\n- AirLine C offers a flight for $486.\n\nFor a hotel under $200/night for March 15:\n- Budget Hotel is priced at $224/night, ",
+      "model": "qwen2.5:3b"
+    },
+    {
+      "variant": "clear_states",
+      "run": 1,
+      "inputTokens": 652,
+      "outputTokens": 121,
+      "totalTokens": 773,
+      "cycles": 2,
+      "tool_calls": 2,
+      "unique_calls": 2,
+      "cap_hit": false,
+      "correct": true,
+      "answer": "The flight to Paris from NYC has been booked successfully with the confirmation number FL51506. However, the hotel Le Marais is fully booked and cannot accommodate the guest for the requested number o",
+      "model": "qwen2.5:3b"
+    },
+    {
+      "variant": "ambiguous",
+      "run": 1,
+      "inputTokens": 781,
+      "outputTokens": 141,
+      "totalTokens": 922,
+      "cycles": 2,
+      "tool_calls": 2,
+      "unique_calls": 2,
+      "cap_hit": false,
+      "correct": true,
+      "answer": "The cheapest flight from NYC to Paris under $400 is with AirLine C for $348. For your stay, the Budget Hotel is available for $353/night starting March 15, but prices may change. Please verify the hot",
+      "model": "qwen2.5:3b"
+    },
+    {
+      "variant": "limits_unhooked",
+      "run": 1,
+      "inputTokens": 1098,
+      "outputTokens": 448,
+      "totalTokens": 1546,
+      "cycles": 2,
+      "tool_calls": 6,
+      "unique_calls": 6,
+      "cap_hit": false,
+      "correct": true,
+      "answer": "Based on the information provided, here are the best deals for flights and hotels:\n\n### Flights:\n- **NYC to Paris**: AirLine C with a price of $243.\n- **NYC to London**: AirLine B with a price of $454",
+      "model": "qwen2.5:3b"
+    }
+  ],
+  "summary": {
+    "debounce": {
+      "n": 1,
+      "mean_total_tokens": 974,
+      "min_total_tokens": 974,
+      "max_total_tokens": 974,
+      "correct": 1,
+      "usage_reported": true
+    },
+    "clear_states": {
+      "n": 1,
+      "mean_total_tokens": 773,
+      "min_total_tokens": 773,
+      "max_total_tokens": 773,
+      "correct": 1,
+      "usage_reported": true
+    },
+    "ambiguous": {
+      "n": 1,
+      "mean_total_tokens": 922,
+      "min_total_tokens": 922,
+      "max_total_tokens": 922,
+      "correct": 1,
+      "usage_reported": true
+    },
+    "limits_unhooked": {
+      "n": 1,
+      "mean_total_tokens": 1546,
+      "min_total_tokens": 1546,
+      "max_total_tokens": 1546,
+      "correct": 1,
+      "usage_reported": true
+    }
+  },
+  "notes": "PARTIAL: N=1 per variant; limits_hooked did not finish (under CPU contention generation ran ~1.3 tok/s and a single model call took ~100 s, beyond the 2-minute command limit). Loop did not reproduce on qwen2.5:3b."
+}

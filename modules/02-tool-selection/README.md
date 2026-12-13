@@ -18,6 +18,27 @@ Embed each tool's name and description once. For each request, rank by similarit
 
 Open `02_tool_selection.ipynb`. Parts A and B are offline (estimates and recall). Part C runs a real agent with all tools versus the top 3 and reports measured tokens plus whether the right tool was used.
 
+## Run the live part on the smallest model
+
+The tutorial is about the harness, not the model, so the live parts are written for the smallest model that did the job in our runs. Download it once (with [Ollama](https://ollama.com)):
+
+```bash
+ollama pull qwen2.5:3b        # 1.9 GB download
+printf 'LLM_PROVIDER=ollama\nLLM_MODEL=qwen2.5:3b\n' > .env
+python scripts/check_setup.py --live
+```
+
+Memory measured on our CPU sandbox: the model runner used about 2.3 GB resident at Ollama's default 4096-token context and about 3.3 GB at 32768. Optional second model to compare sizes: `ollama pull qwen2.5:7b` (4.7 GB). Details: [docs/open-models.md](../../docs/open-models.md#smallest-model-download-and-context-size).
+
+## Measured so far (`qwen2.5:3b`, 10 questions x 3 repeats)
+
+| Variant | Mean input tokens | Right tool called |
+|---|--:|--:|
+| all 33 tools | 3,590 | 24/30 |
+| top-3 (HashingEmbedder) | 533 | 24/30 |
+
+6.7x fewer input tokens with the same count of right tools, but not the same questions: top-3 fixed one question and lost another. The repeats were identical, so this is 10 independent questions. Treat it as "no net loss on this set", not as a guarantee.
+
 ## Exercise
 
 1. Find the smallest `top_k` that keeps recall at 10/10 on the sample questions.

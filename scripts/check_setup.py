@@ -23,6 +23,19 @@ def check(name, fn, required=True):
         return not required
 
 
+def credentials_message(cfg: dict) -> str:
+    """Say what is true for the configured provider. A local model (Ollama, vLLM, llama.cpp) needs no key,
+    even if an unrelated OPENAI_API_KEY happens to be set in the shell."""
+    from token_lab.llm import PROVIDER_DEFAULTS
+
+    spec = PROVIDER_DEFAULTS.get(cfg.get("provider"))
+    if cfg.get("provider") == "bedrock":
+        return "uses your AWS credentials (not checked here)"
+    if spec is not None and not spec.needs_key:
+        return "not needed for this provider (a local server ignores any key)"
+    return "an API key is set (value not shown)"
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--live", action="store_true", help="make one small model call")
@@ -52,7 +65,10 @@ def main():
     print("Model configuration:", describe())
     try:
         cfg = resolve_config()
-        print("[ok]   model credentials: " + ("not needed for this provider" if cfg.get("api_key") in (None, "not-needed") else "an API key is set (value not shown)"))
+        print("[ok]   model credentials: " + credentials_message(cfg))
+        if cfg["provider"] == "ollama":
+            print("       Ollama reminder: its default context is 4096 tokens. Module 01 naive needs 32768: "
+                  "start the server with OLLAMA_CONTEXT_LENGTH=32768 (docs/open-models.md).")
     except ConfigError as exc:
         print(f"[warn] model credentials: {exc}")
         print("       The offline half of every module still works. Live parts need a key or a local model.")

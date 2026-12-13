@@ -1,6 +1,6 @@
 # Token Economics for Python AI Agents: 3-Hour Hands-On Tutorial
 
-Cut AI agent token costs with measured experiments: keep big data out of the context window, send only the tools a request needs, stop reasoning loops, avoid blocking MCP tools and prove each saving. Every module runs offline first, then against OpenAI (default) or a free open model such as Ollama. No AWS service is required.
+Build a harness that controls an AI agent in code, and measure what it changes: keep big data out of the context window, send only the tools a request needs, guard against reasoning loops, avoid blocking MCP tools. Every module runs offline first, then against a small free open model on your laptop (`qwen2.5:3b` on Ollama) or OpenAI. No AWS service is required. Each claim in this repository comes from a saved run; where a technique did not help, it says so.
 
 > Code in this repository is provided "as is" and is not officially supported by Amazon. This sample works with [Strands Agents](https://strandsagents.com/?trk=87c4c426-cddf-4799-a299-273337552ad8&sc_channel=el) and, optionally, [Amazon Bedrock](https://aws.amazon.com/bedrock/?trk=87c4c426-cddf-4799-a299-273337552ad8&sc_channel=el). The patterns apply to LangGraph, PydanticAI, AutoGen and other agent frameworks.
 
@@ -55,11 +55,36 @@ python scripts/check_setup.py                          # says clearly if the key
 python scripts/check_setup.py --live                   # one tiny model call (costs a fraction of a cent)
 ```
 
-No key? Every module still has an offline part, and `LLM_PROVIDER=ollama` runs the live parts on a free local model. Whether attendees can get credits is covered in [docs/credits.md](docs/credits.md). **Status: two scenarios have been run against real models on a CPU sandbox: module 05 (`qwen2.5:3b` on Ollama, 5 runs) and module 07 routing (Strands Decider E2B and `qwen2.5:3b`, 3 passes over 24 requests).** Everything else is verified offline or against a fake local server (wiring). The remaining techniques will be validated with open models through an OpenAI-compatible endpoint (Ollama or vLLM). The protocol and an empty results table are in [docs/validation-plan.md](docs/validation-plan.md).
+No key? Every module still has an offline part, and `LLM_PROVIDER=ollama` runs the live parts on a free local model. Whether attendees can get credits is covered in [docs/credits.md](docs/credits.md). Verified status and every record: [docs/validation-plan.md](docs/validation-plan.md).
+
+## What do the measurements show?
+
+All on `qwen2.5:3b` unless noted, Ollama 0.40.22, CPU sandbox, temperature 0, tokens reported by the server. Details, N, caveats and the JSON records are in [docs/validation-plan.md](docs/validation-plan.md).
+
+| Module | Harness change | Tokens | Correct | Caveat |
+|:-:|---|---|---|---|
+| 01 | pointer instead of raw JSON in context | 19,070 to 2,284 (8.3x fewer), N=3 | 0/3 to 3/3 | needs `num_ctx` 32768; 3b only |
+| 02 | top-3 tools instead of all 33 | mean input 3,590 to 533 (6.7x fewer), 10 questions x 3 | right tool 24/30 in both | per-question gains and losses |
+| 03 | debounce and limit hooks | no saving shown | | **partial**: the loop did not reproduce on 3b (N=1); hook mechanism covered by an offline scripted-model test only |
+| 04 | async handle instead of a blocking tool | 965 to about 4,354 (**more**), N=3 | blocking 3/3, handle 2/3 | saves tool blocking time (15 s to 0.01 s), not tokens |
+| 05, 06 | lean tool output | 3b: 4,700 to 874; 7b: 5,638 to 874, N=5 each | 3b 0/5 to 5/5; 7b 0/5 to 5/5 | naive prompt hit Ollama's 4096 default context on the 7b run |
+
+**What this supports, and what it does not.** In modules 05 and 06 the same harness change helped a 3B and a 7B model, and the 3B model with the harness answered correctly where the 7B model without it did not. Module 02 kept the right-tool count while sending 6.7x fewer input tokens. That is evidence that a well-built harness can matter more than a bigger model for these tasks. It is not proof that model size does not matter: it is one model family, a handful of scenarios, one machine and no larger models. Run the same protocol on your model ([module 06](modules/06-open-model-lab/)).
+
+**Open models cost no tokens, so what is the saving?** A local model has no per-token price, but the token counts are real: they are what a metered API (OpenAI, Bedrock and others) would bill, and fewer input tokens also means lower latency. Convert a measured record with your provider's prices: `python scripts/tokens_to_cost.py <record.json> --price-in <USD/Mtok> --price-out <USD/Mtok>`, or set `PRICE_IN_PER_MTOK` and `PRICE_OUT_PER_MTOK` for module 05. No metered model was run here, so this is an estimate from measured counts, not a measured bill.
 
 ## Which model does it use?
 
-OpenAI `gpt-4o-mini` is the default external provider, with `OPENAI_API_KEY` in `.env`. For the room, the recommended path is a model that runs on your laptop: `qwen2.5:3b` on Ollama (1.9 GB download). Laptop tiers and sizes: [docs/open-models.md](docs/open-models.md#laptop-model-tiers).
+The model is not the point of the tutorial, so the live parts use the smallest model that worked in our runs: `qwen2.5:3b` on Ollama. This repository does not ship or publish any model; you download it yourself:
+
+```bash
+ollama pull qwen2.5:3b        # 1.9 GB download; runner used about 2.3 GB RAM at 4096 context (3.3 GB at 32768), measured
+ollama pull qwen2.5:7b        # optional, 4.7 GB, to compare model sizes
+```
+
+**Ollama context:** the default is 4096 tokens. Module 01's naive agent needs 32768 (`OLLAMA_CONTEXT_LENGTH=32768 ollama serve`), otherwise the server truncates the prompt. See [docs/open-models.md](docs/open-models.md#smallest-model-download-and-context-size).
+
+OpenAI `gpt-4o-mini` is the default external provider (`OPENAI_API_KEY` in `.env`). Laptop tiers and sizes: [docs/open-models.md](docs/open-models.md#laptop-model-tiers).
 
 | Provider | `.env` |
 |----------|--------|

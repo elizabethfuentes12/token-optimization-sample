@@ -1,0 +1,126 @@
+{
+  "scenario": "flight-search-naive-vs-lean",
+  "environment": {
+    "date_utc": "2026-12-12T01:40:22Z",
+    "provider": "ollama",
+    "model": "qwen2.5:3b",
+    "endpoint": "http://127.0.0.1:11444/v1",
+    "server_version": "0.40.22",
+    "temperature": 0.0,
+    "runs": 5,
+    "python": "3.11.15",
+    "os": "Linux x86_64",
+    "strands_agents": "1.69.0",
+    "mcp": "1.30.0"
+  },
+  "rows": [
+    {
+      "variant": "naive",
+      "run": 1,
+      "inputTokens": 4295,
+      "outputTokens": 405,
+      "totalTokens": 4700,
+      "cycles": 2,
+      "correct": false
+    },
+    {
+      "variant": "lean",
+      "run": 1,
+      "inputTokens": 776,
+      "outputTokens": 98,
+      "totalTokens": 874,
+      "cycles": 2,
+      "correct": true
+    },
+    {
+      "variant": "naive",
+      "run": 2,
+      "inputTokens": 4295,
+      "outputTokens": 405,
+      "totalTokens": 4700,
+      "cycles": 2,
+      "correct": false
+    },
+    {
+      "variant": "lean",
+      "run": 2,
+      "inputTokens": 776,
+      "outputTokens": 98,
+      "totalTokens": 874,
+      "cycles": 2,
+      "correct": true
+    },
+    {
+      "variant": "naive",
+      "run": 3,
+      "inputTokens": 4295,
+      "outputTokens": 405,
+      "totalTokens": 4700,
+      "cycles": 2,
+      "correct": false
+    },
+    {
+      "variant": "lean",
+      "run": 3,
+      "inputTokens": 776,
+      "outputTokens": 98,
+      "totalTokens": 874,
+      "cycles": 2,
+      "correct": true
+    },
+    {
+      "variant": "naive",
+      "run": 4,
+      "inputTokens": 4295,
+      "outputTokens": 405,
+      "totalTokens": 4700,
+      "cycles": 2,
+      "correct": false
+    },
+    {
+      "variant": "lean",
+      "run": 4,
+      "inputTokens": 776,
+      "outputTokens": 98,
+      "totalTokens": 874,
+      "cycles": 2,
+      "correct": true
+    },
+    {
+      "variant": "naive",
+      "run": 5,
+      "inputTokens": 4295,
+      "outputTokens": 405,
+      "totalTokens": 4700,
+      "cycles": 2,
+      "correct": false
+    },
+    {
+      "variant": "lean",
+      "run": 5,
+      "inputTokens": 776,
+      "outputTokens": 98,
+      "totalTokens": 874,
+      "cycles": 2,
+      "correct": true
+    }
+  ],
+  "summary": {
+    "naive": {
+      "n": 5,
+      "mean_total_tokens": 4700,
+      "min_total_tokens": 4700,
+      "max_total_tokens": 4700,
+      "correct": 0,
+      "usage_reported": true
+    },
+    "lean": {
+      "n": 5,
+      "mean_total_tokens": 874,
+      "min_total_tokens": 874,
+      "max_total_tokens": 874,
+      "correct": 5,
+      "usage_reported": true
+    }
+  }
+}

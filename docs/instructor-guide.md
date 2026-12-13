@@ -43,7 +43,14 @@ Split by activity: about 30% talk and discussion, 70% hands-on (offline experime
 
 ## Before you teach
 
-Only the module 05 scenario has been run on a real model (one small open model). Follow [validation-plan.md](validation-plan.md) first and teach only what you measured.
+Modules 00 to 07 have been run on real open models (mostly `qwen2.5:3b`, some `qwen2.5:7b`), on a CPU sandbox that was also busy with other jobs. Records and caveats are in [validation-plan.md](validation-plan.md). Teach only what was measured, and say out loud the results that are negative or partial:
+
+- **Module 03 is partial.** The reasoning loop did not reproduce on `qwen2.5:3b` (2 calls, hook blocked 0), so there is no measured saving. Show the hook mechanism with `pytest tests/test_hooks_mechanism.py` (a scripted fake model that repeats a call) and label it a mechanism test. Invite attendees to find a model or prompt that really loops.
+- **Module 04 saves time, not tokens.** The handle pattern cut tool blocking from 15 s to 0.01 s but used about 4.5x more tokens in our runs because the agent polls.
+- **Module 01 needs a bigger Ollama context.** Start the server with `OLLAMA_CONTEXT_LENGTH=32768`; at the 4096 default the naive prompt is truncated and the comparison is not clean.
+- **The core claim is limited.** "A well-built harness can matter more than a bigger model" is supported for modules 05 and 06 (3B with the harness correct 5/5, 7B without it 0/5, with a context-truncation caveat) and for module 02 (same right-tool count, 6.7x fewer input tokens). "Model size does not matter" is not supported: one model family, few scenarios, no larger models.
+- **Live runs on CPU are slow.** On the busy sandbox one naive module 01 run took about 15 minutes and a single model call in module 03 about 100 seconds. In a room, pre-run the live cells and show the saved records; do not plan on N=5 live. Rows are now saved after every run in module 06, so a stopped run keeps its data.
+- **Metered models.** Open models have no token price. To show what a saving is worth on a paid API, run `python scripts/tokens_to_cost.py <record.json> --price-in X --price-out Y` with the provider's current prices (an estimate from measured tokens, not a measured bill).
 
 - [ ] Run `pytest` and every `offline_demo.py`.
 - [ ] Run each live notebook once on your chosen provider and keep your own numbers; do not quote numbers from the old READMEs as if they were this run.

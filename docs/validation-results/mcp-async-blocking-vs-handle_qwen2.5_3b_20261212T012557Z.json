@@ -1,0 +1,211 @@
+{
+  "scenario": "mcp-async-blocking-vs-handle",
+  "environment": {
+    "date_utc": "2026-12-12T01:25:57Z",
+    "provider": "ollama",
+    "model": "qwen2.5:3b",
+    "endpoint": "http://127.0.0.1:11443/v1",
+    "server_version": "0.40.22",
+    "temperature": 0.0,
+    "runs": 3,
+    "python": "3.11.15",
+    "os": "Linux x86_64",
+    "strands_agents": "1.69.0",
+    "mcp": "1.30.0"
+  },
+  "rows": [
+    {
+      "variant": "blocking",
+      "tool_results": [
+        "SUCCESS: Slow response for 'customer records' after 15s"
+      ],
+      "correct": true,
+      "tools": {
+        "slow_api": {
+          "calls": 1,
+          "avg_s": 15.03
+        }
+      },
+      "inputTokens": 900,
+      "outputTokens": 65,
+      "totalTokens": 965,
+      "cycles": 2,
+      "answer": "The query for 'customer records' has been processed using the slow_api. It took 15 seconds to respond. Here is the response:\n\nSUCCESS: Slow response for 'customer records' after 15s\n",
+      "wall_s": 62.9,
+      "run": 1
+    },
+    {
+      "variant": "handle",
+      "step1_s": 8.59,
+      "tool_results": [
+        "JOB_STARTED: cf98d1c7 - Use check_job_status to get result",
+        "PROCESSING: Job cf98d1c7 still running"
+      ],
+      "completed_seen": false,
+      "processing_seen": true,
+      "correct": true,
+      "tools": {
+        "start_long_job": {
+          "calls": 1,
+          "avg_s": 0.01
+        },
+        "check_job_status": {
+          "calls": 1,
+          "avg_s": 0.01
+        }
+      },
+      "tools_step1": {
+        "start_long_job": {
+          "calls": 1,
+          "avg_s": 0.01
+        },
+        "check_job_status": {
+          "calls": 1,
+          "avg_s": 0.01
+        }
+      },
+      "inputTokens": 4090,
+      "outputTokens": 276,
+      "totalTokens": 4366,
+      "cycles": 8,
+      "answer": "The job with ID `cf98d1c7` is still processing. Please be patient as it may take some time to complete. You can use the `check_job_status` function again to check the progress.\n",
+      "wall_s": 20.2,
+      "run": 1
+    },
+    {
+      "variant": "blocking",
+      "tool_results": [
+        "SUCCESS: Slow response for 'customer records' after 15s"
+      ],
+      "correct": true,
+      "tools": {
+        "slow_api": {
+          "calls": 1,
+          "avg_s": 15.02
+        }
+      },
+      "inputTokens": 900,
+      "outputTokens": 65,
+      "totalTokens": 965,
+      "cycles": 2,
+      "answer": "The query for 'customer records' has been processed using the slow_api. It took 15 seconds to respond. Here is the response:\n\nSUCCESS: Slow response for 'customer records' after 15s\n",
+      "wall_s": 62.0,
+      "run": 2
+    },
+    {
+      "variant": "handle",
+      "step1_s": 42.03,
+      "tool_results": [
+        "JOB_STARTED: 1929c779 - Use check_job_status to get result",
+        "COMPLETED: Processed: large dataset"
+      ],
+      "completed_seen": true,
+      "processing_seen": false,
+      "correct": false,
+      "tools": {
+        "start_long_job": {
+          "calls": 1,
+          "avg_s": 0.02
+        },
+        "check_job_status": {
+          "calls": 1,
+          "avg_s": 0.0
+        }
+      },
+      "tools_step1": {
+        "start_long_job": {
+          "calls": 1,
+          "avg_s": 0.02
+        },
+        "check_job_status": {
+          "calls": 1,
+          "avg_s": 0.0
+        }
+      },
+      "inputTokens": 4086,
+      "outputTokens": 234,
+      "totalTokens": 4320,
+      "cycles": 8,
+      "answer": "The job with ID 1929c779 has completed processing 'large dataset'. The job processed successfully.\n",
+      "wall_s": 49.4,
+      "run": 2
+    },
+    {
+      "variant": "blocking",
+      "tool_results": [
+        "SUCCESS: Slow response for 'customer records' after 15s"
+      ],
+      "correct": true,
+      "tools": {
+        "slow_api": {
+          "calls": 1,
+          "avg_s": 15.02
+        }
+      },
+      "inputTokens": 900,
+      "outputTokens": 65,
+      "totalTokens": 965,
+      "cycles": 2,
+      "answer": "The query for 'customer records' has been processed using the slow_api. It took 15 seconds to respond. Here is the response:\n\nSUCCESS: Slow response for 'customer records' after 15s\n",
+      "wall_s": 23.0,
+      "run": 3
+    },
+    {
+      "variant": "handle",
+      "step1_s": 8.05,
+      "tool_results": [
+        "JOB_STARTED: 793b581d - Use check_job_status to get result",
+        "PROCESSING: Job 793b581d still running"
+      ],
+      "completed_seen": false,
+      "processing_seen": true,
+      "correct": true,
+      "tools": {
+        "start_long_job": {
+          "calls": 1,
+          "avg_s": 0.0
+        },
+        "check_job_status": {
+          "calls": 1,
+          "avg_s": 0.01
+        }
+      },
+      "tools_step1": {
+        "start_long_job": {
+          "calls": 1,
+          "avg_s": 0.0
+        },
+        "check_job_status": {
+          "calls": 1,
+          "avg_s": 0.01
+        }
+      },
+      "inputTokens": 4104,
+      "outputTokens": 272,
+      "totalTokens": 4376,
+      "cycles": 8,
+      "answer": "The job with ID 793b581d is still processing. Please be patient as it may take some time to complete. You can use the check_job_status function again to check the progress.\n",
+      "wall_s": 17.8,
+      "run": 3
+    }
+  ],
+  "summary": {
+    "blocking": {
+      "n": 3,
+      "mean_total_tokens": 965,
+      "min_total_tokens": 965,
+      "max_total_tokens": 965,
+      "correct": 3,
+      "usage_reported": true
+    },
+    "handle": {
+      "n": 3,
+      "mean_total_tokens": 4354,
+      "min_total_tokens": 4320,
+      "max_total_tokens": 4376,
+      "correct": 2,
+      "usage_reported": true
+    }
+  },
+  "notes": "blocking=slow_api (15s sleep server-side); handle=start_long_job then check_job_status via two prompts on one agent (job needs 10s). Wall times affected by CPU contention."
+}
