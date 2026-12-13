@@ -1,0 +1,127 @@
+{
+  "scenario": "flight-search-naive-vs-lean",
+  "environment": {
+    "date_utc": "2026-12-13T22:13:45Z",
+    "provider": "openai",
+    "model": "gpt-4o-mini",
+    "endpoint": "default",
+    "server_version": "unknown",
+    "temperature": 0.0,
+    "runs": 5,
+    "python": "3.11.7",
+    "os": "Darwin arm64",
+    "strands_agents": "1.69.0",
+    "mcp": "1.30.0"
+  },
+  "rows": [
+    {
+      "variant": "naive",
+      "run": 1,
+      "inputTokens": 3890,
+      "outputTokens": 70,
+      "totalTokens": 3960,
+      "cycles": 2,
+      "correct": true
+    },
+    {
+      "variant": "lean",
+      "run": 1,
+      "inputTokens": 509,
+      "outputTokens": 77,
+      "totalTokens": 586,
+      "cycles": 2,
+      "correct": true
+    },
+    {
+      "variant": "naive",
+      "run": 2,
+      "inputTokens": 3890,
+      "outputTokens": 70,
+      "totalTokens": 3960,
+      "cycles": 2,
+      "correct": true
+    },
+    {
+      "variant": "lean",
+      "run": 2,
+      "inputTokens": 509,
+      "outputTokens": 77,
+      "totalTokens": 586,
+      "cycles": 2,
+      "correct": true
+    },
+    {
+      "variant": "naive",
+      "run": 3,
+      "inputTokens": 3890,
+      "outputTokens": 70,
+      "totalTokens": 3960,
+      "cycles": 2,
+      "correct": true
+    },
+    {
+      "variant": "lean",
+      "run": 3,
+      "inputTokens": 509,
+      "outputTokens": 77,
+      "totalTokens": 586,
+      "cycles": 2,
+      "correct": true
+    },
+    {
+      "variant": "naive",
+      "run": 4,
+      "inputTokens": 3890,
+      "outputTokens": 70,
+      "totalTokens": 3960,
+      "cycles": 2,
+      "correct": true
+    },
+    {
+      "variant": "lean",
+      "run": 4,
+      "inputTokens": 509,
+      "outputTokens": 77,
+      "totalTokens": 586,
+      "cycles": 2,
+      "correct": true
+    },
+    {
+      "variant": "naive",
+      "run": 5,
+      "inputTokens": 3890,
+      "outputTokens": 70,
+      "totalTokens": 3960,
+      "cycles": 2,
+      "correct": true
+    },
+    {
+      "variant": "lean",
+      "run": 5,
+      "inputTokens": 509,
+      "outputTokens": 77,
+      "totalTokens": 586,
+      "cycles": 2,
+      "correct": true
+    }
+  ],
+  "summary": {
+    "naive": {
+      "n": 5,
+      "mean_total_tokens": 3960,
+      "min_total_tokens": 3960,
+      "max_total_tokens": 3960,
+      "correct": 5,
+      "usage_reported": true
+    },
+    "lean": {
+      "n": 5,
+      "mean_total_tokens": 586,
+      "min_total_tokens": 586,
+      "max_total_tokens": 586,
+      "correct": 5,
+      "usage_reported": true
+    }
+  },
+  "complete": true
+}

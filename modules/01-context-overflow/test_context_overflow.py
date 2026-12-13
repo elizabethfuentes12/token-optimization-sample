@@ -93,11 +93,13 @@ def run_test_1_naive():
     start = time.time()
     response = agent(QUERY)
     elapsed = time.time() - start
-    tokens = count_context_tokens(agent)
+    # Same measure as test 2: server-reported usage, so the two columns compare like with like.
+    shown = usage_or_estimate(response, count_context_tokens(agent))
+    tokens = shown["tokens"]
 
     print(f"\n⏱️  {elapsed:.1f}s")
-    print(f"📊 Tokens in context: {tokens:,}")
-    return {"tokens": tokens, "time": elapsed}
+    print(f"📊 Tokens: {tokens:,} ({shown['source']}; input {shown.get('inputTokens', 0):,}, cycles {shown.get('cycles', 0)})")
+    return {"tokens": tokens, "time": elapsed, "source": shown["source"]}
 
 
 def run_test_2_pointer():

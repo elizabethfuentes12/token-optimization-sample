@@ -66,4 +66,12 @@ Model policy: laptop-runnable models are the recommended path for live content; 
 
 Gotchas: `LLMDecisionModel` on Ollama returned no usage (token column 0, no claim). In a sandboxed shell, a backgrounded `ollama serve` dies when the command ends; start it in the same command as the run. The 07 labels are not owner-reviewed. The 07 rule router was tuned on the labels, so its 24/24 is not a result.
 
-Timings: 15/25/25/25/20/20/20/20 + 10 min break = 180 (branch `laptop-models-and-strands-decider`). Earlier: semantic cache module removed (AWS-dependent), module 05 cost report, module 06 open-model lab. No required path uses AWS; Bedrock is only an optional `LLM_PROVIDER`.
+Timings: 15/25/25/25/20/20/20/20 + 10 min break = 180. Earlier: semantic cache module removed (AWS-dependent), module 05 cost report, module 06 open-model lab. No required path uses AWS; Bedrock is only an optional `LLM_PROVIDER`.
+
+### Live run on OpenAI gpt-4o-mini (2026-12-13, branch `fix/notebook-model-and-live-run`)
+
+Every notebook and live script was run against `gpt-4o-mini` (temperature 0); the executed notebooks keep their outputs as a fallback for the room. Old branches were deleted and `main` is now the GitHub default branch.
+
+Fixes made because the live run failed: `03-reasoning-loops/test_reasoning_loops.ipynb` used `MODEL` without defining it (NameError in every live cell); `04-mcp-async/test_mcp_timeout.ipynb` setup cell was truncated (IndentationError, no `create_mcp_agent`); `01-context-overflow/test_context_overflow.py` crashed with `KeyError: 'source'` and measured test 1 with an estimate and test 2 with server usage (now both use `usage_or_estimate`).
+
+Measured on gpt-4o-mini (server-reported totals): 01 naive 11,668 vs pointer 1,014 tokens; 01 swarm 4,193 (3 turns 8,531); 02 all 33 tools 2,394 vs top-3 358 (offline recall top_k=3 10/10); 03 ambiguous 660, debounce 646, clear states 529, LimitToolCounts 1,145 with 2 calls blocked: the loop did NOT reproduce on gpt-4o-mini either (2 calls without a guard), so module 03 cannot claim a saving from the debounce hook; 04 slow 16.8 s vs handle 3.4 s, but the handle used 2,842 tokens vs 600 (time saved, tokens spent); 05 and 06 naive 3,960 vs lean 586, identical in all 3 and 5 runs, 5/5 correct (`docs/validation-results/flight-search-naive-vs-lean_gpt-4o-mini_*.json`); 07 rule router 24/24 (it was written against these 24 scenarios), LLM router 46/72 with 26 over-routed and routing tokens 0 because `LLMDecisionModel` returned no usage on OpenAI as well. The Decider router was not run (local model, 10.3 GB).
