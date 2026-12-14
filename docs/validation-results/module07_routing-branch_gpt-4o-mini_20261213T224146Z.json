@@ -1,0 +1,553 @@
+{
+  "scenario": "module07_routing-branch",
+  "environment": {
+    "date_utc": "2026-12-13T22:41:46Z",
+    "provider": "openai",
+    "model": "gpt-4o-mini",
+    "endpoint": "default",
+    "server_version": "unknown",
+    "temperature": 0.0,
+    "runs": 3,
+    "python": "3.11.7",
+    "os": "Darwin arm64",
+    "strands_agents": "1.69.0",
+    "mcp": "1.30.0"
+  },
+  "small_model": "gpt-4o-mini",
+  "large_model": "gpt-4o",
+  "decisions": {
+    "S1": {
+      "label": "small",
+      "routed_to": "large",
+      "uncertain": false
+    },
+    "S2": {
+      "label": "small",
+      "routed_to": "large",
+      "uncertain": false
+    },
+    "S3": {
+      "label": "small",
+      "routed_to": "large",
+      "uncertain": false
+    },
+    "L1": {
+      "label": "large",
+      "routed_to": "large",
+      "uncertain": false
+    },
+    "L2": {
+      "label": "large",
+      "routed_to": "large",
+      "uncertain": false
+    },
+    "L3": {
+      "label": "large",
+      "routed_to": "large",
+      "uncertain": false
+    }
+  },
+  "rows": [
+    {
+      "request": "S1",
+      "label": "small",
+      "run": 1,
+      "tier": "small",
+      "model": "gpt-4o-mini",
+      "correct": true,
+      "answer": "The cheapest flight from JFK to MIA on 2030-01-15 is offered by Costa Air with the following details:\n\n- **Offer ID:** off_010_73858732\n- **Price:** $190.01\n",
+      "inputTokens": 501,
+      "outputTokens": 80,
+      "totalTokens": 581,
+      "cycles": 2
+    },
+    {
+      "request": "S1",
+      "label": "small",
+      "run": 1,
+      "tier": "large",
+      "model": "gpt-4o",
+      "correct": true,
+      "answer": "The cheapest flight from JFK to MIA on 2030-01-15 is offered by Costa Air. The offer ID is \"off_010_73858732\" and the price is $190.01.\n",
+      "inputTokens": 501,
+      "outputTokens": 77,
+      "totalTokens": 578,
+      "cycles": 2
+    },
+    {
+      "request": "S2",
+      "label": "small",
+      "run": 1,
+      "tier": "small",
+      "model": "gpt-4o-mini",
+      "correct": true,
+      "answer": "The cheapest flight from JFK to LAX on 2030-02-20 is offered by Costa Air with the following details:\n\n- **Offer ID:** off_005_92891627\n- **Price:** $147.95\n",
+      "inputTokens": 500,
+      "outputTokens": 80,
+      "totalTokens": 580,
+      "cycles": 2
+    },
+    {
+      "request": "S2",
+      "label": "small",
+      "run": 1,
+      "tier": "large",
+      "model": "gpt-4o",
+      "correct": true,
+      "answer": "The cheapest flight from JFK to LAX on 2030-02-20 is offered by Costa Air with an offer ID of \"off_005_92891627\" and a price of $147.95.\n",
+      "inputTokens": 500,
+      "outputTokens": 77,
+      "totalTokens": 577,
+      "cycles": 2
+    },
+    {
+      "request": "S3",
+      "label": "small",
+      "run": 1,
+      "tier": "small",
+      "model": "gpt-4o-mini",
+      "correct": true,
+      "answer": "The cheapest flight from ORD to SEA on 2030-03-05 is:\n\n- **Offer ID:** off_000_87114215\n- **Price:** $126.31\n",
+      "inputTokens": 497,
+      "outputTokens": 69,
+      "totalTokens": 566,
+      "cycles": 2
+    },
+    {
+      "request": "S3",
+      "label": "small",
+      "run": 1,
+      "tier": "large",
+      "model": "gpt-4o",
+      "correct": true,
+      "answer": "The cheapest flight from ORD to SEA on 2030-03-05 is offered by Sol Jet with an offer ID of \"off_000_87114215\" and a price of $126.31.\n",
+      "inputTokens": 497,
+      "outputTokens": 74,
+      "totalTokens": 571,
+      "cycles": 2
+    },
+    {
+      "request": "L1",
+      "label": "large",
+      "run": 1,
+      "tier": "small",
+      "model": "gpt-4o-mini",
+      "correct": true,
+      "answer": "The cheapest flight from JFK to MIA on 2030-01-15 is with Costa Air, offer ID: **off_010_73858732**, priced at **$190.01**.\n\nThe cheapest flight from JFK to LAX on 2030-02-20 is also with Costa Air, offer ID: **off_005_92891627**, priced at **$147.95**.\n\nThe total price for both flights is **$337.96",
+      "inputTokens": 769,
+      "outputTokens": 180,
+      "totalTokens": 949,
+      "cycles": 2
+    },
+    {
+      "request": "L1",
+      "label": "large",
+      "run": 1,
+      "tier": "large",
+      "model": "gpt-4o",
+      "correct": true,
+      "answer": "The cheapest flight from JFK to MIA on 2030-01-15 is with Costa Air, offer ID: **off_010_73858732**, priced at $190.01.\n\nThe cheapest flight from JFK to LAX on 2030-02-20 is also with Costa Air, offer ID: **off_005_92891627**, priced at $147.95.\n\nThe total price for both flights is $337.96.\n",
+      "inputTokens": 769,
+      "outputTokens": 174,
+      "totalTokens": 943,
+      "cycles": 2
+    },
+    {
+      "request": "L2",
+      "label": "large",
+      "run": 1,
+      "tier": "small",
+      "model": "gpt-4o-mini",
+      "correct": true,
+      "answer": "The three cheapest offers from JFK to MIA on January 15, 2030, are:\n\n1. **Costa Air**\n   - **Offer ID:** off_010_73858732\n   - **Price:** $190.01\n   - **Departure:** 13:00\n   - **Duration:** 244 minutes\n   - **Stops:** 0\n\n2. **Delta Verde**\n   - **Offer ID:** off_005_98238791\n   - **Price:** $246.25",
+      "inputTokens": 545,
+      "outputTokens": 342,
+      "totalTokens": 887,
+      "cycles": 2
+    },
+    {
+      "request": "L2",
+      "label": "large",
+      "run": 1,
+      "tier": "large",
+      "model": "gpt-4o",
+      "correct": true,
+      "answer": "The three cheapest flight offers from JFK to MIA on 2030-01-15 are as follows:\n\n1. **Costa Air**\n   - Offer ID: `off_010_73858732`\n   - Price: $190.01\n   - Departure: 13:00\n   - Duration: 244 minutes\n   - Stops: 0\n\n2. **Delta Verde**\n   - Offer ID: `off_005_98238791`\n   - Price: $246.25\n   - Departu",
+      "inputTokens": 545,
+      "outputTokens": 287,
+      "totalTokens": 832,
+      "cycles": 2
+    },
+    {
+      "request": "L3",
+      "label": "large",
+      "run": 1,
+      "tier": "small",
+      "model": "gpt-4o-mini",
+      "correct": true,
+      "answer": "Here are the cheapest flights for the three routes:\n\n1. **ORD to SEA on 2030-03-05**\n   - Price: $126.31\n   - Offer ID: **off_000_87114215**\n   - Airline: Sol Jet\n\n2. **JFK to LAX on 2030-02-20**\n   - Price: $147.95\n   - Offer ID: **off_005_92891627**\n   - Airline: Costa Air\n\n3. **JFK to MIA on 2030",
+      "inputTokens": 1018,
+      "outputTokens": 284,
+      "totalTokens": 1302,
+      "cycles": 2
+    },
+    {
+      "request": "L3",
+      "label": "large",
+      "run": 1,
+      "tier": "large",
+      "model": "gpt-4o",
+      "correct": true,
+      "answer": "Here are the cheapest flights for each route, ranked by price:\n\n1. **ORD to SEA on 2030-03-05**: $126.31 (Offer ID: off_000_87114215)\n2. **JFK to LAX on 2030-02-20**: $147.95 (Offer ID: off_005_92891627)\n3. **JFK to MIA on 2030-01-15**: $190.01 (Offer ID: off_010_73858732)\n\nThe overall cheapest flig",
+      "inputTokens": 1018,
+      "outputTokens": 248,
+      "totalTokens": 1266,
+      "cycles": 2
+    },
+    {
+      "request": "S1",
+      "label": "small",
+      "run": 2,
+      "tier": "small",
+      "model": "gpt-4o-mini",
+      "correct": true,
+      "answer": "The cheapest flight from JFK to MIA on 2030-01-15 is offered by Costa Air with the following details:\n\n- **Offer ID:** off_010_73858732\n- **Price:** $190.01\n",
+      "inputTokens": 501,
+      "outputTokens": 80,
+      "totalTokens": 581,
+      "cycles": 2
+    },
+    {
+      "request": "S1",
+      "label": "small",
+      "run": 2,
+      "tier": "large",
+      "model": "gpt-4o",
+      "correct": true,
+      "answer": "The cheapest flight from JFK to MIA on 2030-01-15 is offered by Costa Air. The offer ID is \"off_010_73858732\" and the price is $190.01.\n",
+      "inputTokens": 501,
+      "outputTokens": 77,
+      "totalTokens": 578,
+      "cycles": 2
+    },
+    {
+      "request": "S2",
+      "label": "small",
+      "run": 2,
+      "tier": "small",
+      "model": "gpt-4o-mini",
+      "correct": true,
+      "answer": "The cheapest flight from JFK to LAX on 2030-02-20 is offered by Costa Air with the following details:\n\n- **Offer ID:** off_005_92891627\n- **Price:** $147.95\n",
+      "inputTokens": 500,
+      "outputTokens": 80,
+      "totalTokens": 580,
+      "cycles": 2
+    },
+    {
+      "request": "S2",
+      "label": "small",
+      "run": 2,
+      "tier": "large",
+      "model": "gpt-4o",
+      "correct": true,
+      "answer": "The cheapest flight from JFK to LAX on 2030-02-20 is offered by Costa Air with an offer ID of \"off_005_92891627\" and a price of $147.95.\n",
+      "inputTokens": 500,
+      "outputTokens": 77,
+      "totalTokens": 577,
+      "cycles": 2
+    },
+    {
+      "request": "S3",
+      "label": "small",
+      "run": 2,
+      "tier": "small",
+      "model": "gpt-4o-mini",
+      "correct": true,
+      "answer": "The cheapest flight from ORD to SEA on 2030-03-05 is:\n\n- **Offer ID:** off_000_87114215\n- **Price:** $126.31\n",
+      "inputTokens": 497,
+      "outputTokens": 69,
+      "totalTokens": 566,
+      "cycles": 2
+    },
+    {
+      "request": "S3",
+      "label": "small",
+      "run": 2,
+      "tier": "large",
+      "model": "gpt-4o",
+      "correct": true,
+      "answer": "The cheapest flight from ORD to SEA on 2030-03-05 is offered by Sol Jet with an offer ID of \"off_000_87114215\" and a price of $126.31.\n",
+      "inputTokens": 497,
+      "outputTokens": 74,
+      "totalTokens": 571,
+      "cycles": 2
+    },
+    {
+      "request": "L1",
+      "label": "large",
+      "run": 2,
+      "tier": "small",
+      "model": "gpt-4o-mini",
+      "correct": true,
+      "answer": "The cheapest flight from JFK to MIA on 2030-01-15 is with Costa Air, offer ID: **off_010_73858732**, priced at **$190.01**.\n\nThe cheapest flight from JFK to LAX on 2030-02-20 is also with Costa Air, offer ID: **off_005_92891627**, priced at **$147.95**.\n\nThe total price for both flights is **$337.96",
+      "inputTokens": 769,
+      "outputTokens": 180,
+      "totalTokens": 949,
+      "cycles": 2
+    },
+    {
+      "request": "L1",
+      "label": "large",
+      "run": 2,
+      "tier": "large",
+      "model": "gpt-4o",
+      "correct": true,
+      "answer": "The cheapest flight from JFK to MIA on 2030-01-15 is with Costa Air, offer ID: **off_010_73858732**, priced at $190.01.\n\nThe cheapest flight from JFK to LAX on 2030-02-20 is also with Costa Air, offer ID: **off_005_92891627**, priced at $147.95.\n\nThe total price for both flights is $337.96.\n",
+      "inputTokens": 769,
+      "outputTokens": 174,
+      "totalTokens": 943,
+      "cycles": 2
+    },
+    {
+      "request": "L2",
+      "label": "large",
+      "run": 2,
+      "tier": "small",
+      "model": "gpt-4o-mini",
+      "correct": true,
+      "answer": "The three cheapest offers from JFK to MIA on January 15, 2030, are:\n\n1. **Costa Air**\n   - **Offer ID:** off_010_73858732\n   - **Price:** $190.01\n   - **Departure:** 13:00\n   - **Duration:** 244 minutes\n   - **Stops:** 0\n\n2. **Delta Verde**\n   - **Offer ID:** off_005_98238791\n   - **Price:** $246.25",
+      "inputTokens": 545,
+      "outputTokens": 342,
+      "totalTokens": 887,
+      "cycles": 2
+    },
+    {
+      "request": "L2",
+      "label": "large",
+      "run": 2,
+      "tier": "large",
+      "model": "gpt-4o",
+      "correct": true,
+      "answer": "The three cheapest flight offers from JFK to MIA on 2030-01-15 are as follows:\n\n1. **Costa Air**\n   - Offer ID: `off_010_73858732`\n   - Price: $190.01\n   - Departure: 13:00\n   - Duration: 244 minutes\n   - Stops: 0\n\n2. **Delta Verde**\n   - Offer ID: `off_005_98238791`\n   - Price: $246.25\n   - Departu",
+      "inputTokens": 545,
+      "outputTokens": 289,
+      "totalTokens": 834,
+      "cycles": 2
+    },
+    {
+      "request": "L3",
+      "label": "large",
+      "run": 2,
+      "tier": "small",
+      "model": "gpt-4o-mini",
+      "correct": true,
+      "answer": "Here are the cheapest flights for the three routes:\n\n1. **ORD to SEA on 2030-03-05**\n   - Cheapest Price: $126.31\n   - Offer ID: `off_000_87114215`\n   - Airline: Sol Jet\n\n2. **JFK to LAX on 2030-02-20**\n   - Cheapest Price: $147.95\n   - Offer ID: `off_005_92891627`\n   - Airline: Costa Air\n\n3. **JFK ",
+      "inputTokens": 1018,
+      "outputTokens": 283,
+      "totalTokens": 1301,
+      "cycles": 2
+    },
+    {
+      "request": "L3",
+      "label": "large",
+      "run": 2,
+      "tier": "large",
+      "model": "gpt-4o",
+      "correct": true,
+      "answer": "Here are the cheapest flights for each route, ranked by price:\n\n1. **ORD to SEA on 2030-03-05**: $126.31 (Offer ID: off_000_87114215)\n2. **JFK to LAX on 2030-02-20**: $147.95 (Offer ID: off_005_92891627)\n3. **JFK to MIA on 2030-01-15**: $190.01 (Offer ID: off_010_73858732)\n\nThe overall cheapest offe",
+      "inputTokens": 1018,
+      "outputTokens": 258,
+      "totalTokens": 1276,
+      "cycles": 2
+    },
+    {
+      "request": "S1",
+      "label": "small",
+      "run": 3,
+      "tier": "small",
+      "model": "gpt-4o-mini",
+      "correct": true,
+      "answer": "The cheapest flight from JFK to MIA on 2030-01-15 is offered by Costa Air with the following details:\n\n- **Offer ID:** off_010_73858732\n- **Price:** $190.01\n",
+      "inputTokens": 501,
+      "outputTokens": 80,
+      "totalTokens": 581,
+      "cycles": 2
+    },
+    {
+      "request": "S1",
+      "label": "small",
+      "run": 3,
+      "tier": "large",
+      "model": "gpt-4o",
+      "correct": true,
+      "answer": "The cheapest flight from JFK to MIA on 2030-01-15 is offered by Costa Air. The offer ID is \"off_010_73858732\" and the price is $190.01.\n",
+      "inputTokens": 501,
+      "outputTokens": 77,
+      "totalTokens": 578,
+      "cycles": 2
+    },
+    {
+      "request": "S2",
+      "label": "small",
+      "run": 3,
+      "tier": "small",
+      "model": "gpt-4o-mini",
+      "correct": true,
+      "answer": "The cheapest flight from JFK to LAX on 2030-02-20 is offered by Costa Air with the following details:\n\n- **Offer ID:** off_005_92891627\n- **Price:** $147.95\n",
+      "inputTokens": 500,
+      "outputTokens": 80,
+      "totalTokens": 580,
+      "cycles": 2
+    },
+    {
+      "request": "S2",
+      "label": "small",
+      "run": 3,
+      "tier": "large",
+      "model": "gpt-4o",
+      "correct": true,
+      "answer": "The cheapest flight from JFK to LAX on 2030-02-20 is offered by Costa Air with an offer ID of \"off_005_92891627\" and a price of $147.95.\n",
+      "inputTokens": 500,
+      "outputTokens": 77,
+      "totalTokens": 577,
+      "cycles": 2
+    },
+    {
+      "request": "S3",
+      "label": "small",
+      "run": 3,
+      "tier": "small",
+      "model": "gpt-4o-mini",
+      "correct": true,
+      "answer": "The cheapest flight from ORD to SEA on 2030-03-05 is:\n\n- **Offer ID:** off_000_87114215\n- **Price:** $126.31\n",
+      "inputTokens": 497,
+      "outputTokens": 69,
+      "totalTokens": 566,
+      "cycles": 2
+    },
+    {
+      "request": "S3",
+      "label": "small",
+      "run": 3,
+      "tier": "large",
+      "model": "gpt-4o",
+      "correct": true,
+      "answer": "The cheapest flight from ORD to SEA on 2030-03-05 is offered by Sol Jet with an offer ID of \"off_000_87114215\" and a price of $126.31.\n",
+      "inputTokens": 497,
+      "outputTokens": 74,
+      "totalTokens": 571,
+      "cycles": 2
+    },
+    {
+      "request": "L1",
+      "label": "large",
+      "run": 3,
+      "tier": "small",
+      "model": "gpt-4o-mini",
+      "correct": true,
+      "answer": "The cheapest flight from JFK to MIA on 2030-01-15 is with Costa Air, offer ID: **off_010_73858732**, priced at **$190.01**.\n\nThe cheapest flight from JFK to LAX on 2030-02-20 is also with Costa Air, offer ID: **off_005_92891627**, priced at **$147.95**.\n\nThe total price for both flights is **$337.96",
+      "inputTokens": 769,
+      "outputTokens": 180,
+      "totalTokens": 949,
+      "cycles": 2
+    },
+    {
+      "request": "L1",
+      "label": "large",
+      "run": 3,
+      "tier": "large",
+      "model": "gpt-4o",
+      "correct": true,
+      "answer": "The cheapest flight from JFK to MIA on 2030-01-15 is with Costa Air, offer ID: **off_010_73858732**, priced at $190.01.\n\nThe cheapest flight from JFK to LAX on 2030-02-20 is also with Costa Air, offer ID: **off_005_92891627**, priced at $147.95.\n\nThe total price for both flights is $337.96.\n",
+      "inputTokens": 769,
+      "outputTokens": 174,
+      "totalTokens": 943,
+      "cycles": 2
+    },
+    {
+      "request": "L2",
+      "label": "large",
+      "run": 3,
+      "tier": "small",
+      "model": "gpt-4o-mini",
+      "correct": true,
+      "answer": "The three cheapest offers from JFK to MIA on January 15, 2030, are:\n\n1. **Costa Air**: \n   - Offer ID: **off_010_73858732**\n   - Price: $190.01\n   - Departure: 13:00\n   - Duration: 244 minutes\n   - Stops: 0\n\n2. **Delta Verde**: \n   - Offer ID: **off_005_98238791**\n   - Price: $246.25\n   - Departure:",
+      "inputTokens": 545,
+      "outputTokens": 343,
+      "totalTokens": 888,
+      "cycles": 2
+    },
+    {
+      "request": "L2",
+      "label": "large",
+      "run": 3,
+      "tier": "large",
+      "model": "gpt-4o",
+      "correct": true,
+      "answer": "The three cheapest flight offers from JFK to MIA on 2030-01-15 are as follows:\n\n1. **Costa Air**\n   - Offer ID: `off_010_73858732`\n   - Price: $190.01\n   - Departure: 13:00\n   - Duration: 244 minutes\n   - Stops: 0\n\n2. **Delta Verde**\n   - Offer ID: `off_005_98238791`\n   - Price: $246.25\n   - Departu",
+      "inputTokens": 545,
+      "outputTokens": 289,
+      "totalTokens": 834,
+      "cycles": 2
+    },
+    {
+      "request": "L3",
+      "label": "large",
+      "run": 3,
+      "tier": "small",
+      "model": "gpt-4o-mini",
+      "correct": true,
+      "answer": "Here are the cheapest flights for the three routes:\n\n1. **ORD to SEA on 2030-03-05**\n   - Cheapest Price: $126.31\n   - Offer ID: `off_000_87114215`\n   - Airline: Sol Jet\n\n2. **JFK to LAX on 2030-02-20**\n   - Cheapest Price: $147.95\n   - Offer ID: `off_005_92891627`\n   - Airline: Costa Air\n\n3. **JFK ",
+      "inputTokens": 1018,
+      "outputTokens": 283,
+      "totalTokens": 1301,
+      "cycles": 2
+    },
+    {
+      "request": "L3",
+      "label": "large",
+      "run": 3,
+      "tier": "large",
+      "model": "gpt-4o",
+      "correct": true,
+      "answer": "Here are the cheapest flights for each route, ranked by price:\n\n1. **ORD to SEA on 2030-03-05**: $126.31 (Offer ID: off_000_87114215)\n2. **JFK to LAX on 2030-02-20**: $147.95 (Offer ID: off_005_92891627)\n3. **JFK to MIA on 2030-01-15**: $190.01 (Offer ID: off_010_73858732)\n\nThe overall cheapest offe",
+      "inputTokens": 1018,
+      "outputTokens": 251,
+      "totalTokens": 1269,
+      "cycles": 2
+    }
+  ],
+  "summary": {
+    "always_small": {
+      "correct": 18,
+      "n": 18,
+      "total_tokens": 14594,
+      "tokens_by_model": {
+        "gpt-4o-mini": 14594
+      }
+    },
+    "always_large": {
+      "correct": 18,
+      "n": 18,
+      "total_tokens": 14318,
+      "tokens_by_model": {
+        "gpt-4o": 14318
+      }
+    },
+    "routed": {
+      "correct": 18,
+      "n": 18,
+      "total_tokens": 14318,
+      "tokens_by_model": {
+        "gpt-4o": 14318
+      }
+    }
+  },
+  "complete": true,
+  "caveats": [
+    "routing call tokens not counted: the decision call reports no usage on this backend",
+    "tokens of two models are not prices",
+    "six requests: a smoke test, not a benchmark",
+    "routed row assembled from the measured runs of the model the router picked"
+  ]
+}

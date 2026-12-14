@@ -83,7 +83,11 @@ if __name__ == "__main__":
     print("  Data flows via invocation_state (ToolContext)")
     print("=" * 60)
 
-    result = swarm("Fetch 6 hours of logs for payment-service, analyze errors and latency, then generate an incident report.")
+    shared_state = {}  # we pass it as invocation_state so we can inspect what the tools stored
+    result = swarm(
+        "Fetch 6 hours of logs for payment-service, analyze errors and latency, then generate an incident report.",
+        invocation_state=shared_state,
+    )
 
     # 📊 Token counting in a Swarm: each agent has its OWN metrics.
     # We iterate over result.results (collector → analyzer → reporter) and sum
@@ -105,6 +109,14 @@ if __name__ == "__main__":
     print(f"  💰 Tokens (all agents): {swarm_tokens['input']} in, "
           f"{swarm_tokens['output']} out, {swarm_tokens['total']} total")
     print("=" * 60)
-    print("\n  ✅ 145KB+ of logs processed by 3 agents")
-    print("  ✅ Data flowed via invocation_state (ToolContext)")
-    print("  ✅ No data entered any LLM context window")
+    # Every number below is computed from the run, not asserted.
+    import json
+    from token_lab.m01_helpers import DEFAULT_SEED, generate_log_events, ground_truth
+
+    stored = shared_state.get("logs-payment-service")
+    truth = ground_truth(generate_log_events("payment-service", 6, True, seed=DEFAULT_SEED))
+    if stored:
+        print(f"\n  logs kept in invocation_state: {len(stored)} events, {len(json.dumps(stored)):,} bytes")
+    found = shared_state.get("error_analysis", {}).get("total_errors")
+    print(f"  ERROR events: tool computed {found}, ground truth {truth['total_errors']} "
+          f"({'match' if found == truth['total_errors'] else 'MISMATCH'})")

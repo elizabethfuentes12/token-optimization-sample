@@ -22,38 +22,20 @@ See:
 
 from strands import tool, ToolContext
 import json
-from datetime import datetime, timedelta
-import secrets
+from datetime import datetime
+
+from token_lab.m01_helpers import active_seed, generate_log_events
 
 
 # ── Shared log generation ─────────────────────────────────────────────────────
 
 def _generate_log_events(app_name: str, hours: int, include_trace: bool = True) -> list:
-    """Generate synthetic log events. Used by both single-agent and swarm tools."""
-    log_levels = ["INFO", "WARN", "ERROR", "DEBUG"]
-    services = ["api-gateway", "auth-service", "db-connector", "cache-layer"]
-    logs = []
-    base_time = datetime.now() - timedelta(hours=hours)
+    """Synthetic log events, SEEDED: every tool and every variant sees identical data.
 
-    for i in range(hours * 100):
-        level = log_levels[secrets.randbelow(len(log_levels))]
-        service = services[secrets.randbelow(len(services))]
-        event = {
-            "timestamp": (base_time + timedelta(seconds=i)).isoformat(),
-            "level": level,
-            "service": service,
-            "message": f"Event {i} from {service}",
-            "request_id": f"req-{i:08d}",
-            "duration_ms": secrets.randbelow(4991) + 10,  # 10-5000
-            "status_code": [200, 201, 400, 404, 500, 503][secrets.randbelow(6)],
-        }
-        if include_trace and level == "ERROR":
-            event["stack_trace"] = "\n".join(
-                [f"  at module{j}.function{j}(file{j}.py:{secrets.randbelow(100) + 1})" for j in range(15)]
-            )
-        logs.append(event)
-
-    return logs
+    The generator lives in token_lab.m01_helpers (standard library only) so offline_demo.py can use it
+    without importing strands. Ground truth (true error counts) is computed from the same data in Python.
+    """
+    return generate_log_events(app_name, hours, include_trace, seed=active_seed())
 
 
 # ── Single-agent tools (test_context_overflow.py) ────────────────────────────
@@ -150,6 +132,38 @@ def detect_latency_anomalies(logs_pointer: str, tool_context: ToolContext, perce
     ]
 
     return json.dumps({"total_requests": len(logs), "p95_latency_ms": p_value, "anomalies_count": len(anomalies), "anomalies": anomalies[:20]}, indent=2)
+
+
+@tool(context=True)
+def recall_logs_by_id(logs_pointer: str, tool_context: ToolContext, sample: int = 3) -> str:
+    """Recall a stored log dataset by its memory pointer ID.
+
+    Reads the dataset back from agent.state and returns a bounded preview (event count plus a small
+    sample), so the full dataset does not enter the context window.
+
+    Args:
+        logs_pointer: Memory pointer ID (e.g. 'logs-api-gateway')
+        sample: Number of sample events to include in the preview (default 3)
+    """
+    logs = tool_context.agent.state.get(logs_pointer)
+    if not logs:
+        return f"No data found for memory ID '{logs_pointer}'. Call list_memory_pointers to see the available IDs."
+    n = max(0, sample)
+    return json.dumps({
+        "memory_id": logs_pointer,
+        "total_events_recalled": len(logs),
+        "sample_events": logs[:n],
+    }, indent=2)
+
+
+@tool(context=True)
+def list_memory_pointers(tool_context: ToolContext) -> str:
+    """List the memory pointer keys currently stored in agent.state, with their size in bytes."""
+    state = tool_context.agent.state.get()
+    if not state:
+        return "No memory pointers stored yet. Fetch logs first to create one."
+    lines = [f"{k} ({len(json.dumps(state[k])):,} bytes)" for k in state]
+    return "Stored memory pointers (recall any by its ID):\n" + "\n".join(lines)
 
 
 @tool

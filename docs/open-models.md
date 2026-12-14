@@ -16,12 +16,12 @@ Every module calls `token_lab.get_model()`. The provider comes from `.env`, so n
 
 ## Laptop model tiers
 
-Download sizes come from the [Ollama library tag pages](https://ollama.com/library) and the Hugging Face model card, read on 2026-12-12. For Gemma 4, Ollama shows a range (for example 4.6 GB to 7.5 GB); that is Ollama's own size and usage figure, not a RAM measurement made here. Only two rows have a number measured in this repository, and only on the sandbox described below.
+Download sizes come from the [Ollama library tag pages](https://ollama.com/library) and the Hugging Face model card, read on 2026-12-12. For Gemma 4, Ollama shows a range (for example 4.6 GB to 7.5 GB); that is Ollama's own size and usage figure, not a RAM measurement made here. Only the rows marked as measured have a number from this repository, and only on the sandbox described below. The earlier RAM figures for `qwen2.5:3b` are marked not verified (no saved record stores them).
 
 | Tier | Model | Download | Tools (per Ollama library) | Measured here | Use it for |
 |---|---|--:|:-:|---|---|
 | Tiny | `llama3.2:1b` | 1.3 GB | yes | no | old laptops; expect more loops and wrong tools |
-| **Small (default)** | **`qwen2.5:3b`** | **1.9 GB** | yes | **yes**: modules 01 to 06 (see validation-plan), module 07 LLM router (N=3) | every live part |
+| **Small (default)** | **`qwen2.5:3b`** | **1.9 GB** | yes | **yes, earlier exploratory runs only** (modules 01 to 06 and the module 07 LLM router, N=3 to N=5, before the rework; see validation-plan). The reworked modules are not re-run here | every live part |
 | Small | `llama3.2` (3B) | 2.0 GB | yes | no | a second model for module 06 |
 | Medium | `gemma4:e2b` | 4.6 GB to 7.5 GB | yes (native function calling, per the library page) | no | better tool use on a 16 GB laptop |
 | Medium | `gemma4:e4b` | 6.6 GB to 9.5 GB | yes | no | the larger edge model |
@@ -35,9 +35,9 @@ Anything bigger (Gemma 4 26B and 31B, Qwen 2.5 14B and up, every decider above E
 
 The tutorial is about the harness, so it uses the smallest model that worked in our runs. Nothing here publishes a model; you pull it from the Ollama library.
 
-| Model | Download | RAM measured here | Use |
+| Model | Download | RAM | Use |
 |---|--:|---|---|
-| `qwen2.5:3b` | 1.9 GB | model runner about 2.3 GB resident at 4096 context, about 3.3 GB at 32768 (CPU sandbox, after one tiny request; larger prompts use more) | the default for every live part |
+| `qwen2.5:3b` | 1.9 GB | not verified: earlier notes gave about 2.3 GB at 4096 context and about 3.3 GB at 32768, but no saved record stores those figures, so do not rely on them. Check `ollama ps` on your laptop | the default for every live part |
 | `qwen2.5:7b` (optional) | 4.7 GB | not measured | compare model sizes (modules 05 and 06) |
 
 **Context size.** Ollama defaults to 4096 tokens and truncates longer prompts without an error. Module 01's naive agent sends about 19,000 tokens, and module 05/06's naive variant about 4,300, so set the context before you trust a "naive is wrong" result:

@@ -27,3 +27,12 @@ def test_environment_never_contains_key_and_record_round_trips(tmp_path):
     path = write_record(rec, tmp_path)
     assert json.loads(path.read_text())["rows"] == ROWS
     assert "| naive | 2 |" in to_markdown(rec)
+
+
+def test_file_tag_goes_between_model_and_timestamp_and_is_optional(tmp_path):
+    from token_lab.bench import IncrementalRecord
+
+    env = {"date_utc": "2030-01-02T03:04:05Z", "model": "m1"}
+    tagged = IncrementalRecord("scn", env, tmp_path, file_tag="eval").path.name
+    plain = IncrementalRecord("scn", env, tmp_path).path.name
+    assert tagged == "scn_m1_eval_20300102T030405Z.json" and plain == "scn_m1_20300102T030405Z.json"

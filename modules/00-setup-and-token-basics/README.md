@@ -2,7 +2,7 @@
 
 **Time: 15 minutes** (5 min check-in and key or model check, 8 min measurement notebook, 2 min discussion; token basics are a quick refresher, not a lecture)
 
-## Prerequisites (advanced audience)
+## Prerequisites (audience: some experience)
 
 Python 3.10+, virtual environments, and having used an LLM API. Skim the notebook Part A on your own if you already know tokenization.
 
@@ -31,7 +31,7 @@ Then open `00_token_basics.ipynb`. Parts A and B are offline. Part C needs a pro
 
 ## Run the live part on the smallest model
 
-The tutorial is about the harness, not the model, so the live parts are written for the smallest model that did the job in our runs. Download it once (with [Ollama](https://ollama.com)):
+The tutorial is about the harness, not the model, so the live parts can run on a small local model. The `qwen2.5:3b` runs in `docs/validation-results/` are exploratory (id-only check, small N, older protocol); the evaluation records in modules 01 to 08 were made on `gpt-4o-mini`. Download it once (with [Ollama](https://ollama.com)):
 
 ```bash
 ollama pull qwen2.5:3b        # 1.9 GB download
@@ -39,7 +39,7 @@ printf 'LLM_PROVIDER=ollama\nLLM_MODEL=qwen2.5:3b\n' > .env
 python scripts/check_setup.py --live
 ```
 
-Memory measured on our CPU sandbox: the model runner used about 2.3 GB resident at Ollama's default 4096-token context and about 3.3 GB at 32768. Optional second model to compare sizes: `ollama pull qwen2.5:7b` (4.7 GB). Details: [docs/open-models.md](../../docs/open-models.md#smallest-model-download-and-context-size).
+Memory use is **unverified**: no record in `docs/validation-results/` measures it, so this tutorial gives no RAM figure. Check it on your machine (`ollama ps` shows the loaded size, and a larger context needs more). Optional second model to compare sizes: `ollama pull qwen2.5:7b` (4.7 GB). Details: [docs/open-models.md](../../docs/open-models.md#smallest-model-download-and-context-size).
 
 ## Exercise
 

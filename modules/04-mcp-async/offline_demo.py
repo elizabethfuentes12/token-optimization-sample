@@ -1,47 +1,48 @@
-"""Part A (no LLM, no API key, no cost): measure how long the CALLER is blocked.
+"""Part A (no LLM, no API key, no cost): the job state machine and the polling cost, with a scripted poller.
 
-Calls the local MCP server tools directly through the Strands MCP client and times them:
-a synchronous 15 s tool versus the async handle pattern (start_long_job + check_job_status).
+Needs `pip install -r requirements.txt` only because mcp_server.py imports `mcp`; nothing is sent anywhere.
+It scales the server's timings down (job 4 s, failure after 2 s, timeout 6 s) and drives check_job_status the
+way an agent does: one call per model turn. TURN_SECONDS is the simulated model latency per turn, an
+assumption of this demo, not a measurement of any model.
 
-    python offline_demo.py
+    python offline_demo.py        # about 40 s
 
-Why this matters for tokens: while a tool blocks, the agent loop stalls; when it times out the agent
-retries and re-sends the whole conversation. An immediate handle lets the agent do other work or stop.
+What it shows: every job reaches a terminal state (COMPLETED, FAILED or TIMED_OUT) and the state is the same
+every run, while the number of check calls (each one a model turn, so tokens) depends on wait_seconds.
 """
 
-import sys
+import asyncio
 import time
-import uuid
-from datetime import timedelta
 
-from mcp import StdioServerParameters, stdio_client
-from strands.tools.mcp import MCPClient
+import mcp_server as srv
+
+srv.JOB_SECONDS, srv.JOB_FAIL_AFTER, srv.JOB_TIMEOUT_SECONDS = 4, 2, 6
+TURN_SECONDS = 0.5
 
 
-def call(client, name, **args):
+async def drive(scenario: str, wait_seconds: int):
+    srv.FORCED_SCENARIO = scenario  # the harness decides the outcome; the tool itself takes no scenario
     t0 = time.perf_counter()
-    result = client.call_tool_sync(str(uuid.uuid4()), name, args, read_timeout_seconds=timedelta(seconds=30))
-    text = "".join(c.get("text", "") for c in result["content"])
-    return text, time.perf_counter() - t0
+    started = await srv.start_long_job("customer records")
+    to_handle = time.perf_counter() - t0
+    job_id = started.split(":")[1].split(".")[0].strip()
+    polls = 0
+    while True:
+        await asyncio.sleep(TURN_SECONDS)  # the model "thinks" between calls
+        text = await srv.check_job_status(job_id, wait_seconds)
+        polls += 1
+        if not text.startswith("PROCESSING"):
+            return text.split(":")[0], polls, to_handle, time.perf_counter() - t0, text
 
 
-def main():
-    client = MCPClient(lambda: stdio_client(StdioServerParameters(command=sys.executable, args=["mcp_server.py"])))
-    with client:
-        text, dt = call(client, "slow_api", query="report")
-        print(f"synchronous slow_api       : blocked {dt:5.1f}s -> {text}")
-
-        text, dt = call(client, "start_long_job", task="report")
-        print(f"async start_long_job       : returned in {dt:5.2f}s -> {text}")
-        job_id = text.split(":")[1].split()[0]
-        t0 = time.perf_counter()
-        while True:
-            text, _ = call(client, "check_job_status", job_id=job_id)
-            if text.startswith("COMPLETED"):
-                break
-            time.sleep(2)
-        print(f"async job finished after   : {time.perf_counter() - t0:5.1f}s of polling -> {text}")
+async def main():
+    print(f"{'scenario':<9}{'wait_seconds':>13}{'polls':>7}{'to handle':>11}{'to result':>11}  terminal state")
+    for scenario in ("ok", "fail", "hang"):
+        for wait in (0, 2, 6):
+            state, polls, th, tr, _ = await drive(scenario, wait)
+            print(f"{scenario:<9}{wait:>13}{polls:>7}{th:>10.2f}s{tr:>10.1f}s  {state}")
+    srv.JOBS.clear()
 
 
 if __name__ == "__main__":
-    main()
+    asyncio.run(main())

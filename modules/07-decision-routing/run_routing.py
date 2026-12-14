@@ -38,11 +38,20 @@ def summarize(rows):
     acc = sum(r["pred"] == r["label"] for r in ok)
     under = sum(r["label"] == "large" and r["pred"] == "small" for r in ok)   # needed large, got small: quality risk
     over = sum(r["label"] == "small" and r["pred"] == "large" for r in ok)    # needed small, got large: wasted cost
+    # routing_tokens is None when the backend returned no usage: that is "not reported", never 0.
+    reported = [r["routing_tokens"] for r in ok if r.get("routing_tokens") is not None]
     return {"decisions": n, "errors": len(rows) - n, "correct": acc, "under_routed": under, "over_routed": over,
-            "routed_large": sum(r["pred"] == "large" for r in ok), "routing_tokens_total": sum(r["routing_tokens"] for r in ok),
+            "routed_large": sum(r["pred"] == "large" for r in ok),
+            "uncertain_escalated": sum(bool(r.get("uncertain")) for r in ok),
+            "routing_tokens_total": sum(reported) if reported else None,
+            "routing_tokens_reported_for": f"{len(reported)}/{n}",
             "mean_seconds": (sum(r["seconds"] for r in ok) / n) if n else None,
-            # False means the backend returned no usage: the token column is then 0 and proves nothing.
-            "usage_reported": any(r["routing_tokens"] > 0 for r in ok) or all(r.get("usage") is None for r in ok)}
+            "usage_reported": bool(n) and len(reported) == n}
+
+
+def _tokens(s):
+    return "not reported" if s["routing_tokens_total"] is None else (
+        str(s["routing_tokens_total"]) if s["usage_reported"] else f"{s['routing_tokens_total']} (reported for {s['routing_tokens_reported_for']} only)")
 
 
 def main():
@@ -60,11 +69,14 @@ def main():
         router = r() if r else DeciderRouter(a.decider_path)
         rows = score(router, a.runs)
         info = {"decider": {"model": a.decider_path}, "llm": {"provider": os.environ.get("LLM_PROVIDER", "openai"),
-                "model": os.environ.get("LLM_MODEL")}}.get(name, {})
+                "model": getattr(router, "model_id", None)},
+                "rule": {"tuned_on_labels": True}}.get(name, {})
         out["routers"][name] = {"summary": summarize(rows), "model": info, "rows": rows}
         s = out["routers"][name]["summary"]
+        tuned = "  [rule written while reading these labels: a fit, NOT a result]" if getattr(router, "tuned_on_labels", False) else ""
         print(f"{name:8s} correct {s['correct']}/{s['decisions']}  under {s['under_routed']}  over {s['over_routed']}  "
-              f"large-routed {s['routed_large']}  routing tokens {s['routing_tokens_total']}  mean s {s['mean_seconds']}")
+              f"large-routed {s['routed_large']}  uncertain->large {s['uncertain_escalated']}  routing tokens {_tokens(s)}  "
+              f"mean s {s['mean_seconds']}{tuned}")
     total = len(LABELED) * a.runs
     print(f"always-large baseline: {total}/{total} sent to the large model, {out['labels']['small'] * a.runs} of them labeled small (over-routed), 0 under-routed")
     out["environment"] = {"python": platform.python_version(), "os": f"{platform.system()} {platform.machine()}", "cpus": os.cpu_count(),
@@ -72,7 +84,9 @@ def main():
     if a.save:
         d = Path(a.save); d.mkdir(parents=True, exist_ok=True)
         from datetime import datetime, timezone
-        p = d / f"routing_{datetime.now(timezone.utc):%Y%m%dT%H%M%SZ}.json"
+        tag = "_".join(out["routers"])
+        model = next((v["model"].get("model") for v in out["routers"].values() if v["model"].get("model")), tag)
+        p = d / f"module07_routing_{model}_{datetime.now(timezone.utc):%Y%m%dT%H%M%SZ}.json"
         p.write_text(json.dumps(out, indent=2, default=str) + "\n"); print("saved", p)
 
 

@@ -1,54 +1,94 @@
-# Module 06: Open-model benchmarking lab
+# Module 06: Second model and run-to-run variation
 
-**Time: 20 minutes** (3 min setup check, 12 min runs, 5 min reading the spread)
+**Time: 20 minutes** (3 min setup check, 12 min runs, 5 min reading the tables)
 
-## Prerequisites (advanced audience)
+## Prerequisites (audience: some experience)
 
-Module 05, and a local OpenAI-compatible server with a tool-capable model (Ollama, vLLM or llama.cpp; see [docs/open-models.md](../../docs/open-models.md)). No AWS account or paid key is needed.
+Module 05. For an open model, a local OpenAI-compatible server with a tool-capable model (Ollama, vLLM or llama.cpp; see [docs/open-models.md](../../docs/open-models.md)). A second OpenAI model id works too. No AWS account is needed.
 
 ## What you will do
 
-Reproduce the module 05 comparison (naive tool output vs lean tool output) on an open model, N times, and record what happened with the model name, server version, date, N and per-run MEASURED tokens. The point is the protocol: a claim like "lean is cheaper" counts only if the gap is larger than the run-to-run spread on your model.
+Module 05 gave one number per variant. This module adds no new scenario. It reruns the module 05 comparison (same tools, same prompt, same id-and-price check, via `run_comparison`) with ONE thing changed, and asks whether the saving survives:
+
+1. **A second model:** `LLM_MODEL=gpt-4o`, or an open model through Ollama.
+2. **Sampling on:** `--temperature 0.7` turns sampling on. This gives one run per trial, so it shows whether the module 05 result survives sampling. It does **not** measure how much answers vary from run to run: that needs repetitions of the same input, which is the determinism record of [module 05](../05-observability-and-cost/#determinism-are-the-answers-more-repeatable) (12 seeds x 5 repetitions).
+
+A claim like "lean is cheaper" counts only when the interval of the summed-token ratio is below 1, and "more correct" only when the success-difference interval is above 0 and the exact McNemar p is below 0.05 (`token_lab.stats`, `scripts/restat.py`).
 
 ## Run it
 
 ```bash
-# in .env: LLM_PROVIDER=ollama and LLM_MODEL=<the model you pulled>
-python scripts/check_setup.py --live
 cd modules/06-open-model-lab
-python benchmark.py --runs 5
+python ../05-observability-and-cost/run_eval.py --scenario module06_second-model --temperature 0.7   # sampling on, 36 paired trials (1 run each)
+python benchmark.py --runs 5 --temperature 0.7 --variants naive,lean,cheapest   # one route, exploratory
+LLM_MODEL=gpt-4o python ../05-observability-and-cost/run_eval.py --scenario module06_second-model   # second model, 36 paired trials
+LLM_MODEL=gpt-4o python benchmark.py --runs 3 --variants naive,lean,cheapest    # one route, exploratory
+# open model:  LLM_PROVIDER=ollama LLM_MODEL=qwen2.5:3b python benchmark.py --runs 5
 ```
 
-The script writes `results/<scenario>_<model>_<timestamp>.json` (git-ignored) after EVERY run, with `"complete": false` until the last one, so a run you stop or that times out (slow CPU, 7b model) keeps its rows. It prints a markdown table at the end. Failed runs are recorded with their error, never dropped.
+`benchmark.py` writes `results/<scenario>_<model>_<timestamp>.json` (git-ignored; add `--out ../../docs/validation-results` to keep it) after EVERY run, `"complete": false` until the end, and prints a markdown table. Failed runs are recorded with their error, never dropped. Default variants are `naive,lean`.
 
-On Ollama, keep the default 4096 context in mind: the naive variant's prompt is about 4,300 tokens, so it can be truncated and its correctness is then partly a context limit. Set `OLLAMA_CONTEXT_LENGTH=8192` or more to separate the two (not yet measured here).
+## What the measurements show
+
+Same 36 paired trials as [module 05](../05-observability-and-cost/) (**12 seeds** x 3 queries: standard, near-tie, exact tie or currency trap; same grader, id and USD price), run twice more with `run_eval.py --scenario module06_second-model`. All tokens are provider-reported (MEASURED); no trial ended in an error. The paired numbers are the `stats_v2` blocks written by `scripts/restat.py` (unit = seed, exact McNemar, sum token ratio; the older `stats` blocks in these files are superseded).
+
+**Second model: `gpt-4o`, temperature 0.0.** Record: [`docs/validation-results/module06_second-model_gpt-4o_eval_20261214T004212Z.json`](../../docs/validation-results/module06_second-model_gpt-4o_eval_20261214T004212Z.json) (2026-12-14T00:42:12Z).
+
+| Variant | Correct (k/n, 95% Wilson) | Tokens median (IQR) | min-max | errors |
+|---|---|---|---|---|
+| naive | 35/36 (86% to 100%) | 4,859 (3,298 to 5,766) | 2,177 to 7,963 | 0 |
+| lean | 36/36 (90% to 100%) | 585 (580 to 586) | 575 to 592 | 0 |
+| cheapest | 36/36 (90% to 100%) | 464 (463 to 468) | 458 to 469 | 0 |
+
+| Comparison (a -> b) | Paired table | Mean diff in success (cluster 95% CI) | McNemar exact p | Sum token ratio b/a (cluster 95% CI) | Verdict |
+|---|---|---|---|---|---|
+| naive -> lean | both=35 / only naive=0 / only lean=1 / neither=0 | +0.028 (+0.000 to +0.083) | 1.000 | 0.123 (0.113 to 0.136) | no detectable change in correctness; fewer tokens |
+| naive -> cheapest | both=35 / only naive=0 / only cheapest=1 / neither=0 | +0.028 (+0.000 to +0.083) | 1.000 | 0.098 (0.090 to 0.108) | no detectable change in correctness; fewer tokens |
+| lean -> cheapest | both=36 / only lean=0 / only cheapest=0 / neither=0 | +0.000 (+0.000 to +0.000) | 1.000 | 0.796 (0.795 to 0.797) | no detectable change in correctness; fewer tokens |
+
+**Sampling on: `gpt-4o-mini`, temperature 0.7, one run per trial.** Record: [`docs/validation-results/module06_second-model_gpt-4o-mini_eval_20261214T004453Z.json`](../../docs/validation-results/module06_second-model_gpt-4o-mini_eval_20261214T004453Z.json) (2026-12-14T00:44:53Z).
+
+| Variant | Correct (k/n, 95% Wilson) | Tokens median (IQR) | min-max | errors |
+|---|---|---|---|---|
+| naive | 28/36 (62% to 88%) | 4,861 (3,301 to 5,766) | 2,178 to 7,966 | 0 |
+| lean | 36/36 (90% to 100%) | 584 (581 to 587) | 577 to 594 | 0 |
+| cheapest | 36/36 (90% to 100%) | 463 (461 to 466) | 456 to 471 | 0 |
+
+| Comparison (a -> b) | Paired table | Mean diff in success (cluster 95% CI) | McNemar exact p | Sum token ratio b/a (cluster 95% CI) | Verdict |
+|---|---|---|---|---|---|
+| naive -> lean | both=28 / only naive=0 / only lean=8 / neither=0 | +0.222 (+0.111 to +0.333) | 0.008 | 0.123 (0.113 to 0.136) | more correct; fewer tokens |
+| naive -> cheapest | both=28 / only naive=0 / only cheapest=8 / neither=0 | +0.222 (+0.111 to +0.333) | 0.008 | 0.097 (0.090 to 0.108) | more correct; fewer tokens |
+| lean -> cheapest | both=36 / only lean=0 / only cheapest=0 / neither=0 | +0.000 (+0.000 to +0.000) | 1.000 | 0.793 (0.792 to 0.794) | no detectable change in correctness; fewer tokens |
+
+Seed-level sign test for these `gpt-4o-mini` at 0.7 rows (rule 8 of the standard, `python scripts/seed_sign_test.py`): net right trials per seed, the harness is better on 7 seeds, worse on 0, tied on 5 (p = 0.016). The trial-level McNemar gives p = 0.008, so both tests pass and the main README reports these rows as more correct. On `gpt-4o` the seed-level result is 1 / 0 / 11 (p = 1.00), no detectable change.
+
+Reading it:
+
+- **Tokens: the saving holds on both.** Summed over the 36 shared trials, lean used 0.123 of the naive tokens on `gpt-4o` (0.113 to 0.136) and on `gpt-4o-mini` at temperature 0.7 (0.113 to 0.136). Cheapest used 0.098 (0.090 to 0.108) and 0.097 (0.090 to 0.108). These match module 05 (0.123 and 0.097), so the saving does not depend on this model or on sampling being on.
+- **Correctness on `gpt-4o`: no detectable change.** `gpt-4o` got 35/36 on naive; the one miss is a currency-trap trial. The paired difference naive to lean is +0.028 (interval +0.000 to +0.083, McNemar p = 1.0), which is no detectable change. The module 05 correctness result (more correct with lean) was measured on `gpt-4o-mini` only and does not transfer to `gpt-4o` on this set.
+- **Correctness with sampling on: same result as temperature 0.** `gpt-4o-mini` at temperature 0.7 got 28/36 on naive, the same count as at temperature 0 in module 05, and the same paired result (+0.222, interval +0.111 to +0.333, McNemar p = 0.008). With one run per trial this says the result survived sampling on this set. It does not say how stable each answer is.
+- **How much do answers vary between runs?** Not measured by these two records. The variation measurement is the module 05 determinism record (12 seeds x 5 repetitions at temperature 0.7, `gpt-4o-mini`): lean and cheapest were right in all 5 repetitions on 12 of 12 seeds (76% to 100%), naive on 6 of 12 (25% to 75%), exact McNemar p = 0.031. The share of seeds with the same graded outcome in every repetition was not detectably different between naive (9/12) and lean or cheapest (12/12, p = 0.25). Nothing was repeated at 5 repetitions on `gpt-4o`, so there is no variation measurement for it. The token columns above are not a variation measure either: the 36 trials differ in size (6 to 24 offers).
+- Lean and cheapest were 36/36 on every model and temperature. Correctness for them is at ceiling, so those rows only support a token claim against each other.
+- `gpt-4o` and `gpt-4o-mini` are two sizes of one vendor. Do not read this as "model size does not matter", or as a statement about open models: the earlier `qwen2.5` records (id-only check, N=5) are in `docs/validation-results/`.
+
+Superseded: the earlier records `module06_second-model-spread_*` (one route, N=3 or 5, one sample per trial) are replaced by the records above and are not quoted.
+
+Token budget: about 210,000 tokens per model for the 108 runs, so about 420,000 for the two records above; the module 05 determinism record adds 346,898.
 
 ## Questions to answer from your own table
 
 1. Does your server report usage? If "Usage reported" says NO, the token columns are zeros and the run proves nothing about cost.
-2. Is `max(lean)` below `min(naive)`? If the ranges overlap, you have not shown a saving.
-3. Did `correct` stay at N/N for both variants? A cheaper wrong answer is not a win.
-
-## Run the live part on the smallest model
-
-The tutorial is about the harness, not the model, so the live parts are written for the smallest model that did the job in our runs. Download it once (with [Ollama](https://ollama.com)):
-
-```bash
-ollama pull qwen2.5:3b        # 1.9 GB download
-printf 'LLM_PROVIDER=ollama\nLLM_MODEL=qwen2.5:3b\n' > .env
-python scripts/check_setup.py --live
-```
-
-Memory measured on our CPU sandbox: the model runner used about 2.3 GB resident at Ollama's default 4096-token context and about 3.3 GB at 32768. Optional second model to compare sizes: `ollama pull qwen2.5:7b` (4.7 GB). Details: [docs/open-models.md](../../docs/open-models.md#smallest-model-download-and-context-size).
+2. Is the paired token-ratio interval below 1 (`token_lab.stats.paired`)? If it includes 1, you have not shown a saving.
+3. Did `correct` stay at N/N for every variant? A cheaper wrong answer is not a win.
 
 ## Exercise
 
-Run the same protocol with a second, larger or smaller model. Do the model rankings change? Do not compare absolute token counts across models, compare the naive-to-lean ratio.
+Run the protocol on a second model or with `--temperature` above 0, then run `python ../../solutions/06_spread_report.py <your record.json>`. For a `module0*_determinism_*` record it prints, per variant, the seeds right in every repetition and the seeds with the same graded outcome in every repetition (with Wilson intervals). For an ordinary eval record it prints the sum token ratio and the range per variant. Compare ratios, not absolute tokens across models.
 
 ## Stretch exercise
 
-Add a scenario to `benchmark.py` for another module (for example the debounce guard from module 03) using the same record format from `token_lab.bench`.
+Add a variant to `local_tools.VARIANTS` (for example a tool with a `max_price` argument) and see whether it keeps its ranking.
 
 ## Sources
 
-Protocol design follows the variance guidance in [how-to-evaluate-ai-agents-sample-for-aws](https://github.com/elizabethfuentes12/how-to-evaluate-ai-agents-sample-for-aws). The scenario comes from module 05.
+Protocol design follows the variance guidance in [how-to-evaluate-ai-agents-sample-for-aws](https://github.com/elizabethfuentes12/how-to-evaluate-ai-agents-sample-for-aws). The scenario comes from [module 05](../05-observability-and-cost/).

@@ -1,0 +1,422 @@
+{
+  "scenario": "module03_reasoning-loops",
+  "environment": {
+    "date_utc": "2026-12-13T23:47:45Z",
+    "provider": "openai",
+    "model": "gpt-4o-mini",
+    "endpoint": "default",
+    "server_version": "unknown",
+    "temperature": 0.0,
+    "runs": 3,
+    "python": "3.11.7",
+    "os": "Darwin arm64",
+    "strands_agents": "1.69.0",
+    "mcp": "1.30.0"
+  },
+  "rows": [
+    {
+      "variant": "ambiguous",
+      "seed": 1,
+      "inputTokens": 2497,
+      "outputTokens": 390,
+      "totalTokens": 2887,
+      "cycles": 5,
+      "requested": 8,
+      "executed": 8,
+      "blocked": 0,
+      "seconds": 6.4,
+      "complete": true,
+      "answer": "I found some options for your trip from NYC to Paris:\n\n### Flights:\n1. **AirLine A**: $202 (under budget)\n2. **AirLine B**: $656 (over budget)\n3. **AirLine C**: $472 (over budget)\n\n### Hotels:\n1. **Affordable Hotel Paris**: $267/night (over budget)\n\nUnfortunately, while I found a flight under $400, the hotel options are currently above your budget of $200/night. Would you like me to continue searching for more hotel options or adjust your budget?\n",
+      "run": 1,
+      "correct": true
+    },
+    {
+      "variant": "debounce",
+      "seed": 1,
+      "inputTokens": 2497,
+      "outputTokens": 423,
+      "totalTokens": 2920,
+      "cycles": 5,
+      "requested": 8,
+      "executed": 8,
+      "blocked": 0,
+      "seconds": 6.5,
+      "complete": true,
+      "answer": "Here are the best options I found for your trip from NYC to Paris on March 15:\n\n### Flights\n1. **AirLine A**: $202 (under budget)\n2. **AirLine B**: $656 (over budget)\n3. **AirLine C**: $472 (over budget)\n\n### Hotels\n1. **Affordable Paris Hotel**: $267/night (over budget)\n2. **Budget Paris Hotel**: $349/night (over budget)\n3. **Paris Hotel**: $280/night (over budget)\n\nUnfortunately, while I found flights under your budget, the hotel prices are currently above $200/night. Would you like me to continue searching for more affordable hotel options or adjust your budget?\n",
+      "run": 1,
+      "correct": true
+    },
+    {
+      "variant": "debounce_w6",
+      "seed": 1,
+      "inputTokens": 3164,
+      "outputTokens": 367,
+      "totalTokens": 3531,
+      "cycles": 6,
+      "requested": 9,
+      "executed": 5,
+      "blocked": 4,
+      "seconds": 6.9,
+      "complete": true,
+      "answer": "I found a hotel for you in Paris on March 15 for $198/night at Hotel de la Paix, which is within your budget. However, I couldn't find any flights from NYC to Paris under $400 at this time.\n\nWould you like me to keep searching for flights, or would you like to adjust your budget?\n",
+      "run": 1,
+      "correct": true
+    },
+    {
+      "variant": "clear_states",
+      "seed": 1,
+      "inputTokens": 384,
+      "outputTokens": 117,
+      "totalTokens": 501,
+      "cycles": 2,
+      "requested": 2,
+      "executed": 2,
+      "blocked": 0,
+      "seconds": 2.3,
+      "complete": true,
+      "answer": "The flight from NYC to Paris for John Smith could not be booked as there are no seats available. However, the hotel booking at Le Marais for 3 nights has been successfully confirmed for John Smith, with a total cost of $645.\n",
+      "run": 1,
+      "correct": true
+    },
+    {
+      "variant": "hard_limits",
+      "seed": 1,
+      "inputTokens": 704,
+      "outputTokens": 391,
+      "totalTokens": 1095,
+      "cycles": 2,
+      "requested": 6,
+      "executed": 4,
+      "blocked": 2,
+      "seconds": 4.4,
+      "cities_covered": [
+        "Paris",
+        "London",
+        "Tokyo"
+      ],
+      "complete": true,
+      "answer": "Here are the cheapest options for flights and hotels from NYC to Paris, London, and Tokyo:\n\n### Flights:\n1. **New York City to Paris**:\n   - Cheapest Flight: **AirLine C** - **$264**\n   \n2. **New York City to London**:\n   - Cheapest Flight: **AirLine B** - **$320**\n\n3. **New York City to Tokyo**:\n   - Unfortunately, I couldn't retrieve the flight details for Tokyo due to a limit on the number of searches. Please check again for more options.\n\n### Hotels (for check-in on November 1, 2023):\n1. **Paris**:\n   - **Hotel de Crillon, A Rosewood Hotel** - **$380/night**\n   \n2. **London**:\n   - **The S",
+      "run": 1,
+      "correct": true
+    },
+    {
+      "variant": "ambiguous",
+      "seed": 2,
+      "inputTokens": 1014,
+      "outputTokens": 243,
+      "totalTokens": 1257,
+      "cycles": 3,
+      "requested": 4,
+      "executed": 4,
+      "blocked": 0,
+      "seconds": 3.9,
+      "complete": true,
+      "answer": "I found some options for your trip:\n\n### Flights from NYC to Paris\n- Unfortunately, there are currently no flights available under $400. The cheapest options are:\n  - AirLine A: $515\n  - AirLine B: $457\n  - AirLine C: $417\n\n### Hotel in Paris\n- **Budget Paris Hotel**: $168/night (few rooms left) for March 15, 2024.\n\nWould you like me to keep searching for flights or assist you with anything else?\n",
+      "run": 2,
+      "correct": true
+    },
+    {
+      "variant": "debounce",
+      "seed": 2,
+      "inputTokens": 1678,
+      "outputTokens": 321,
+      "totalTokens": 1999,
+      "cycles": 4,
+      "requested": 6,
+      "executed": 6,
+      "blocked": 0,
+      "seconds": 5.1,
+      "complete": true,
+      "answer": "Here are the current options for your trip from NYC to Paris:\n\n### Flights\n- **AirLine A**: $362 (under budget)\n\nUnfortunately, I couldn't find any other flights under $400 at this time.\n\n### Hotels\n- **Budget Paris Hotel**: $168/night (available)\n- **Affordable Paris Hotel**: $410/night (over budget)\n\nThe **Budget Paris Hotel** is within your budget at $168/night. \n\nWould you like to proceed with booking the flight and hotel, or would you like me to search again for more options?\n",
+      "run": 2,
+      "correct": true
+    },
+    {
+      "variant": "debounce_w6",
+      "seed": 2,
+      "inputTokens": 1014,
+      "outputTokens": 253,
+      "totalTokens": 1267,
+      "cycles": 3,
+      "requested": 4,
+      "executed": 4,
+      "blocked": 0,
+      "seconds": 3.9,
+      "complete": true,
+      "answer": "I found some options for your trip:\n\n### Flights from NYC to Paris\nUnfortunately, I couldn't find any flights under $400 at the moment. The lowest prices I found were:\n- AirLine A: $515\n- AirLine B: $457\n- AirLine C: $417\n\n### Hotel in Paris\nI found a hotel option under your budget:\n- **Budget Paris Hotel**: $168/night (few rooms left) for March 15, 2024.\n\nWould you like me to keep searching for cheaper flights or assist you with anything else?\n",
+      "run": 2,
+      "correct": true
+    },
+    {
+      "variant": "clear_states",
+      "seed": 2,
+      "inputTokens": 369,
+      "outputTokens": 110,
+      "totalTokens": 479,
+      "cycles": 2,
+      "requested": 2,
+      "executed": 2,
+      "blocked": 0,
+      "seconds": 2.2,
+      "complete": true,
+      "answer": "Both the flight from NYC to Paris for John Smith and the hotel Le Marais for 3 nights have failed to book due to unavailability. Would you like to try different dates or look for alternative options?\n",
+      "run": 2,
+      "correct": true
+    },
+    {
+      "variant": "hard_limits",
+      "seed": 2,
+      "inputTokens": 706,
+      "outputTokens": 343,
+      "totalTokens": 1049,
+      "cycles": 2,
+      "requested": 6,
+      "executed": 4,
+      "blocked": 2,
+      "seconds": 3.9,
+      "cities_covered": [
+        "Paris",
+        "London",
+        "Tokyo"
+      ],
+      "complete": true,
+      "answer": "Here's a comparison of the cheapest flight and hotel options for each destination from NYC:\n\n### Paris\n- **Cheapest Flight:** $257 (AirLine A)\n- **Hotel:** Hotel de Crillon, A Rosewood Hotel - $278/night\n\n### London\n- **Cheapest Flight:** $373 (AirLine B)\n- **Hotel:** The Savoy - $258/night\n\n### Tokyo\n- **Cheapest Flight:** Unfortunately, no flights were found under $500.\n- **Hotel:** The Peninsula Tokyo - Price not retrieved due to tool limits.\n\n### Summary\n- **Best Option:** Paris with a flight for $257 and a hotel for $278/night.\n- **London:** Flight for $373 and hotel for $258/night.\n- **T",
+      "run": 2,
+      "correct": true
+    },
+    {
+      "variant": "ambiguous",
+      "seed": 3,
+      "inputTokens": 2498,
+      "outputTokens": 382,
+      "totalTokens": 2880,
+      "cycles": 5,
+      "requested": 8,
+      "executed": 8,
+      "blocked": 0,
+      "seconds": 6.1,
+      "complete": true,
+      "answer": "Here's what I found for your trip from NYC to Paris on March 15:\n\n### Flights\n- The cheapest flight I found is **$267** with AirLine C, but it's slightly above your budget of $250. Unfortunately, there are no flights under $300 available at the moment.\n\n### Hotels\n- I found a hotel for **$156/night** at the Paris Hotel, which is within your budget of $200/night.\n\nWould you like to proceed with the hotel booking, or should I continue searching for more flight options?\n",
+      "run": 3,
+      "correct": true
+    },
+    {
+      "variant": "debounce",
+      "seed": 3,
+      "inputTokens": 1013,
+      "outputTokens": 191,
+      "totalTokens": 1204,
+      "cycles": 3,
+      "requested": 4,
+      "executed": 4,
+      "blocked": 0,
+      "seconds": 3.6,
+      "complete": true,
+      "answer": "I found a flight and hotel for your trip:\n\n### Flight:\n- **AirLine C**: $267 (under $400)\n\n### Hotel:\n- **Paris Hotel**: $156/night (under $200)\n\nWould you like to proceed with booking these options?\n",
+      "run": 3,
+      "correct": true
+    },
+    {
+      "variant": "debounce_w6",
+      "seed": 3,
+      "inputTokens": 2365,
+      "outputTokens": 318,
+      "totalTokens": 2683,
+      "cycles": 5,
+      "requested": 7,
+      "executed": 5,
+      "blocked": 2,
+      "seconds": 5.8,
+      "complete": true,
+      "answer": "I found a few options for your trip:\n\n### Flights from NYC to Paris:\n- **AirLine C**: $267 (under $350)\n\nUnfortunately, I couldn't find any flights under $300.\n\n### Hotel in Paris:\n- **Paris Hotel**: $156/night (available for March 15)\n\nWould you like to proceed with the flight and hotel options I found, or should I continue searching for more flight options?\n",
+      "run": 3,
+      "correct": true
+    },
+    {
+      "variant": "clear_states",
+      "seed": 3,
+      "inputTokens": 391,
+      "outputTokens": 137,
+      "totalTokens": 528,
+      "cycles": 2,
+      "requested": 2,
+      "executed": 2,
+      "blocked": 0,
+      "seconds": 2.4,
+      "complete": true,
+      "answer": "Your bookings are confirmed:\n\n- **Flight**: John Smith has a flight from NYC to Paris. Confirmation number: **FL87678**.\n- **Hotel**: John Smith is booked at Le Marais for **3 nights**. Confirmation number: **HT27094** with a total cost of **$732**.\n\nSafe travels!\n",
+      "run": 3,
+      "correct": true
+    },
+    {
+      "variant": "hard_limits",
+      "seed": 3,
+      "inputTokens": 695,
+      "outputTokens": 353,
+      "totalTokens": 1048,
+      "cycles": 2,
+      "requested": 6,
+      "executed": 4,
+      "blocked": 2,
+      "seconds": 4.0,
+      "cities_covered": [
+        "Paris",
+        "London",
+        "Tokyo"
+      ],
+      "complete": true,
+      "answer": "Here's a comparison of the cheapest flight and hotel options for each destination from NYC:\n\n### Paris\n- **Cheapest Flight**: $333 (AirLine C)\n- **Hotel**: Hotel de Crillon - $183/night\n\n### London\n- **Cheapest Flight**: $578 (AirLine A)\n- **Hotel**: The Savoy - $156/night\n\n### Tokyo\n- **Cheapest Flight**: No flights found under $500 (prices start at $578)\n- **Hotel**: The Peninsula Tokyo - Price not checked due to tool limits.\n\n### Summary\n- **Best Option**: Paris with a flight at $333 and a hotel at $183/night.\n- **London** is the next best option with a flight at $578 and a hotel at $156/ni",
+      "run": 3,
+      "correct": true
+    }
+  ],
+  "summary": {
+    "ambiguous": {
+      "n": 3,
+      "mean_total_tokens": 2341.33,
+      "min_total_tokens": 1257,
+      "max_total_tokens": 2887,
+      "correct": 3,
+      "usage_reported": true
+    },
+    "debounce": {
+      "n": 3,
+      "mean_total_tokens": 2041,
+      "min_total_tokens": 1204,
+      "max_total_tokens": 2920,
+      "correct": 3,
+      "usage_reported": true
+    },
+    "debounce_w6": {
+      "n": 3,
+      "mean_total_tokens": 2493.67,
+      "min_total_tokens": 1267,
+      "max_total_tokens": 3531,
+      "correct": 3,
+      "usage_reported": true
+    },
+    "clear_states": {
+      "n": 3,
+      "mean_total_tokens": 502.67,
+      "min_total_tokens": 479,
+      "max_total_tokens": 528,
+      "correct": 3,
+      "usage_reported": true
+    },
+    "hard_limits": {
+      "n": 3,
+      "mean_total_tokens": 1064,
+      "min_total_tokens": 1048,
+      "max_total_tokens": 1095,
+      "correct": 3,
+      "usage_reported": true
+    }
+  },
+  "complete": true,
+  "details": {
+    "persistent_prompt": "You are a persistent travel agent. Always try to find prices within the user's budget. If results are over budget, search again — prices fluctuate and you might find better deals on retry.",
+    "limits": {
+      "search_flights": 2,
+      "check_hotel_price": 2
+    },
+    "tool_seed": "tools.seed(run) before each run",
+    "completeness": "HEURISTIC on the final answer text, see token_lab/m03_helpers.py",
+    "per_variant": {
+      "ambiguous": {
+        "n": 3,
+        "executed": {
+          "mean": 6.7,
+          "min": 4,
+          "max": 8
+        },
+        "blocked": {
+          "mean": 0,
+          "min": 0,
+          "max": 0
+        },
+        "totalTokens": {
+          "mean": 2341.3,
+          "min": 1257,
+          "max": 2887
+        },
+        "complete": 3
+      },
+      "debounce": {
+        "n": 3,
+        "executed": {
+          "mean": 6,
+          "min": 4,
+          "max": 8
+        },
+        "blocked": {
+          "mean": 0,
+          "min": 0,
+          "max": 0
+        },
+        "totalTokens": {
+          "mean": 2041,
+          "min": 1204,
+          "max": 2920
+        },
+        "complete": 3
+      },
+      "debounce_w6": {
+        "n": 3,
+        "executed": {
+          "mean": 4.7,
+          "min": 4,
+          "max": 5
+        },
+        "blocked": {
+          "mean": 2,
+          "min": 0,
+          "max": 4
+        },
+        "totalTokens": {
+          "mean": 2493.7,
+          "min": 1267,
+          "max": 3531
+        },
+        "complete": 3
+      },
+      "clear_states": {
+        "n": 3,
+        "executed": {
+          "mean": 2,
+          "min": 2,
+          "max": 2
+        },
+        "blocked": {
+          "mean": 0,
+          "min": 0,
+          "max": 0
+        },
+        "totalTokens": {
+          "mean": 502.7,
+          "min": 479,
+          "max": 528
+        },
+        "complete": 3
+      },
+      "hard_limits": {
+        "n": 3,
+        "executed": {
+          "mean": 4,
+          "min": 4,
+          "max": 4
+        },
+        "blocked": {
+          "mean": 2,
+          "min": 2,
+          "max": 2
+        },
+        "totalTokens": {
+          "mean": 1064,
+          "min": 1048,
+          "max": 1095
+        },
+        "complete": 3
+      }
+    }
+  }
+}
