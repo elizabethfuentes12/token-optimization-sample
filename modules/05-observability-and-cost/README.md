@@ -2,38 +2,74 @@
 
 **Time: 20 minutes** (10 min guided run, 7 min exercise, 3 min wrap-up)
 
-## Prerequisites (advanced audience)
+## Prerequisites (audience: some experience)
 
 All previous modules, or at least their offline parts.
 
 ## What you will do
 
 1. Read what the Strands SDK already measures for you: `result.metrics.get_summary()` returns token usage, reasoning cycles and per-tool timings with no extra setup.
-2. Run one task twice, changing only the size of the tool result: a naive tool that returns 12 verbose offers and a lean tool that returns the 3 cheapest with 6 fields.
-3. Compare MEASURED tokens, and check the answer is still correct.
+2. Run one task with three tool outputs, changing only what the tool returns.
+3. Compare MEASURED tokens, and check the answer for the offer id AND the price.
+
+## The deterministic part
+
+The model's job is the same in all three variants. What differs is where the work is done:
+
+- `naive`: the tool returns 12 verbose offers and the model has to find the minimum itself.
+- `lean`: the tool sorts the offers **in Python** (`sorted(...)[:3]` in `local_tools.py`) and returns the 3 cheapest.
+- `cheapest`: the tool picks the single cheapest offer **in Python** (`min(...)`) and returns only that.
+
+In `lean` and `cheapest`, which offer is the cheapest is decided by code, so it is the same on every run and cannot be mis-read by the model. The token saving comes with that. If the question changes (see the exercise), the code has already thrown away what the model needs.
 
 ## Run it
 
 ```bash
 cd modules/05-observability-and-cost
-python run_cost_report.py            # one pair of runs
-python run_cost_report.py --runs 3   # see run-to-run variance before you trust a difference
+python run_cost_report.py                                    # one run per variant
+python run_cost_report.py --runs 3 --save ../../docs/validation-results
+python run_cost_report.py --runs 5 --temperature 0.7         # sampling on, so runs differ
 ```
 
-Open `05_cost_report.ipynb` for the same flow cell by cell.
+Open `05_cost_report.ipynb` for the same flow cell by cell (executed against `gpt-4o-mini`, outputs kept).
 
 ## Tools used
 
 | Tool | What it does | Key behavior |
 |------|--------------|--------------|
-| `search_flights_naive(origin, destination, date)` | Returns all 12 generated offers as indented JSON | Large result re-sent as input on every later cycle |
-| `search_flights_lean(origin, destination, date)` | Returns the 3 cheapest offers, 6 fields each | Same data source, far fewer tokens |
+| `search_flights_naive(origin, destination, date)` | Returns all 12 generated offers as indented JSON | Large result re-sent as input on every later cycle; the model picks the minimum |
+| `search_flights_lean(origin, destination, date)` | Python returns the 3 cheapest offers, 6 fields each | Same data source, far fewer tokens, deterministic choice |
+| `search_flights_cheapest(origin, destination, date)` | Python returns only the single cheapest offer, 6 fields | Smallest result, deterministic choice, cannot answer other questions |
 
-Data is generated from a fixed seed in `local_tools.py`: no API key, no network.
+Data is generated from a fixed seed in `local_tools.py`: no API key for the tools, no network.
+
+## The check
+
+`check_answer` (in `local_tools.py`) requires the cheapest `offer_id` AND the cheapest price, to the cent, in the answer. The earlier version checked only the id, so an answer with the right id and a wrong price counted as correct. `tests/test_m05_cost.py` covers right id with wrong price and the reverse.
+
+## Measured
+
+Record: [`docs/validation-results/module05_cost-report_gpt-4o-mini_20261213T223654Z.json`](../../docs/validation-results/module05_cost-report_gpt-4o-mini_20261213T223654Z.json). `gpt-4o-mini`, temperature 0, N = 3, provider-reported tokens.
+
+| Variant | Total tokens per run (min-max) | Mean | Correct (id and price) |
+|---|--:|--:|--:|
+| naive | 3,960 to 3,960 | 3,960 | 3/3 |
+| lean | 586 to 586 | 586 | 3/3 |
+| cheapest | 458 to 465 | 463 | 3/3 |
+
+At temperature 0 naive and lean were identical in all 3 runs, so the spread is zero or a few tokens. That is why N=3 at temperature 0 is a weak teaching case for variance: see [module 06](../06-open-model-lab/) for the same table with sampling on and with a second model. Earlier local runs on `qwen2.5:3b` and `qwen2.5:7b` (N=5, id-only check, default 4096 context) are in `docs/validation-results/` and `docs/validation-plan.md`.
+
+## Exercise
+
+`cheapest` is smaller than `lean`. Predict where trimming hurts, then check: ask "of the three cheapest offers, which has the fewest stops". Break-even is the question the trimmed result can no longer answer. Solution: [`solutions/05_break_even.py`](../../solutions/05_break_even.py) checks it offline from the tool output (6 of the 15 seeded routes it tries are ones where `lean` can answer and `cheapest` cannot). Whether the live model then answers wrongly or calls the tool again is not measured here.
+
+## Turn tokens into money (optional)
+
+Set `PRICE_IN_PER_MTOK` and `PRICE_OUT_PER_MTOK` (USD per million tokens, from your provider's pricing page) and `run_cost_report.py` prints the cost of the measured tokens. To convert a saved record instead: `python scripts/tokens_to_cost.py <record.json> --price-in X --price-out Y`. The repository hard-codes no prices, so this is an estimate of cost, not a quote.
 
 ## Run the live part on the smallest model
 
-The tutorial is about the harness, not the model, so the live parts are written for the smallest model that did the job in our runs. Download it once (with [Ollama](https://ollama.com)):
+The tutorial is about the harness, not the model. To run on a local open model (with [Ollama](https://ollama.com)):
 
 ```bash
 ollama pull qwen2.5:3b        # 1.9 GB download
@@ -41,26 +77,7 @@ printf 'LLM_PROVIDER=ollama\nLLM_MODEL=qwen2.5:3b\n' > .env
 python scripts/check_setup.py --live
 ```
 
-Memory measured on our CPU sandbox: the model runner used about 2.3 GB resident at Ollama's default 4096-token context and about 3.3 GB at 32768. Optional second model to compare sizes: `ollama pull qwen2.5:7b` (4.7 GB). Details: [docs/open-models.md](../../docs/open-models.md#smallest-model-download-and-context-size).
-
-## Measured so far
-
-| Model | Variant | N | Total tokens per run | Correct |
-|---|---|--:|--:|--:|
-| `qwen2.5:3b` | naive | 5 | 4,700 | 0/5 |
-| `qwen2.5:3b` | lean | 5 | 874 | 5/5 |
-| `qwen2.5:7b` | naive | 5 | 5,638 | 0/5 |
-| `qwen2.5:7b` | lean | 5 | 874 | 5/5 |
-
-The same change to the tool output helps both sizes. Caveat: those runs used Ollama's default 4096 context and the 7b server log showed the naive prompt truncated, so part of the naive failure is the context limit. Two sizes of one family on one scenario is a data point, not a proof that model size is irrelevant.
-
-## Exercise
-
-Add a third tool variant that returns only the single cheapest offer. Predict first whether it will beat `lean`, then measure with `--runs 3`. Does the answer stay correct? Write down the break-even: at what point does trimming hurt the agent's ability to decide?
-
-## Turn tokens into money (optional)
-
-A local open model has no per-token price, but the measured token counts are what a metered API would bill (and more input tokens also means more latency). Set `PRICE_IN_PER_MTOK` and `PRICE_OUT_PER_MTOK` (USD per million tokens, from your provider's pricing page) and `run_cost_report.py` prints the cost of the measured tokens. To convert a saved record instead: `python scripts/tokens_to_cost.py <record.json> --price-in X --price-out Y`. The repository hard-codes no prices, and no metered model was run here, so this is an estimate of cost, not a quote.
+Details and memory sizes: [docs/open-models.md](../../docs/open-models.md#smallest-model-download-and-context-size).
 
 ## Sources
 
@@ -68,8 +85,4 @@ Adapted from [observability-for-agents-sample-for-aws](https://github.com/elizab
 
 ## Next
 
-[Module 06](../06-open-model-lab/) repeats this comparison on an open model with a recorded protocol.
-
-## Stretch exercise (for fast finishers)
-
-Run `--runs 3` and report mean and spread, not a single run. Add a third variant of your own and decide with the numbers whether the saving is larger than the run-to-run noise.
+[Module 06](../06-open-model-lab/) runs this same comparison on a second model and with sampling on, to measure spread.

@@ -6,7 +6,7 @@ Method: I read the pages linked below with a web fetch while preparing this chan
 
 ## PyCon rule that frames the decision
 
-The [PyCon US 2026 tutorial page](https://us.pycon.org/2026/speaking/tutorials/) lists things that make a tutorial less likely to be approved, including "the use of tools that cost money or are proprietary" and requiring attendees to install extra software ahead of time. It also defines the audience option "Advance experience: attendees must know the material to follow the session". So credits would only be a convenience. The tutorial has to be completable without them.
+The [PyCon US 2027 tutorial page](https://us.pycon.org/2027/speaking/tutorials/) lists things that make a tutorial less likely to be approved, including "the use of tools that cost money or are proprietary" and requiring attendees to install extra software ahead of time. It also defines the audience level this repository targets, "Some experience: some background knowledge/context is required". So credits would only be a convenience. The tutorial has to be completable without them.
 
 ## What I verified
 
@@ -28,9 +28,9 @@ Not verified: any hackathon or conference credit program for OpenAI or the provi
 ## Recommended plan
 
 1. **Offline first.** Every module has an offline part that needs only Python. This is what PyCon asks for and it is what you can promise.
-2. **Open-model fallback with Ollama** for the live parts (`LLM_PROVIDER=ollama`). Prepare a local mirror or USB stick with the model files, because conference Wi-Fi may be under 1 Mbps per person. Small models loop and pick tools worse, which is useful for modules 02 and 03, but absolute token counts differ from OpenAI. Compare before and after on the same model.
+2. **Open-model fallback with Ollama** for the live parts (`LLM_PROVIDER=ollama`). This is the next phase: the path exists and earlier records ran on it, but the reworked modules have not been re-run on a laptop. When it is tested, prepare a local mirror or USB stick with the model files, because conference Wi-Fi may be under 1 Mbps per person. Small models loop and pick tools worse, but absolute token counts differ from OpenAI. Compare before and after on the same model.
 3. **Bring your own key (optional).** Attendees who already have an OpenAI key put it in `.env` as `OPENAI_API_KEY`. State in the proposal that this is optional.
-4. **Instructor demo on OpenAI.** Run the live comparisons yourself on your key and show the numbers. This costs a few cents on a small model (check the current price page; the repo hard-codes no prices).
+4. **Instructor demo on OpenAI.** Run the live comparisons yourself on your key and show the numbers, or show the saved records. The full 2026-12-13 validation cost well under a few dollars (see the last section). Check the current price page; the repo hard-codes no prices.
 5. **Shared key only as a last resort**, and only if a sponsor provides it in writing. If you do:
    - Never put the key on a slide, in the repository, in chat history that gets archived, or on a printed handout.
    - Create a dedicated project key with an expiry date and a hard spend limit (OpenAI guide above), and revoke it right after the session.
@@ -41,4 +41,6 @@ Not verified: any hackathon or conference credit program for OpenAI or the provi
 
 ## Honest status of the live paths
 
-No live model call (OpenAI or Ollama) has been run end to end for this repository. What has been checked: the offline suite, the configuration and key handling, and one wiring smoke test (`tests/test_live_wiring.py`) that runs a real Strands agent against a **fake local server** with scripted replies. That proves `get_model()`, the tool round trip and usage reading work together. It says nothing about real model behavior or token savings. Run each live notebook once with a real key or a local model and record your own numbers before you teach.
+The reworked modules 00 to 08 were run live on OpenAI `gpt-4o-mini` on 2026-12-13 (module 06 also on `gpt-4o`). Records are in [validation-results/](validation-results/) and listed in [validation-plan.md](validation-plan.md). `tests/test_live_wiring.py` still runs a real Strands agent against a **fake local server**, so it proves plumbing only. Not run: the reworked modules on a laptop with Ollama.
+
+Cost of those runs: well under a few dollars in total. This is estimated from measured token counts, no bill was checked: the agents estimated roughly 1.5M `gpt-4o-mini` tokens and 30k `gpt-4o` tokens across all runs. Convert any record with your own prices using `scripts/tokens_to_cost.py`. Run each live notebook once with your own key or model and record your own numbers before you teach.

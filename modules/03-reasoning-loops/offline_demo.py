@@ -18,3 +18,9 @@ LOOPING_TRACE = (
 print("no guard      :", {"total": len(LOOPING_TRACE), "allowed": len(LOOPING_TRACE), "blocked": 0})
 for window, repeats in ((3, 2), (5, 2), (3, 1)):
     print(f"window={window} max_repeats={repeats}:", replay(LOOPING_TRACE, DebounceGuard(window, repeats)))
+
+# The loop measured in the notebook alternates between two calls. A window of 3 never sees a repeat.
+ALTERNATING = [("search_flights", {"destination": "Paris"}), ("check_hotel_price", {"hotel": "Paris Hotel"})] * 4
+print()
+for window in (3, 4, 6):
+    print(f"alternating trace, window={window} max_repeats=2:", replay(ALTERNATING, DebounceGuard(window, 2)))

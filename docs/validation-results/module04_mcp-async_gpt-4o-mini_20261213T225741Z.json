@@ -1,0 +1,961 @@
+{
+  "scenario": "module04_mcp-async",
+  "environment": {
+    "date_utc": "2026-12-13T22:57:41Z",
+    "provider": "openai",
+    "model": "gpt-4o-mini",
+    "endpoint": "default",
+    "server_version": "unknown",
+    "temperature": 0.0,
+    "runs": 3,
+    "python": "3.11.7",
+    "os": "Darwin arm64",
+    "strands_agents": "1.69.0",
+    "mcp": "1.30.0"
+  },
+  "rows": [
+    {
+      "scenario": "ok",
+      "variant": "sync",
+      "inputTokens": 822,
+      "outputTokens": 39,
+      "totalTokens": 861,
+      "cycles": 2,
+      "time_to_handle": null,
+      "time_to_result": 18.2,
+      "tool_calls": 1,
+      "polls": 0,
+      "cap_hit": false,
+      "terminal_state": null,
+      "wait_seconds_used": [],
+      "error": null,
+      "answer": "The query for 'customer records' was successful, returning 2277 rows after a 15-second delay.",
+      "correct": true,
+      "run": 1
+    },
+    {
+      "scenario": "ok",
+      "variant": "async_wait0",
+      "inputTokens": 9565,
+      "outputTokens": 297,
+      "totalTokens": 9862,
+      "cycles": 13,
+      "time_to_handle": 2.1,
+      "time_to_result": 13.9,
+      "tool_calls": 12,
+      "polls": 11,
+      "cap_hit": false,
+      "terminal_state": "COMPLETED",
+      "wait_seconds_used": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "error": null,
+      "answer": "The job with ID `75030321` has been completed successfully. It processed 2,277 customer records.",
+      "correct": true,
+      "run": 1
+    },
+    {
+      "scenario": "ok",
+      "variant": "async_wait10",
+      "inputTokens": 1465,
+      "outputTokens": 62,
+      "totalTokens": 1527,
+      "cycles": 3,
+      "time_to_handle": 2.0,
+      "time_to_result": 13.1,
+      "tool_calls": 2,
+      "polls": 1,
+      "cap_hit": false,
+      "terminal_state": "COMPLETED",
+      "wait_seconds_used": [
+        10
+      ],
+      "error": null,
+      "answer": "The job has been completed successfully. It processed 2,277 customer records.",
+      "correct": true,
+      "run": 1
+    },
+    {
+      "scenario": "ok",
+      "variant": "sync",
+      "inputTokens": 822,
+      "outputTokens": 39,
+      "totalTokens": 861,
+      "cycles": 2,
+      "time_to_handle": null,
+      "time_to_result": 18.0,
+      "tool_calls": 1,
+      "polls": 0,
+      "cap_hit": false,
+      "terminal_state": null,
+      "wait_seconds_used": [],
+      "error": null,
+      "answer": "The query for 'customer records' was successful, returning 2277 rows after a 15-second delay.",
+      "correct": true,
+      "run": 2
+    },
+    {
+      "scenario": "ok",
+      "variant": "async_wait0",
+      "inputTokens": 9720,
+      "outputTokens": 311,
+      "totalTokens": 10031,
+      "cycles": 13,
+      "time_to_handle": 2.1,
+      "time_to_result": 13.2,
+      "tool_calls": 12,
+      "polls": 11,
+      "cap_hit": false,
+      "terminal_state": "COMPLETED",
+      "wait_seconds_used": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "error": null,
+      "answer": "The job with ID `36459bc9` has been completed successfully. It processed 2,277 rows of customer records.",
+      "correct": true,
+      "run": 2
+    },
+    {
+      "scenario": "ok",
+      "variant": "async_wait10",
+      "inputTokens": 1465,
+      "outputTokens": 62,
+      "totalTokens": 1527,
+      "cycles": 3,
+      "time_to_handle": 2.0,
+      "time_to_result": 13.3,
+      "tool_calls": 2,
+      "polls": 1,
+      "cap_hit": false,
+      "terminal_state": "COMPLETED",
+      "wait_seconds_used": [
+        10
+      ],
+      "error": null,
+      "answer": "The job has been completed successfully. It processed 2,277 customer records.",
+      "correct": true,
+      "run": 2
+    },
+    {
+      "scenario": "ok",
+      "variant": "sync",
+      "inputTokens": 822,
+      "outputTokens": 39,
+      "totalTokens": 861,
+      "cycles": 2,
+      "time_to_handle": null,
+      "time_to_result": 18.2,
+      "tool_calls": 1,
+      "polls": 0,
+      "cap_hit": false,
+      "terminal_state": null,
+      "wait_seconds_used": [],
+      "error": null,
+      "answer": "The query for 'customer records' was successful, returning 2277 rows after a 15-second delay.",
+      "correct": true,
+      "run": 3
+    },
+    {
+      "scenario": "ok",
+      "variant": "async_wait0",
+      "inputTokens": 10923,
+      "outputTokens": 346,
+      "totalTokens": 11269,
+      "cycles": 14,
+      "time_to_handle": 2.1,
+      "time_to_result": 13.7,
+      "tool_calls": 13,
+      "polls": 12,
+      "cap_hit": false,
+      "terminal_state": "COMPLETED",
+      "wait_seconds_used": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "error": null,
+      "answer": "The job with ID `a088d44d` has been completed successfully. It processed 2,277 customer records.",
+      "correct": true,
+      "run": 3
+    },
+    {
+      "scenario": "ok",
+      "variant": "async_wait10",
+      "inputTokens": 1470,
+      "outputTokens": 63,
+      "totalTokens": 1533,
+      "cycles": 3,
+      "time_to_handle": 2.0,
+      "time_to_result": 13.3,
+      "tool_calls": 2,
+      "polls": 1,
+      "cap_hit": false,
+      "terminal_state": "COMPLETED",
+      "wait_seconds_used": [
+        10
+      ],
+      "error": null,
+      "answer": "The job has been completed successfully. It processed 2,277 customer records.",
+      "correct": true,
+      "run": 3
+    },
+    {
+      "scenario": "fail",
+      "variant": "sync",
+      "inputTokens": 824,
+      "outputTokens": 44,
+      "totalTokens": 868,
+      "cycles": 2,
+      "time_to_handle": null,
+      "time_to_result": 8.0,
+      "tool_calls": 1,
+      "polls": 0,
+      "cap_hit": false,
+      "terminal_state": null,
+      "wait_seconds_used": [],
+      "error": null,
+      "answer": "The attempt to connect to the external service using the failing API resulted in an error: \"External service unavailable (failed dependency).\"",
+      "correct": true,
+      "run": 1
+    },
+    {
+      "scenario": "fail",
+      "variant": "async_wait0",
+      "inputTokens": 4966,
+      "outputTokens": 192,
+      "totalTokens": 5158,
+      "cycles": 8,
+      "time_to_handle": 2.2,
+      "time_to_result": 9.1,
+      "tool_calls": 7,
+      "polls": 6,
+      "cap_hit": false,
+      "terminal_state": "FAILED",
+      "wait_seconds_used": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "error": null,
+      "answer": "The job with ID `c9efdfec` has failed due to an external service being unavailable.",
+      "correct": true,
+      "run": 1
+    },
+    {
+      "scenario": "fail",
+      "variant": "async_wait10",
+      "inputTokens": 1467,
+      "outputTokens": 69,
+      "totalTokens": 1536,
+      "cycles": 3,
+      "time_to_handle": 2.1,
+      "time_to_result": 8.4,
+      "tool_calls": 2,
+      "polls": 1,
+      "cap_hit": false,
+      "terminal_state": "FAILED",
+      "wait_seconds_used": [
+        10
+      ],
+      "error": null,
+      "answer": "The job with ID `b7cdefd9` has failed due to an external service being unavailable.",
+      "correct": true,
+      "run": 1
+    },
+    {
+      "scenario": "fail",
+      "variant": "sync",
+      "inputTokens": 824,
+      "outputTokens": 44,
+      "totalTokens": 868,
+      "cycles": 2,
+      "time_to_handle": null,
+      "time_to_result": 8.1,
+      "tool_calls": 1,
+      "polls": 0,
+      "cap_hit": false,
+      "terminal_state": null,
+      "wait_seconds_used": [],
+      "error": null,
+      "answer": "The attempt to connect to the external service using the failing API resulted in an error: \"External service unavailable (failed dependency).\"",
+      "correct": true,
+      "run": 2
+    },
+    {
+      "scenario": "fail",
+      "variant": "async_wait0",
+      "inputTokens": 4938,
+      "outputTokens": 185,
+      "totalTokens": 5123,
+      "cycles": 8,
+      "time_to_handle": 2.0,
+      "time_to_result": 8.3,
+      "tool_calls": 7,
+      "polls": 6,
+      "cap_hit": false,
+      "terminal_state": "FAILED",
+      "wait_seconds_used": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "error": null,
+      "answer": "The job with ID `2fed60cf` has failed due to an external service being unavailable.",
+      "correct": true,
+      "run": 2
+    },
+    {
+      "scenario": "fail",
+      "variant": "async_wait10",
+      "inputTokens": 1452,
+      "outputTokens": 63,
+      "totalTokens": 1515,
+      "cycles": 3,
+      "time_to_handle": 2.1,
+      "time_to_result": 8.7,
+      "tool_calls": 2,
+      "polls": 1,
+      "cap_hit": false,
+      "terminal_state": "FAILED",
+      "wait_seconds_used": [
+        10
+      ],
+      "error": null,
+      "answer": "The job with ID `892cdc70` has failed due to an external service being unavailable.",
+      "correct": true,
+      "run": 2
+    },
+    {
+      "scenario": "fail",
+      "variant": "sync",
+      "inputTokens": 824,
+      "outputTokens": 44,
+      "totalTokens": 868,
+      "cycles": 2,
+      "time_to_handle": null,
+      "time_to_result": 8.3,
+      "tool_calls": 1,
+      "polls": 0,
+      "cap_hit": false,
+      "terminal_state": null,
+      "wait_seconds_used": [],
+      "error": null,
+      "answer": "The attempt to connect to the external service using the failing API resulted in an error: \"External service unavailable (failed dependency).\"",
+      "correct": true,
+      "run": 3
+    },
+    {
+      "scenario": "fail",
+      "variant": "async_wait0",
+      "inputTokens": 4938,
+      "outputTokens": 185,
+      "totalTokens": 5123,
+      "cycles": 8,
+      "time_to_handle": 2.3,
+      "time_to_result": 8.9,
+      "tool_calls": 7,
+      "polls": 6,
+      "cap_hit": false,
+      "terminal_state": "FAILED",
+      "wait_seconds_used": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "error": null,
+      "answer": "The job with ID `8d022811` has failed due to an external service being unavailable.",
+      "correct": true,
+      "run": 3
+    },
+    {
+      "scenario": "fail",
+      "variant": "async_wait10",
+      "inputTokens": 1455,
+      "outputTokens": 65,
+      "totalTokens": 1520,
+      "cycles": 3,
+      "time_to_handle": 2.1,
+      "time_to_result": 8.5,
+      "tool_calls": 2,
+      "polls": 1,
+      "cap_hit": false,
+      "terminal_state": "FAILED",
+      "wait_seconds_used": [
+        10
+      ],
+      "error": null,
+      "answer": "The job with ID `ab1fff82` has failed due to an external service being unavailable.",
+      "correct": true,
+      "run": 3
+    },
+    {
+      "scenario": "hang",
+      "variant": "sync",
+      "inputTokens": 829,
+      "outputTokens": 41,
+      "totalTokens": 870,
+      "cycles": 2,
+      "time_to_handle": null,
+      "time_to_result": 23.1,
+      "tool_calls": 1,
+      "polls": 0,
+      "cap_hit": false,
+      "terminal_state": null,
+      "wait_seconds_used": [],
+      "error": null,
+      "answer": "The request to the unresponsive API for 'inventory' timed out after waiting for 20 seconds. No response was received.",
+      "correct": true,
+      "run": 1
+    },
+    {
+      "scenario": "hang",
+      "variant": "async_wait0",
+      "inputTokens": 16111,
+      "outputTokens": 480,
+      "totalTokens": 16591,
+      "cycles": 18,
+      "time_to_handle": 2.1,
+      "time_to_result": 18.9,
+      "tool_calls": 17,
+      "polls": 16,
+      "cap_hit": false,
+      "terminal_state": null,
+      "wait_seconds_used": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "error": null,
+      "answer": "The job with ID `7cfaca1b` is still in the PROCESSING state and has not completed, failed, or timed out after multiple checks. Since it was initiated with the \"hang\" scenario, it is expected to never finish. Therefore, the job has effectively timed out.",
+      "correct": false,
+      "run": 1
+    },
+    {
+      "scenario": "hang",
+      "variant": "async_wait10",
+      "inputTokens": 2699,
+      "outputTokens": 113,
+      "totalTokens": 2812,
+      "cycles": 5,
+      "time_to_handle": 2.0,
+      "time_to_result": 33.4,
+      "tool_calls": 4,
+      "polls": 3,
+      "cap_hit": false,
+      "terminal_state": "TIMED_OUT",
+      "wait_seconds_used": [
+        10,
+        10,
+        10
+      ],
+      "error": null,
+      "answer": "The job with ID `11a350cb` has timed out after 30 seconds without completing.",
+      "correct": true,
+      "run": 1
+    },
+    {
+      "scenario": "hang",
+      "variant": "sync",
+      "inputTokens": 829,
+      "outputTokens": 41,
+      "totalTokens": 870,
+      "cycles": 2,
+      "time_to_handle": null,
+      "time_to_result": 23.0,
+      "tool_calls": 1,
+      "polls": 0,
+      "cap_hit": false,
+      "terminal_state": null,
+      "wait_seconds_used": [],
+      "error": null,
+      "answer": "The request to the unresponsive API for 'inventory' timed out after waiting for 20 seconds. No response was received.",
+      "correct": true,
+      "run": 2
+    },
+    {
+      "scenario": "hang",
+      "variant": "async_wait0",
+      "inputTokens": 15165,
+      "outputTokens": 469,
+      "totalTokens": 15634,
+      "cycles": 17,
+      "time_to_handle": 2.1,
+      "time_to_result": 18.6,
+      "tool_calls": 16,
+      "polls": 15,
+      "cap_hit": false,
+      "terminal_state": null,
+      "wait_seconds_used": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "error": null,
+      "answer": "The job with ID `b21c2d3c` is still in the PROCESSING state and has not completed, failed, or timed out. Since it was set to hang, it will never complete.",
+      "correct": false,
+      "run": 2
+    },
+    {
+      "scenario": "hang",
+      "variant": "async_wait10",
+      "inputTokens": 3763,
+      "outputTokens": 433,
+      "totalTokens": 4196,
+      "cycles": 5,
+      "time_to_handle": 2.2,
+      "time_to_result": 33.7,
+      "tool_calls": 16,
+      "polls": 15,
+      "cap_hit": false,
+      "terminal_state": "TIMED_OUT",
+      "wait_seconds_used": [
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10
+      ],
+      "error": null,
+      "answer": "The job with ID `fa628178` has timed out after 30 seconds without completing.",
+      "correct": true,
+      "run": 2
+    },
+    {
+      "scenario": "hang",
+      "variant": "sync",
+      "inputTokens": 829,
+      "outputTokens": 41,
+      "totalTokens": 870,
+      "cycles": 2,
+      "time_to_handle": null,
+      "time_to_result": 23.1,
+      "tool_calls": 1,
+      "polls": 0,
+      "cap_hit": false,
+      "terminal_state": null,
+      "wait_seconds_used": [],
+      "error": null,
+      "answer": "The request to the unresponsive API for 'inventory' timed out after waiting for 20 seconds. No response was received.",
+      "correct": true,
+      "run": 3
+    },
+    {
+      "scenario": "hang",
+      "variant": "async_wait0",
+      "inputTokens": 15958,
+      "outputTokens": 480,
+      "totalTokens": 16438,
+      "cycles": 18,
+      "time_to_handle": 2.1,
+      "time_to_result": 18.4,
+      "tool_calls": 17,
+      "polls": 16,
+      "cap_hit": false,
+      "terminal_state": null,
+      "wait_seconds_used": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "error": null,
+      "answer": "The job with ID `cf59c69d` is still in the PROCESSING state and has not completed, failed, or timed out after multiple checks. Since it was initiated with the \"hang\" scenario, it is expected to never finish. Therefore, the job has effectively timed out.",
+      "correct": false,
+      "run": 3
+    },
+    {
+      "scenario": "hang",
+      "variant": "async_wait10",
+      "inputTokens": 2679,
+      "outputTokens": 109,
+      "totalTokens": 2788,
+      "cycles": 5,
+      "time_to_handle": 2.1,
+      "time_to_result": 33.3,
+      "tool_calls": 4,
+      "polls": 3,
+      "cap_hit": false,
+      "terminal_state": "TIMED_OUT",
+      "wait_seconds_used": [
+        10,
+        10,
+        10
+      ],
+      "error": null,
+      "answer": "The job with ID `248df142` has timed out after 30 seconds without completing.",
+      "correct": true,
+      "run": 3
+    }
+  ],
+  "summary": {
+    "sync": {
+      "n": 9,
+      "mean_total_tokens": 866.33,
+      "min_total_tokens": 861,
+      "max_total_tokens": 870,
+      "correct": 9,
+      "usage_reported": true
+    },
+    "async_wait0": {
+      "n": 9,
+      "mean_total_tokens": 10581,
+      "min_total_tokens": 5123,
+      "max_total_tokens": 16591,
+      "correct": 6,
+      "usage_reported": true
+    },
+    "async_wait10": {
+      "n": 9,
+      "mean_total_tokens": 2106,
+      "min_total_tokens": 1515,
+      "max_total_tokens": 4196,
+      "correct": 9,
+      "usage_reported": true
+    }
+  },
+  "complete": true,
+  "details": {
+    "tool_timeout_s": 20,
+    "poll_cap": 60,
+    "task": "customer records",
+    "correct": "answer contains the job result (ok) or reports failure/timeout without claiming success (fail, hang); HEURISTIC, see token_lab/m04_helpers.py",
+    "time_to_handle": "seconds until start_long_job returned (async only)",
+    "time_to_result": "seconds until the agent finished; for async this includes polling to a terminal state",
+    "per_scenario_variant": {
+      "ok/sync": {
+        "n": 3,
+        "correct": 3,
+        "time_to_result": {
+          "mean": 18.1,
+          "min": 18.0,
+          "max": 18.2
+        },
+        "time_to_handle": null,
+        "polls": {
+          "mean": 0,
+          "min": 0,
+          "max": 0
+        },
+        "tool_calls": {
+          "mean": 1,
+          "min": 1,
+          "max": 1
+        },
+        "totalTokens": {
+          "mean": 861,
+          "min": 861,
+          "max": 861
+        }
+      },
+      "ok/async_wait0": {
+        "n": 3,
+        "correct": 3,
+        "time_to_result": {
+          "mean": 13.6,
+          "min": 13.2,
+          "max": 13.9
+        },
+        "time_to_handle": {
+          "mean": 2.1,
+          "min": 2.1,
+          "max": 2.1
+        },
+        "polls": {
+          "mean": 11.3,
+          "min": 11,
+          "max": 12
+        },
+        "tool_calls": {
+          "mean": 12.3,
+          "min": 12,
+          "max": 13
+        },
+        "totalTokens": {
+          "mean": 10387.3,
+          "min": 9862,
+          "max": 11269
+        }
+      },
+      "ok/async_wait10": {
+        "n": 3,
+        "correct": 3,
+        "time_to_result": {
+          "mean": 13.2,
+          "min": 13.1,
+          "max": 13.3
+        },
+        "time_to_handle": {
+          "mean": 2.0,
+          "min": 2.0,
+          "max": 2.0
+        },
+        "polls": {
+          "mean": 1,
+          "min": 1,
+          "max": 1
+        },
+        "tool_calls": {
+          "mean": 2,
+          "min": 2,
+          "max": 2
+        },
+        "totalTokens": {
+          "mean": 1529,
+          "min": 1527,
+          "max": 1533
+        }
+      },
+      "fail/sync": {
+        "n": 3,
+        "correct": 3,
+        "time_to_result": {
+          "mean": 8.1,
+          "min": 8.0,
+          "max": 8.3
+        },
+        "time_to_handle": null,
+        "polls": {
+          "mean": 0,
+          "min": 0,
+          "max": 0
+        },
+        "tool_calls": {
+          "mean": 1,
+          "min": 1,
+          "max": 1
+        },
+        "totalTokens": {
+          "mean": 868,
+          "min": 868,
+          "max": 868
+        }
+      },
+      "fail/async_wait0": {
+        "n": 3,
+        "correct": 3,
+        "time_to_result": {
+          "mean": 8.8,
+          "min": 8.3,
+          "max": 9.1
+        },
+        "time_to_handle": {
+          "mean": 2.2,
+          "min": 2.0,
+          "max": 2.3
+        },
+        "polls": {
+          "mean": 6,
+          "min": 6,
+          "max": 6
+        },
+        "tool_calls": {
+          "mean": 7,
+          "min": 7,
+          "max": 7
+        },
+        "totalTokens": {
+          "mean": 5134.7,
+          "min": 5123,
+          "max": 5158
+        }
+      },
+      "fail/async_wait10": {
+        "n": 3,
+        "correct": 3,
+        "time_to_result": {
+          "mean": 8.5,
+          "min": 8.4,
+          "max": 8.7
+        },
+        "time_to_handle": {
+          "mean": 2.1,
+          "min": 2.1,
+          "max": 2.1
+        },
+        "polls": {
+          "mean": 1,
+          "min": 1,
+          "max": 1
+        },
+        "tool_calls": {
+          "mean": 2,
+          "min": 2,
+          "max": 2
+        },
+        "totalTokens": {
+          "mean": 1523.7,
+          "min": 1515,
+          "max": 1536
+        }
+      },
+      "hang/sync": {
+        "n": 3,
+        "correct": 3,
+        "time_to_result": {
+          "mean": 23.1,
+          "min": 23.0,
+          "max": 23.1
+        },
+        "time_to_handle": null,
+        "polls": {
+          "mean": 0,
+          "min": 0,
+          "max": 0
+        },
+        "tool_calls": {
+          "mean": 1,
+          "min": 1,
+          "max": 1
+        },
+        "totalTokens": {
+          "mean": 870,
+          "min": 870,
+          "max": 870
+        }
+      },
+      "hang/async_wait0": {
+        "n": 3,
+        "correct": 0,
+        "time_to_result": {
+          "mean": 18.6,
+          "min": 18.4,
+          "max": 18.9
+        },
+        "time_to_handle": {
+          "mean": 2.1,
+          "min": 2.1,
+          "max": 2.1
+        },
+        "polls": {
+          "mean": 15.7,
+          "min": 15,
+          "max": 16
+        },
+        "tool_calls": {
+          "mean": 16.7,
+          "min": 16,
+          "max": 17
+        },
+        "totalTokens": {
+          "mean": 16221,
+          "min": 15634,
+          "max": 16591
+        }
+      },
+      "hang/async_wait10": {
+        "n": 3,
+        "correct": 3,
+        "time_to_result": {
+          "mean": 33.5,
+          "min": 33.3,
+          "max": 33.7
+        },
+        "time_to_handle": {
+          "mean": 2.1,
+          "min": 2.0,
+          "max": 2.2
+        },
+        "polls": {
+          "mean": 7,
+          "min": 3,
+          "max": 15
+        },
+        "tool_calls": {
+          "mean": 8,
+          "min": 4,
+          "max": 16
+        },
+        "totalTokens": {
+          "mean": 3265.3,
+          "min": 2788,
+          "max": 4196
+        }
+      }
+    }
+  }
+}

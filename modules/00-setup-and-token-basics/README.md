@@ -2,7 +2,7 @@
 
 **Time: 15 minutes** (5 min check-in and key or model check, 8 min measurement notebook, 2 min discussion; token basics are a quick refresher, not a lecture)
 
-## Prerequisites (advanced audience)
+## Prerequisites (audience: some experience)
 
 Python 3.10+, virtual environments, and having used an LLM API. Skim the notebook Part A on your own if you already know tokenization.
 

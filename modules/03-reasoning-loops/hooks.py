@@ -19,10 +19,13 @@ class DebounceHook(HookProvider):
     Uses BeforeToolCallEvent.cancel_tool to prevent execution.
     """
 
-    def __init__(self, window_size=3):
+    def __init__(self, window_size=3, max_repeats=2):
+        """Block a call when the same (tool, input) already appears ``max_repeats`` times
+        among the last ``window_size`` allowed calls (same rule as token_lab.DebounceGuard)."""
         self._lock = Lock()
         self.call_history = []
         self.window_size = window_size
+        self.max_repeats = max_repeats
         self.blocked_count = 0
 
     def register_hooks(self, registry: HookRegistry) -> None:
@@ -40,7 +43,7 @@ class DebounceHook(HookProvider):
             recent = self.call_history[-self.window_size:]
 
             count = recent.count(key)
-            if count >= 2:
+            if count >= self.max_repeats:
                 self.blocked_count += 1
                 event.cancel_tool = f"BLOCKED: Duplicate call — {event.tool_use['name']} called {count} times with same input"
                 print(f"🚫 Loop detected! Blocked duplicate call to {event.tool_use['name']}")
@@ -66,7 +69,9 @@ class LimitToolCounts(HookProvider):
 
     def __init__(self, max_tool_counts: dict[str, int]):
         self.max_tool_counts = max_tool_counts
-        self.tool_counts = {}
+        self.tool_counts = {}  # ATTEMPTS per tool (executed + blocked)
+        self.executed = {}     # calls that actually ran
+        self.blocked = {}      # calls cancelled because the limit was reached
         self._lock = Lock()
 
     def register_hooks(self, registry: HookRegistry) -> None:
@@ -76,6 +81,18 @@ class LimitToolCounts(HookProvider):
     def reset_counts(self, event: BeforeInvocationEvent) -> None:
         with self._lock:
             self.tool_counts = {}
+            self.executed = {}
+            self.blocked = {}
+
+    def get_stats(self):
+        """Executed vs blocked, separately. ``tool_counts`` alone counts attempts and would
+        overstate what ran."""
+        with self._lock:
+            return {
+                "attempted": sum(self.tool_counts.values()),
+                "executed": sum(self.executed.values()),
+                "blocked": sum(self.blocked.values()),
+            }
 
     def intercept_tool(self, event: BeforeToolCallEvent) -> None:
         tool_name = event.tool_use["name"]
@@ -84,9 +101,12 @@ class LimitToolCounts(HookProvider):
             count = self.tool_counts.get(tool_name, 0) + 1
             self.tool_counts[tool_name] = count
 
-            if max_count and count > max_count:
+            if max_count is not None and count > max_count:
+                self.blocked[tool_name] = self.blocked.get(tool_name, 0) + 1
                 event.cancel_tool = (
                     f"Tool '{tool_name}' has been invoked {count} times (limit: {max_count}). "
                     f"DO NOT CALL THIS TOOL ANYMORE."
                 )
                 print(f"🚫 Limit reached! {tool_name} blocked after {max_count} calls")
+                return
+            self.executed[tool_name] = self.executed.get(tool_name, 0) + 1

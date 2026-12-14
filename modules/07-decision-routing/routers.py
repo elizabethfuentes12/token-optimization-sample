@@ -18,6 +18,9 @@ _MULTI = re.compile(r"\b(compare|then|correlate|analy[sz]e|plan|design|draft|rec
 
 class RuleRouter:
     name = "rule"
+    # The keyword list and the threshold were written while reading the 24 labels in scenarios.py, so its score on
+    # them is a fit, not a result. Every output that prints this router's score says so.
+    tuned_on_labels = True
 
     def route(self, text: str):
         t0 = time.perf_counter()
@@ -30,18 +33,28 @@ class LLMRouter:
 
     def __init__(self):
         from strands.decisions import LLMDecisionModel
-        from token_lab import get_model
+        from token_lab import get_model, resolve_config
 
         self.name = "llm"
+        self.model_id = resolve_config().get("model")
         self._dm = LLMDecisionModel(model=get_model())
 
     def route(self, text: str):
+        from strands.decisions import Uncertain
+
+        # "uncertainty" is ON: the model may answer "uncertain" (a third option, no numeric confidence).
+        # An uncertain answer is escalated to "large" here, the safe side, and recorded as uncertain=True.
         q = {"tier": {"question": QUESTION + " small = " + CRITERIA["small"] + "; large = " + CRITERIA["large"],
-                      "choices": ["small", "large"], "uncertainty": False}}
+                      "choices": ["small", "large"], "uncertainty": True}}
         t0 = time.perf_counter()
         res = asyncio.run(self._dm.ask(text, q))
-        usage = res.usage or {}
-        return str(res.answers["tier"]), int(usage.get("totalTokens", 0)), time.perf_counter() - t0, {"usage": dict(usage)}
+        usage = res.usage
+        # None means the backend reported no usage ("not reported"), which is different from 0 tokens.
+        tokens = int(usage.get("totalTokens", 0)) if usage else None
+        ans = res.answers["tier"]
+        uncertain = isinstance(ans, Uncertain)
+        pred = "large" if uncertain else str(ans)
+        return pred, tokens, time.perf_counter() - t0, {"uncertain": uncertain, "usage": dict(usage) if usage else None}
 
 
 class DeciderRouter:

@@ -3,7 +3,7 @@
 The tool names and descriptions are taken from the ``EXTRA_TOOL_DESCRIPTIONS`` table in
 elizabethfuentes12/why-agents-fail-sample-for-amazon-agentcore (02-semantic-tools-demo/semantic_tools.py),
 MIT-0. They overlap on purpose (flight status vs flight details, convert currency vs exchange rate),
-which is what makes tool selection hard for a small model.
+so a selector has to separate near neighbours.
 """
 
 from token_lab import tool_spec
@@ -63,4 +63,21 @@ QUESTIONS = [
     ("How many bags can I check on this airline?", "get_baggage_allowance"),
     ("What is the emergency number in Italy?", "get_emergency_numbers"),
     ("Recommend somewhere to eat in Mexico City", "get_restaurant_recommendations"),
+]
+
+
+# HELD-OUT questions: written AFTER the tool descriptions above were fixed, and never used to tune them, the
+# selector, top_k or the hook. Paraphrases on purpose ("shots" for vaccines, "dogs" for pets). Report their
+# recall separately from QUESTIONS. Do not edit a description because one of these failed: that would turn them
+# into training questions and the held-out number would mean nothing.
+HELD_OUT_QUESTIONS = [
+    ("Is there a rental car I can pick up in Denver for the weekend?", "search_car_rentals"),
+    ("How many yen is 50 pounds?", "convert_currency"),
+    ("What shots do I need for a trip to Brazil?", "get_vaccination_requirements"),
+    ("What is the phone number of Hotel Aurora in Porto?", "get_hotel_contact"),
+    ("Does my hotel allow dogs?", "get_hotel_policies"),
+    ("What is the USD to CAD rate right now?", "get_exchange_rate"),
+    ("How many seats are left on flight LA800?", "check_flight_availability"),
+    ("What type of plane flies flight IB6500 and how long does it take?", "get_flight_details"),
+    ("Should I tip the waiter in Germany?", "get_tipping_customs"),
 ]

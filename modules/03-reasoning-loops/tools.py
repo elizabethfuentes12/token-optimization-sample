@@ -5,7 +5,19 @@ endlessly. Tools WITH SUCCESS/FAILED states let agents know when to stop.
 """
 
 from strands import tool
-import secrets
+import random
+
+# Seeded so runs are comparable. Call seed(n) before each run; the same seed and the same sequence of
+# calls return the same prices. (The original used `secrets`, which cannot be seeded.)
+_rng = random.Random(0)
+
+
+def seed(n: int) -> None:
+    _rng.seed(n)
+
+
+def _randbelow(n: int) -> int:
+    return _rng.randrange(n)
 
 # ── Tools that CAUSE loops (ambiguous feedback) ─────────────────────
 
@@ -19,7 +31,7 @@ def search_flights(origin: str, destination: str, max_price: float = 500.0) -> s
         max_price: Maximum price in USD
     """
     # Always returns partial results — agent never knows if it found the best deal
-    prices = [secrets.randbelow(601) + 200 for _ in range(3)]  # 200-800
+    prices = [_randbelow(601) + 200 for _ in range(3)]  # 200-800
     airlines = ["AirLine A", "AirLine B", "AirLine C"]
     results = [f"  {a}: ${p}" for a, p in zip(airlines, prices)]
     matching = [p for p in prices if p <= max_price]
@@ -39,9 +51,9 @@ def check_hotel_price(hotel: str, check_in: str) -> str:
         hotel: Hotel name
         check_in: Check-in date
     """
-    price = secrets.randbelow(301) + 150  # 150-450
+    price = _randbelow(301) + 150  # 150-450
     statuses = ["limited availability", "selling fast", "few rooms left"]
-    status = statuses[secrets.randbelow(len(statuses))]
+    status = statuses[_randbelow(len(statuses))]
     return f"{hotel}: ${price}/night ({status}) for {check_in}. Prices may change — check again for latest."
 
 
@@ -55,8 +67,8 @@ def book_flight(flight: str, passenger: str) -> str:
         flight: Flight description
         passenger: Passenger name
     """
-    if secrets.randbelow(100) >= 20:  # 80% success rate
-        conf = f"FL{secrets.randbelow(90000) + 10000}"  # 10000-99999
+    if _randbelow(100) >= 20:  # 80% success rate
+        conf = f"FL{_randbelow(90000) + 10000}"  # 10000-99999
         return f"SUCCESS: Flight booked. Confirmation {conf} for {passenger} on {flight}"
     return f"FAILED: No seats available on {flight}"
 
@@ -70,8 +82,8 @@ def book_hotel(hotel: str, guest: str, nights: int = 1) -> str:
         guest: Guest name
         nights: Number of nights
     """
-    if secrets.randbelow(100) >= 15:  # 85% success rate
-        conf = f"HT{secrets.randbelow(90000) + 10000}"  # 10000-99999
-        price = secrets.randbelow(201) + 150  # 150-350
+    if _randbelow(100) >= 15:  # 85% success rate
+        conf = f"HT{_randbelow(90000) + 10000}"  # 10000-99999
+        price = _randbelow(201) + 150  # 150-350
         return f"SUCCESS: Booking {conf} confirmed — {guest} at {hotel}, {nights} nights, ${price * nights} total"
     return f"FAILED: {hotel} fully booked"

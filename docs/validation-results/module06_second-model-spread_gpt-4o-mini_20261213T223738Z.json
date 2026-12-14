@@ -1,0 +1,210 @@
+{
+  "scenario": "module06_second-model-spread",
+  "environment": {
+    "date_utc": "2026-12-13T22:37:38Z",
+    "provider": "openai",
+    "model": "gpt-4o-mini",
+    "endpoint": "default",
+    "server_version": "unknown",
+    "temperature": 0.7,
+    "runs": 5,
+    "python": "3.11.7",
+    "os": "Darwin arm64",
+    "strands_agents": "1.69.0",
+    "mcp": "1.30.0"
+  },
+  "rows": [
+    {
+      "variant": "naive",
+      "run": 1,
+      "inputTokens": 3890,
+      "outputTokens": 70,
+      "totalTokens": 3960,
+      "cycles": 2,
+      "id_ok": true,
+      "price_ok": true,
+      "correct": true
+    },
+    {
+      "variant": "lean",
+      "run": 1,
+      "inputTokens": 509,
+      "outputTokens": 71,
+      "totalTokens": 580,
+      "cycles": 2,
+      "id_ok": true,
+      "price_ok": true,
+      "correct": true
+    },
+    {
+      "variant": "cheapest",
+      "run": 1,
+      "inputTokens": 388,
+      "outputTokens": 77,
+      "totalTokens": 465,
+      "cycles": 2,
+      "id_ok": true,
+      "price_ok": true,
+      "correct": true
+    },
+    {
+      "variant": "naive",
+      "run": 2,
+      "inputTokens": 3890,
+      "outputTokens": 70,
+      "totalTokens": 3960,
+      "cycles": 2,
+      "id_ok": true,
+      "price_ok": true,
+      "correct": true
+    },
+    {
+      "variant": "lean",
+      "run": 2,
+      "inputTokens": 509,
+      "outputTokens": 77,
+      "totalTokens": 586,
+      "cycles": 2,
+      "id_ok": true,
+      "price_ok": true,
+      "correct": true
+    },
+    {
+      "variant": "cheapest",
+      "run": 2,
+      "inputTokens": 388,
+      "outputTokens": 70,
+      "totalTokens": 458,
+      "cycles": 2,
+      "id_ok": true,
+      "price_ok": true,
+      "correct": true
+    },
+    {
+      "variant": "naive",
+      "run": 3,
+      "inputTokens": 3890,
+      "outputTokens": 69,
+      "totalTokens": 3959,
+      "cycles": 2,
+      "id_ok": true,
+      "price_ok": true,
+      "correct": true
+    },
+    {
+      "variant": "lean",
+      "run": 3,
+      "inputTokens": 509,
+      "outputTokens": 77,
+      "totalTokens": 586,
+      "cycles": 2,
+      "id_ok": true,
+      "price_ok": true,
+      "correct": true
+    },
+    {
+      "variant": "cheapest",
+      "run": 3,
+      "inputTokens": 388,
+      "outputTokens": 70,
+      "totalTokens": 458,
+      "cycles": 2,
+      "id_ok": true,
+      "price_ok": true,
+      "correct": true
+    },
+    {
+      "variant": "naive",
+      "run": 4,
+      "inputTokens": 3890,
+      "outputTokens": 77,
+      "totalTokens": 3967,
+      "cycles": 2,
+      "id_ok": true,
+      "price_ok": true,
+      "correct": true
+    },
+    {
+      "variant": "lean",
+      "run": 4,
+      "inputTokens": 509,
+      "outputTokens": 77,
+      "totalTokens": 586,
+      "cycles": 2,
+      "id_ok": true,
+      "price_ok": true,
+      "correct": true
+    },
+    {
+      "variant": "cheapest",
+      "run": 4,
+      "inputTokens": 388,
+      "outputTokens": 77,
+      "totalTokens": 465,
+      "cycles": 2,
+      "id_ok": true,
+      "price_ok": true,
+      "correct": true
+    },
+    {
+      "variant": "naive",
+      "run": 5,
+      "inputTokens": 3890,
+      "outputTokens": 72,
+      "totalTokens": 3962,
+      "cycles": 2,
+      "id_ok": true,
+      "price_ok": true,
+      "correct": true
+    },
+    {
+      "variant": "lean",
+      "run": 5,
+      "inputTokens": 509,
+      "outputTokens": 77,
+      "totalTokens": 586,
+      "cycles": 2,
+      "id_ok": true,
+      "price_ok": true,
+      "correct": true
+    },
+    {
+      "variant": "cheapest",
+      "run": 5,
+      "inputTokens": 388,
+      "outputTokens": 68,
+      "totalTokens": 456,
+      "cycles": 2,
+      "id_ok": true,
+      "price_ok": true,
+      "correct": true
+    }
+  ],
+  "summary": {
+    "naive": {
+      "n": 5,
+      "mean_total_tokens": 3961.6,
+      "min_total_tokens": 3959,
+      "max_total_tokens": 3967,
+      "correct": 5,
+      "usage_reported": true
+    },
+    "lean": {
+      "n": 5,
+      "mean_total_tokens": 584.8,
+      "min_total_tokens": 580,
+      "max_total_tokens": 586,
+      "correct": 5,
+      "usage_reported": true
+    },
+    "cheapest": {
+      "n": 5,
+      "mean_total_tokens": 460.4,
+      "min_total_tokens": 456,
+      "max_total_tokens": 465,
+      "correct": 5,
+      "usage_reported": true
+    }
+  },
+  "complete": true
+}

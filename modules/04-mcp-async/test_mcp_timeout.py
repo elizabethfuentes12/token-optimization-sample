@@ -1,164 +1,152 @@
 """
-Demo: MCP Tools Timeout — Synchronous vs Async HandleId Pattern
+Module 04: MCP slow tools, synchronous call vs async handle (needs a key; see the module README).
 
-Based on research:
-- "Resilient AI Agents With MCP" (Octopus, May 2025)
-- OpenAI Community reports on 424 errors and unresponsive states
+    python test_mcp_timeout.py                 # N=1 per row, prints a table
+    python test_mcp_timeout.py --runs 3 --save # N=3 and write docs/validation-results/module04_*.json
 
-Runs 4 scenarios against the same MCP server, captures response times,
-and compares synchronous (problem) vs async handleId (solution).
+Per scenario (ok = job finishes in about 10 s, fail = errors after 5 s, hang = never finishes) the variants are:
+  sync          one blocking tool (slow_api, failing_api, unresponsive_api with a 20 s tool timeout)
+  async_wait0   start_long_job, then the agent polls check_job_status(wait_seconds=0) until a terminal state
+  async_wait10  same, polling with wait_seconds=10
+
+time_to_handle  seconds until the agent held a job id (async only)
+time_to_result  seconds until the agent finished: for async this includes polling until COMPLETED/FAILED/TIMED_OUT
+Tokens are MEASURED (provider usage). "correct" = the final answer contains the job's result (ok) or reports
+the failure or timeout instead of claiming success (fail, hang); see token_lab/m04_helpers.py.
 """
 
+import argparse
 import os
 import sys
 import time
+from datetime import timedelta
+from pathlib import Path
+
+os.environ.setdefault("OTEL_SDK_DISABLED", "true")
+
 from dotenv import load_dotenv
+from mcp import StdioServerParameters, stdio_client
 from strands import Agent
-# Using OpenAI-compatible interface via Strands SDK (not direct OpenAI usage)
-from token_lab import get_model
-from strands.tools.mcp import MCPClient
-from mcp import stdio_client, StdioServerParameters
+from strands.hooks import AfterToolCallEvent, BeforeToolCallEvent
+from strands.tools.mcp import MCPAgentTool, MCPClient
+
+from token_lab import get_model, resolve_config, usage_from_result
+from token_lab import m04_helpers as H
+from token_lab.bench import IncrementalRecord, environment_info
 
 load_dotenv()
 
+TOOL_TIMEOUT = timedelta(seconds=20)  # caller-side timeout for the synchronous unresponsive tool
+POLL_CAP = 60                         # safety cap on check_job_status calls per run (reported as cap_hit)
+TASK = "customer records"
 
-MODEL = get_model()
-
-
-def create_mcp_agent():
-    """Create agent with MCP tools from mcp_server.py."""
-    mcp_client = MCPClient(
-        lambda: stdio_client(
-            StdioServerParameters(command=sys.executable, args=["mcp_server.py"])
-        )
-    )
-    return Agent(model=MODEL, tools=[mcp_client])
-
-
-# ── Tests ────────────────────────────────────────────────────────────────────
-
-def get_total_tokens(response):
-    """Extract total token usage from an agent result using Strands native metrics."""
-    # 📊 Token counting — Strands native metric (same for OpenAI, Bedrock, etc.).
-    # response.metrics.accumulated_usage sums ALL the LLM calls made during this task.
-    # totalTokens = input (prompt + system prompt + tools + history) + output (response).
-    # We check '.metrics' because it can be None if the provider does not report usage.
-    if response.metrics:
-        return response.metrics.accumulated_usage["totalTokens"]
-    return 0
+SYNC = {
+    "ok": ("Use slow_api to query the database for 'customer records'. Report the result.", None),
+    "fail": ("Use failing_api to connect to the external service. Do not retry. Report the outcome.", None),
+    "hang": ("Use unresponsive_api to fetch 'inventory'. Do not retry. Report the outcome.", TOOL_TIMEOUT),
+}
+ASYNC_PROMPT = ("Use start_long_job with task '{task}' and scenario '{s}'. Then call check_job_status with that job id "
+                "and wait_seconds={w}, again and again, until the status is COMPLETED, FAILED or TIMED_OUT. "
+                "Report the job's final result, or say that it failed or timed out.")
+VARIANTS = ["sync", "async_wait0", "async_wait10"]
+SCENARIOS = ["ok", "fail", "hang"]
 
 
-def run_test_1_fast():
-    """Test 1: Fast API — baseline, good UX."""
-    print("\n" + "=" * 70)
-    print("TEST 1: FAST API (baseline)")
-    print("=" * 70)
+def new_mcp_client():
+    return MCPClient(lambda: stdio_client(StdioServerParameters(command=sys.executable, args=["mcp_server.py"],
+                                                              env={"FASTMCP_LOG_LEVEL": "WARNING"})))
 
-    agent = create_mcp_agent()
+
+class ToolLog:
+    """Records each finished tool call (name, seconds since start, result text) and caps polling."""
+
+    def __init__(self, t0):
+        self.t0, self.calls, self.polls, self.cap_hit, self.waits = t0, [], 0, False, []
+
+    def before(self, event: BeforeToolCallEvent):
+        if event.tool_use["name"] == "check_job_status":
+            self.polls += 1
+            self.waits.append(event.tool_use["input"].get("wait_seconds", 0))
+            if self.polls > POLL_CAP:
+                self.cap_hit = True
+                event.cancel_tool = "BLOCKED: polling cap reached for this run"
+
+    def after(self, event: AfterToolCallEvent):
+        text = " ".join(c.get("text", "") for c in (event.result or {}).get("content", []))
+        self.calls.append((event.tool_use["name"], time.time() - self.t0, text))
+
+
+def run_once(scenario: str, variant: str, model=None) -> dict:
+    model = model or get_model()
+    if variant == "sync":
+        prompt, tool_timeout = SYNC[scenario]
+    else:
+        prompt, tool_timeout = ASYNC_PROMPT.format(task=TASK, s=scenario, w=0 if variant == "async_wait0" else 10), None
     start = time.time()
-    response = agent("Use fast_api to process 'user data'")
+    log = ToolLog(start)
+    error, answer, usage = None, "", {"inputTokens": 0, "outputTokens": 0, "totalTokens": 0, "cycles": 0}
+    client = new_mcp_client()
+    with client:
+        tools = [MCPAgentTool(t.mcp_tool, client, timeout=tool_timeout) for t in client.list_tools_sync()]
+        agent = Agent(model=model, tools=tools, callback_handler=None)
+        agent.hooks.add_callback(BeforeToolCallEvent, log.before)
+        agent.hooks.add_callback(AfterToolCallEvent, log.after)
+        try:
+            response = agent(prompt)
+            usage = usage_from_result(response)
+            answer = str(response).strip()
+        except Exception as e:  # noqa: BLE001 - the failure is the outcome of the scenario
+            error = f"{type(e).__name__}: {e}"
     elapsed = time.time() - start
-    tokens = get_total_tokens(response)
-
-    print(f"⏱️  {elapsed:.1f}s")
-    print(f"💰 Tokens: {tokens:,} total")
-    return {"time": elapsed, "tokens": tokens, "status": "ok"}
-
-
-def run_test_2_slow():
-    """Test 2: Slow API — agent blocks for 15+ seconds."""
-    print("\n" + "=" * 70)
-    print("TEST 2: SLOW API (agent blocks ~15s)")
-    print("=" * 70)
-    print("⏳ Waiting ~15s for slow API...\n")
-
-    agent = create_mcp_agent()
-    start = time.time()
-    response = agent("Use slow_api to query database for 'customer records'")
-    elapsed = time.time() - start
-    tokens = get_total_tokens(response)
-
-    print(f"⏱️  {elapsed:.1f}s — agent waited full duration")
-    print(f"💰 Tokens: {tokens:,} total")
-    return {"time": elapsed, "tokens": tokens, "status": "slow"}
+    texts = [t for _, _, t in log.calls]
+    names = [n for n, _, _ in log.calls]
+    handle_at = next((t for n, t, _ in log.calls if n == "start_long_job"), None)
+    # a synchronous tool error or timeout is a tool result too; keep its text for grading
+    row = {
+        "scenario": scenario, "variant": variant, **usage,
+        "time_to_handle": round(handle_at, 1) if handle_at is not None else None,
+        "time_to_result": round(elapsed, 1),
+        "tool_calls": len(log.calls), "polls": H.poll_calls(names), "cap_hit": log.cap_hit,
+        "terminal_state": H.terminal_state(texts), "wait_seconds_used": log.waits, "error": error, "answer": answer[:500],
+    }
+    row["correct"] = H.grade(scenario, answer, texts) if answer else False
+    return row
 
 
-def run_test_3_failing():
-    """Test 3: Failing API — 424 error after delay."""
-    print("\n" + "=" * 70)
-    print("TEST 3: FAILING API (424 error)")
-    print("=" * 70)
-
-    agent = create_mcp_agent()
-    start = time.time()
-    try:
-        response = agent("Use failing_api to connect to external service")
-        elapsed = time.time() - start
-        tokens = get_total_tokens(response)
-        print(f"⏱️  {elapsed:.1f}s")
-        print(f"💰 Tokens: {tokens:,} total")
-        return {"time": elapsed, "tokens": tokens, "status": "error"}
-    except Exception as e:
-        elapsed = time.time() - start
-        print(f"❌ Error after {elapsed:.1f}s: {type(e).__name__}: {str(e)[:150]}")
-        return {"time": elapsed, "tokens": 0, "status": "error"}
+def print_row(r):
+    th = f"{r['time_to_handle']}s" if r["time_to_handle"] is not None else "-"
+    print(f"{r['scenario']:<5}{r['variant']:<14}{r.get('run', 1):>4}{th:>8}{r['time_to_result']:>9}s{r['polls']:>6}"
+          f"{r['tool_calls']:>7}{r['totalTokens']:>9,}  {r['terminal_state'] or '-':<10}{r['correct']}")
 
 
-def run_test_4_async():
-    """Test 4: Async handleId pattern — immediate response, then poll."""
-    print("\n" + "=" * 70)
-    print("TEST 4: ASYNC PATTERN (handleId solution)")
-    print("=" * 70)
-
-    agent = create_mcp_agent()
-
-    # Step 1: start job — returns handle immediately
-    start = time.time()
-    response1 = agent("Use start_long_job to process 'large dataset'")
-    step1 = time.time() - start
-    print(f"Step 1 — handle returned in {step1:.1f}s")
-
-    # Step 2: check status
-    start = time.time()
-    response2 = agent("Use check_job_status to check the job that was just started")
-    step2 = time.time() - start
-    total = step1 + step2
-    tokens = get_total_tokens(response1) + get_total_tokens(response2)
-    print(f"Step 2 — status in {step2:.1f}s  |  Total: {total:.1f}s")
-    print(f"💰 Tokens: {tokens:,} total (both steps)")
-
-    return {"time": total, "step1": step1, "tokens": tokens, "status": "ok"}
-
-
-# ── Comparison ───────────────────────────────────────────────────────────────
+HEADER = f"{'scen':<5}{'variant':<14}{'run':>4}{'handle':>8}{'result':>10}{'polls':>6}{'calls':>7}{'tokens':>9}  {'state':<10}correct"
 
 if __name__ == "__main__":
-    print("=" * 70)
-    print("  MCP TIMEOUT DEMO")
-    print("  Synchronous vs Async HandleId — same agent, measured response times")
-    print("=" * 70)
-
-    r1 = run_test_1_fast()
-    r2 = run_test_2_slow()
-    r3 = run_test_3_failing()
-    r4 = run_test_4_async()
-
-    print("\n" + "=" * 70)
-    print("  COMPARISON")
-    print("=" * 70)
-
-    print(f"\n  {'Scenario':<35} {'Time':>8} {'Tokens':>10}  UX")
-    print("  " + "-" * 66)
-    print(f"  {'1. Fast API (baseline)':<35} {r1['time']:>6.1f}s {r1['tokens']:>10,}  ✅ Good")
-    print(f"  {'2. Slow API (problem)':<35} {r2['time']:>6.1f}s {r2['tokens']:>10,}  ❌ Agent blocked")
-    print(f"  {'3. Failing API (424)':<35} {r3['time']:>6.1f}s {r3['tokens']:>10,}  ❌ Error")
-    print(f"  {'4. Async handleId (solution)':<35} {r4['time']:>6.1f}s {r4['tokens']:>10,}  ✅ Immediate")
-
-    if r2["time"] > r4["time"]:
-        improvement = r2["time"] - r4["time"]
-        pct = 100 * improvement / r2["time"]
-        print(f"\n  → Async saved {improvement:.1f}s vs slow API ({pct:.0f}% faster)")
-        print(f"  → First response in {r4.get('step1', 0):.1f}s — no timeout risk")
-
-    print(f"\n  Strands MCP Tools: https://strandsagents.com/docs/user-guide/concepts/tools/mcp-tools/")
-    print(f"  Research: https://octopus.com/blog/mcp-timeout-retry")
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--runs", type=int, default=1)
+    ap.add_argument("--save", action="store_true", help="write docs/validation-results/module04_*.json")
+    ap.add_argument("--only", default="", help="comma list of scenarios (ok,fail,hang)")
+    args = ap.parse_args()
+    scens = [s for s in SCENARIOS if not args.only or s in args.only.split(",")]
+    model = get_model()
+    rec = None
+    if args.save:
+        out = Path(__file__).resolve().parents[2] / "docs" / "validation-results"
+        rec = IncrementalRecord("module04_mcp-async", environment_info(resolve_config(), args.runs), out)
+        rec.record["details"] = {"tool_timeout_s": TOOL_TIMEOUT.seconds, "poll_cap": POLL_CAP, "task": TASK,
+                                 "correct": "answer contains the job result (ok) or reports failure/timeout without "
+                                            "claiming success (fail, hang); HEURISTIC, see token_lab/m04_helpers.py"}
+    rows = []
+    print(HEADER)
+    for run in range(1, args.runs + 1):
+        for s in scens:
+            for v in VARIANTS:
+                r = run_once(s, v, model)
+                r["run"] = run
+                rows.append(r)
+                if rec:
+                    rec.add(r)
+                print_row(r)
+    if rec:
+        rec.record["details"]["per_scenario_variant"] = H.summarize(rows)
+        print("saved", rec.finish())

@@ -1,0 +1,4 @@
+# For contributors: tests and the chart scripts (modules/*/images/generate_chart.py).
+-r requirements.txt
+pytest>=8.0
+matplotlib>=3.8

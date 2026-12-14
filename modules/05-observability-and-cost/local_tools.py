@@ -10,6 +10,7 @@ with poor conference Wi-Fi and without third-party signups.
 
 import json
 import random
+import re
 
 from strands import tool
 
@@ -62,6 +63,43 @@ def search_flights_lean(origin: str, destination: str, date: str) -> str:
     return json.dumps([{k: o[k] for k in ("offer_id", "airline", "price_usd", "departure", "duration_min", "stops")} for o in best])
 
 
+@tool
+def search_flights_cheapest(origin: str, destination: str, date: str) -> str:
+    """Search flights between two cities on a date. Returns ONLY the single cheapest offer, key fields only.
+
+    Args:
+        origin: IATA code, e.g. JFK
+        destination: IATA code, e.g. MIA
+        date: YYYY-MM-DD
+    """
+    best = min(_offers(origin, destination, date), key=lambda o: o["price_usd"])
+    return json.dumps([{k: best[k] for k in ("offer_id", "airline", "price_usd", "departure", "duration_min", "stops")}])
+
+
+# The three variants compared in this module. Same data, same prompt; only the tool result changes.
+# In `lean` and `cheapest` the choice of WHICH offers to return is made in Python (sorted / min), not by the model:
+# that is the deterministic part of the harness. In `naive` the model has to find the minimum in 12 verbose offers.
+VARIANTS = {"naive": search_flights_naive, "lean": search_flights_lean, "cheapest": search_flights_cheapest}
+
+
+def cheapest_offer(origin: str, destination: str, date: str) -> dict:
+    """Ground truth for the check: the cheapest seeded offer (id and price)."""
+    return min(_offers(origin, destination, date), key=lambda o: o["price_usd"])
+
+
 def cheapest_offer_id(origin: str, destination: str, date: str) -> str:
     """Ground truth for the check: the offer id the agent should pick."""
-    return min(_offers(origin, destination, date), key=lambda o: o["price_usd"])["offer_id"]
+    return cheapest_offer(origin, destination, date)["offer_id"]
+
+
+def check_answer(answer: str, route: tuple[str, str, str]) -> dict:
+    """Check BOTH the offer id and the stated price against the seeded data.
+
+    The price counts when some number in the answer equals the seeded price to the cent. An answer with the
+    right id and a wrong price (a model that rounds or invents a price) is not correct.
+    """
+    truth = cheapest_offer(*route)
+    id_ok = truth["offer_id"] in answer
+    numbers = [float(x) for x in re.findall(r"\d+(?:\.\d+)?", answer.replace(",", ""))]
+    price_ok = any(abs(n - truth["price_usd"]) < 0.005 for n in numbers)
+    return {"id_ok": id_ok, "price_ok": price_ok, "correct": id_ok and price_ok}
