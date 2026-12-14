@@ -84,6 +84,11 @@ def main():
     acc = [{"variant": nm, "id": x["id"], "correct": x.get("pred") == x["label"]}
            for nm, rs in d["router_rows_heldout"].items() for x in rs if x.get("pred")]
     out["07 always_large->length_rule"] = sign(acc, "always_large", "length_rule", "id")
+    m09 = sorted(R.glob("module09_graph-instead-of-guessing_gpt-4o-mini_eval_*.json"))
+    if m09:                                   # module 09: 12 seeds x 6 questions, the seed is the cluster
+        d = json.load(open(m09[-1]))
+        for a, b in (("vector", "graph"), ("vector_k20", "graph"), ("vector", "vector_k20"), ("graph", "graph_cypher"), ("vector", "graph_cypher")):
+            out[f"09 {a}->{b}"] = sign(d["rows"], a, b)
     for k, v in out.items():
         print(f"{k:34s} clusters={v['clusters']:3d} b_better={v['b_better']:3d} a_better={v['a_better']:3d} tie={v['tie']:3d} p={v['p']:.4g}   majority (informational): {v['majority']['b_better']}/{v['majority']['a_better']}/{v['majority']['tie']}, p={v['majority']['p']:.4g}")
 

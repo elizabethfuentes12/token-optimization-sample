@@ -59,18 +59,19 @@ Tokens of the 2026-12-14 evaluation (MEASURED, provider-reported, summed from th
 | `module07_routing_gpt-4o-mini_eval2_20261214T022138Z.json` (small model runs) | `gpt-4o-mini` | 23,001 | 4,951 | 27,952 |
 | `module07_routing_gpt-4o-mini_eval2_20261214T022138Z.json` (large model runs) | `gpt-4o` | 23,001 | 4,506 | 27,507 |
 | `module08_validate-and-verify_gpt-4o-mini_eval_20261214T022408Z.json` | `gpt-4o-mini` | 204,192 | 36,718 | 240,910 |
-| **Subtotal, records in use** | `gpt-4o-mini` | 7,112,035 | 257,696 | 7,369,731 |
+| `module09_graph-instead-of-guessing_gpt-4o-mini_eval_20261214T183539Z.json` | `gpt-4o-mini` | 545,059 | 21,093 | 566,152 |
+| **Subtotal, records in use** | `gpt-4o-mini` | 7,657,094 | 278,789 | 7,935,883 |
 | **Subtotal, records in use** | `gpt-4o` | 224,171 | 12,196 | 236,367 |
 | `module03_reasoning-loops_gpt-4o-mini_eval_20261214T003630Z.json` (superseded run) | `gpt-4o-mini` | 400,489 | 52,781 | 453,270 |
 | `module04_mcp-async_gpt-4o-mini_eval_20261214T004725Z.json` (superseded run) | `gpt-4o-mini` | 812,951 | 29,469 | 842,420 |
 | `module08_validate-and-verify_gpt-4o-mini_eval_20261214T003538Z.json` (superseded run) | `gpt-4o-mini` | 128,386 | 24,427 | 152,813 |
-| **Total** | `gpt-4o-mini` | 8,453,861 | 364,373 | 8,818,234 |
+| **Total** | `gpt-4o-mini` | 8,998,920 | 385,466 | 9,384,386 |
 | **Total** | `gpt-4o` | 224,171 | 12,196 | 236,367 |
-| **Total, both models** | | 8,678,032 | 376,569 | 9,054,601 |
+| **Total, both models** | | 9,223,091 | 397,662 | 9,620,753 |
 
 - The superseded evaluation runs of modules 02 and 07 (264,840 and 54,262 tokens) are not added: their rows are carried unchanged inside the records in use, which already count them. The superseded runs of modules 03, 04 and 08 were separate model calls and are added.
-- 7,606,098 tokens are in the 11 records in use and 1,448,503 in the three extra superseded runs, 9,054,601 in total, of which 236,367 are `gpt-4o`.
-- Not counted: module 01's cost probe (about 150,000 tokens, not in a record), the LLM router's routing calls and the typed decision's own calls (the backend reports no usage), the exploratory notebook runs, and the runs of 2026-12-13 (an estimated 1.5M `gpt-4o-mini` and 30k `gpt-4o` tokens, estimated from measured counts).
+- 8,172,250 tokens are in the 12 records in use and 1,448,503 in the three extra superseded runs, 9,620,753 in total, of which 236,367 are `gpt-4o`.
+- Not counted: module 01's cost probe (about 150,000 tokens, not in a record), the module 09 pilot runs on development seeds (the last complete one used about 161,000; earlier aborted pilots are not counted), the LLM router's routing calls and the typed decision's own calls (the backend reports no usage), the exploratory notebook runs, and the runs of 2026-12-13 (an estimated 1.5M `gpt-4o-mini` and 30k `gpt-4o` tokens, estimated from measured counts).
 - **Estimated cost, not a bill.** Cost is `input_tokens / 1,000,000 x price_in + output_tokens / 1,000,000 x price_out` with the prices of your provider's current page, per model. The repo hard-codes no prices, and no bill was checked. `scripts/tokens_to_cost.py` does the same for one record.
 
 Run each live notebook once with your own key or model and record your own numbers before you teach.

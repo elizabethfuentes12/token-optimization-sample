@@ -19,7 +19,10 @@ agents = [
   "tiktoken>=0.7.0",
   "mcp>=1.30,<2",
   "openai>=1.0",
+  "relate-db==1.6.0",
 ]
+# Module 09 offline part and tests only (Relate by Neo4j, embedded graph database, Apache 2.0, about 30 MB, no other dependencies).
+graph = ["relate-db==1.6.0"]
 notebooks = ["jupyter>=1.0.0"]
 # modules/*/images/generate_chart.py only
 charts = ["matplotlib>=3.8"]

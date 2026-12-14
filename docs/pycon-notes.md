@@ -43,7 +43,7 @@ The tutorial is 180 minutes of teaching. These are the four blocks, in 30-minute
 | Major topic | Modules | Minutes |
 |-------------|---------|--------:|
 | A. What a harness is and how to measure it | 00, 05, idea of 06 | 30 |
-| B. Show the model less | 01, 02 | 60 |
+| B. Show the model less | 01, 02, 09 | 60 |
 | C. Decide and check in code | 03, 08, 07, and 04 as a short demo | 60 |
 | D. Prove it and apply it | 06, then apply one technique to your own agent | 30 |
 
