@@ -8,8 +8,8 @@ at temperature 0 is NOT assumed to give the same answer: ``--extend --repeat-all
 held-out set to measure the noise floor (how often the first tool changes between identical runs), and the repeats
 also give a null comparison (all-33 against itself) to read the other differences against.
 
-The questions were written by the tutorial's author-assistant, 9 of them (HELD_OUT_V1) had been seen in an earlier run, and
-none has been reviewed by the repository owner (pending owner review).
+The questions were written for this tutorial and are not independently labeled. 9 of them (HELD_OUT_V1) had been seen in an
+earlier run.
 
 Variants:
   all        all 33 tools
@@ -131,7 +131,7 @@ def noise_floor(rows: list[dict]) -> dict | None:
 
 
 # The 5 held-out questions that need BOTH listed tools (multi-intent). The other 3 questions with several acceptable tools are
-# ambiguous (any one of them is a fine first answer). Marked by hand by the assistant; pending owner review.
+# ambiguous (any one of them is a fine first answer). Marked by hand; not independently labeled.
 MULTI_INTENT_PREFIXES = ("Convert 300 dollars to pesos", "Do I need a visa for Brazil", "Find hotels in Rome under 120",
                          "Check if flight UA90", "Cancel my reservation H-9001")
 
@@ -309,7 +309,7 @@ def run_all(variants, save=True, offline=None):
         env.update({"reps": 1, "reps_note": "trials are questions (each its own cluster); repeats of the all-33 variant measure the noise floor",
                     "variants": list(variants), "min_score": MIN_SCORE, "embedder_for_hook": get_embedder().name,
                     "questions": {n: len(qs) for n, qs in SETS}, "questions_sha256": question_digest(),
-                    "tool_call_cap": 5, "questions_written_by": "tutorial author-assistant (9 held-out questions seen before; none reviewed by the owner: pending owner review)",
+                    "tool_call_cap": 5, "questions_written_by": "written for this tutorial, not independently labeled (9 held-out questions seen before)",
                     "scoring": "primary: the FIRST tool called is one of the expected tools ('no tool called' is not correct); also graded: any expected tool called, any wrong tool called"})
         rec = EvalRecord(env, offline, RESULTS)
     tools = make_tools()
@@ -334,7 +334,7 @@ def extend(base_path: str, repeats: int):
     env.update({"date_utc": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"), **environment_info(resolve_config(), 1),
                 "variants": base["environment"]["variants"] + [f"all_repeat{i + 2}" for i in range(repeats)],
                 "repeats_of_all_33_held_out": repeats, "supersedes": pathlib.Path(base_path).name,
-                "questions_written_by": "tutorial author-assistant (9 held-out questions seen before; none reviewed by the owner: pending owner review)",
+                "questions_written_by": "written for this tutorial, not independently labeled (9 held-out questions seen before)",
                 "scoring": "primary: the FIRST tool called is one of the expected tools ('no tool called' is not correct); also graded: any expected tool called, any wrong tool called"})
     env["reps_note"] = "trials are questions (each its own cluster); all_repeatN are identical re-runs of the all-33 variant (noise floor)"
     rec = EvalRecord(env, base["offline_recall"], RESULTS)

@@ -14,6 +14,24 @@ If the data stays outside the context and a tool counts in Python, **the number 
 
 The pattern comes from IBM Research, [Solving Context Window Overflow in AI Agents](https://arxiv.org/html/2511.22729v1).
 
+## What changes in the flow?
+
+```mermaid
+flowchart LR
+    subgraph naive["naive: naive_fetch_logs"]
+        n1["Model"] --> n2["Tool returns all log events as JSON"] --> n3["Result stays in messages, billed on every later call"] --> n4["Model counts the errors itself"]
+    end
+    subgraph pointer["pointer: fetch_application_logs + analyze_error_patterns"]
+        p1["Model"] --> p2["fetch stores the logs in agent.state"] --> p3["Model receives only a key"] --> p4["analyze_error_patterns reads the state and Python counts"]
+    end
+    subgraph selective["selective: count_errors_by_service"]
+        s1["Model"] --> s2["Python returns only the counts"]
+    end
+    subgraph native["native: ContextOffloader"]
+        o1["Model"] --> o2["Result above max_result_tokens=800 goes to LocalFileStorage, 200-token preview stays"] --> o3["Model still counts the events itself"]
+    end
+```
+
 ## Run it
 
 | Step | Command | Needs a model? |
@@ -37,7 +55,7 @@ Live scripts and notebooks must be run from inside this folder. Open and local m
 | `native_tools.py` | Ordinary `fetch_application_logs` (no pointer logic) and the selective `count_errors_by_service` |
 | `test_context_overflow.py` | The evaluation: every variant on every trial (seed, size, rep), tables with Wilson intervals, paired comparisons, the record, `load_record()` for the notebook |
 | `run_determinism.py` | The determinism measurement (rule 9 of the standard); summary from `token_lab.consistency` |
-| `test_native_pointer.py` | Native pattern details, ported from the author's source repo |
+| `test_native_pointer.py` | Native pattern details, adapted from stop-wasting-tokens-sample-for-aws |
 
 ## Correctness check
 
@@ -49,7 +67,7 @@ A trial is `(seed, size)`: the generator makes `size` events (100, 200 or 600; 1
 
 Record: [`docs/validation-results/module01_context-overflow_gpt-4o-mini_eval_20261214T003508Z.json`](../../docs/validation-results/module01_context-overflow_gpt-4o-mini_eval_20261214T003508Z.json) (complete, 120 rows, raw answers included). `gpt-4o-mini` through OpenAI, temperature 0, **10 seeds** (1 to 10) x sizes 100, 200, 600 events x 1 repetition = **30 trials per variant**, and all four variants ran on the same 30 trials. Tokens are MEASURED (server-reported, input + output, all cycles).
 
-The paired numbers below are `stats_v2` in that record: `scripts/restat.py` recomputed them from the raw rows with the current `token_lab.stats` (evaluation standard rules 6 to 8). The unit is the seed: intervals resample whole seeds (cluster bootstrap), the correctness test is the exact McNemar p-value on the discordant trials, and the token metric is the ratio of summed tokens, sum(b) / sum(a). The older `summary` block in the same file (median per-trial ratio, no McNemar) is superseded by `stats_v2`. Reproduce with `python test_context_overflow.py` or read the tables from the record in the notebook.
+The paired numbers below are `stats_v2` in that record: `scripts/restat.py` recomputed them from the raw rows with the current `token_lab.stats` (evaluation standard rules 6 to 8). The unit is the seed: intervals resample whole seeds (cluster bootstrap), the correctness test is the exact McNemar p-value on the discordant trials, and the token metric is the ratio of summed tokens, sum(b) / sum(a). Reproduce with `python test_context_overflow.py` or read the tables from the record in the notebook.
 
 | Variant | Correct (k/n, 95% Wilson) | Tokens median (IQR) | min-max | errors |
 |---|---|---|---|---|
@@ -83,7 +101,6 @@ What the data shows and what it does not:
 - **`ContextOffloader` cost more tokens and did not help correctness here**: sum ratio 1.087 against naive (1.034 to 1.137). The model retrieved the offloaded content and then still counted. It also answered from the preview alone in some trials (4,148 to 4,198 tokens, wrong). The native agent has only the plain fetch tool on purpose; with `count_errors_by_service` in its tool list the model would skip the data, which would test the selective tool, not the plugin.
 - Naive: 1 of 30 trials stopped with `MaxTokensReachedException` (seed 6, 200 events, 41,174 tokens used before the stop); it is counted as a failure with its usage. No naive trial ran out of context at 600 events (74,625 tokens at most).
 - The single-run cells in the notebook are **exploratory**. One model, one app, one query wording. Temperature 0, so repetitions of a seed would repeat the same trial; the determinism record below uses temperature 0.7 for that reason.
-- Superseded: the earlier record `module01_context-overflow_gpt-4o-mini_20261213T223800Z.json` (1 seed, N=3, app `api-gateway`) is replaced by the one above and is kept only because the grader tests use its real answers. The earlier `qwen2.5:3b` record (`context-overflow-naive-vs-pointer_qwen2.5_3b_*.json`) used a different, unseeded generator and is not comparable.
 
 ### Determinism: does the harness make the answer more deterministic?
 
@@ -125,4 +142,4 @@ Stretch: make the pointer store safe for concurrent agents. Add a TTL and a size
 
 [DEEP_DIVE.md](DEEP_DIVE.md) is the original README of [stop-wasting-tokens-sample-for-aws](https://github.com/elizabethfuentes12/stop-wasting-tokens-sample-for-aws?trk=87c4c426-cddf-4799-a299-273337552ad8&sc_channel=el). Its numbers are the author's earlier runs, not this module's.
 
-Strands docs: [context management](https://strandsagents.com/docs/user-guide/concepts/context-management/?trk=87c4c426-cddf-4799-a299-273337552ad8&sc_channel=el), [agent state](https://strandsagents.com/docs/user-guide/concepts/agents/state/?trk=87c4c426-cddf-4799-a299-273337552ad8&sc_channel=el).
+Strands docs: [context management](https://strandsagents.com/docs/user-guide/sdk/context-management/?trk=87c4c426-cddf-4799-a299-273337552ad8&sc_channel=el), [agent state](https://strandsagents.com/docs/user-guide/sdk/agents/state/?trk=87c4c426-cddf-4799-a299-273337552ad8&sc_channel=el).

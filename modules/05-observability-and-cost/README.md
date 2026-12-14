@@ -22,6 +22,19 @@ The model's job is the same in all three variants. What differs is where the wor
 
 In `lean` and `cheapest`, which offer is the cheapest is decided by code, so the model cannot mis-read it. The token saving comes with that. Whether the answers are also more repeatable is measured, not assumed (section "Determinism" below). If the question changes (see the exercise), the code has already thrown away what the model needs.
 
+## What changes in the flow?
+
+```mermaid
+flowchart LR
+    O["_offers(origin, destination, date): 12 seeded offers"] --> N["search_flights_naive: all 12 offers as indented JSON"]
+    O --> L["search_flights_lean: sorted offers, first 3 only"]
+    O --> CH["search_flights_cheapest: min() in Python"]
+    N --> MD["Model finds the minimum itself"]
+    L --> MD
+    CH --> MD
+    MD --> GR["check_answer: offer_id AND price"]
+```
+
 ## Run it
 
 ```bash
@@ -48,13 +61,13 @@ Data is generated from a fixed seed in `local_tools.py`: no API key for the tool
 
 ## The check
 
-`check_answer` (in `local_tools.py`) requires the cheapest `offer_id` AND the cheapest price, to the cent, in the answer. The earlier version checked only the id, so an answer with the right id and a wrong price counted as correct. `tests/test_m05_cost.py` covers right id with wrong price and the reverse.
+`check_answer` (in `local_tools.py`) requires the cheapest `offer_id` AND the cheapest price, to the cent, in the answer. Checking only the id would count an answer with the right id and a wrong price as correct. `tests/test_m05_cost.py` covers right id with wrong price and the reverse.
 
 ## What the measurements show
 
 Record: [`docs/validation-results/module05_cost-report_gpt-4o-mini_eval_20261214T003809Z.json`](../../docs/validation-results/module05_cost-report_gpt-4o-mini_eval_20261214T003809Z.json). `gpt-4o-mini` via openai, temperature 0.0, strands-agents 1.69.0, 2026-12-14T00:38:09Z. **12 seeds** x 3 queries = **36 trials per variant, the same 36 for every variant** (`run_eval.py`). Each trial is a freshly generated offer set of 6 to 24 offers. Query 1 is a standard set, query 2 a near-tie (the two cheapest differ by 1 to 50 cents), query 3 alternates between an exact tie (either tied id is correct) and a currency trap (the naive output carries a distractor `price_eur` field whose order differs from the USD order). The grader (`grade_cheapest`, unit-tested with real answers) requires an acceptable offer id, no other offer id of the trial, and the USD price to the cent, all computed in Python from the seed. No trial ended in an error. Tokens are provider-reported (MEASURED).
 
-The paired numbers are `stats_v2` in the record, written by `scripts/restat.py` from the raw rows under the current evaluation standard: the unit is the seed (the 3 queries of a seed form one cluster in the bootstrap), correctness needs the interval AND the exact McNemar p below 0.05, and the token metric is the ratio of summed tokens. The older `stats` block in the file (median ratio, no McNemar) is superseded by `stats_v2`.
+The paired numbers are `stats_v2` in the record, written by `scripts/restat.py` from the raw rows under the current evaluation standard: the unit is the seed (the 3 queries of a seed form one cluster in the bootstrap), correctness needs the interval AND the exact McNemar p below 0.05, and the token metric is the ratio of summed tokens.
 
 | Variant | Correct (k/n, 95% Wilson) | Tokens median (IQR) | min-max | errors |
 |---|---|---|---|---|
@@ -96,7 +109,6 @@ Seed-level exact McNemar: "right in all 5 reps", naive against lean and naive ag
 - **Not supported:** that naive is less *consistent*. Its graded outcome was identical in all repetitions on 9 of 12 seeds, because on 3 of those it was reliably wrong (seeds 1, 4 and 7 always named the second-cheapest offer; all 22 wrong naive runs in this record named the second-cheapest offer). The difference 9/12 against 12/12 has p = 0.25. The gain is correctness in every repetition, not a detectable change in how often the outcome repeats.
 - Scope: one model, one query kind, 12 seeds (intervals 76% to 100% at 12/12), tool outputs that are themselves deterministic. The result does not say anything about open-ended questions.
 
-Superseded / exploratory (not quoted): the single-run cells in `05_cost_report.ipynb`, and the earlier record `module05_cost-report_gpt-4o-mini_20261213T223654Z.json` (one route, N=3 at temperature 0, which repeated the same trial). Earlier local runs on `qwen2.5:3b` and `7b` (id-only check) are in `docs/validation-results/`.
 
 ## Rerun the evaluation
 
@@ -128,7 +140,7 @@ Details and memory sizes: [docs/open-models.md](../../docs/open-models.md#smalle
 
 ## Sources
 
-Adapted from [observability-for-agents-sample-for-aws](https://github.com/elizabethfuentes12/observability-for-agents-sample-for-aws) (01-agent-metrics) and the measurement approach in [how-to-evaluate-ai-agents-sample-for-aws](https://github.com/elizabethfuentes12/how-to-evaluate-ai-agents-sample-for-aws). Strands metrics docs: [strandsagents.com metrics guide](https://strandsagents.com/docs/user-guide/observability-evaluation/metrics/?trk=87c4c426-cddf-4799-a299-273337552ad8&sc_channel=el).
+Adapted from [observability-for-agents-sample-for-aws](https://github.com/elizabethfuentes12/observability-for-agents-sample-for-aws) (01-agent-metrics) and the measurement approach in [how-to-evaluate-ai-agents-sample-for-aws](https://github.com/elizabethfuentes12/how-to-evaluate-ai-agents-sample-for-aws). Strands metrics docs: [strandsagents.com metrics guide](https://strandsagents.com/docs/user-guide/sdk/observability-evaluation/metrics/?trk=87c4c426-cddf-4799-a299-273337552ad8&sc_channel=el).
 
 ## Next
 

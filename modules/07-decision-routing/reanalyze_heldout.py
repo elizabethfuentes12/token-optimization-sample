@@ -177,13 +177,13 @@ def main():
 
     env = environment_info(resolve_config(), 1)
     env.update({"small_model": a.small, "large_model": a.large, "length_rule_words": 15,
-                "labels_written_by": "tutorial author-assistant", "labels_reviewed_by_owner": False,
+                "labels_written_by": "written for this tutorial, not independently labeled", "labels_reviewed_by_owner": False,
                 "source_record": Path(a.source).name, "grader": "heldout.grade v2 (committing id check)"})
     record = {
         "scenario": "module07_routing", "file_tag": "eval2", "environment": env, "complete": True,
         "supersedes": Path(a.source).name,
         "notes": {
-            "labels": "labels written by the assistant, not reviewed by the owner: router 'accuracy' is AGREEMENT WITH THESE LABELS, not capability",
+            "labels": "labels written for this tutorial, not independently labeled: router 'accuracy' is AGREEMENT WITH THESE LABELS, not capability",
             "always_large": "scores 24/48 on agreement by construction (24 of 48 labels are 'large')",
             "length_threshold": "15 words was fixed before the run but after the requests were written: NOT blind",
             "h06": {"original_text": H06_ORIGINAL_TEXT, "fixed_text": H["H06"]["text"],

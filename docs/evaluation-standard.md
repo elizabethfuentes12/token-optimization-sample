@@ -62,3 +62,23 @@ same inputs.
   (cluster bootstrap by seed, sum ratio), `verdict`, `summarize`.
 - `token_lab.bench`: environment info and incremental JSON records.
 - `scripts/seed_sign_test.py`: the seed-level sign test of rule 8 (net right trials per seed) for the README correctness rows, from saved records; the majority-per-seed version is printed only as an informational column.
+
+## Known limits of the current records
+
+- One vendor and one model family: `gpt-4o-mini`, plus `gpt-4o` in module 06 and as module 07's large model. Synthetic seeded inputs. Between 10 and 48 independent units per comparison.
+- Module 04 has 12 trials per scenario and variant, below rule 2's 30 trials. Its per-scenario rows are reported with their wide intervals and its pooled rows are secondary.
+- The module 02 held-out questions and the module 07 requests and labels were written for this tutorial and are not independently labeled. Module 07 "accuracy" is agreement with those labels, not capability.
+- The module 07 length threshold was fixed after the requests were written (not blind), and H06's wording was fixed after the first results. The record discloses both.
+- Determinism was measured in modules 01 and 05 only (10 and 12 seeds).
+- Open models on a laptop have not been measured with the current modules.
+
+All comparisons are in [results.md](results.md), generated from the records by `scripts/make_results.py`.
+
+## Glossary
+
+- **Harness**: the code around the model (pointers, tool filters, hooks, guards, validators, typed decisions).
+- **Seed**: one generated input. It is the unit of independence.
+- **Variant**: one configuration of the agent. The baseline is the variant without the harness change.
+- **Paired trial**: the same (seed, size, repetition) run on every variant.
+- **MEASURED**: tokens reported by the provider's usage. **ESTIMATE**: tokens counted locally before a call (`count_tokens`). They are never mixed.
+- **Record**: a JSON file in `docs/validation-results/` with the environment, the raw rows and the statistics.

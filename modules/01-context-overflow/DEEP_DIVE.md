@@ -1,5 +1,5 @@
 > **Deep dive, kept from the original repository.** Source: [elizabethfuentes12/stop-wasting-tokens-sample-for-aws](https://github.com/elizabethfuentes12/stop-wasting-tokens-sample-for-aws) (01-context-overflow-demo), MIT-0.
-> Numbers in this file are the author's earlier runs. Your runs will differ; the notebooks print your own measured values.
+> Numbers in this file and in its images (docs/images/legacy) are the author's earlier runs, not measured records. Your runs will differ; the current results are in [docs/results.md](../../docs/results.md).
 > Model provider is now chosen with `LLM_PROVIDER` (see [docs/open-models.md](../../docs/open-models.md)); ignore any provider-specific setup below.
 
 # Fix AI Agent Context Window Overflow: Memory Pointer Pattern (IBM Research)
@@ -29,19 +29,19 @@ An AI agent processes application logs to detect errors and anomalies:
 
 ---
 
-![Without Memory Pointer vs Memory Pointer Pattern comparison](../../docs/images/Without-Memory-Pointer.jpg)
+![Without Memory Pointer vs Memory Pointer Pattern comparison](../../docs/images/legacy/Without-Memory-Pointer.jpg)
 
 ## 📊 Four Scenarios Demonstrated
 
 | Scenario | Approach | Expected Result |
 |----------|----------|-----------------|
-| **1. Baseline** | No context management | ❌ Fails or degrades |
-| **2. Memory Pointer** | IBM Research pattern | ✅ 7x token reduction |
-| **3. Custom Window** | Smaller window (20 msgs) | ✅ Further optimization |
-| **4. Per-Turn** | Proactive management | ✅ Complex workflows |
-| **5. Swarm Multi-Agent** | Collector → Analyzer → Reporter | ✅ Autonomous coordination |
+| **1. Baseline** | No context management | Fails or degrades |
+| **2. Memory Pointer** | IBM Research pattern | 7x token reduction |
+| **3. Custom Window** | Smaller window (20 msgs) | Further optimization |
+| **4. Per-Turn** | Proactive management | Complex workflows |
+| **5. Swarm Multi-Agent** | Collector → Analyzer → Reporter | Autonomous coordination |
 
-![Token usage comparison across context management strategies](../../docs/images/context-overflow-tokens.png)
+![Token usage comparison across context management strategies](../../docs/images/legacy/context-overflow-tokens.png)
 
 ---
 
@@ -57,7 +57,7 @@ python --version
 export OPENAI_API_KEY="your-key-here"
 ```
 
-> You can swap to any provider supported by Strands — see [Strands Model Providers](https://strandsagents.com/docs/user-guide/concepts/model-providers/) for configuration.
+> You can swap to any provider supported by Strands; see [Strands Model Providers](https://strandsagents.com/docs/user-guide/sdk/model-providers/) for configuration.
 
 ### Installation
 
@@ -79,7 +79,7 @@ uv run python quick_test.py
 
 # Jupyter notebooks
 # Open test_context_overflow.ipynb  (single-agent) or test_multiagent_context_overflow.ipynb (multi-agent)
-# in Jupyter, Kiro, or your preferred notebook environment
+# in Jupyter, VS Code, or your preferred notebook environment
 ```
 
 ---
@@ -106,7 +106,7 @@ uv run python quick_test.py
 # Tool returns 86,400 log events (~5MB JSON)
 logs = fetch_application_logs("payment-service", hours=24)
 
-# ❌ This overflows context window
+# This overflows the context window
 agent.run("Analyze these logs: " + logs)
 ```
 
@@ -136,16 +136,16 @@ def analyze_error_patterns(logs_pointer: str, tool_context: ToolContext) -> str:
 ```
 
 **Key Benefits:**
-- ✅ No information loss
-- ✅ 7x token reduction (paper result)
-- ✅ Transparent to agent
-- ✅ Works with any tool
+- No information loss
+- 7x token reduction (paper result)
+- Transparent to agent
+- Works with any tool
 
 ---
 
 ## 🐝 Swarm Multi-Agent Demo
 
-The same Memory Pointer Pattern works across multiple agents using [Strands Swarm](https://strandsagents.com/docs/user-guide/concepts/multi-agent/swarm/). Three specialized agents coordinate autonomously, sharing data via `invocation_state`:
+The same Memory Pointer Pattern works across multiple agents using [Strands Swarm](https://strandsagents.com/docs/user-guide/sdk/multi-agent/swarm/). Three specialized agents coordinate autonomously, sharing data via `invocation_state`:
 
 ```
 Collector → Analyzer → Reporter
@@ -158,7 +158,7 @@ Collector → Analyzer → Reporter
          (145KB+, shared)
 ```
 
-All tools use `@tool(context=True)` + `ToolContext` to access `invocation_state` — the official Strands API for [multi-agent data sharing](https://strandsagents.com/docs/user-guide/concepts/multi-agent/multi-agent-patterns/):
+All tools use `@tool(context=True)` + `ToolContext` to access `invocation_state`, the official Strands API for [multi-agent data sharing](https://strandsagents.com/docs/user-guide/sdk/multi-agent/multi-agent-patterns/):
 
 ```python
 from strands import Agent, tool, ToolContext
@@ -188,13 +188,13 @@ result = swarm("Fetch logs, analyze, and generate incident report")
 # Status: COMPLETED | Agents: collector → analyzer → reporter | ~14s
 ```
 
-After the swarm completes, the data stays in `invocation_state` for follow-up investigation — no re-fetching needed.
+After the swarm completes, the data stays in `invocation_state` for follow-up investigation, so nothing is fetched again.
 
 **Key difference from single-agent:**
 - Single-agent: `tool_context.agent.state` (scoped to one agent)
 - Multi-agent: `tool_context.invocation_state` (shared across all agents in the swarm)
 
-Both use the same `ToolContext` API — just different stores.
+Both use the same `ToolContext` API with different stores.
 
 ---
 
@@ -202,13 +202,13 @@ Both use the same `ToolContext` API — just different stores.
 
 ### Scenario 1: Baseline (Fails)
 ```
-❌ Context overflow or severe performance degradation
+Context overflow or severe performance degradation
 📊 Estimated tokens: 150,000+
 ```
 
 ### Scenario 2: Memory Pointer (Succeeds)
 ```
-✅ Success
+Success
 📊 Estimated tokens: ~20,000 (7x reduction)
 📦 Memory store entries: 3
 🔗 Memory Pointers:
@@ -218,14 +218,14 @@ Both use the same `ToolContext` API — just different stores.
 
 ### Scenario 3: Custom Window (Optimized)
 ```
-✅ Success
+Success
 📊 Estimated tokens: ~15,000
 💬 Messages in window: 20
 ```
 
 ### Scenario 4: Per-Turn (Proactive)
 ```
-✅ Success with proactive management
+Success with proactive management
 📊 Estimated tokens: ~18,000
 ```
 
@@ -287,21 +287,21 @@ agent = Agent(
 
 After completing this demo, you will understand:
 
-1. ✅ Why context overflow happens with large tool outputs
-2. ✅ How Memory Pointer Pattern solves the problem
-3. ✅ When to use different context management strategies
-4. ✅ How to implement the pattern in your own agents
-5. ✅ Trade-offs between different approaches
+1. Why context overflow happens with large tool outputs
+2. How Memory Pointer Pattern solves the problem
+3. When to use different context management strategies
+4. How to implement the pattern in your own agents
+5. Trade-offs between different approaches
 
 ---
 
 ## 🔄 Use Amazon Bedrock or Anthropic
 
-These demos use OpenAI by default, but the token-counting and hook patterns work the same with any [Strands model provider](https://strandsagents.com/docs/user-guide/concepts/model-providers/). To switch, replace the `OpenAIModel(...)` line where `MODEL` is defined.
+These demos use OpenAI by default, but the token-counting and hook patterns work the same with any [Strands model provider](https://strandsagents.com/docs/user-guide/sdk/model-providers/). To switch, replace the `OpenAIModel(...)` line where `MODEL` is defined.
 
-### Option A — Amazon Bedrock
+### Option A: Amazon Bedrock
 
-Bedrock uses `boto3` (the AWS SDK), so **no extra package is required** — it ships with Strands.
+Bedrock uses `boto3` (the AWS SDK), so **no extra package is required**: it ships with Strands.
 
 ```python
 from strands.models import BedrockModel
@@ -324,15 +324,15 @@ MODEL = BedrockModel(
    # AWS Secret Access Key: <your-secret-access-key>
    # Default region name:   us-east-1
    ```
-   This stores credentials in `~/.aws/credentials`. Strands and `boto3` pick them up automatically — no API key in code.
+   This stores credentials in `~/.aws/credentials`. Strands and `boto3` pick them up automatically, no API key in code.
 5. **Enable model access**: in the [Amazon Bedrock console](https://console.aws.amazon.com/bedrock/), go to **Model access** and request access to the model you plan to use (e.g. Anthropic Claude). Approval is usually immediate.
 6. **Ensure your IAM user/role allows** `bedrock:InvokeModel` and `bedrock:InvokeModelWithResponseStream`.
 
-> Already using AWS SSO, an EC2/Lambda role, or environment variables (`AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY`, `AWS_REGION`)? Those work too — `boto3` resolves credentials from the standard [credential chain](https://docs.aws.amazon.com/sdkref/latest/guide/standardized-credentials.html).
+> Already using AWS SSO, an EC2/Lambda role, or environment variables (`AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY`, `AWS_REGION`)? Those work too: `boto3` resolves credentials from the standard [credential chain](https://docs.aws.amazon.com/sdkref/latest/guide/standardized-credentials.html).
 
-Docs: [Strands · Amazon Bedrock](https://strandsagents.com/docs/user-guide/concepts/model-providers/amazon-bedrock/)
+Docs: [Strands · Amazon Bedrock](https://strandsagents.com/docs/user-guide/sdk/model-providers/amazon-bedrock/)
 
-### Option B — Anthropic (direct API)
+### Option B: Anthropic (direct API)
 
 Requires the `anthropic` extra:
 
@@ -351,7 +351,7 @@ MODEL = AnthropicModel(
 )
 ```
 
-Get an API key at https://console.anthropic.com/. Docs: [Strands · Anthropic](https://strandsagents.com/docs/user-guide/concepts/model-providers/anthropic/)
+Get an API key at https://console.anthropic.com/. Docs: [Strands · Anthropic](https://strandsagents.com/docs/user-guide/sdk/model-providers/anthropic/)
 
 ---
 
@@ -382,14 +382,14 @@ def your_custom_tool(data_pointer: str, tool_context: ToolContext) -> str:
 ## 📚 References
 
 ### Research Papers
-- [Solving Context Window Overflow in AI Agents](https://arxiv.org/html/2511.22729v1) — IBM Research, Nov 2025
-- [Towards Effective GenAI Multi-Agent Collaboration](https://arxiv.org/pdf/2412.05449) — Amazon, Dec 2024. Payload referencing between agents
-- [Context Window Limits Explained](https://airbyte.com/agentic-data/context-window-limit) — Airbyte, Dec 2025
+- [Solving Context Window Overflow in AI Agents](https://arxiv.org/html/2511.22729v1): IBM Research, Nov 2025
+- [Towards Effective GenAI Multi-Agent Collaboration](https://arxiv.org/pdf/2412.05449): Amazon, Dec 2024. Payload referencing between agents
+- [Context Window Limits Explained](https://airbyte.com/agentic-data/context-window-limit): Airbyte, Dec 2025
 
 ### Strands Documentation
-- [Agent State](https://strandsagents.com/docs/user-guide/concepts/agents/state/) — ToolContext and agent.state
-- [Conversation Management](https://strandsagents.com/docs/user-guide/concepts/agents/conversation-management/) — Sliding window and context overflow
-- [Swarm](https://strandsagents.com/docs/user-guide/concepts/multi-agent/swarm/) — Multi-agent orchestration
+- [Agent State](https://strandsagents.com/docs/user-guide/sdk/agents/state/): ToolContext and agent.state
+- [Conversation Management](https://strandsagents.com/docs/user-guide/sdk/agents/conversation-management/): Sliding window and context overflow
+- [Swarm](https://strandsagents.com/docs/user-guide/sdk/multi-agent/swarm/): Multi-agent orchestration
 
 ---
 
@@ -417,11 +417,11 @@ pip install strands-agents
 
 ---
 
-## 💡 Next Steps
+## Next steps
 
-1. ✅ Complete this demo
-2. ➡️ Try [Demo 02: MCP Tools Not Responding](../02-mcp-timeout-demo/) - Handle external APIs that stop responding
-3. ➡️ Try [Demo 03: Reasoning Loops](../03-reasoning-loops-demo/) - Prevent infinite loops
+1. Complete this demo
+2. ➡️ Try [Demo 02: MCP Tools Not Responding](../04-mcp-async/) - Handle external APIs that stop responding
+3. ➡️ Try [Demo 03: Reasoning Loops](../03-reasoning-loops/) - Prevent infinite loops
 
 ---
 

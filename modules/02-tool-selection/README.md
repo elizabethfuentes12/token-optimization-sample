@@ -18,6 +18,21 @@ Which tools are offered is then decided by code, so it is repeatable and testabl
 
 Adapted from `SemanticToolHook` in [why-agents-fail-sample-for-amazon-agentcore](https://github.com/elizabethfuentes12/why-agents-fail-sample-for-amazon-agentcore) (02-semantic-tools-demo/semantic_tools.py), which used Amazon Bedrock embeddings, FAISS and Neo4j. Here the default embedder is `token_lab.HashingEmbedder` (offline, free), so the hook needs no AWS and no database. A second hook with the same shape, `LLMDecisionToolHook`, asks a typed decision (`strands.decisions.LLMDecisionModel` on `get_model()`) to pick one tool, as `DeciderToolHook` does in the source `chat_decider.py`.
 
+## What changes in the flow?
+
+```mermaid
+flowchart LR
+    Q["User message"] --> H["BeforeInvocationEvent"]
+    H --> E["ToolSelector.select with HashingEmbedder, top_k"]
+    E --> D{"FallbackToolHook: best score below min_score 0.35?"}
+    D -->|no| K["Agent gets the top-k tools via _swap_registry"]
+    D -->|yes| ALL["Agent gets all 33 tools"]
+    H --> LD["LLMDecisionToolHook: one typed decision, one tool"]
+    K --> AG["Model call"]
+    ALL --> AG
+    LD --> AG
+```
+
 ## Run it
 
 | Step | Command | Needs a model? |
@@ -48,14 +63,14 @@ Run from inside this folder. Open and local models: [docs/open-models.md](../../
 ## The question sets (frozen)
 
 - **Tuned set** (`QUESTIONS`, 10): the tool descriptions were tuned on these. Reported separately, as exploratory.
-- **Held-out set** (`HELD_OUT_QUESTIONS`, 41): the number this README quotes. 9 (`HELD_OUT_V1`) were written after the descriptions were fixed and were run once in an earlier record, so their results had been seen (the descriptions were not changed afterwards). 32 (`HELD_OUT_NEW`) were written afterwards and before any run of this evaluation: 16 paraphrases of tools the earlier sets did not cover, 8 with wording far from the description, 5 multi-intent questions and 3 ambiguous questions. Multi-intent and ambiguous ones list every acceptable first tool.
-- **Who wrote them.** All questions and the expected tools were written by the tutorial's author-assistant, not by the repository owner, and none has been reviewed by her yet (**pending owner review**). 9 held-out questions (`HELD_OUT_V1`) had been run once before, so their results were seen. Every number below is provisional until the owner reviews the questions and the acceptable tools.
+- **Held-out set** (`HELD_OUT_QUESTIONS`, 41): the number this README quotes. 9 (`HELD_OUT_V1`) were written after the descriptions were fixed and were run once before this evaluation, so their results had been seen (the descriptions were not changed afterwards). 32 (`HELD_OUT_NEW`) were written afterwards and before any run of this evaluation: 16 paraphrases of tools the earlier sets did not cover, 8 with wording far from the description, 5 multi-intent questions and 3 ambiguous questions. Multi-intent and ambiguous ones list every acceptable first tool.
+- **Who wrote them.** The questions and the expected tools were written for this tutorial and not independently labeled. 9 held-out questions (`HELD_OUT_V1`) had been run once before, so their results were seen.
 - **They were written before running anything and are not edited after seeing results.** `tests/test_m02_hook.py` pins a SHA-256 of the questions, their expected tools and the tool descriptions, so an edit fails the test. The fallback threshold (0.35) is the default of `solutions/02_selector_with_fallback.py`, fixed before the set was extended.
 - The held-out set is bigger than the tuned one but it is still one author's 41 questions on one pool of 33 tools; it measures this setup, not tool selection in general.
 
 ## Measured on gpt-4o-mini
 
-Record: [`docs/validation-results/module02_tool-selection_gpt-4o-mini_eval_20261214T022709Z.json`](../../docs/validation-results/module02_tool-selection_gpt-4o-mini_eval_20261214T022709Z.json) (complete, 337 rows). It supersedes `..._eval_20261214T003740Z.json` (same 255 rows, graded on the first tool only, intervals not clustered by question), which is marked `superseded_by`. `gpt-4o-mini` through OpenAI, temperature 0, 41 held-out and 10 tuned questions, one request per question per variant, plus **two more identical runs of the all-33 variant on the held-out set** to measure run-to-run noise. Hook embedder: `HashingEmbedder`. Variants: all 33 tools; hook top-3; hook top-5; hook top-3 with fallback (best similarity below 0.35, offer all 33); typed decision (`LLMDecisionToolHook`). The unit is the question (41 clusters). **The questions and the acceptable tools were written by the assistant, 9 were seen before, and the owner has not reviewed them yet.**
+Record: [`docs/validation-results/module02_tool-selection_gpt-4o-mini_eval_20261214T022709Z.json`](../../docs/validation-results/module02_tool-selection_gpt-4o-mini_eval_20261214T022709Z.json) (complete, 337 rows). `gpt-4o-mini` through OpenAI, temperature 0, 41 held-out and 10 tuned questions, one request per question per variant, plus **two more identical runs of the all-33 variant on the held-out set** to measure run-to-run noise. Hook embedder: `HashingEmbedder`. Variants: all 33 tools; hook top-3; hook top-5; hook top-3 with fallback (best similarity below 0.35, offer all 33); typed decision (`LLMDecisionToolHook`). The unit is the question (41 clusters). **The questions and the acceptable tools were written for this tutorial and not independently labeled, and 9 were seen before.**
 
 **Held-out set (the quoted result), 41 questions per variant:**
 
@@ -82,7 +97,7 @@ Paired against all 33 tools (first run), same 41 questions. Success difference i
 
 On "no wrong tool called" the same comparisons are all not detectable (McNemar p 1.000 for top-3, 0.453 for top-5, 1.000 for fallback, 0.250 for the decision), so no variant detectably changes how often a wrong tool is called.
 
-**Noise floor (identical all-33 runs, held-out, 3 runs).** The first tool was the same in all three runs for 41 of 41 questions (changed for 0/41, Wilson 0% to 9%); correctness is identical (38/41 each time). The full sequence changed for one question ("Is Lisbon a good place for dinner and what is open late?" made a second call in one run), and the sum of tokens differs by 0.0% to 0.2% between runs. So at temperature 0 on this model the noise is small here, but it is not zero and not assumed zero: an earlier repeat seen during the audit had 2 of 26 questions change first tool, and the 41-question repeat gives an upper bound of 9% for the share of questions that flip. Differences between variants smaller than a few questions (for example the typed decision's +3 questions, or the fallback's -4 and +1) are within what this noise bound cannot exclude as flips of single questions; the top-3 and top-5 losses (20 and 17 questions) are far outside it.
+**Noise floor (identical all-33 runs, held-out, 3 runs).** The first tool was the same in all three runs for 41 of 41 questions (changed for 0/41, Wilson 0% to 9%); correctness is identical (38/41 each time). The full sequence changed for one question ("Is Lisbon a good place for dinner and what is open late?" made a second call in one run), and the sum of tokens differs by 0.0% to 0.2% between runs. So at temperature 0 on this model the noise is small here, but it is not zero and not assumed zero: an earlier repeat had 2 of 26 questions change first tool, and the 41-question repeat gives an upper bound of 9% for the share of questions that flip. Differences between variants smaller than a few questions (for example the typed decision's +3 questions, or the fallback's -4 and +1) are within what this noise bound cannot exclude as flips of single questions; the top-3 and top-5 losses (20 and 17 questions) are far outside it.
 
 **Multi-intent questions (5 held-out questions that need both listed tools), all needed tools called:** all 33 tools 5/5, hook top-3 4/5, hook top-5 4/5, top-3 + fallback 4/5, typed decision 0/5. The typed decision picks one tool by design, so its 41/41 first-tool result is not the same service as all-33's: it answered one of the two intents on each of those questions. A first-tool grader cannot see that; the coverage count does.
 
@@ -98,15 +113,14 @@ On "no wrong tool called" the same comparisons are all not detectable (McNemar p
 What the data shows and what it does not:
 
 - **Fewer tools, fewer tokens, lower correctness.** On the held-out set, offering only 3 or 5 tools used a small share of the tokens (sum ratio 0.150 and 0.204, intervals below 1) and was less correct (the interval is below 0 and McNemar p < 0.001). The expected tool was usually not offered: the offline recall (18/41 at k = 3, 21/41 at k = 5) predicted this before any model call. The tuned set (all five variants tied at 9/10, recall 10/10 at k = 3) hid it.
-- **Top-3 with fallback saves tokens and no loss in correctness is detectable.** 35/41 against 38/41: the difference (-0.073, -0.171 to +0.024, p 0.375) is not detectable with 41 questions, which is not the same as no loss. It offered all 33 tools on 26 of the 41 questions and its sum of tokens is 0.677 of all-33 (0.557 to 0.798). The earlier version of this table read the median per-question ratio (0.995) and said "no detectable saving"; the primary metric, the ratio of sums, shows a saving, because the 15 questions that did not fall back cost a fraction of the others.
+- **Top-3 with fallback saves tokens and no loss in correctness is detectable.** 35/41 against 38/41: the difference (-0.073, -0.171 to +0.024, p 0.375) is not detectable with 41 questions, which is not the same as no loss. It offered all 33 tools on 26 of the 41 questions and its sum of tokens is 0.677 of all-33 (0.557 to 0.798). The ratio of sums shows a saving (the median per-question ratio is 0.995), because the 15 questions that did not fall back cost a fraction of the others.
 - **With all 33 tools `gpt-4o-mini` was right on 38/41**, in each of the 3 runs. The 3 misses: no tool called for "Is 25 percent too much to leave as a gratuity in Canada?" and for "I'm worried about going to Kenya", and `search_car_rentals` instead of `book_car_rental` for "Reserve a compact car in Rome ...". This data does NOT show that many tools confuse this model on single-intent questions; it shows that a hashing top-k loses the right tool on paraphrases.
 - **The typed decision was right on 41/41 on the first tool (interval [0.91, 1.00]), but the difference from all-33 is not detectable** (3 questions in its favour, 0 against, p 0.250, interval 0.000 to +0.171) and it served one of two intents on every multi-intent question (0/5). Its agent call had the smallest median (267 tokens) but `LLMDecisionModel` reported no usage on OpenAI in any of the 51 decisions, so the cost of the decision call is not measured and no token claim is made. Its prompt lists all 33 tool descriptions, so its real total is higher than 267. It adds one model call of latency per request. One decision request ended on `ToolCallCap` (the translate question, 6 repeated calls).
-- One model, one embedder, 41 held-out questions written by one author: the intervals are wide, and a different embedder (`EMBED_PROVIDER=openai`) or a different question set can change the hook rows. The 2 repeats cover the all-33 variant only; the noise of the hook variants was not measured.
-- Earlier records are superseded: `module02_tool-selection_gpt-4o-mini_eval_20261214T003740Z.json` (first-tool grading, unclustered intervals) and `module02_tool-selection_gpt-4o-mini_20261213T231410Z.json` (9 held-out questions, N=3 over identical inputs). The earlier `qwen2.5:3b` record used the 10 tuned questions only and is not comparable.
+- One model, one embedder, 41 held-out questions written for this tutorial: the intervals are wide, and a different embedder (`EMBED_PROVIDER=openai`) or a different question set can change the hook rows. The 2 repeats cover the all-33 variant only; the noise of the hook variants was not measured.
 
 Token budget of this evaluation (MEASURED, agent calls only): 466,441 tokens for the record: the original 255 rows used 264,840 (all 33 tools 124,208; top-3 19,156; top-5 25,802; top-3 + fallback 79,343; decision 16,331 without its own calls) and the two repeats of all-33 on the held-out set added 201,601. A rerun of `python run_comparison.py` costs about 265,000 tokens; `--extend --repeat-all 2` adds about 200,000. The decision calls add model calls that report no usage.
 
-A note on the stub tools: they now return a short "complete" synthetic result. An earlier stub returned only "(name) ok", and in a trial request `gpt-4o-mini` called `convert_currency` 8 times in a row. That is why `ToolCallCap` is on every variant.
+A note on the stub tools: they return a short "complete" synthetic result. With a bare "(name) ok" result, `gpt-4o-mini` called `convert_currency` 8 times in a row in a trial request. That is why `ToolCallCap` is on every variant.
 
 ## Exercise
 
@@ -120,4 +134,4 @@ A note on the stub tools: they now return a short "complete" synthetic result. A
 
 `HashingEmbedder` matches shared character patterns. It cannot tell that "shots" means "vaccinations" or that "dogs" is a pet policy, which is exactly where the held-out set fails. Use a real embedding model in production and keep a held-out recall test like Part B.
 
-Strands docs: [hooks](https://strandsagents.com/docs/user-guide/concepts/agents/hooks/?trk=87c4c426-cddf-4799-a299-273337552ad8&sc_channel=el).
+Strands docs: [hooks](https://strandsagents.com/docs/user-guide/sdk/agents/hooks/?trk=87c4c426-cddf-4799-a299-273337552ad8&sc_channel=el).

@@ -1,16 +1,16 @@
 > **Deep dive, kept from the original repository.** Source: [elizabethfuentes12/stop-wasting-tokens-sample-for-aws](https://github.com/elizabethfuentes12/stop-wasting-tokens-sample-for-aws) (02-mcp-timeout-demo), MIT-0.
-> Numbers in this file are the author's earlier runs. Your runs will differ; the notebooks print your own measured values.
+> Numbers in this file and in its images (docs/images/legacy) are the author's earlier runs, not measured records. Your runs will differ; the current results are in [docs/results.md](../../docs/results.md).
 > Model provider is now chosen with `LLM_PROVIDER` (see [docs/open-models.md](../../docs/open-models.md)); ignore any provider-specific setup below.
 
 # Fix MCP Tool 424 Timeout Errors: Async HandleId Pattern
 
-**Problem:** MCP tools calling external APIs can stop responding indefinitely, cause 424 errors, or enter unresponsive states — blocking the entire agent workflow.
+**Problem:** MCP tools that call external APIs can stop responding, return 424 errors or hang, which blocks the whole agent workflow.
 
-**Solution:** Async handleId pattern — return immediately with a tracking ID, poll for results.
+**Solution:** Async handleId pattern, return immediately with a tracking ID, poll for results.
 
 Based on research:
-- [Resilient AI Agents With MCP](https://octopus.com/blog/mcp-timeout-retry) — Octopus, May 2025
-- [Call remote MCP server tool timed out, error 424](https://community.openai.com/t/call-remote-mcp-server-tool-timed-out-resulting-in-error-424/1364167) — OpenAI Community
+- [Resilient AI Agents With MCP](https://octopus.com/blog/mcp-timeout-retry): Octopus, May 2025
+- [Call remote MCP server tool timed out, error 424](https://community.openai.com/t/call-remote-mcp-server-tool-timed-out-resulting-in-error-424/1364167): OpenAI Community
 
 ---
 
@@ -20,29 +20,29 @@ Based on research:
 
 An AI agent uses MCP tools to call external APIs. Four scenarios demonstrate the problem and solution:
 
-1. **Fast API** — Responds in 1s (baseline, good UX)
-2. **Slow API** — Responds in 15s (agent waits, poor UX)
-3. **Failing API** — 424 Failed Dependency after 5s (agent errors)
-4. **Async Pattern** — Returns handle immediately, polls for result (solution)
+1. **Fast API**: Responds in 1s (baseline, good UX)
+2. **Slow API**: Responds in 15s (agent waits, poor UX)
+3. **Failing API**: 424 Failed Dependency after 5s (agent errors)
+4. **Async Pattern**: Returns handle immediately, polls for result (solution)
 
-The MCP server also includes an `unresponsive_api` (300s, never completes) to demonstrate the worst case — a request that stops responding entirely.
+The MCP server also includes an `unresponsive_api` (300s, never completes) to demonstrate the worst case: a request that stops responding entirely.
 
 ---
 
 ## 📊 Four Scenarios
 
-![Synchronous MCP Tool vs Async Pattern comparison](../../docs/images/Synchronous-MCP-Tool.jpg)
+![Synchronous MCP Tool vs Async Pattern comparison](../../docs/images/legacy/Synchronous-MCP-Tool.jpg)
 
 | Scenario | API Behavior | Total Time | User Experience |
 |----------|-------------|------------|-----------------|
-| **1. Fast API** | 1s response | ~3s | ✅ Good |
-| **2. Slow API** | 15s response | ~18s | ❌ Agent waits |
-| **3. Failing API** | 424 after 5s | ~8s | ❌ Error |
-| **4. Async Pattern** | Immediate handle + poll | ~4s | ✅ Solution |
+| **1. Fast API** | 1s response | ~3s | Good |
+| **2. Slow API** | 15s response | ~18s | Agent waits |
+| **3. Failing API** | 424 after 5s | ~8s | Error |
+| **4. Async Pattern** | Immediate handle + poll | ~4s | Solution |
 
-![MCP response time patterns across all four scenarios](../../docs/images/MCP-Tool-Response-Patterns.jpg)
+![MCP response time patterns across all four scenarios](../../docs/images/legacy/MCP-Tool-Response-Patterns.jpg)
 
-![MCP tool response time bar chart](../../docs/images/mcp-response-times.png)
+![MCP tool response time bar chart](../../docs/images/legacy/mcp-response-times.png)
 
 ---
 
@@ -53,7 +53,7 @@ The MCP server also includes an `unresponsive_api` (300s, never completes) to de
 - Python 3.9+
 - OpenAI API key
 
-> You can swap to any provider supported by Strands — see [Strands Model Providers](https://strandsagents.com/docs/user-guide/concepts/model-providers/) for configuration.
+> You can swap to any provider supported by Strands; see [Strands Model Providers](https://strandsagents.com/docs/user-guide/sdk/model-providers/) for configuration.
 
 ### Installation
 
@@ -81,7 +81,7 @@ uv run python test_mcp_timeout.py
 | File | Purpose |
 |------|---------|
 | `mcp_server.py` | MCP server with 6 tools simulating timeout scenarios |
-| `test_mcp_timeout.py` | Main demo — runs 4 scenarios comparing problem vs solution |
+| `test_mcp_timeout.py` | Main demo, runs 4 scenarios comparing problem vs solution |
 | `test_mcp_timeout.ipynb` | Interactive Jupyter notebook |
 | `requirements.txt` | Dependencies |
 
@@ -89,7 +89,7 @@ uv run python test_mcp_timeout.py
 
 ## 🔬 How It Works
 
-### MCP Server — Simulated Timeout Scenarios
+### MCP Server: Simulated Timeout Scenarios
 
 ```python
 from mcp.server import FastMCP
@@ -98,7 +98,7 @@ import asyncio, uuid
 mcp = FastMCP("Timeout Scenarios Server")
 JOBS = {}
 
-# Problem: Slow API — agent waits 15 seconds
+# Problem: Slow API: agent waits 15 seconds
 @mcp.tool(description="Slow API - takes 15 seconds")
 async def slow_api(query: str) -> str:
     await asyncio.sleep(15)
@@ -140,11 +140,11 @@ agent = Agent(model=OpenAIModel(model_id="gpt-4o-mini"), tools=[mcp_client])
 
 ---
 
-## 💡 The Async HandleId Pattern
+## The async handle pattern
 
-**Strands Agents makes this simple**: use `MCPClient` to connect any MCP server in two lines. The async pattern works with any MCP tool — no special Strands integration needed beyond the standard `MCPClient`.
+`MCPClient` connects to any MCP server in two lines. The async pattern works with any MCP tool and needs no Strands integration beyond the standard `MCPClient`.
 
-The key insight from research: **respond to the MCP request ASAP** to avoid timeouts.
+Respond to the MCP request quickly to avoid timeouts.
 
 ```
 Traditional:  User → Agent → MCP Tool → [15s wait] → Response
@@ -158,11 +158,11 @@ The agent gets an immediate response and can poll, do other work, or inform the 
 
 ## 🔄 Use Amazon Bedrock or Anthropic
 
-These demos use OpenAI by default, but the token-counting and hook patterns work the same with any [Strands model provider](https://strandsagents.com/docs/user-guide/concepts/model-providers/). To switch, replace the `OpenAIModel(...)` line where `MODEL` is defined.
+These demos use OpenAI by default, but the token-counting and hook patterns work the same with any [Strands model provider](https://strandsagents.com/docs/user-guide/sdk/model-providers/). To switch, replace the `OpenAIModel(...)` line where `MODEL` is defined.
 
-### Option A — Amazon Bedrock
+### Option A: Amazon Bedrock
 
-Bedrock uses `boto3` (the AWS SDK), so **no extra package is required** — it ships with Strands.
+Bedrock uses `boto3` (the AWS SDK), so **no extra package is required**: it ships with Strands.
 
 ```python
 from strands.models import BedrockModel
@@ -185,15 +185,15 @@ MODEL = BedrockModel(
    # AWS Secret Access Key: <your-secret-access-key>
    # Default region name:   us-east-1
    ```
-   This stores credentials in `~/.aws/credentials`. Strands and `boto3` pick them up automatically — no API key in code.
+   This stores credentials in `~/.aws/credentials`. Strands and `boto3` pick them up automatically, no API key in code.
 5. **Enable model access**: in the [Amazon Bedrock console](https://console.aws.amazon.com/bedrock/), go to **Model access** and request access to the model you plan to use (e.g. Anthropic Claude). Approval is usually immediate.
 6. **Ensure your IAM user/role allows** `bedrock:InvokeModel` and `bedrock:InvokeModelWithResponseStream`.
 
-> Already using AWS SSO, an EC2/Lambda role, or environment variables (`AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY`, `AWS_REGION`)? Those work too — `boto3` resolves credentials from the standard [credential chain](https://docs.aws.amazon.com/sdkref/latest/guide/standardized-credentials.html).
+> Already using AWS SSO, an EC2/Lambda role, or environment variables (`AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY`, `AWS_REGION`)? Those work too: `boto3` resolves credentials from the standard [credential chain](https://docs.aws.amazon.com/sdkref/latest/guide/standardized-credentials.html).
 
-Docs: [Strands · Amazon Bedrock](https://strandsagents.com/docs/user-guide/concepts/model-providers/amazon-bedrock/)
+Docs: [Strands · Amazon Bedrock](https://strandsagents.com/docs/user-guide/sdk/model-providers/amazon-bedrock/)
 
-### Option B — Anthropic (direct API)
+### Option B: Anthropic (direct API)
 
 Requires the `anthropic` extra:
 
@@ -212,35 +212,35 @@ MODEL = AnthropicModel(
 )
 ```
 
-Get an API key at https://console.anthropic.com/. Docs: [Strands · Anthropic](https://strandsagents.com/docs/user-guide/concepts/model-providers/anthropic/)
+Get an API key at https://console.anthropic.com/. Docs: [Strands · Anthropic](https://strandsagents.com/docs/user-guide/sdk/model-providers/anthropic/)
 
 ---
 
 ## 📚 References
 
-- [Resilient AI Agents With MCP](https://octopus.com/blog/mcp-timeout-retry) — Octopus, May 2025
-- [Call remote MCP server tool timed out, error 424](https://community.openai.com/t/call-remote-mcp-server-tool-timed-out-resulting-in-error-424/1364167) — OpenAI Community
-- [Strands MCP Tools](https://strandsagents.com/docs/user-guide/concepts/tools/mcp-tools/) — Connect any MCP server with MCPClient
-- [Strands Model Providers](https://strandsagents.com/docs/user-guide/concepts/model-providers/) — Swap to Amazon Bedrock, Anthropic, Ollama
-- [Strands Agents Documentation](https://strandsagents.com) — Full framework docs
+- [Resilient AI Agents With MCP](https://octopus.com/blog/mcp-timeout-retry): Octopus, May 2025
+- [Call remote MCP server tool timed out, error 424](https://community.openai.com/t/call-remote-mcp-server-tool-timed-out-resulting-in-error-424/1364167): OpenAI Community
+- [Strands MCP Tools](https://strandsagents.com/docs/user-guide/sdk/tools/mcp-tools/): Connect any MCP server with MCPClient
+- [Strands Model Providers](https://strandsagents.com/docs/user-guide/sdk/model-providers/): Swap to Amazon Bedrock, Anthropic, Ollama
+- [Strands Agents Documentation](https://strandsagents.com): Full framework docs
 
 ---
 
 ## 🐛 Troubleshooting
 
-**"OPENAI_API_KEY not set"** — Create `.env` file or `export OPENAI_API_KEY=your-key`
+**"OPENAI_API_KEY not set"**: Create `.env` file or `export OPENAI_API_KEY=your-key`
 
-**MCP server not starting** — Verify `mcp_server.py` is in the same directory and `mcp` package is installed
+**MCP server not starting**: Verify `mcp_server.py` is in the same directory and `mcp` package is installed
 
-**OpenTelemetry warnings** — Ignore "Failed to detach context" warnings, they don't affect functionality
+**OpenTelemetry warnings**: Ignore "Failed to detach context" warnings, they don't affect functionality
 
 ---
 
-## 💡 Next Steps
+## Next steps
 
-1. ✅ Complete this demo
-2. ➡️ Try [Demo 01: Context Overflow](../01-context-overflow-demo/) — Memory Pointer Pattern
-3. ➡️ Try [Demo 03: Reasoning Loops](../03-reasoning-loops-demo/) — Debounce Hook
+1. Complete this demo
+2. ➡️ Try [Demo 01: Context Overflow](../01-context-overflow/), Memory Pointer Pattern
+3. ➡️ Try [Demo 03: Reasoning Loops](../03-reasoning-loops/), Debounce Hook
 
 ---
 

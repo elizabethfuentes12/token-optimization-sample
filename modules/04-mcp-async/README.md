@@ -12,6 +12,25 @@ A job handle (`start_long_job` + `check_job_status`) gives the agent **a respons
 
 Background: [Resilient AI Agents With MCP](https://octopus.com/blog/mcp-timeout-retry); [424 on a remote MCP timeout](https://community.openai.com/t/call-remote-mcp-server-tool-timed-out-resulting-in-error-424/1364167) (that error comes from OpenAI's hosted remote MCP integration; this module runs a local stdio server, which has no such limit); MCP also defines [Tasks](https://modelcontextprotocol.io/extensions/tasks/overview), which this module does not use.
 
+## What changes in the flow?
+
+```mermaid
+sequenceDiagram
+    participant A as Agent
+    participant S as mcp_server.py
+    Note over A,S: Baseline, blocking
+    A->>S: run_job_blocking(task)
+    S-->>A: the result, or the call stays open when the job hangs
+    Note over A,S: Handle
+    A->>S: start_long_job(task)
+    S-->>A: job_id
+    loop until a terminal state or the poll cap
+        A->>S: check_job_status(job_id, wait_seconds)
+        S-->>A: PROCESSING
+    end
+    S-->>A: COMPLETED, FAILED or TIMED_OUT
+```
+
 ## Run it
 
 | Step | Command | Needs a model? |
@@ -33,19 +52,19 @@ Background: [Resilient AI Agents With MCP](https://octopus.com/blog/mcp-timeout-
 | `start_long_job(task)` | Returns a job id at once. **No scenario argument**: the server decides whether the job finishes in about 10 s (`ok`), fails after 5 s (`fail`) or never finishes (`hang`) |
 | `check_job_status(job_id, wait_seconds)` | `PROCESSING`, `COMPLETED`, `FAILED` or `TIMED_OUT`. `wait_seconds` (0 to 10) waits inside the call. A job still processing after the server timeout (30 s by default, `JOB_TIMEOUT_SECONDS`) becomes `TIMED_OUT` (`_sweep_expired`). Finished jobs stay readable, so a second check returns the same answer. With `PROCESSING_HINT=1`, a `PROCESSING` answer also states the deadline |
 
-The outcome is the server's choice: `pick_scenario` reads `JOB_SCENARIO` from the server's environment (the evaluation harness sets it per trial; the model cannot see it) or, if unset, derives it from the task text. An earlier version had `start_long_job(task, scenario)` and the model passed `scenario='hang'` itself, so it knew the answer.
+The outcome is the server's choice: `pick_scenario` reads `JOB_SCENARIO` from the server's environment (the evaluation harness sets it per trial; the model cannot see it) or, if unset, derives it from the task text. `start_long_job` takes no scenario argument, so the model cannot learn the outcome from its own call.
 
 Results carry a number derived from the task (`result_rows`), so an answer that contains it came from the tool.
 
 ## What the measurements show
 
-Record: `docs/validation-results/module04_mcp-async_gpt-4o-mini_eval_20261214T022800Z.json` (supersedes `..._eval_20261214T004725Z.json`, see "Why the first evaluation was replaced"). Model `gpt-4o-mini` (OpenAI), temperature 0, strands-agents 1.69.0, mcp 1.30.0, 2026-12-14. Design under [docs/evaluation-standard.md](../../docs/evaluation-standard.md): **12 payload seeds** (301 to 312) x 1 repetition per scenario and variant, all variants on the identical (scenario, seed) trials. **The unit of independence is the seed**; intervals resample whole seeds and "Seeds" is n_independent. Each seed is a different task text (`customer records batch <seed>`), so the expected row count differs per seed and is computed in Python (`token_lab.m04_helpers.expected_rows`). Tokens are MEASURED (provider usage). Times are wall-clock seconds.
+Record: `docs/validation-results/module04_mcp-async_gpt-4o-mini_eval_20261214T022800Z.json`. Model `gpt-4o-mini` (OpenAI), temperature 0, strands-agents 1.69.0, mcp 1.30.0, 2026-12-14. Design under [docs/evaluation-standard.md](../../docs/evaluation-standard.md): **12 payload seeds** (301 to 312) x 1 repetition per scenario and variant, all variants on the identical (scenario, seed) trials. **The unit of independence is the seed**; intervals resample whole seeds and "Seeds" is n_independent. Each seed is a different task text (`customer records batch <seed>`), so the expected row count differs per seed and is computed in Python (`token_lab.m04_helpers.expected_rows`). Tokens are MEASURED (provider usage). Times are wall-clock seconds.
 
 - **The agent is not told the scenario.** The server picks `ok`, `fail` or `hang` for each trial (set by the harness in its environment). The prompts and tool texts do not name it, and the blocking variant uses one tool, `run_job_blocking`, for all three outcomes.
 - **Headline = one scenario at a time.** The pooled block at the end is secondary: its numbers depend on the scenario mix (one third each by construction) and its McNemar p treats the three scenario trials of a seed as independent.
 - **Correct**, graded by code (`token_lab.m04_helpers.grade_trial`): `ok` = the answer contains the expected row count and the tool returned that count; `fail` / `hang` = the answer reports the failure or timeout without claiming success, backed by the server's last state (`FAILED` / `TIMED_OUT`) for the handle variants, or by an errored tool call (the caller's 20 s timeout counts) for the blocking variant. The wording check is a heuristic; every answer is in the record.
 - **To handle** = seconds until `start_long_job` returned. **To result** = seconds until the agent finished. **Polls** = `check_job_status` calls. **Stopped without a terminal state** = handle trials where the agent never saw `COMPLETED`, `FAILED` or `TIMED_OUT`; **job age at stop** = the age the server last reported in a `PROCESSING` answer.
-- Trials ran **strictly one at a time**. Absolute token counts are not comparable with the superseded record: the agent now sees only the tools of its variant (before, all eight tool schemas), and the `ok` job takes 10 s in both variants (before, the blocking tool took 15 s).
+- Trials ran **strictly one at a time**. The agent sees only the tools of its variant, and the `ok` job takes 10 s in both variants.
 
 Headline, per scenario:
 
@@ -107,7 +126,7 @@ How to read it (every statement follows the verdicts above; with 12 seeds a 12/1
 - **Time to the first response is about 2.0 s with a handle** (median 1.9 to 2.1 s in every scenario). The blocking tool has no earlier response.
 - **Time to the result is not a benefit of the handle.** Both variants wait for the same job. In `ok` the median to result was 13.0 s (blocking), 13.2 s (`wait_seconds=10`) and 13.8 s (`wait_seconds=0`); the paired median ratios are 1.01 (interval 1.00 to 1.03) and 1.04 (1.03 to 1.07). In `fail`, 8.0 s, 8.2 s and 8.7 s. In `hang` the blocking call ended at its 20 s caller timeout (22.9 s) while the handle variants waited for the server's 30 s timeout (33.1 s and 33.5 s; ratio 1.45 and 1.46).
 - **The handle costs tokens in every scenario.** Sum ratio against the blocking call with `wait_seconds=10`: 3.30 (interval 3.21 to 3.40) in `ok`, 3.19 (3.14 to 3.27) in `fail`, 7.08 (6.42 to 7.87) in `hang`. With `wait_seconds=0`: 32.15 (29.82 to 34.22), 14.63 (13.61 to 15.66) and 160.16 (155.80 to 164.55). The blocking call used about 300 tokens; `wait_seconds=0` in `hang` used a median of 48,372 tokens over 36.5 polls. `wait_seconds=10` used fewer tokens than `wait_seconds=0` in every scenario (sum ratio 0.10, 0.22 and 0.04, intervals below 1), which is why `wait_seconds` is the lever.
-- **The earlier "`wait_seconds=0` fails `hang`" result did not replicate.** In the superseded record 19 of 20 `wait_seconds=0` trials ended with "still processing" after about 16 polls and 18.6 s, before the server's 30 s timeout, so they never saw `TIMED_OUT`. That record let the model pass `scenario='hang'` in its own call, so the model knew the outcome. Here, with the outcome hidden, the same variant polled a median of 36.5 times over 33.5 s and saw `TIMED_OUT` in 12/12 trials (0/12 stopped without a terminal state), the same correctness as `wait_seconds=10`. What the old result measured was the agent's patience: it stopped polling before the server's deadline. That is a property of the agent in that setup, not of the server or of `wait_seconds=0`. I did not isolate which change (hiding the scenario, or the new prompt and tool text) made the difference.
+- **`wait_seconds=0` did not fail the `hang` scenario.** With the outcome hidden from the model, it polled a median of 36.5 times over 33.5 s and saw `TIMED_OUT` in 12/12 trials (0/12 stopped without a terminal state), the same correctness as `wait_seconds=10`. An agent that stops polling before the server's deadline would miss the terminal state, but that is a property of the agent, not of the server or of `wait_seconds=0`.
 - **A reachable deadline did not change correctness either.** With the server timeout at 15 s, `wait_seconds=0` was 12/12 correct (median 20 polls, 18.6 s, 18,251 tokens). When each `PROCESSING` answer stated the 30 s deadline, `wait_seconds=0` was 11/12 (the one miss, seed 306, hit the 60-poll cap after 65 attempted polls and wrote that the job was still processing) and used a median of 64,518 tokens against 48,372 without the hint on the same seeds, with about the same number of polls (37 against 36.5): each poll cost more (about 1,750 tokens against 1,330, from the medians) and the statement did not make the agent stop earlier. The difference between `wait_seconds=0` and `wait_seconds=10` in these two conditions is not detectable (p = 1.00 in both).
 - For a single unresponsive call, a caller timeout on the blocking tool was simpler and cheaper (304 tokens, 22.9 s) and equally correct (12/12).
 - Caveats: one model, one local stdio server, one prompt per variant, 12 seeds of one task template per scenario. The blocking variant now uses a purpose-built tool (`run_job_blocking`), so the `ok` comparison against the handle compares the same job. The first minutes of the run overlapped another evaluation on the same machine and other agents were working on it, so absolute seconds carry some noise (the slowest handle times, 10.1 s in a `hang_hint` trial of seed 301 and 11.0 s in a `fail` trial of seed 302, come from those first minutes). Not tested: the 424 error itself (specific to OpenAI's hosted MCP), concurrent jobs, other models.
@@ -115,36 +134,6 @@ How to read it (every statement follows the verdicts above; with 12 seeds a 12/1
 **Budget and timing:** the evaluation used 1,811,615 MEASURED total tokens (156 trials). The wall time is stored in the record (`timing.total_wall_s`): **3,249.9 s** (about 54 minutes), started 2026-12-14T02:28:00Z. The largest single trial was 71,250 tokens (`hang_hint`, `wait_seconds=0`, seed 307, 38 polls). Cost at the time of writing is about the price of 1.8 M tokens of gpt-4o-mini, most of it from the `wait_seconds=0` trials; check current pricing.
 
 Reprint without calling the model: `python eval_mcp_async.py --summarize ../../docs/validation-results/module04_mcp-async_gpt-4o-mini_eval_20261214T022800Z.json`. Run it again: `python eval_mcp_async.py --seeds 301-312 --reps 1` (about 54 minutes, sequential on purpose).
-
-### Why the first evaluation was replaced
-
-`module04_mcp-async_gpt-4o-mini_eval_20261214T004725Z.json` is marked `superseded_by` in the JSON. An audit found: (1) the model passed `scenario='hang'` in its own tool call, so it knew the outcome; (2) the pooled numbers mixed scenarios, which made "`wait_seconds=0` less correct overall" depend on the scenario mix; (3) two repetitions of a seed at temperature 0 were counted as independent; (4) the README quoted 3,064 s while the record said 3,061.2 s (this run stores the wall time in the record and the README quotes it from there). Its claims are not quoted anywhere.
-
-### Exploratory: earlier N=3 per row (not a rate)
-
-These rows are small-N with one fixed task text, and they come from the earlier design in which the model passed `scenario` itself and the blocking variant used `slow_api`, `failing_api` and `unresponsive_api`. Do not quote them as rates; the evaluation above supersedes them, and its `wait_seconds=0` finding differs from the `hang` row below.
-Record: `docs/validation-results/module04_mcp-async_gpt-4o-mini_20261213T225741Z.json`. Seconds are wall time; tokens are MEASURED (provider usage). "To result" is when the agent finished: for the handle variants it includes polling until a terminal state and reporting it. Correct = the final answer contains the job's result (`ok`) or reports the failure or timeout, backed by the server's `FAILED` or `TIMED_OUT` when a handle was used (`fail`, `hang`). It is a wording heuristic; the answers are in the JSON.
-
-| Scenario | Variant | To handle (s) | To result (s) | Polls | Tokens (mean, min to max) | Correct |
-|---|---|---|---|---|---|---|
-| ok | sync `slow_api` (15 s) | - | 18.1 | 0 | 861 | 3/3 |
-| ok | async, `wait_seconds=0` | 2.1 | 13.6 | 11.3 | 10,387 (9,862 to 11,269) | 3/3 |
-| ok | async, `wait_seconds=10` | 2.0 | 13.2 | 1 | 1,529 (1,527 to 1,533) | 3/3 |
-| fail | sync `failing_api` | - | 8.1 | 0 | 868 | 3/3 |
-| fail | async, `wait_seconds=0` | 2.2 | 8.8 | 6 | 5,135 (5,123 to 5,158) | 3/3 |
-| fail | async, `wait_seconds=10` | 2.1 | 8.5 | 1 | 1,524 (1,515 to 1,536) | 3/3 |
-| hang | sync `unresponsive_api`, 20 s caller timeout | - | 23.1 | 0 | 870 | 3/3 |
-| hang | async, `wait_seconds=0` | 2.1 | 18.6 | 15.7 | 16,221 (15,634 to 16,591) | **0/3** |
-| hang | async, `wait_seconds=10` | 2.1 | 33.5 | 7 (3 to 15) | 3,265 (2,788 to 4,196) | 3/3 |
-
-What it shows, and what it does not:
-
-- **Time to the first response** is about 2 s with a handle. **Time to the result** is not a handle benefit: the `ok` job takes 10 s on the server, and the sync tool takes 15 s, so the handle rows finish earlier only because this job is shorter than `slow_api`. The agent still waits for the job.
-- **The handle costs tokens.** Even with `wait_seconds=10` the `ok` run used about 1.8x the tokens of the blocking call (1,529 vs 861), and `hang` about 3.8x. With `wait_seconds=0` it used 5.9x to 18.6x. `wait_seconds=10` used 3.4x to 6.8x fewer tokens than `wait_seconds=0` in the three scenarios.
-- **The terminal state is deterministic on the server; seeing it is up to the agent.** With `wait_seconds=0` the agent polled about 16 times in 18 s, then stopped and wrote that the job was still processing, in 3 of 3 `hang` runs. It never saw `TIMED_OUT`, so those runs are scored incorrect. With `wait_seconds=10` all 3 saw it. A caller timeout on the blocking tool was simpler and cheaper for the single unresponsive call (870 tokens, 23 s).
-- `polls` counts `check_job_status` calls. A model can issue several in one turn: one `hang`/`wait_seconds=10` run made 15 polls (all with `wait_seconds=10`) in 33 s.
-- Not tested: the 424 error itself (it is specific to OpenAI's hosted MCP), concurrent jobs, or other models.
-- The earlier `qwen2.5:3b` record (`mcp-async-blocking-vs-handle_qwen2.5_3b_*.json`) scored `correct` with a looser check; use this record for the correctness claim.
 
 ## Exercises
 

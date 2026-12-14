@@ -1,11 +1,13 @@
 # Everything attendees need for the notebooks and live agent demos. Install the tutorial package first:  pip install -e .
 # The offline helpers in src/token_lab need only the standard library; module 04's offline demo needs this file (it imports mcp).
-# strands-agents is pinned to the version every record in docs/validation-results was measured with.
+# Every dependency is pinned to the versions of the tested environment (strands-agents and mcp match the records in docs/validation-results).
 strands-agents[openai]==1.69.0
-python-dotenv>=1.0.0
-tiktoken>=0.7.0
-# Strands allows newer mcp majors, but module 04 uses mcp.server.FastMCP, which is in mcp 1.x.
-mcp>=1.30,<2
-openai>=1.0
-jupyter>=1.0.0
+python-dotenv==1.2.4
+tiktoken==0.14.0
+# module 04 uses mcp.server.FastMCP, which is in mcp 1.x only (Strands allows newer majors).
+mcp==1.30.0
+openai==3.68.0
+# Module 09: Relate by Neo4j, an embedded graph database (Apache 2.0, about 30 MB, no other dependencies). Pinned to the tested version.
+relate-db==1.6.0
+jupyter==1.1.1
 # Not needed by attendees: pytest and matplotlib are in requirements-dev.txt.

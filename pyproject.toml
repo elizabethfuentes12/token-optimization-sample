@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "token-lab"
 version = "0.1.0"
-description = "Helpers for the Token Economics for Python Agents tutorial"
+description = "Companion code for the tutorial: Build a Token-Efficient, Reliable AI Agent Harness in Python"
 requires-python = ">=3.10"
 license = { text = "MIT-0" }
 # The offline helpers use only the standard library. Agent demos need the extras below.
@@ -15,15 +15,18 @@ dependencies = []
 # Live agent demos, pinned to the strands-agents version used for the validation records.
 agents = [
   "strands-agents[openai]==1.69.0",
-  "python-dotenv>=1.0.0",
-  "tiktoken>=0.7.0",
-  "mcp>=1.30,<2",
-  "openai>=1.0",
+  "python-dotenv==1.2.4",
+  "tiktoken==0.14.0",
+  "mcp==1.30.0",
+  "openai==3.68.0",
+  "relate-db==1.6.0",
 ]
-notebooks = ["jupyter>=1.0.0"]
+# Module 09 offline part and tests only (Relate by Neo4j, embedded graph database, Apache 2.0, about 30 MB, no other dependencies).
+graph = ["relate-db==1.6.0"]
+notebooks = ["jupyter==1.1.1"]
 # modules/*/images/generate_chart.py only
-charts = ["matplotlib>=3.8"]
-dev = ["pytest>=8.0"]
+charts = ["matplotlib==3.11.2"]
+dev = ["pytest==9.2.0"]
 
 [tool.setuptools.packages.find]
 where = ["src"]

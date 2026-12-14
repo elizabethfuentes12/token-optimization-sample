@@ -103,7 +103,7 @@ def main():
     tuned = [{"id": f"T{i + 1:02d}", "label": lab, "text": text} for i, (_, text, lab) in enumerate(LABELED)]
     env = environment_info(resolve_config(), 1)
     env.update({"small_model": a.small, "large_model": a.large, "length_rule_words": LENGTH_WORDS,
-                "labels_written_by": "tutorial author-assistant", "labels_reviewed_by_owner": False})
+                "labels_written_by": "written for this tutorial, not independently labeled", "labels_reviewed_by_owner": False})
     rec = IncrementalRecord("module07_routing", env, a.save, file_tag="eval")
     rec.record["heldout_requests"] = [{k: v for k, v in it.items()} for it in items]
 

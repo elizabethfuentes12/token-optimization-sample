@@ -54,12 +54,12 @@ def pick_scenario(task: str) -> str:
     (a stable hash, so the model can neither choose it nor learn it from the tool description)."""
     if FORCED_SCENARIO in SCENARIOS:
         return FORCED_SCENARIO
-    return SCENARIOS[int(hashlib.sha1(f"scenario:{task}".encode()).hexdigest(), 16) % 3]
+    return SCENARIOS[int(hashlib.sha1(f"scenario:{task}".encode(), usedforsecurity=False).hexdigest(), 16) % 3]
 
 
 def result_rows(text: str) -> int:
     """A stable number (1000 to 9999) derived from the task text. Used to check an answer came from the tool."""
-    return 1000 + int(hashlib.sha1(text.encode()).hexdigest(), 16) % 9000
+    return 1000 + int(hashlib.sha1(text.encode(), usedforsecurity=False).hexdigest(), 16) % 9000
 
 
 # ── Synchronous tools: the problem ───────────────────────────────────────────

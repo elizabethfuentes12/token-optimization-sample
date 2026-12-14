@@ -1,6 +1,6 @@
 # Strands features for a deterministic, token-saving harness
 
-This tutorial teaches harness engineering, not prompt engineering: control the agent with typed decisions and Python branches, and keep tokens out of the context window in code. The table below lists what the installed `strands-agents 1.69.0` ships for that, read from the package source (module docstrings and `__init__` exports) on 2026-12-12. None of these are used by the modules yet except `strands.decisions`; each row says which module it would extend. Check the [Strands docs](https://strandsagents.com/?trk=87c4c426-cddf-4799-a299-273337552ad8&sc_channel=el) for stability before teaching a row; several APIs are new.
+This tutorial teaches harness engineering, not prompt engineering: control the agent with typed decisions and Python branches, and keep tokens out of the context window in code. The table below lists what the `strands-agents 1.69.0` ships for that, read from the package source (module docstrings and `__init__` exports) on 2026-12-12. None of these are used by the modules yet except `strands.decisions`; each row says which module it would extend. Check the [Strands docs](https://strandsagents.com/?trk=87c4c426-cddf-4799-a299-273337552ad8&sc_channel=el) for stability before teaching a row; several APIs are new.
 
 | Feature (import path) | What it does, per the package | Deterministic control or token saving | Fits module |
 |---|---|---|---|

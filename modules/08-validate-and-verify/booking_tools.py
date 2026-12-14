@@ -77,7 +77,7 @@ class BookingLedger:
 
 def reference_for(task_id: str, args: dict) -> str:
     """Deterministic booking reference: same task and arguments, same reference."""
-    h = hashlib.sha1((task_id + json.dumps(args, sort_keys=True)).encode()).hexdigest()[:6].upper()
+    h = hashlib.sha1((task_id + json.dumps(args, sort_keys=True)).encode(), usedforsecurity=False).hexdigest()[:6].upper()
     return f"BK-{h}"
 
 

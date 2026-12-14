@@ -36,3 +36,10 @@ def test_file_tag_goes_between_model_and_timestamp_and_is_optional(tmp_path):
     tagged = IncrementalRecord("scn", env, tmp_path, file_tag="eval").path.name
     plain = IncrementalRecord("scn", env, tmp_path).path.name
     assert tagged == "scn_m1_eval_20300102T030405Z.json" and plain == "scn_m1_20300102T030405Z.json"
+
+
+def test_server_version_refuses_non_http_schemes():
+    from token_lab.bench import server_version
+
+    assert server_version("file:///etc/passwd") is None
+    assert server_version("ftp://example.com") is None
