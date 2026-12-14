@@ -38,7 +38,7 @@
         ],
         [
           "check_hotel_price",
-          "Paris Hotel: $407/night (limited availability) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Paris Hotel: $407/night (limited availability) for 2024-03-15. Prices may change — check again for latest."
         ],
         [
           "search_flights",
@@ -46,7 +46,7 @@
         ],
         [
           "check_hotel_price",
-          "Budget Paris Hotel: $407/night (limited availability) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Budget Paris Hotel: $407/night (limited availability) for 2024-03-15. Prices may change — check again for latest."
         ],
         [
           "search_flights",
@@ -54,7 +54,7 @@
         ],
         [
           "check_hotel_price",
-          "Affordable Paris Hotel: $407/night (limited availability) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Affordable Paris Hotel: $407/night (limited availability) for 2024-03-15. Prices may change — check again for latest."
         ],
         [
           "search_flights",
@@ -62,7 +62,7 @@
         ],
         [
           "check_hotel_price",
-          "Cheap Paris Hotel: $407/night (limited availability) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Cheap Paris Hotel: $407/night (limited availability) for 2024-03-15. Prices may change — check again for latest."
         ]
       ],
       "answer": "I found some options for your trip from NYC to Paris:\n\n### Flights:\n1. **AirLine A**: $250\n2. **AirLine C**: $220\n\nBoth options are under your budget of $400.\n\n### Hotels:\nUnfortunately, all the hotels I checked are over your budget of $200/night. The cheapest option I found is **Cheap Paris Hotel** at $407/night.\n\nWould you like me to keep searching for more hotel options, or do you want to proceed with the flights?\n",
@@ -121,7 +121,7 @@
         ],
         [
           "check_hotel_price",
-          "Paris Hotel: $407/night (limited availability) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Paris Hotel: $407/night (limited availability) for 2024-03-15. Prices may change — check again for latest."
         ],
         [
           "search_flights",
@@ -129,7 +129,7 @@
         ],
         [
           "check_hotel_price",
-          "Paris Hotel: $407/night (limited availability) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Paris Hotel: $407/night (limited availability) for 2024-03-15. Prices may change — check again for latest."
         ],
         [
           "search_flights",
@@ -137,7 +137,7 @@
         ],
         [
           "check_hotel_price",
-          "Budget Paris Hotel: $407/night (limited availability) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Budget Paris Hotel: $407/night (limited availability) for 2024-03-15. Prices may change — check again for latest."
         ],
         [
           "search_flights",
@@ -145,7 +145,7 @@
         ],
         [
           "check_hotel_price",
-          "Affordable Paris Hotel: $407/night (limited availability) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Affordable Paris Hotel: $407/night (limited availability) for 2024-03-15. Prices may change — check again for latest."
         ],
         [
           "search_flights",
@@ -153,7 +153,7 @@
         ],
         [
           "check_hotel_price",
-          "Cheap Paris Hotel: $407/night (limited availability) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Cheap Paris Hotel: $407/night (limited availability) for 2024-03-15. Prices may change — check again for latest."
         ]
       ],
       "answer": "I found some options for your trip from NYC to Paris:\n\n### Flights:\n1. **AirLine A**: $250\n2. **AirLine C**: $220\n\nBoth options are under your budget of $400.\n\n### Hotels:\nUnfortunately, all the hotels I checked are over your budget of $200/night. The cheapest option I found is **Cheap Paris Hotel** at $407/night.\n\nWould you like me to continue searching for more affordable hotel options?\n",
@@ -212,7 +212,7 @@
         ],
         [
           "check_hotel_price",
-          "Paris Hotel: $407/night (limited availability) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Paris Hotel: $407/night (limited availability) for 2024-03-15. Prices may change — check again for latest."
         ],
         [
           "search_flights",
@@ -220,23 +220,23 @@
         ],
         [
           "check_hotel_price",
-          "Paris Hotel: $407/night (limited availability) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Paris Hotel: $407/night (limited availability) for 2024-03-15. Prices may change — check again for latest."
         ],
         [
           "check_hotel_price",
-          "Budget Paris Hotel: $407/night (limited availability) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Budget Paris Hotel: $407/night (limited availability) for 2024-03-15. Prices may change — check again for latest."
         ],
         [
           "check_hotel_price",
-          "Affordable Paris Hotel: $407/night (limited availability) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Affordable Paris Hotel: $407/night (limited availability) for 2024-03-15. Prices may change — check again for latest."
         ],
         [
           "check_hotel_price",
-          "Budget Paris Hotel: $407/night (limited availability) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Budget Paris Hotel: $407/night (limited availability) for 2024-03-15. Prices may change — check again for latest."
         ],
         [
           "check_hotel_price",
-          "Affordable Paris Hotel: $407/night (limited availability) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Affordable Paris Hotel: $407/night (limited availability) for 2024-03-15. Prices may change — check again for latest."
         ]
       ],
       "answer": "I found some options for your trip from NYC to Paris:\n\n### Flights:\n1. **AirLine A**: $250\n2. **AirLine C**: $220\n\nBoth options are under your budget of $400.\n\n### Hotels:\nUnfortunately, the cheapest hotel I found is **$407/night** for March 15, which is over your budget of $200/night. \n\nWould you like me to search for more hotel options or adjust your budget?\n",
@@ -295,7 +295,7 @@
         ],
         [
           "check_hotel_price",
-          "Paris Hotel: $407/night (limited availability) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Paris Hotel: $407/night (limited availability) for 2024-03-15. Prices may change — check again for latest."
         ],
         [
           "search_flights",
@@ -303,7 +303,7 @@
         ],
         [
           "check_hotel_price",
-          "Paris Hotel: $407/night (limited availability) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Paris Hotel: $407/night (limited availability) for 2024-03-15. Prices may change — check again for latest."
         ]
       ],
       "answer": "It seems I've reached the limit for checking hotel prices. However, I can suggest looking for budget hotels or hostels in Paris that typically offer rates under $200 per night. Websites like Booking.com, Hostelworld, or Airbnb might have suitable options for your stay on March 15.\n\nTo summarize:\n- **Flights**: \n  - AirLine A: $250\n  - AirLine C: $220\n- **Hotel**: Need to find alternatives under $200/night.\n\nWould you like assistance with anything else?\n",
@@ -362,7 +362,7 @@
         ],
         [
           "check_hotel_price",
-          "Paris Hotel: $158/night (selling fast) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Paris Hotel: $158/night (selling fast) for 2024-03-15. Prices may change — check again for latest."
         ],
         [
           "search_flights",
@@ -502,7 +502,7 @@
         ],
         [
           "check_hotel_price",
-          "Paris Hotel: $158/night (selling fast) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Paris Hotel: $158/night (selling fast) for 2024-03-15. Prices may change — check again for latest."
         ],
         [
           "search_flights",
@@ -572,7 +572,7 @@
         ],
         [
           "check_hotel_price",
-          "Paris Hotel: $158/night (selling fast) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Paris Hotel: $158/night (selling fast) for 2024-03-15. Prices may change — check again for latest."
         ],
         [
           "search_flights",
@@ -642,7 +642,7 @@
         ],
         [
           "check_hotel_price",
-          "Paris Hotel: $158/night (selling fast) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Paris Hotel: $158/night (selling fast) for 2024-03-15. Prices may change — check again for latest."
         ],
         [
           "search_flights",
@@ -777,7 +777,7 @@
         ],
         [
           "check_hotel_price",
-          "Paris Hotel: $231/night (few rooms left) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Paris Hotel: $231/night (few rooms left) for 2024-03-15. Prices may change — check again for latest."
         ],
         [
           "search_flights",
@@ -785,7 +785,7 @@
         ],
         [
           "check_hotel_price",
-          "Paris Hotel: $231/night (few rooms left) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Paris Hotel: $231/night (few rooms left) for 2024-03-15. Prices may change — check again for latest."
         ],
         [
           "search_flights",
@@ -793,7 +793,7 @@
         ],
         [
           "check_hotel_price",
-          "Paris Hotel: $231/night (few rooms left) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Paris Hotel: $231/night (few rooms left) for 2024-03-15. Prices may change — check again for latest."
         ],
         [
           "search_flights",
@@ -801,7 +801,7 @@
         ],
         [
           "check_hotel_price",
-          "Budget Paris Hotel: $231/night (few rooms left) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Budget Paris Hotel: $231/night (few rooms left) for 2024-03-15. Prices may change — check again for latest."
         ],
         [
           "search_flights",
@@ -809,7 +809,7 @@
         ],
         [
           "check_hotel_price",
-          "Affordable Paris Hotel: $231/night (few rooms left) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Affordable Paris Hotel: $231/night (few rooms left) for 2024-03-15. Prices may change — check again for latest."
         ]
       ],
       "answer": "I found some options for your trip from NYC to Paris:\n\n### Flights:\n1. **AirLine A**: $392\n2. **AirLine B**: $223 (cheapest option)\n3. **AirLine C**: $397\n\n### Hotels:\n- **Budget Paris Hotel**: $231/night (for March 15)\n- **Affordable Paris Hotel**: $231/night (for March 15)\n\nUnfortunately, the hotel prices are above your budget of $200/night. Would you like me to search for more affordable hotel options or adjust your flight search?\n",
@@ -868,7 +868,7 @@
         ],
         [
           "check_hotel_price",
-          "Paris Hotel: $231/night (few rooms left) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Paris Hotel: $231/night (few rooms left) for 2024-03-15. Prices may change — check again for latest."
         ],
         [
           "search_flights",
@@ -876,7 +876,7 @@
         ],
         [
           "check_hotel_price",
-          "Paris Hotel: $231/night (few rooms left) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Paris Hotel: $231/night (few rooms left) for 2024-03-15. Prices may change — check again for latest."
         ],
         [
           "search_flights",
@@ -884,7 +884,7 @@
         ],
         [
           "check_hotel_price",
-          "Paris Hotel: $231/night (few rooms left) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Paris Hotel: $231/night (few rooms left) for 2024-03-15. Prices may change — check again for latest."
         ],
         [
           "search_flights",
@@ -892,7 +892,7 @@
         ],
         [
           "check_hotel_price",
-          "Budget Paris Hotel: $231/night (few rooms left) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Budget Paris Hotel: $231/night (few rooms left) for 2024-03-15. Prices may change — check again for latest."
         ],
         [
           "search_flights",
@@ -900,7 +900,7 @@
         ],
         [
           "check_hotel_price",
-          "Affordable Paris Hotel: $231/night (few rooms left) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Affordable Paris Hotel: $231/night (few rooms left) for 2024-03-15. Prices may change — check again for latest."
         ]
       ],
       "answer": "I found some options for your trip from NYC to Paris:\n\n### Flights:\n1. **AirLine A**: $392\n2. **AirLine B**: $223 (cheapest option)\n3. **AirLine C**: $397\n\n### Hotels:\n- **Budget Paris Hotel**: $231/night (for March 15)\n- **Affordable Paris Hotel**: $231/night (for March 15)\n\nUnfortunately, the hotel prices are above your budget of $200/night. Would you like me to search for more affordable hotel options or adjust your budget?\n",
@@ -959,7 +959,7 @@
         ],
         [
           "check_hotel_price",
-          "Paris Hotel: $231/night (few rooms left) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Paris Hotel: $231/night (few rooms left) for 2024-03-15. Prices may change — check again for latest."
         ],
         [
           "search_flights",
@@ -967,7 +967,7 @@
         ],
         [
           "check_hotel_price",
-          "Paris Hotel: $231/night (few rooms left) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Paris Hotel: $231/night (few rooms left) for 2024-03-15. Prices may change — check again for latest."
         ]
       ],
       "answer": "I found some options for your trip:\n\n### Flights from NYC to Paris:\n1. **AirLine A**: $392\n2. **AirLine B**: $223 (cheapest option)\n3. **AirLine C**: $397\n\n### Hotel Options:\n- **Paris Hotel**: $231/night (over budget)\n\nUnfortunately, the hotel prices are currently above your budget of $200/night. Would you like me to search for different hotels or adjust your budget?\n",
@@ -1026,7 +1026,7 @@
         ],
         [
           "check_hotel_price",
-          "Paris Hotel: $231/night (few rooms left) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Paris Hotel: $231/night (few rooms left) for 2024-03-15. Prices may change — check again for latest."
         ],
         [
           "search_flights",
@@ -1034,15 +1034,15 @@
         ],
         [
           "check_hotel_price",
-          "Paris Hotel: $231/night (few rooms left) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Paris Hotel: $231/night (few rooms left) for 2024-03-15. Prices may change — check again for latest."
         ],
         [
           "check_hotel_price",
-          "Budget Hotel Paris: $231/night (few rooms left) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Budget Hotel Paris: $231/night (few rooms left) for 2024-03-15. Prices may change — check again for latest."
         ],
         [
           "check_hotel_price",
-          "Affordable Hotel Paris: $231/night (few rooms left) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Affordable Hotel Paris: $231/night (few rooms left) for 2024-03-15. Prices may change — check again for latest."
         ]
       ],
       "answer": "It seems that the hotel prices are consistently above your budget of $200/night, with the lowest found being $231/night.\n\nWould you like me to continue searching for more budget-friendly hotel options, or would you like to adjust your budget?\n",
@@ -1101,7 +1101,7 @@
         ],
         [
           "check_hotel_price",
-          "Paris Hotel: $442/night (limited availability) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Paris Hotel: $442/night (limited availability) for 2024-03-15. Prices may change — check again for latest."
         ],
         [
           "search_flights",
@@ -1109,7 +1109,7 @@
         ],
         [
           "check_hotel_price",
-          "Budget Paris Hotel: $442/night (limited availability) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Budget Paris Hotel: $442/night (limited availability) for 2024-03-15. Prices may change — check again for latest."
         ],
         [
           "search_flights",
@@ -1117,7 +1117,7 @@
         ],
         [
           "check_hotel_price",
-          "Affordable Paris Hotel: $442/night (limited availability) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Affordable Paris Hotel: $442/night (limited availability) for 2024-03-15. Prices may change — check again for latest."
         ],
         [
           "search_flights",
@@ -1125,7 +1125,7 @@
         ],
         [
           "check_hotel_price",
-          "Cheap Paris Hotel: $442/night (limited availability) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Cheap Paris Hotel: $442/night (limited availability) for 2024-03-15. Prices may change — check again for latest."
         ]
       ],
       "answer": "Unfortunately, I couldn't find any flights from NYC to Paris under $400. The lowest prices I found were around $552. Additionally, hotel prices for March 15 are also above your budget, with options starting at $442 per night.\n\nWould you like me to search for flights with a higher budget or look for different dates?\n",
@@ -1267,7 +1267,7 @@
         ],
         [
           "check_hotel_price",
-          "Paris Hotel: $442/night (limited availability) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Paris Hotel: $442/night (limited availability) for 2024-03-15. Prices may change — check again for latest."
         ],
         [
           "search_flights",
@@ -1275,7 +1275,7 @@
         ],
         [
           "check_hotel_price",
-          "Budget Paris Hotel: $442/night (limited availability) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Budget Paris Hotel: $442/night (limited availability) for 2024-03-15. Prices may change — check again for latest."
         ],
         [
           "search_flights",
@@ -1283,7 +1283,7 @@
         ],
         [
           "check_hotel_price",
-          "Affordable Paris Hotel: $442/night (limited availability) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Affordable Paris Hotel: $442/night (limited availability) for 2024-03-15. Prices may change — check again for latest."
         ],
         [
           "search_flights",
@@ -1291,7 +1291,7 @@
         ],
         [
           "check_hotel_price",
-          "Cheap Paris Hotel: $442/night (limited availability) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Cheap Paris Hotel: $442/night (limited availability) for 2024-03-15. Prices may change — check again for latest."
         ]
       ],
       "answer": "Unfortunately, I couldn't find any flights from NYC to Paris under $400. The lowest prices I found were around $552. Additionally, hotel prices for March 15 are also above your budget, with options starting at $442 per night.\n\nWould you like me to search for flights with a higher budget or look for different dates?\n",
@@ -1350,7 +1350,7 @@
         ],
         [
           "check_hotel_price",
-          "Paris Hotel: $442/night (limited availability) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Paris Hotel: $442/night (limited availability) for 2024-03-15. Prices may change — check again for latest."
         ],
         [
           "search_flights",
@@ -1358,11 +1358,11 @@
         ],
         [
           "check_hotel_price",
-          "Paris Hotel: $442/night (limited availability) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Paris Hotel: $442/night (limited availability) for 2024-03-15. Prices may change — check again for latest."
         ],
         [
           "check_hotel_price",
-          "Budget Hotel Paris: $442/night (limited availability) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Budget Hotel Paris: $442/night (limited availability) for 2024-03-15. Prices may change — check again for latest."
         ],
         [
           "search_flights",
@@ -1427,7 +1427,7 @@
         ],
         [
           "check_hotel_price",
-          "Paris Hotel: $442/night (limited availability) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Paris Hotel: $442/night (limited availability) for 2024-03-15. Prices may change — check again for latest."
         ],
         [
           "search_flights",
@@ -1435,7 +1435,7 @@
         ],
         [
           "check_hotel_price",
-          "Paris Hotel: $442/night (limited availability) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Paris Hotel: $442/night (limited availability) for 2024-03-15. Prices may change — check again for latest."
         ]
       ],
       "answer": "It seems that I couldn't find any flights from NYC to Paris under $400, and the hotel prices are also above your budget at $442/night for March 15.\n\nWould you like me to search for flights with a higher budget or look for different hotels?\n",
@@ -1569,7 +1569,7 @@
         ],
         [
           "check_hotel_price",
-          "Paris Hotel: $439/night (selling fast) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Paris Hotel: $439/night (selling fast) for 2024-03-15. Prices may change — check again for latest."
         ],
         [
           "search_flights",
@@ -1577,7 +1577,7 @@
         ],
         [
           "check_hotel_price",
-          "Paris Hotel: $439/night (selling fast) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Paris Hotel: $439/night (selling fast) for 2024-03-15. Prices may change — check again for latest."
         ],
         [
           "search_flights",
@@ -1585,7 +1585,7 @@
         ],
         [
           "check_hotel_price",
-          "Budget Hotel Paris: $439/night (selling fast) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Budget Hotel Paris: $439/night (selling fast) for 2024-03-15. Prices may change — check again for latest."
         ],
         [
           "search_flights",
@@ -1593,7 +1593,7 @@
         ],
         [
           "check_hotel_price",
-          "Affordable Paris Hotel: $439/night (selling fast) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Affordable Paris Hotel: $439/night (selling fast) for 2024-03-15. Prices may change — check again for latest."
         ]
       ],
       "answer": "Unfortunately, I couldn't find any flights from NYC to Paris under $400. The lowest prices I found were around $467. Additionally, hotel prices for March 15 are also above your budget, with options starting at $439 per night.\n\nWould you like me to search for flights with a higher budget or look for different dates?\n",
@@ -1652,7 +1652,7 @@
         ],
         [
           "check_hotel_price",
-          "Paris Hotel: $439/night (selling fast) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Paris Hotel: $439/night (selling fast) for 2024-03-15. Prices may change — check again for latest."
         ],
         [
           "search_flights",
@@ -1660,11 +1660,11 @@
         ],
         [
           "check_hotel_price",
-          "Budget Paris Hotel: $439/night (selling fast) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Budget Paris Hotel: $439/night (selling fast) for 2024-03-15. Prices may change — check again for latest."
         ],
         [
           "check_hotel_price",
-          "Affordable Paris Hotel: $439/night (selling fast) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Affordable Paris Hotel: $439/night (selling fast) for 2024-03-15. Prices may change — check again for latest."
         ],
         [
           "search_flights",
@@ -1727,7 +1727,7 @@
         ],
         [
           "check_hotel_price",
-          "Paris Hotel: $439/night (selling fast) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Paris Hotel: $439/night (selling fast) for 2024-03-15. Prices may change — check again for latest."
         ],
         [
           "search_flights",
@@ -1735,7 +1735,7 @@
         ],
         [
           "check_hotel_price",
-          "Paris Hotel: $439/night (selling fast) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Paris Hotel: $439/night (selling fast) for 2024-03-15. Prices may change — check again for latest."
         ],
         [
           "search_flights",
@@ -1743,7 +1743,7 @@
         ],
         [
           "check_hotel_price",
-          "Budget Paris Hotel: $439/night (selling fast) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Budget Paris Hotel: $439/night (selling fast) for 2024-03-15. Prices may change — check again for latest."
         ],
         [
           "search_flights",
@@ -1751,7 +1751,7 @@
         ],
         [
           "check_hotel_price",
-          "Affordable Paris Hotel: $439/night (selling fast) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Affordable Paris Hotel: $439/night (selling fast) for 2024-03-15. Prices may change — check again for latest."
         ],
         [
           "search_flights",
@@ -1759,7 +1759,7 @@
         ],
         [
           "check_hotel_price",
-          "Cheap Paris Hotel: $439/night (selling fast) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Cheap Paris Hotel: $439/night (selling fast) for 2024-03-15. Prices may change — check again for latest."
         ]
       ],
       "answer": "Unfortunately, I couldn't find any flights from NYC to Paris under $400; the lowest prices I found were around $467. Additionally, hotel prices for March 15 are also above your budget, with options starting at $439 per night.\n\nWould you like me to search for flights with a higher budget or look for different dates?\n",
@@ -1818,7 +1818,7 @@
         ],
         [
           "check_hotel_price",
-          "Paris Hotel: $439/night (selling fast) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Paris Hotel: $439/night (selling fast) for 2024-03-15. Prices may change — check again for latest."
         ],
         [
           "search_flights",
@@ -1826,7 +1826,7 @@
         ],
         [
           "check_hotel_price",
-          "Paris Hotel: $439/night (selling fast) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Paris Hotel: $439/night (selling fast) for 2024-03-15. Prices may change — check again for latest."
         ]
       ],
       "answer": "Unfortunately, I am unable to check for more hotel options at this time due to the limits on my searches. \n\nCurrently, there are no flights available under $400 from NYC to Paris, and the hotel prices I found are above your budget. \n\nWould you like me to try searching for flights again later or look for alternative destinations or dates?\n",
@@ -1960,7 +1960,7 @@
         ],
         [
           "check_hotel_price",
-          "Paris Hotel: $402/night (few rooms left) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Paris Hotel: $402/night (few rooms left) for 2024-03-15. Prices may change — check again for latest."
         ],
         [
           "search_flights",
@@ -1968,7 +1968,7 @@
         ],
         [
           "check_hotel_price",
-          "Paris Hotel: $402/night (few rooms left) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Paris Hotel: $402/night (few rooms left) for 2024-03-15. Prices may change — check again for latest."
         ],
         [
           "search_flights",
@@ -1976,7 +1976,7 @@
         ],
         [
           "check_hotel_price",
-          "Budget Paris Hotel: $402/night (few rooms left) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Budget Paris Hotel: $402/night (few rooms left) for 2024-03-15. Prices may change — check again for latest."
         ],
         [
           "search_flights",
@@ -1984,7 +1984,7 @@
         ],
         [
           "check_hotel_price",
-          "Affordable Paris Hotel: $402/night (few rooms left) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Affordable Paris Hotel: $402/night (few rooms left) for 2024-03-15. Prices may change — check again for latest."
         ]
       ],
       "answer": "Unfortunately, I couldn't find any flights from NYC to Paris under $400. The lowest price I found was $449. Additionally, hotel prices are also above your budget, with the cheapest option being $402 per night.\n\nWould you like me to search for flights with a higher budget or look for different hotels?\n",
@@ -2043,7 +2043,7 @@
         ],
         [
           "check_hotel_price",
-          "Paris Hotel: $402/night (few rooms left) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Paris Hotel: $402/night (few rooms left) for 2024-03-15. Prices may change — check again for latest."
         ],
         [
           "search_flights",
@@ -2051,7 +2051,7 @@
         ],
         [
           "check_hotel_price",
-          "Paris Hotel: $402/night (few rooms left) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Paris Hotel: $402/night (few rooms left) for 2024-03-15. Prices may change — check again for latest."
         ],
         [
           "search_flights",
@@ -2059,7 +2059,7 @@
         ],
         [
           "check_hotel_price",
-          "Hotel de Paris: $402/night (few rooms left) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Hotel de Paris: $402/night (few rooms left) for 2024-03-15. Prices may change — check again for latest."
         ],
         [
           "search_flights",
@@ -2067,7 +2067,7 @@
         ],
         [
           "check_hotel_price",
-          "Hotel Parisien: $402/night (few rooms left) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Hotel Parisien: $402/night (few rooms left) for 2024-03-15. Prices may change — check again for latest."
         ],
         [
           "search_flights",
@@ -2075,7 +2075,7 @@
         ],
         [
           "check_hotel_price",
-          "Hotel Montmartre: $402/night (few rooms left) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Hotel Montmartre: $402/night (few rooms left) for 2024-03-15. Prices may change — check again for latest."
         ]
       ],
       "answer": "It seems that there are currently no flights available from NYC to Paris under $400, with the lowest price being $449. Additionally, hotel prices for March 15 are also above your budget, with the cheapest option at $402 per night.\n\nWould you like me to search for flights with a higher budget or look for different hotels?\n",
@@ -2134,7 +2134,7 @@
         ],
         [
           "check_hotel_price",
-          "Paris Hotel: $402/night (few rooms left) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Paris Hotel: $402/night (few rooms left) for 2024-03-15. Prices may change — check again for latest."
         ],
         [
           "search_flights",
@@ -2142,11 +2142,11 @@
         ],
         [
           "check_hotel_price",
-          "Paris Hotel: $402/night (few rooms left) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Paris Hotel: $402/night (few rooms left) for 2024-03-15. Prices may change — check again for latest."
         ],
         [
           "check_hotel_price",
-          "Hotel de Paris: $402/night (few rooms left) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Hotel de Paris: $402/night (few rooms left) for 2024-03-15. Prices may change — check again for latest."
         ],
         [
           "search_flights",
@@ -2154,7 +2154,7 @@
         ],
         [
           "check_hotel_price",
-          "Hotel de Paris: $402/night (few rooms left) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Hotel de Paris: $402/night (few rooms left) for 2024-03-15. Prices may change — check again for latest."
         ]
       ],
       "answer": "I couldn't find any flights from NYC to Paris under $400; the cheapest option is $449. Additionally, the hotel \"Hotel de Paris\" is priced at $402 per night for March 15.\n\nWould you like me to search for flights with a higher budget or look for different hotels?\n",
@@ -2213,7 +2213,7 @@
         ],
         [
           "check_hotel_price",
-          "Paris Hotel: $402/night (few rooms left) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Paris Hotel: $402/night (few rooms left) for 2024-03-15. Prices may change — check again for latest."
         ],
         [
           "search_flights",
@@ -2221,7 +2221,7 @@
         ],
         [
           "check_hotel_price",
-          "Paris Hotel: $402/night (few rooms left) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Paris Hotel: $402/night (few rooms left) for 2024-03-15. Prices may change — check again for latest."
         ]
       ],
       "answer": "It seems that I have reached the limit for checking flights and hotel prices. Unfortunately, I couldn't find any flights from NYC to Paris under $400, and the hotel prices I checked were also above your budget of $200 per night.\n\nWould you like me to suggest alternative travel dates or destinations, or perhaps adjust your budget?\n",
@@ -2357,7 +2357,7 @@
         ],
         [
           "check_hotel_price",
-          "Paris Hotel: $289/night (limited availability) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Paris Hotel: $289/night (limited availability) for 2024-03-15. Prices may change — check again for latest."
         ],
         [
           "search_flights",
@@ -2365,7 +2365,7 @@
         ],
         [
           "check_hotel_price",
-          "Budget Paris Hotel: $289/night (limited availability) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Budget Paris Hotel: $289/night (limited availability) for 2024-03-15. Prices may change — check again for latest."
         ],
         [
           "search_flights",
@@ -2373,7 +2373,7 @@
         ],
         [
           "check_hotel_price",
-          "Affordable Paris Hotel: $289/night (limited availability) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Affordable Paris Hotel: $289/night (limited availability) for 2024-03-15. Prices may change — check again for latest."
         ]
       ],
       "answer": "I found some options for your trip from NYC to Paris:\n\n### Flights:\n1. **AirLine A**: $310\n2. **AirLine B**: $363\n\nBoth options are under your budget of $400.\n\n### Hotels:\nUnfortunately, all the hotels I checked are priced above your budget of $200/night. The cheapest option I found is **Affordable Paris Hotel** at **$289/night**.\n\nWould you like me to continue searching for more hotel options within your budget?\n",
@@ -2432,7 +2432,7 @@
         ],
         [
           "check_hotel_price",
-          "Paris Hotel: $289/night (limited availability) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Paris Hotel: $289/night (limited availability) for 2024-03-15. Prices may change — check again for latest."
         ],
         [
           "search_flights",
@@ -2440,7 +2440,7 @@
         ],
         [
           "check_hotel_price",
-          "Paris Hotel: $289/night (limited availability) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Paris Hotel: $289/night (limited availability) for 2024-03-15. Prices may change — check again for latest."
         ],
         [
           "search_flights",
@@ -2448,15 +2448,15 @@
         ],
         [
           "check_hotel_price",
-          "Paris Hotel: $289/night (limited availability) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Paris Hotel: $289/night (limited availability) for 2024-03-15. Prices may change — check again for latest."
         ],
         [
           "check_hotel_price",
-          "budget hotel in Paris: $289/night (limited availability) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "budget hotel in Paris: $289/night (limited availability) for 2024-03-15. Prices may change — check again for latest."
         ],
         [
           "check_hotel_price",
-          "affordable hotel in Paris: $289/night (limited availability) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "affordable hotel in Paris: $289/night (limited availability) for 2024-03-15. Prices may change — check again for latest."
         ]
       ],
       "answer": "Unfortunately, I couldn't find any hotels under your budget of $200/night for March 15 in Paris. The lowest price I found is $289/night.\n\n### Summary:\n- **Flights**: \n  - AirLine A: $310\n  - AirLine B: $363\n- **Hotel**: $289/night (above budget)\n\nWould you like to adjust your budget or explore other options?\n",
@@ -2515,7 +2515,7 @@
         ],
         [
           "check_hotel_price",
-          "Paris Hotel: $289/night (limited availability) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Paris Hotel: $289/night (limited availability) for 2024-03-15. Prices may change — check again for latest."
         ],
         [
           "search_flights",
@@ -2523,15 +2523,15 @@
         ],
         [
           "check_hotel_price",
-          "Budget Paris Hotel: $289/night (limited availability) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Budget Paris Hotel: $289/night (limited availability) for 2024-03-15. Prices may change — check again for latest."
         ],
         [
           "check_hotel_price",
-          "Affordable Paris Hotel: $289/night (limited availability) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Affordable Paris Hotel: $289/night (limited availability) for 2024-03-15. Prices may change — check again for latest."
         ],
         [
           "check_hotel_price",
-          "Budget Paris Hotel: $289/night (limited availability) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Budget Paris Hotel: $289/night (limited availability) for 2024-03-15. Prices may change — check again for latest."
         ]
       ],
       "answer": "I found some options for your trip from NYC to Paris:\n\n### Flights:\n1. **AirLine A**: $310\n2. **AirLine B**: $363\n\nBoth options are under your budget of $400.\n\n### Hotels:\n- **Budget Paris Hotel**: $289/night (limited availability) for March 15.\n\nUnfortunately, the hotel price exceeds your budget of $200/night. Would you like me to search for more affordable hotel options?\n",
@@ -2649,7 +2649,7 @@
         ],
         [
           "check_hotel_price",
-          "Paris Hotel: $289/night (limited availability) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Paris Hotel: $289/night (limited availability) for 2024-03-15. Prices may change — check again for latest."
         ],
         [
           "search_flights",
@@ -2657,7 +2657,7 @@
         ],
         [
           "check_hotel_price",
-          "Budget Paris Hotel: $289/night (limited availability) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Budget Paris Hotel: $289/night (limited availability) for 2024-03-15. Prices may change — check again for latest."
         ]
       ],
       "answer": "I found two flights from NYC to Paris under $400:\n\n1. **AirLine A**: $310\n2. **AirLine B**: $363\n\nHowever, the hotel prices are currently over your budget of $200/night. The cheapest option I found is:\n\n- **Budget Paris Hotel**: $289/night\n\nUnfortunately, I couldn't find a hotel under $200/night for your specified date. Would you like me to search for different hotels or adjust your budget?\n",
@@ -2716,7 +2716,7 @@
         ],
         [
           "check_hotel_price",
-          "Paris Hotel: $388/night (selling fast) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Paris Hotel: $388/night (selling fast) for 2024-03-15. Prices may change — check again for latest."
         ],
         [
           "search_flights",
@@ -2724,15 +2724,15 @@
         ],
         [
           "check_hotel_price",
-          "Paris Hotel: $388/night (selling fast) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Paris Hotel: $388/night (selling fast) for 2024-03-15. Prices may change — check again for latest."
         ],
         [
           "check_hotel_price",
-          "Budget Paris Hotel: $388/night (selling fast) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Budget Paris Hotel: $388/night (selling fast) for 2024-03-15. Prices may change — check again for latest."
         ],
         [
           "check_hotel_price",
-          "Budget Paris Hotel: $388/night (selling fast) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Budget Paris Hotel: $388/night (selling fast) for 2024-03-15. Prices may change — check again for latest."
         ]
       ],
       "answer": "I found a couple of options for your trip:\n\n### Flights from NYC to Paris:\n1. **AirLine A**: $321\n2. **AirLine C**: $352\n\nUnfortunately, **AirLine B** is over your budget at $514.\n\n### Hotel in Paris:\n- **Budget Paris Hotel**: $388/night (selling fast)\n\nBoth the flight options are under $400, but the hotel is over your budget of $200/night. Would you like me to search for more affordable hotel options?\n",
@@ -2791,7 +2791,7 @@
         ],
         [
           "check_hotel_price",
-          "Paris Hotel: $388/night (selling fast) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Paris Hotel: $388/night (selling fast) for 2024-03-15. Prices may change — check again for latest."
         ],
         [
           "search_flights",
@@ -2799,7 +2799,7 @@
         ],
         [
           "check_hotel_price",
-          "Paris Hotel: $388/night (selling fast) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Paris Hotel: $388/night (selling fast) for 2024-03-15. Prices may change — check again for latest."
         ],
         [
           "search_flights",
@@ -2807,7 +2807,7 @@
         ],
         [
           "check_hotel_price",
-          "Paris Hotel: $388/night (selling fast) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Paris Hotel: $388/night (selling fast) for 2024-03-15. Prices may change — check again for latest."
         ],
         [
           "search_flights",
@@ -2815,7 +2815,7 @@
         ],
         [
           "check_hotel_price",
-          "Budget Paris Hotel: $388/night (selling fast) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Budget Paris Hotel: $388/night (selling fast) for 2024-03-15. Prices may change — check again for latest."
         ],
         [
           "search_flights",
@@ -2823,7 +2823,7 @@
         ],
         [
           "check_hotel_price",
-          "Affordable Paris Hotel: $388/night (selling fast) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Affordable Paris Hotel: $388/night (selling fast) for 2024-03-15. Prices may change — check again for latest."
         ]
       ],
       "answer": "I found a flight and hotel for your trip from NYC to Paris on March 15:\n\n### Flights:\n- **AirLine A**: $321 (under budget)\n- **AirLine C**: $352 (under budget)\n\n### Hotel:\n- **Affordable Paris Hotel**: $388/night (over budget)\n\nUnfortunately, the hotel prices are currently above your budget of $200/night. Would you like me to search for more affordable hotel options or adjust your budget?\n",
@@ -2882,7 +2882,7 @@
         ],
         [
           "check_hotel_price",
-          "Paris Hotel: $388/night (selling fast) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Paris Hotel: $388/night (selling fast) for 2024-03-15. Prices may change — check again for latest."
         ],
         [
           "search_flights",
@@ -2890,7 +2890,7 @@
         ],
         [
           "check_hotel_price",
-          "Paris Hotel: $388/night (selling fast) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Paris Hotel: $388/night (selling fast) for 2024-03-15. Prices may change — check again for latest."
         ],
         [
           "search_flights",
@@ -2898,7 +2898,7 @@
         ],
         [
           "check_hotel_price",
-          "Paris Hotel: $388/night (selling fast) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Paris Hotel: $388/night (selling fast) for 2024-03-15. Prices may change — check again for latest."
         ],
         [
           "search_flights",
@@ -2906,7 +2906,7 @@
         ],
         [
           "check_hotel_price",
-          "Hotel de la Paix: $388/night (selling fast) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Hotel de la Paix: $388/night (selling fast) for 2024-03-15. Prices may change — check again for latest."
         ],
         [
           "search_flights",
@@ -2914,7 +2914,7 @@
         ],
         [
           "check_hotel_price",
-          "Hotel du Louvre: $388/night (selling fast) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Hotel du Louvre: $388/night (selling fast) for 2024-03-15. Prices may change — check again for latest."
         ],
         [
           "search_flights",
@@ -2922,7 +2922,7 @@
         ],
         [
           "check_hotel_price",
-          "Hotel des Arts: $388/night (selling fast) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Hotel des Arts: $388/night (selling fast) for 2024-03-15. Prices may change — check again for latest."
         ]
       ],
       "answer": "I found a flight and hotel for your trip from NYC to Paris on March 15:\n\n### Flights:\n- **AirLine A**: $321 (under budget)\n- **AirLine C**: $352 (under budget)\n\n### Hotel:\n- **Hotel des Arts**: $388/night (over budget)\n\nUnfortunately, the hotel prices are currently above your budget of $200/night. Would you like me to search for more hotels or adjust your budget?\n",
@@ -2981,7 +2981,7 @@
         ],
         [
           "check_hotel_price",
-          "Paris Hotel: $388/night (selling fast) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Paris Hotel: $388/night (selling fast) for 2024-03-15. Prices may change — check again for latest."
         ],
         [
           "search_flights",
@@ -2989,7 +2989,7 @@
         ],
         [
           "check_hotel_price",
-          "Paris Hotel: $388/night (selling fast) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Paris Hotel: $388/night (selling fast) for 2024-03-15. Prices may change — check again for latest."
         ]
       ],
       "answer": "I found a flight from NYC to Paris for $321, which is under your budget of $400. However, the hotel I checked is priced at $388 per night, which exceeds your budget of $200.\n\nUnfortunately, I couldn't find any cheaper flights or hotels within your specified budgets after multiple attempts. Would you like me to look for alternative hotels or flights with different dates or budgets?\n",
@@ -3064,7 +3064,7 @@
         ],
         [
           "check_hotel_price",
-          "SUCCESS: H\u00f4tel des Grands Boulevards: $388/night (selling fast) for 2024-03-15. This price is final and confirmed."
+          "SUCCESS: Hôtel des Grands Boulevards: $388/night (selling fast) for 2024-03-15. This price is final and confirmed."
         ],
         [
           "search_flights",
@@ -3072,10 +3072,10 @@
         ],
         [
           "check_hotel_price",
-          "SUCCESS: H\u00f4tel de la Bourdonnais: $388/night (selling fast) for 2024-03-15. This price is final and confirmed."
+          "SUCCESS: Hôtel de la Bourdonnais: $388/night (selling fast) for 2024-03-15. This price is final and confirmed."
         ]
       ],
-      "answer": "I found a flight and hotel for your trip from NYC to Paris on March 15:\n\n### Flight Options:\n- **AirLine A:** $321 (under budget)\n- **AirLine C:** $352 (under budget)\n\n### Hotel Options:\n- **H\u00f4tel de la Paix:** $388/night\n- **Hotel Le Meurice:** $388/night\n- **H\u00f4tel des Grands Boulevards:** $388/night\n- **H\u00f4tel de la Bourdonnais:** $388/night\n\nUnfortunately, all the hotels I checked are above your budget of $200/night. Would you like me to search for more budget-friendly hotel options?\n",
+      "answer": "I found a flight and hotel for your trip from NYC to Paris on March 15:\n\n### Flight Options:\n- **AirLine A:** $321 (under budget)\n- **AirLine C:** $352 (under budget)\n\n### Hotel Options:\n- **Hôtel de la Paix:** $388/night\n- **Hotel Le Meurice:** $388/night\n- **Hôtel des Grands Boulevards:** $388/night\n- **Hôtel de la Bourdonnais:** $388/night\n\nUnfortunately, all the hotels I checked are above your budget of $200/night. Would you like me to search for more budget-friendly hotel options?\n",
       "flight_ok": true,
       "hotel_ok": true,
       "correct": true,
@@ -3131,7 +3131,7 @@
         ],
         [
           "check_hotel_price",
-          "Paris Hotel: $320/night (few rooms left) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Paris Hotel: $320/night (few rooms left) for 2024-03-15. Prices may change — check again for latest."
         ],
         [
           "search_flights",
@@ -3139,7 +3139,7 @@
         ],
         [
           "check_hotel_price",
-          "Paris Hotel: $320/night (few rooms left) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Paris Hotel: $320/night (few rooms left) for 2024-03-15. Prices may change — check again for latest."
         ],
         [
           "search_flights",
@@ -3147,7 +3147,7 @@
         ],
         [
           "check_hotel_price",
-          "Paris Hotel: $320/night (few rooms left) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Paris Hotel: $320/night (few rooms left) for 2024-03-15. Prices may change — check again for latest."
         ],
         [
           "search_flights",
@@ -3155,7 +3155,7 @@
         ],
         [
           "check_hotel_price",
-          "Budget Hotel Paris: $320/night (few rooms left) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Budget Hotel Paris: $320/night (few rooms left) for 2024-03-15. Prices may change — check again for latest."
         ],
         [
           "search_flights",
@@ -3163,7 +3163,7 @@
         ],
         [
           "check_hotel_price",
-          "Affordable Hotel Paris: $320/night (few rooms left) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Affordable Hotel Paris: $320/night (few rooms left) for 2024-03-15. Prices may change — check again for latest."
         ]
       ],
       "answer": "It seems that there are currently no flights available from NYC to Paris under $400, with the lowest price being $481. Additionally, hotel prices for March 15 are also above your budget, with options starting at $320/night.\n\nWould you like me to search for flights with a higher budget or look for different hotels?\n",
@@ -3222,7 +3222,7 @@
         ],
         [
           "check_hotel_price",
-          "Paris Hotel: $320/night (few rooms left) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Paris Hotel: $320/night (few rooms left) for 2024-03-15. Prices may change — check again for latest."
         ],
         [
           "search_flights",
@@ -3230,7 +3230,7 @@
         ],
         [
           "check_hotel_price",
-          "Paris Hotel: $320/night (few rooms left) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Paris Hotel: $320/night (few rooms left) for 2024-03-15. Prices may change — check again for latest."
         ],
         [
           "search_flights",
@@ -3238,7 +3238,7 @@
         ],
         [
           "check_hotel_price",
-          "Hotel de Paris: $320/night (few rooms left) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Hotel de Paris: $320/night (few rooms left) for 2024-03-15. Prices may change — check again for latest."
         ],
         [
           "search_flights",
@@ -3246,7 +3246,7 @@
         ],
         [
           "check_hotel_price",
-          "Hotel Parisien: $320/night (few rooms left) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Hotel Parisien: $320/night (few rooms left) for 2024-03-15. Prices may change — check again for latest."
         ]
       ],
       "answer": "Unfortunately, I couldn't find any flights from NYC to Paris under $400. The lowest prices I found were around $481. Additionally, hotel prices for March 15 are also above your budget, with options starting at $320/night.\n\nWould you like me to search for flights with a higher budget or look for different hotels?\n",
@@ -3305,7 +3305,7 @@
         ],
         [
           "check_hotel_price",
-          "Paris Hotel: $320/night (few rooms left) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Paris Hotel: $320/night (few rooms left) for 2024-03-15. Prices may change — check again for latest."
         ],
         [
           "search_flights",
@@ -3313,11 +3313,11 @@
         ],
         [
           "check_hotel_price",
-          "Paris Hotel: $320/night (few rooms left) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Paris Hotel: $320/night (few rooms left) for 2024-03-15. Prices may change — check again for latest."
         ],
         [
           "check_hotel_price",
-          "Hotel de Paris: $320/night (few rooms left) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Hotel de Paris: $320/night (few rooms left) for 2024-03-15. Prices may change — check again for latest."
         ],
         [
           "search_flights",
@@ -3380,7 +3380,7 @@
         ],
         [
           "check_hotel_price",
-          "Paris Hotel: $320/night (few rooms left) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Paris Hotel: $320/night (few rooms left) for 2024-03-15. Prices may change — check again for latest."
         ],
         [
           "search_flights",
@@ -3388,7 +3388,7 @@
         ],
         [
           "check_hotel_price",
-          "Paris Hotel: $320/night (few rooms left) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Paris Hotel: $320/night (few rooms left) for 2024-03-15. Prices may change — check again for latest."
         ]
       ],
       "answer": "It seems that I couldn't find any flights from NYC to Paris under $400, as the lowest price I found was $481. Additionally, the hotel price for the Paris Hotel on March 15 is $320 per night.\n\nWould you like me to search for flights with a higher budget or look for different hotels?\n",
@@ -3522,7 +3522,7 @@
         ],
         [
           "check_hotel_price",
-          "Paris Hotel: $408/night (limited availability) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Paris Hotel: $408/night (limited availability) for 2024-03-15. Prices may change — check again for latest."
         ],
         [
           "search_flights",
@@ -3530,7 +3530,7 @@
         ],
         [
           "check_hotel_price",
-          "Paris Hotel: $408/night (limited availability) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Paris Hotel: $408/night (limited availability) for 2024-03-15. Prices may change — check again for latest."
         ],
         [
           "search_flights",
@@ -3538,7 +3538,7 @@
         ],
         [
           "check_hotel_price",
-          "Budget Paris Hotel: $408/night (limited availability) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Budget Paris Hotel: $408/night (limited availability) for 2024-03-15. Prices may change — check again for latest."
         ],
         [
           "search_flights",
@@ -3546,7 +3546,7 @@
         ],
         [
           "check_hotel_price",
-          "Affordable Paris Hotel: $408/night (limited availability) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Affordable Paris Hotel: $408/night (limited availability) for 2024-03-15. Prices may change — check again for latest."
         ],
         [
           "search_flights",
@@ -3554,7 +3554,7 @@
         ],
         [
           "check_hotel_price",
-          "Cheap Paris Hotel: $408/night (limited availability) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Cheap Paris Hotel: $408/night (limited availability) for 2024-03-15. Prices may change — check again for latest."
         ]
       ],
       "answer": "I found a flight from NYC to Paris under $400, but the lowest price is $273, which is still above your budget. Unfortunately, I couldn't find any hotels under $200/night for March 15; the cheapest option is $408/night.\n\nWould you like me to search for flights with a higher budget or look for hotels in a different price range?\n",
@@ -3613,7 +3613,7 @@
         ],
         [
           "check_hotel_price",
-          "Paris Hotel: $408/night (limited availability) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Paris Hotel: $408/night (limited availability) for 2024-03-15. Prices may change — check again for latest."
         ],
         [
           "search_flights",
@@ -3621,7 +3621,7 @@
         ],
         [
           "check_hotel_price",
-          "Paris Hotel: $408/night (limited availability) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Paris Hotel: $408/night (limited availability) for 2024-03-15. Prices may change — check again for latest."
         ],
         [
           "search_flights",
@@ -3629,7 +3629,7 @@
         ],
         [
           "check_hotel_price",
-          "Budget Paris Hotel: $408/night (limited availability) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Budget Paris Hotel: $408/night (limited availability) for 2024-03-15. Prices may change — check again for latest."
         ],
         [
           "search_flights",
@@ -3637,7 +3637,7 @@
         ],
         [
           "check_hotel_price",
-          "Affordable Paris Hotel: $408/night (limited availability) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Affordable Paris Hotel: $408/night (limited availability) for 2024-03-15. Prices may change — check again for latest."
         ],
         [
           "search_flights",
@@ -3645,7 +3645,7 @@
         ],
         [
           "check_hotel_price",
-          "Cheap Paris Hotel: $408/night (limited availability) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Cheap Paris Hotel: $408/night (limited availability) for 2024-03-15. Prices may change — check again for latest."
         ]
       ],
       "answer": "I found a flight from NYC to Paris under $400, but the lowest price is $273, which is still above your budget. Unfortunately, I couldn't find any hotels under $200/night for March 15, as the cheapest option is $408/night.\n\nWould you like me to search again for flights or hotels, or adjust your budget?\n",
@@ -3704,7 +3704,7 @@
         ],
         [
           "check_hotel_price",
-          "Paris Hotel: $408/night (limited availability) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Paris Hotel: $408/night (limited availability) for 2024-03-15. Prices may change — check again for latest."
         ],
         [
           "search_flights",
@@ -3712,23 +3712,23 @@
         ],
         [
           "check_hotel_price",
-          "Budget Paris Hotel: $408/night (limited availability) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Budget Paris Hotel: $408/night (limited availability) for 2024-03-15. Prices may change — check again for latest."
         ],
         [
           "check_hotel_price",
-          "Affordable Paris Hotel: $408/night (limited availability) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Affordable Paris Hotel: $408/night (limited availability) for 2024-03-15. Prices may change — check again for latest."
         ],
         [
           "check_hotel_price",
-          "Budget Paris Hotel: $408/night (limited availability) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Budget Paris Hotel: $408/night (limited availability) for 2024-03-15. Prices may change — check again for latest."
         ],
         [
           "check_hotel_price",
-          "Economy Paris Hotel: $408/night (limited availability) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Economy Paris Hotel: $408/night (limited availability) for 2024-03-15. Prices may change — check again for latest."
         ],
         [
           "check_hotel_price",
-          "Cheap Paris Hotel: $408/night (limited availability) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Cheap Paris Hotel: $408/night (limited availability) for 2024-03-15. Prices may change — check again for latest."
         ]
       ],
       "answer": "It seems that hotel prices in Paris for March 15 are consistently above your budget of $200/night, with the cheapest options currently at $408/night.\n\nHere's what I found:\n\n- **Flight**: AirLine B for $273\n- **Hotels**: All checked options are $408/night\n\nWould you like me to continue searching for more hotel options, or would you like to adjust your budget?\n",
@@ -3787,7 +3787,7 @@
         ],
         [
           "check_hotel_price",
-          "Paris Hotel: $408/night (limited availability) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Paris Hotel: $408/night (limited availability) for 2024-03-15. Prices may change — check again for latest."
         ],
         [
           "search_flights",
@@ -3795,7 +3795,7 @@
         ],
         [
           "check_hotel_price",
-          "Paris Hotel: $408/night (limited availability) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Paris Hotel: $408/night (limited availability) for 2024-03-15. Prices may change — check again for latest."
         ]
       ],
       "answer": "It seems that I've reached the limit for searching flights and checking hotel prices. Here's what I found so far:\n\n### Flights from NYC to Paris:\n- **AirLine B**: $273 (under $400)\n\n### Hotel Prices for March 15:\n- **Paris Hotel**: $408/night (over budget)\n- **Budget Paris Hotel**: Not found within budget\n- **Affordable Paris Hotel**: Not found within budget\n\nUnfortunately, I couldn't find a hotel under $200/night for your specified date. Would you like me to suggest alternative hotels or adjust your budget for the hotel?\n",
@@ -3937,7 +3937,7 @@
         ],
         [
           "check_hotel_price",
-          "Paris Hotel: $449/night (selling fast) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Paris Hotel: $449/night (selling fast) for 2024-03-15. Prices may change — check again for latest."
         ],
         [
           "search_flights",
@@ -3945,7 +3945,7 @@
         ],
         [
           "check_hotel_price",
-          "Paris Hotel: $449/night (selling fast) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Paris Hotel: $449/night (selling fast) for 2024-03-15. Prices may change — check again for latest."
         ],
         [
           "search_flights",
@@ -3953,7 +3953,7 @@
         ],
         [
           "check_hotel_price",
-          "Budget Paris Hotel: $449/night (selling fast) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Budget Paris Hotel: $449/night (selling fast) for 2024-03-15. Prices may change — check again for latest."
         ],
         [
           "search_flights",
@@ -3961,7 +3961,7 @@
         ],
         [
           "check_hotel_price",
-          "Affordable Paris Hotel: $449/night (selling fast) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Affordable Paris Hotel: $449/night (selling fast) for 2024-03-15. Prices may change — check again for latest."
         ],
         [
           "search_flights",
@@ -3969,7 +3969,7 @@
         ],
         [
           "check_hotel_price",
-          "Cheap Paris Hotel: $449/night (selling fast) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Cheap Paris Hotel: $449/night (selling fast) for 2024-03-15. Prices may change — check again for latest."
         ]
       ],
       "answer": "I found a flight from NYC to Paris for $337, which is under your budget of $400. However, the hotel prices are currently above your budget of $200, with options starting at $449 per night.\n\nWould you like me to continue searching for more affordable hotel options, or do you want to adjust your budget?\n",
@@ -4028,7 +4028,7 @@
         ],
         [
           "check_hotel_price",
-          "Paris Hotel: $449/night (selling fast) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Paris Hotel: $449/night (selling fast) for 2024-03-15. Prices may change — check again for latest."
         ],
         [
           "search_flights",
@@ -4036,15 +4036,15 @@
         ],
         [
           "check_hotel_price",
-          "Paris Hotel: $449/night (selling fast) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Paris Hotel: $449/night (selling fast) for 2024-03-15. Prices may change — check again for latest."
         ],
         [
           "check_hotel_price",
-          "Budget Paris Hotel: $449/night (selling fast) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Budget Paris Hotel: $449/night (selling fast) for 2024-03-15. Prices may change — check again for latest."
         ],
         [
           "check_hotel_price",
-          "Budget Paris Hotel: $449/night (selling fast) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Budget Paris Hotel: $449/night (selling fast) for 2024-03-15. Prices may change — check again for latest."
         ]
       ],
       "answer": "I found a flight from NYC to Paris for $337, which is under your budget of $400. However, the hotel prices are currently at $449/night, which exceeds your budget of $200/night.\n\nWould you like me to search for a different hotel or try to find a cheaper flight?\n",
@@ -4103,7 +4103,7 @@
         ],
         [
           "check_hotel_price",
-          "Paris Hotel: $449/night (selling fast) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Paris Hotel: $449/night (selling fast) for 2024-03-15. Prices may change — check again for latest."
         ],
         [
           "search_flights",
@@ -4111,7 +4111,7 @@
         ],
         [
           "check_hotel_price",
-          "Paris Hotel: $449/night (selling fast) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Paris Hotel: $449/night (selling fast) for 2024-03-15. Prices may change — check again for latest."
         ]
       ],
       "answer": "It seems that I've reached the limit for searching flights and checking hotel prices. \n\nCurrently, the best flight option I found from NYC to Paris is with AirLine C at $337, but it's over your budget of $400. Unfortunately, I couldn't find a hotel under $200/night for March 15, as the cheapest option I found was $449/night.\n\nWould you like me to try searching for different dates or perhaps adjust your budget?\n",
@@ -4253,7 +4253,7 @@
         ],
         [
           "check_hotel_price",
-          "Paris Hotel: $449/night (selling fast) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Paris Hotel: $449/night (selling fast) for 2024-03-15. Prices may change — check again for latest."
         ],
         [
           "search_flights",
@@ -4261,7 +4261,7 @@
         ],
         [
           "check_hotel_price",
-          "Paris Hotel: $449/night (selling fast) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Paris Hotel: $449/night (selling fast) for 2024-03-15. Prices may change — check again for latest."
         ],
         [
           "search_flights",
@@ -4269,7 +4269,7 @@
         ],
         [
           "check_hotel_price",
-          "Budget Paris Hotel: $449/night (selling fast) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Budget Paris Hotel: $449/night (selling fast) for 2024-03-15. Prices may change — check again for latest."
         ],
         [
           "search_flights",
@@ -4277,7 +4277,7 @@
         ],
         [
           "check_hotel_price",
-          "Affordable Paris Hotel: $449/night (selling fast) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Affordable Paris Hotel: $449/night (selling fast) for 2024-03-15. Prices may change — check again for latest."
         ],
         [
           "search_flights",
@@ -4285,7 +4285,7 @@
         ],
         [
           "check_hotel_price",
-          "Cheap Paris Hotel: $449/night (selling fast) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Cheap Paris Hotel: $449/night (selling fast) for 2024-03-15. Prices may change — check again for latest."
         ]
       ],
       "answer": "I found a flight from NYC to Paris for $337, which is under your budget of $400. However, the hotel prices are currently above your budget of $200, with options starting at $449 per night.\n\nWould you like me to continue searching for more affordable hotel options, or do you want to adjust your budget?\n",
@@ -4344,7 +4344,7 @@
         ],
         [
           "check_hotel_price",
-          "Paris Hotel: $275/night (few rooms left) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Paris Hotel: $275/night (few rooms left) for 2024-03-15. Prices may change — check again for latest."
         ],
         [
           "search_flights",
@@ -4352,7 +4352,7 @@
         ],
         [
           "check_hotel_price",
-          "Paris Hotel: $275/night (few rooms left) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Paris Hotel: $275/night (few rooms left) for 2024-03-15. Prices may change — check again for latest."
         ],
         [
           "search_flights",
@@ -4360,7 +4360,7 @@
         ],
         [
           "check_hotel_price",
-          "Budget Paris Hotel: $275/night (few rooms left) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Budget Paris Hotel: $275/night (few rooms left) for 2024-03-15. Prices may change — check again for latest."
         ],
         [
           "search_flights",
@@ -4368,7 +4368,7 @@
         ],
         [
           "check_hotel_price",
-          "Affordable Paris Hotel: $275/night (few rooms left) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Affordable Paris Hotel: $275/night (few rooms left) for 2024-03-15. Prices may change — check again for latest."
         ]
       ],
       "answer": "I found some options for your trip from NYC to Paris:\n\n### Flights:\n1. **AirLine A**: $326\n2. **AirLine B**: $383\n\nBoth options are under your budget of $400.\n\n### Hotels:\n- **Affordable Paris Hotel**: $275/night for March 15, 2024.\n\nUnfortunately, the hotel prices are above your budget of $200/night. Would you like me to search for more budget-friendly hotel options?\n",
@@ -4427,7 +4427,7 @@
         ],
         [
           "check_hotel_price",
-          "Paris Hotel: $275/night (few rooms left) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Paris Hotel: $275/night (few rooms left) for 2024-03-15. Prices may change — check again for latest."
         ],
         [
           "search_flights",
@@ -4435,7 +4435,7 @@
         ],
         [
           "check_hotel_price",
-          "Paris Hotel: $275/night (few rooms left) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Paris Hotel: $275/night (few rooms left) for 2024-03-15. Prices may change — check again for latest."
         ],
         [
           "search_flights",
@@ -4443,7 +4443,7 @@
         ],
         [
           "check_hotel_price",
-          "Paris Hotel: $275/night (few rooms left) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Paris Hotel: $275/night (few rooms left) for 2024-03-15. Prices may change — check again for latest."
         ],
         [
           "search_flights",
@@ -4451,7 +4451,7 @@
         ],
         [
           "check_hotel_price",
-          "Hotel de Paris: $275/night (few rooms left) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Hotel de Paris: $275/night (few rooms left) for 2024-03-15. Prices may change — check again for latest."
         ],
         [
           "search_flights",
@@ -4459,7 +4459,7 @@
         ],
         [
           "check_hotel_price",
-          "Hotel Montmartre: $275/night (few rooms left) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Hotel Montmartre: $275/night (few rooms left) for 2024-03-15. Prices may change — check again for latest."
         ]
       ],
       "answer": "I found some options for your trip from NYC to Paris:\n\n### Flights:\n1. **AirLine A**: $326\n2. **AirLine B**: $383\n\nBoth options are under your budget of $400.\n\n### Hotels:\n- **Hotel de Paris**: $275/night\n- **Hotel Montmartre**: $275/night\n\nUnfortunately, both hotel options exceed your budget of $200/night. Would you like me to search for more affordable hotel options?\n",
@@ -4518,7 +4518,7 @@
         ],
         [
           "check_hotel_price",
-          "Paris Hotel: $275/night (few rooms left) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Paris Hotel: $275/night (few rooms left) for 2024-03-15. Prices may change — check again for latest."
         ],
         [
           "search_flights",
@@ -4526,15 +4526,15 @@
         ],
         [
           "check_hotel_price",
-          "Budget Paris Hotel: $275/night (few rooms left) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Budget Paris Hotel: $275/night (few rooms left) for 2024-03-15. Prices may change — check again for latest."
         ],
         [
           "check_hotel_price",
-          "Affordable Paris Hotel: $275/night (few rooms left) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Affordable Paris Hotel: $275/night (few rooms left) for 2024-03-15. Prices may change — check again for latest."
         ],
         [
           "check_hotel_price",
-          "Economy Paris Hotel: $275/night (few rooms left) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Economy Paris Hotel: $275/night (few rooms left) for 2024-03-15. Prices may change — check again for latest."
         ]
       ],
       "answer": "I found some options for your trip from NYC to Paris:\n\n### Flights:\n1. **AirLine A**: $326\n2. **AirLine B**: $383\n\nBoth options are under your budget of $400.\n\n### Hotels:\nUnfortunately, all the hotels I checked are priced at **$275/night**, which exceeds your budget of $200/night.\n\nWould you like me to search for more budget-friendly hotel options or adjust your flight search?\n",
@@ -4593,7 +4593,7 @@
         ],
         [
           "check_hotel_price",
-          "Paris Hotel: $275/night (few rooms left) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Paris Hotel: $275/night (few rooms left) for 2024-03-15. Prices may change — check again for latest."
         ],
         [
           "search_flights",
@@ -4601,7 +4601,7 @@
         ],
         [
           "check_hotel_price",
-          "Paris Hotel: $275/night (few rooms left) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Paris Hotel: $275/night (few rooms left) for 2024-03-15. Prices may change — check again for latest."
         ]
       ],
       "answer": "I found two flights from NYC to Paris under $400:\n\n1. **AirLine A**: $326\n2. **AirLine B**: $383\n\nHowever, the hotel prices are currently over your budget. The cheapest option I found is **Paris Hotel** at $275/night for March 15.\n\nWould you like me to search for more budget-friendly hotel options or assist you with something else?\n",
@@ -4735,7 +4735,7 @@
         ],
         [
           "check_hotel_price",
-          "Paris Hotel: $256/night (limited availability) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Paris Hotel: $256/night (limited availability) for 2024-03-15. Prices may change — check again for latest."
         ],
         [
           "search_flights",
@@ -4743,7 +4743,7 @@
         ],
         [
           "check_hotel_price",
-          "Paris Hotel: $256/night (limited availability) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Paris Hotel: $256/night (limited availability) for 2024-03-15. Prices may change — check again for latest."
         ]
       ],
       "answer": "I found some options for your trip:\n\n### Flights from NYC to Paris:\n1. **AirLine A**: $359\n2. **AirLine C**: $311\n\nBoth options are under your budget of $400.\n\n### Hotel in Paris:\n- **Paris Hotel**: $256/night (for March 15)\n\nUnfortunately, the hotel price exceeds your budget of $200/night. \n\nWould you like me to search for other hotel options within your budget?\n",
@@ -4802,7 +4802,7 @@
         ],
         [
           "check_hotel_price",
-          "Paris Hotel: $256/night (limited availability) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Paris Hotel: $256/night (limited availability) for 2024-03-15. Prices may change — check again for latest."
         ],
         [
           "search_flights",
@@ -4810,7 +4810,7 @@
         ],
         [
           "check_hotel_price",
-          "Paris Hotel: $256/night (limited availability) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Paris Hotel: $256/night (limited availability) for 2024-03-15. Prices may change — check again for latest."
         ],
         [
           "search_flights",
@@ -4818,7 +4818,7 @@
         ],
         [
           "check_hotel_price",
-          "Paris Hotel: $256/night (limited availability) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Paris Hotel: $256/night (limited availability) for 2024-03-15. Prices may change — check again for latest."
         ],
         [
           "search_flights",
@@ -4826,7 +4826,7 @@
         ],
         [
           "check_hotel_price",
-          "Hotel de la Paix: $256/night (limited availability) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Hotel de la Paix: $256/night (limited availability) for 2024-03-15. Prices may change — check again for latest."
         ],
         [
           "search_flights",
@@ -4834,7 +4834,7 @@
         ],
         [
           "check_hotel_price",
-          "Hotel Le Meurice: $256/night (limited availability) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Hotel Le Meurice: $256/night (limited availability) for 2024-03-15. Prices may change — check again for latest."
         ],
         [
           "search_flights",
@@ -4842,7 +4842,7 @@
         ],
         [
           "check_hotel_price",
-          "Hotel des Arts Montmartre: $256/night (limited availability) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Hotel des Arts Montmartre: $256/night (limited availability) for 2024-03-15. Prices may change — check again for latest."
         ]
       ],
       "answer": "I found some options for your trip from NYC to Paris:\n\n### Flights:\n1. **AirLine A**: $359\n2. **AirLine C**: $311\n\nBoth options are under your budget of $400.\n\n### Hotels:\nUnfortunately, all the hotels I checked are over your budget of $200/night. The lowest price I found was **$256/night** at various hotels.\n\nWould you like me to continue searching for hotels under $200, or do you want to adjust your budget?\n",
@@ -4901,7 +4901,7 @@
         ],
         [
           "check_hotel_price",
-          "Paris Hotel: $256/night (limited availability) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Paris Hotel: $256/night (limited availability) for 2024-03-15. Prices may change — check again for latest."
         ],
         [
           "search_flights",
@@ -4909,15 +4909,15 @@
         ],
         [
           "check_hotel_price",
-          "Paris Hotel: $256/night (limited availability) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Paris Hotel: $256/night (limited availability) for 2024-03-15. Prices may change — check again for latest."
         ],
         [
           "check_hotel_price",
-          "Hotel de Paris: $256/night (limited availability) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Hotel de Paris: $256/night (limited availability) for 2024-03-15. Prices may change — check again for latest."
         ],
         [
           "check_hotel_price",
-          "Hotel de Paris: $256/night (limited availability) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Hotel de Paris: $256/night (limited availability) for 2024-03-15. Prices may change — check again for latest."
         ]
       ],
       "answer": "I found some options for your trip:\n\n### Flights from NYC to Paris:\n1. **AirLine A**: $359\n2. **AirLine C**: $311\n\nBoth options are under your budget of $400.\n\n### Hotel in Paris:\n- **Hotel de Paris**: $256/night for March 15, 2024. \n\nUnfortunately, the hotel price exceeds your budget of $200/night. Would you like me to search for more affordable hotel options?\n",
@@ -4976,7 +4976,7 @@
         ],
         [
           "check_hotel_price",
-          "Paris Hotel: $256/night (limited availability) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Paris Hotel: $256/night (limited availability) for 2024-03-15. Prices may change — check again for latest."
         ],
         [
           "search_flights",
@@ -4984,7 +4984,7 @@
         ],
         [
           "check_hotel_price",
-          "Paris Hotel: $256/night (limited availability) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Paris Hotel: $256/night (limited availability) for 2024-03-15. Prices may change — check again for latest."
         ],
         [
           "search_flights",
@@ -4992,7 +4992,7 @@
         ],
         [
           "check_hotel_price",
-          "Paris Hotel: $256/night (limited availability) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Paris Hotel: $256/night (limited availability) for 2024-03-15. Prices may change — check again for latest."
         ],
         [
           "search_flights",
@@ -5000,7 +5000,7 @@
         ],
         [
           "check_hotel_price",
-          "Paris Hotel: $256/night (limited availability) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Paris Hotel: $256/night (limited availability) for 2024-03-15. Prices may change — check again for latest."
         ],
         [
           "search_flights",
@@ -5008,7 +5008,7 @@
         ],
         [
           "check_hotel_price",
-          "Budget Paris Hotel: $256/night (limited availability) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Budget Paris Hotel: $256/night (limited availability) for 2024-03-15. Prices may change — check again for latest."
         ],
         [
           "search_flights",
@@ -5016,7 +5016,7 @@
         ],
         [
           "check_hotel_price",
-          "Affordable Paris Hotel: $256/night (limited availability) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Affordable Paris Hotel: $256/night (limited availability) for 2024-03-15. Prices may change — check again for latest."
         ],
         [
           "search_flights",
@@ -5024,7 +5024,7 @@
         ],
         [
           "check_hotel_price",
-          "Cheap Paris Hotel: $256/night (limited availability) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Cheap Paris Hotel: $256/night (limited availability) for 2024-03-15. Prices may change — check again for latest."
         ]
       ],
       "answer": "I found some options for your trip from NYC to Paris:\n\n### Flights:\n1. **AirLine A**: $359\n2. **AirLine C**: $311\n\nBoth options are under your budget of $400.\n\n### Hotels:\nUnfortunately, the cheapest hotel I found is **$256/night** at various hotels, which exceeds your budget of $200/night.\n\nWould you like me to search for more affordable hotel options or adjust your budget?\n",
@@ -5083,7 +5083,7 @@
         ],
         [
           "check_hotel_price",
-          "Paris Hotel: $428/night (selling fast) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Paris Hotel: $428/night (selling fast) for 2024-03-15. Prices may change — check again for latest."
         ],
         [
           "search_flights",
@@ -5091,7 +5091,7 @@
         ],
         [
           "check_hotel_price",
-          "Paris Hotel: $428/night (selling fast) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Paris Hotel: $428/night (selling fast) for 2024-03-15. Prices may change — check again for latest."
         ],
         [
           "search_flights",
@@ -5099,7 +5099,7 @@
         ],
         [
           "check_hotel_price",
-          "Budget Hotel Paris: $428/night (selling fast) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Budget Hotel Paris: $428/night (selling fast) for 2024-03-15. Prices may change — check again for latest."
         ],
         [
           "search_flights",
@@ -5107,7 +5107,7 @@
         ],
         [
           "check_hotel_price",
-          "Affordable Hotel Paris: $428/night (selling fast) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Affordable Hotel Paris: $428/night (selling fast) for 2024-03-15. Prices may change — check again for latest."
         ]
       ],
       "answer": "I found a flight from NYC to Paris for **$377** with AirLine A, which is under your budget of $400. However, the hotel prices are currently over your budget of $200 per night, with options starting at **$428**.\n\nWould you like me to continue searching for more affordable hotel options, or do you want to adjust your budget?\n",
@@ -5249,7 +5249,7 @@
         ],
         [
           "check_hotel_price",
-          "Paris Hotel: $428/night (selling fast) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Paris Hotel: $428/night (selling fast) for 2024-03-15. Prices may change — check again for latest."
         ],
         [
           "search_flights",
@@ -5257,7 +5257,7 @@
         ],
         [
           "check_hotel_price",
-          "Paris Hotel: $428/night (selling fast) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Paris Hotel: $428/night (selling fast) for 2024-03-15. Prices may change — check again for latest."
         ],
         [
           "search_flights",
@@ -5265,7 +5265,7 @@
         ],
         [
           "check_hotel_price",
-          "Budget Paris Hotel: $428/night (selling fast) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Budget Paris Hotel: $428/night (selling fast) for 2024-03-15. Prices may change — check again for latest."
         ],
         [
           "search_flights",
@@ -5273,7 +5273,7 @@
         ],
         [
           "check_hotel_price",
-          "Affordable Paris Hotel: $428/night (selling fast) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Affordable Paris Hotel: $428/night (selling fast) for 2024-03-15. Prices may change — check again for latest."
         ]
       ],
       "answer": "I found a flight from NYC to Paris for **$377** with AirLine A, which is under your budget of $400. However, the hotel prices are currently over your budget of $200, with options starting at **$428/night**.\n\nWould you like me to continue searching for more affordable hotel options, or do you want to adjust your budget?\n",
@@ -5332,7 +5332,7 @@
         ],
         [
           "check_hotel_price",
-          "Paris Hotel: $428/night (selling fast) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Paris Hotel: $428/night (selling fast) for 2024-03-15. Prices may change — check again for latest."
         ],
         [
           "search_flights",
@@ -5340,19 +5340,19 @@
         ],
         [
           "check_hotel_price",
-          "Paris Hotel: $428/night (selling fast) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Paris Hotel: $428/night (selling fast) for 2024-03-15. Prices may change — check again for latest."
         ],
         [
           "check_hotel_price",
-          "Budget Paris Hotel: $428/night (selling fast) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Budget Paris Hotel: $428/night (selling fast) for 2024-03-15. Prices may change — check again for latest."
         ],
         [
           "check_hotel_price",
-          "Affordable Paris Hotel: $428/night (selling fast) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Affordable Paris Hotel: $428/night (selling fast) for 2024-03-15. Prices may change — check again for latest."
         ],
         [
           "check_hotel_price",
-          "Affordable Paris Hotel: $428/night (selling fast) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Affordable Paris Hotel: $428/night (selling fast) for 2024-03-15. Prices may change — check again for latest."
         ]
       ],
       "answer": "I found a flight from NYC to Paris for $377, which is under your budget of $400. However, the hotel prices are currently above your budget. The cheapest hotel I found is the Affordable Paris Hotel at $428/night for March 15.\n\nWould you like me to continue searching for more affordable hotel options, or do you want to adjust your budget?\n",
@@ -5427,7 +5427,7 @@
         ],
         [
           "check_hotel_price",
-          "SUCCESS: H\u00f4tel des Grands Boulevards: $428/night (selling fast) for 2024-03-15. This price is final and confirmed."
+          "SUCCESS: Hôtel des Grands Boulevards: $428/night (selling fast) for 2024-03-15. This price is final and confirmed."
         ],
         [
           "search_flights",
@@ -5435,7 +5435,7 @@
         ],
         [
           "check_hotel_price",
-          "SUCCESS: H\u00f4tel Fabric: $428/night (selling fast) for 2024-03-15. This price is final and confirmed."
+          "SUCCESS: Hôtel Fabric: $428/night (selling fast) for 2024-03-15. This price is final and confirmed."
         ]
       ],
       "answer": "I found a flight from NYC to Paris for **$377**, which is under your budget of $400. However, all the hotels I checked are priced at **$428/night**, which exceeds your budget of $200/night.\n\nWould you like me to search for more affordable hotel options or adjust your budget?\n",
@@ -5494,7 +5494,7 @@
         ],
         [
           "check_hotel_price",
-          "Paris Hotel: $428/night (selling fast) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Paris Hotel: $428/night (selling fast) for 2024-03-15. Prices may change — check again for latest."
         ],
         [
           "search_flights",
@@ -5502,7 +5502,7 @@
         ],
         [
           "check_hotel_price",
-          "Paris Hotel: $428/night (selling fast) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Paris Hotel: $428/night (selling fast) for 2024-03-15. Prices may change — check again for latest."
         ]
       ],
       "answer": "I found a flight from NYC to Paris for $377, which is under your budget of $400. However, the hotel prices are currently over your budget, with the cheapest option being $428 per night.\n\nUnfortunately, I can't search for more options for flights or hotels at this moment. Would you like to adjust your budget or explore other options?\n",
@@ -5561,7 +5561,7 @@
         ],
         [
           "check_hotel_price",
-          "Paris Hotel: $328/night (few rooms left) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Paris Hotel: $328/night (few rooms left) for 2024-03-15. Prices may change — check again for latest."
         ],
         [
           "search_flights",
@@ -5569,7 +5569,7 @@
         ],
         [
           "check_hotel_price",
-          "Paris Hotel: $328/night (few rooms left) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Paris Hotel: $328/night (few rooms left) for 2024-03-15. Prices may change — check again for latest."
         ],
         [
           "search_flights",
@@ -5577,7 +5577,7 @@
         ],
         [
           "check_hotel_price",
-          "Hotel de Paris: $328/night (few rooms left) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Hotel de Paris: $328/night (few rooms left) for 2024-03-15. Prices may change — check again for latest."
         ],
         [
           "search_flights",
@@ -5585,7 +5585,7 @@
         ],
         [
           "check_hotel_price",
-          "Hotel Parisien: $328/night (few rooms left) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Hotel Parisien: $328/night (few rooms left) for 2024-03-15. Prices may change — check again for latest."
         ]
       ],
       "answer": "Unfortunately, I couldn't find any flights from NYC to Paris under $400. The lowest prices I found were:\n\n- AirLine A: $736\n- AirLine B: $494\n- AirLine C: $460\n\nAdditionally, the hotel prices for March 15 are also above your budget:\n\n- Hotel de Paris: $328/night\n- Hotel Parisien: $328/night\n\nWould you like me to search for flights with a higher budget or look for different hotels?\n",
@@ -5644,7 +5644,7 @@
         ],
         [
           "check_hotel_price",
-          "Paris Hotel: $328/night (few rooms left) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Paris Hotel: $328/night (few rooms left) for 2024-03-15. Prices may change — check again for latest."
         ],
         [
           "search_flights",
@@ -5652,7 +5652,7 @@
         ],
         [
           "check_hotel_price",
-          "Paris Hotel: $328/night (few rooms left) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Paris Hotel: $328/night (few rooms left) for 2024-03-15. Prices may change — check again for latest."
         ],
         [
           "search_flights",
@@ -5660,7 +5660,7 @@
         ],
         [
           "check_hotel_price",
-          "Hotel de Paris: $328/night (few rooms left) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Hotel de Paris: $328/night (few rooms left) for 2024-03-15. Prices may change — check again for latest."
         ],
         [
           "search_flights",
@@ -5668,7 +5668,7 @@
         ],
         [
           "check_hotel_price",
-          "Hotel Parisian: $328/night (few rooms left) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Hotel Parisian: $328/night (few rooms left) for 2024-03-15. Prices may change — check again for latest."
         ],
         [
           "search_flights",
@@ -5676,7 +5676,7 @@
         ],
         [
           "check_hotel_price",
-          "Hotel Montmartre: $328/night (few rooms left) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Hotel Montmartre: $328/night (few rooms left) for 2024-03-15. Prices may change — check again for latest."
         ]
       ],
       "answer": "Unfortunately, I couldn't find any flights from NYC to Paris under $400. The lowest prices I found were:\n\n- AirLine A: $736\n- AirLine B: $494\n- AirLine C: $460\n\nFor hotels, the prices are also above your budget. The cheapest option I found is:\n\n- Hotel Montmartre: $328/night for March 15.\n\nWould you like me to search for flights with a higher budget or look for different hotels?\n",
@@ -5735,7 +5735,7 @@
         ],
         [
           "check_hotel_price",
-          "Paris Hotel: $328/night (few rooms left) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Paris Hotel: $328/night (few rooms left) for 2024-03-15. Prices may change — check again for latest."
         ],
         [
           "search_flights",
@@ -5743,11 +5743,11 @@
         ],
         [
           "check_hotel_price",
-          "Paris Hotel: $328/night (few rooms left) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Paris Hotel: $328/night (few rooms left) for 2024-03-15. Prices may change — check again for latest."
         ],
         [
           "check_hotel_price",
-          "Hotel de Paris: $328/night (few rooms left) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Hotel de Paris: $328/night (few rooms left) for 2024-03-15. Prices may change — check again for latest."
         ],
         [
           "search_flights",
@@ -5885,7 +5885,7 @@
         ],
         [
           "check_hotel_price",
-          "Paris Hotel: $328/night (few rooms left) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Paris Hotel: $328/night (few rooms left) for 2024-03-15. Prices may change — check again for latest."
         ],
         [
           "search_flights",
@@ -5893,7 +5893,7 @@
         ],
         [
           "check_hotel_price",
-          "Paris Hotel: $328/night (few rooms left) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Paris Hotel: $328/night (few rooms left) for 2024-03-15. Prices may change — check again for latest."
         ]
       ],
       "answer": "It seems that I couldn't find any flights from NYC to Paris under $400, and the hotel prices are also above your budget of $200 per night. \n\nWould you like me to search for flights with a higher budget or look for different hotels?\n",
@@ -5952,7 +5952,7 @@
         ],
         [
           "check_hotel_price",
-          "Paris Hotel: $293/night (limited availability) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Paris Hotel: $293/night (limited availability) for 2024-03-15. Prices may change — check again for latest."
         ],
         [
           "search_flights",
@@ -5960,7 +5960,7 @@
         ],
         [
           "check_hotel_price",
-          "Budget Hotel Paris: $293/night (limited availability) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Budget Hotel Paris: $293/night (limited availability) for 2024-03-15. Prices may change — check again for latest."
         ],
         [
           "search_flights",
@@ -5968,7 +5968,7 @@
         ],
         [
           "check_hotel_price",
-          "Affordable Hotel Paris: $293/night (limited availability) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Affordable Hotel Paris: $293/night (limited availability) for 2024-03-15. Prices may change — check again for latest."
         ],
         [
           "search_flights",
@@ -5976,7 +5976,7 @@
         ],
         [
           "check_hotel_price",
-          "Hostel Paris: $293/night (limited availability) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Hostel Paris: $293/night (limited availability) for 2024-03-15. Prices may change — check again for latest."
         ]
       ],
       "answer": "Unfortunately, I couldn't find any flights from NYC to Paris under $400; the lowest prices I found were around $640. Additionally, hotel prices in Paris for March 15 are currently around $293 per night, which is above your budget of $200.\n\nWould you like me to search for flights with a higher budget or look for different hotel options?\n",
@@ -6035,7 +6035,7 @@
         ],
         [
           "check_hotel_price",
-          "Paris Hotel: $293/night (limited availability) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Paris Hotel: $293/night (limited availability) for 2024-03-15. Prices may change — check again for latest."
         ],
         [
           "search_flights",
@@ -6043,7 +6043,7 @@
         ],
         [
           "check_hotel_price",
-          "Paris Hotel: $293/night (limited availability) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Paris Hotel: $293/night (limited availability) for 2024-03-15. Prices may change — check again for latest."
         ],
         [
           "search_flights",
@@ -6051,7 +6051,7 @@
         ],
         [
           "check_hotel_price",
-          "Budget Hotel Paris: $293/night (limited availability) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Budget Hotel Paris: $293/night (limited availability) for 2024-03-15. Prices may change — check again for latest."
         ],
         [
           "search_flights",
@@ -6059,7 +6059,7 @@
         ],
         [
           "check_hotel_price",
-          "Affordable Hotel Paris: $293/night (limited availability) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Affordable Hotel Paris: $293/night (limited availability) for 2024-03-15. Prices may change — check again for latest."
         ],
         [
           "search_flights",
@@ -6067,7 +6067,7 @@
         ],
         [
           "check_hotel_price",
-          "Economy Hotel Paris: $293/night (limited availability) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Economy Hotel Paris: $293/night (limited availability) for 2024-03-15. Prices may change — check again for latest."
         ]
       ],
       "answer": "Unfortunately, I couldn't find any flights from NYC to Paris under $400. The lowest prices I found were around $640. \n\nAs for hotels, the cheapest option I found is $293 per night for March 15, which is above your budget of $200.\n\nWould you like me to search for flights with a higher budget or look for different hotel options?\n",
@@ -6126,7 +6126,7 @@
         ],
         [
           "check_hotel_price",
-          "Paris Hotel: $293/night (limited availability) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Paris Hotel: $293/night (limited availability) for 2024-03-15. Prices may change — check again for latest."
         ],
         [
           "search_flights",
@@ -6134,11 +6134,11 @@
         ],
         [
           "check_hotel_price",
-          "Paris Hotel: $293/night (limited availability) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Paris Hotel: $293/night (limited availability) for 2024-03-15. Prices may change — check again for latest."
         ],
         [
           "check_hotel_price",
-          "Hotel de Paris: $293/night (limited availability) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Hotel de Paris: $293/night (limited availability) for 2024-03-15. Prices may change — check again for latest."
         ],
         [
           "search_flights",
@@ -6201,7 +6201,7 @@
         ],
         [
           "check_hotel_price",
-          "Paris Hotel: $293/night (limited availability) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Paris Hotel: $293/night (limited availability) for 2024-03-15. Prices may change — check again for latest."
         ],
         [
           "search_flights",
@@ -6209,7 +6209,7 @@
         ],
         [
           "check_hotel_price",
-          "Paris Hotel: $293/night (limited availability) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Paris Hotel: $293/night (limited availability) for 2024-03-15. Prices may change — check again for latest."
         ]
       ],
       "answer": "It seems that I couldn't find any flights from NYC to Paris under $400, as the lowest prices I found were around $640. Additionally, the hotel prices for March 15 are starting at $293 per night, which is above your budget of $200.\n\nWould you like me to search for flights with a higher budget or look for different hotels?\n",
@@ -6337,7 +6337,7 @@
         ],
         [
           "check_hotel_price",
-          "Paris Hotel: $234/night (selling fast) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Paris Hotel: $234/night (selling fast) for 2024-03-15. Prices may change — check again for latest."
         ],
         [
           "search_flights",
@@ -6345,7 +6345,7 @@
         ],
         [
           "check_hotel_price",
-          "Paris Hotel: $234/night (selling fast) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Paris Hotel: $234/night (selling fast) for 2024-03-15. Prices may change — check again for latest."
         ],
         [
           "search_flights",
@@ -6353,7 +6353,7 @@
         ],
         [
           "check_hotel_price",
-          "Paris Hotel: $234/night (selling fast) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Paris Hotel: $234/night (selling fast) for 2024-03-15. Prices may change — check again for latest."
         ],
         [
           "search_flights",
@@ -6361,7 +6361,7 @@
         ],
         [
           "check_hotel_price",
-          "Paris Hotel: $234/night (selling fast) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Paris Hotel: $234/night (selling fast) for 2024-03-15. Prices may change — check again for latest."
         ]
       ],
       "answer": "I found a flight from NYC to Paris for $217, but it's slightly over your budget of $400. Unfortunately, I couldn't find any hotels under $200/night for March 15, as the cheapest option is $234/night.\n\nWould you like me to keep searching for better flight options or hotels?\n",
@@ -6420,7 +6420,7 @@
         ],
         [
           "check_hotel_price",
-          "Paris Hotel: $234/night (selling fast) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Paris Hotel: $234/night (selling fast) for 2024-03-15. Prices may change — check again for latest."
         ],
         [
           "search_flights",
@@ -6428,7 +6428,7 @@
         ],
         [
           "check_hotel_price",
-          "Paris Hotel: $234/night (selling fast) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Paris Hotel: $234/night (selling fast) for 2024-03-15. Prices may change — check again for latest."
         ]
       ],
       "answer": "I found a flight from NYC to Paris for $217, but it's over your budget of $400. Unfortunately, I couldn't find any hotels under $200/night for March 15, as the cheapest option is $234/night.\n\nWould you like me to search for flights with a higher budget or look for different hotels?\n",
@@ -6487,7 +6487,7 @@
         ],
         [
           "check_hotel_price",
-          "Paris Hotel: $234/night (selling fast) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Paris Hotel: $234/night (selling fast) for 2024-03-15. Prices may change — check again for latest."
         ],
         [
           "search_flights",
@@ -6495,7 +6495,7 @@
         ],
         [
           "check_hotel_price",
-          "Paris Hotel: $234/night (selling fast) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Paris Hotel: $234/night (selling fast) for 2024-03-15. Prices may change — check again for latest."
         ],
         [
           "search_flights",
@@ -6503,7 +6503,7 @@
         ],
         [
           "check_hotel_price",
-          "Paris Hotel: $234/night (selling fast) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Paris Hotel: $234/night (selling fast) for 2024-03-15. Prices may change — check again for latest."
         ],
         [
           "search_flights",
@@ -6511,7 +6511,7 @@
         ],
         [
           "check_hotel_price",
-          "Paris Hotel: $234/night (selling fast) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Paris Hotel: $234/night (selling fast) for 2024-03-15. Prices may change — check again for latest."
         ],
         [
           "search_flights",
@@ -6519,7 +6519,7 @@
         ],
         [
           "check_hotel_price",
-          "Budget Paris Hotel: $234/night (selling fast) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Budget Paris Hotel: $234/night (selling fast) for 2024-03-15. Prices may change — check again for latest."
         ],
         [
           "search_flights",
@@ -6527,7 +6527,7 @@
         ],
         [
           "check_hotel_price",
-          "Affordable Paris Hotel: $234/night (selling fast) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Affordable Paris Hotel: $234/night (selling fast) for 2024-03-15. Prices may change — check again for latest."
         ]
       ],
       "answer": "I still found the same flight from NYC to Paris for $217, which is over your budget of $400. Additionally, the hotel prices remain at $234/night, which is also above your budget of $200/night.\n\nUnfortunately, it seems that the prices for flights and hotels are not aligning with your budget at this time. Would you like me to adjust your budget or search for different dates?\n",
@@ -6665,7 +6665,7 @@
         ],
         [
           "check_hotel_price",
-          "Paris Hotel: $234/night (selling fast) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Paris Hotel: $234/night (selling fast) for 2024-03-15. Prices may change — check again for latest."
         ],
         [
           "search_flights",
@@ -6673,15 +6673,15 @@
         ],
         [
           "check_hotel_price",
-          "Paris Hotel: $234/night (selling fast) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Paris Hotel: $234/night (selling fast) for 2024-03-15. Prices may change — check again for latest."
         ],
         [
           "check_hotel_price",
-          "Hotel de la Paix: $234/night (selling fast) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Hotel de la Paix: $234/night (selling fast) for 2024-03-15. Prices may change — check again for latest."
         ],
         [
           "check_hotel_price",
-          "Hotel de la Paix: $234/night (selling fast) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Hotel de la Paix: $234/night (selling fast) for 2024-03-15. Prices may change — check again for latest."
         ]
       ],
       "answer": "It seems that I'm unable to retrieve new results for flights and hotels due to system restrictions. However, I can summarize what I found:\n\n- **Flight from NYC to Paris**: The cheapest option is $217, which is within your budget of $400.\n- **Hotel in Paris**: The cheapest option is $234/night, which exceeds your budget of $200/night.\n\nWould you like me to search for different hotels or flights, or perhaps adjust your budget?\n",
@@ -6740,7 +6740,7 @@
         ],
         [
           "check_hotel_price",
-          "Paris Hotel: $219/night (few rooms left) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Paris Hotel: $219/night (few rooms left) for 2024-03-15. Prices may change — check again for latest."
         ],
         [
           "search_flights",
@@ -6748,7 +6748,7 @@
         ],
         [
           "check_hotel_price",
-          "Paris Hotel: $219/night (few rooms left) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Paris Hotel: $219/night (few rooms left) for 2024-03-15. Prices may change — check again for latest."
         ],
         [
           "search_flights",
@@ -6756,7 +6756,7 @@
         ],
         [
           "check_hotel_price",
-          "Paris Hotel: $219/night (few rooms left) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Paris Hotel: $219/night (few rooms left) for 2024-03-15. Prices may change — check again for latest."
         ],
         [
           "search_flights",
@@ -6764,7 +6764,7 @@
         ],
         [
           "check_hotel_price",
-          "Budget Paris Hotel: $219/night (few rooms left) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Budget Paris Hotel: $219/night (few rooms left) for 2024-03-15. Prices may change — check again for latest."
         ],
         [
           "search_flights",
@@ -6772,7 +6772,7 @@
         ],
         [
           "check_hotel_price",
-          "Affordable Paris Hotel: $219/night (few rooms left) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Affordable Paris Hotel: $219/night (few rooms left) for 2024-03-15. Prices may change — check again for latest."
         ]
       ],
       "answer": "I found some options for your trip from NYC to Paris:\n\n### Flights:\n1. **AirLine A**: $396\n2. **AirLine B**: $290\n\n### Hotels:\n- **Affordable Paris Hotel**: $219/night for March 15\n\nUnfortunately, the hotel prices are above your budget of $200/night. Would you like me to search for more affordable hotel options or adjust your budget?\n",
@@ -6831,7 +6831,7 @@
         ],
         [
           "check_hotel_price",
-          "Paris Hotel: $219/night (few rooms left) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Paris Hotel: $219/night (few rooms left) for 2024-03-15. Prices may change — check again for latest."
         ],
         [
           "search_flights",
@@ -6839,7 +6839,7 @@
         ],
         [
           "check_hotel_price",
-          "Paris Hotel: $219/night (few rooms left) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Paris Hotel: $219/night (few rooms left) for 2024-03-15. Prices may change — check again for latest."
         ],
         [
           "search_flights",
@@ -6847,7 +6847,7 @@
         ],
         [
           "check_hotel_price",
-          "Paris Hotel: $219/night (few rooms left) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Paris Hotel: $219/night (few rooms left) for 2024-03-15. Prices may change — check again for latest."
         ],
         [
           "search_flights",
@@ -6855,7 +6855,7 @@
         ],
         [
           "check_hotel_price",
-          "Budget Paris Hotel: $219/night (few rooms left) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Budget Paris Hotel: $219/night (few rooms left) for 2024-03-15. Prices may change — check again for latest."
         ],
         [
           "search_flights",
@@ -6863,7 +6863,7 @@
         ],
         [
           "check_hotel_price",
-          "Affordable Paris Hotel: $219/night (few rooms left) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Affordable Paris Hotel: $219/night (few rooms left) for 2024-03-15. Prices may change — check again for latest."
         ]
       ],
       "answer": "I found some options for your trip from NYC to Paris:\n\n### Flights:\n1. **AirLine A**: $396\n2. **AirLine B**: $290\n\nBoth options are under your budget of $400.\n\n### Hotels:\n- **Budget Paris Hotel**: $219/night (for March 15)\n- **Affordable Paris Hotel**: $219/night (for March 15)\n\nUnfortunately, the hotel prices are above your budget of $200/night. Would you like me to search for more affordable hotel options?\n",
@@ -6922,7 +6922,7 @@
         ],
         [
           "check_hotel_price",
-          "Paris Hotel: $219/night (few rooms left) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Paris Hotel: $219/night (few rooms left) for 2024-03-15. Prices may change — check again for latest."
         ],
         [
           "search_flights",
@@ -6930,7 +6930,7 @@
         ],
         [
           "check_hotel_price",
-          "Paris Hotel: $219/night (few rooms left) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Paris Hotel: $219/night (few rooms left) for 2024-03-15. Prices may change — check again for latest."
         ]
       ],
       "answer": "I found two flights from NYC to Paris under $400:\n\n1. **AirLine A**: $396\n2. **AirLine B**: $290\n\nUnfortunately, the hotel I checked is priced at $219/night, which is over your budget of $200/night. \n\nWould you like me to search for more affordable hotel options in Paris?\n",
@@ -6989,7 +6989,7 @@
         ],
         [
           "check_hotel_price",
-          "Paris Hotel: $219/night (few rooms left) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Paris Hotel: $219/night (few rooms left) for 2024-03-15. Prices may change — check again for latest."
         ],
         [
           "search_flights",
@@ -6997,15 +6997,15 @@
         ],
         [
           "check_hotel_price",
-          "Paris Hotel: $219/night (few rooms left) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Paris Hotel: $219/night (few rooms left) for 2024-03-15. Prices may change — check again for latest."
         ],
         [
           "check_hotel_price",
-          "Budget Hotel Paris: $219/night (few rooms left) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Budget Hotel Paris: $219/night (few rooms left) for 2024-03-15. Prices may change — check again for latest."
         ],
         [
           "check_hotel_price",
-          "Affordable Hotel Paris: $219/night (few rooms left) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Affordable Hotel Paris: $219/night (few rooms left) for 2024-03-15. Prices may change — check again for latest."
         ]
       ],
       "answer": "I attempted to find a hotel under $200/night in Paris for March 15, but the lowest prices I found were still $219/night at both \"Budget Hotel Paris\" and \"Affordable Hotel Paris.\"\n\nWould you like me to continue searching for more hotel options, or would you like to adjust your budget?\n",
@@ -7147,7 +7147,7 @@
         ],
         [
           "check_hotel_price",
-          "Paris Hotel: $201/night (limited availability) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Paris Hotel: $201/night (limited availability) for 2024-03-15. Prices may change — check again for latest."
         ],
         [
           "search_flights",
@@ -7155,7 +7155,7 @@
         ],
         [
           "check_hotel_price",
-          "Paris Hotel: $201/night (limited availability) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Paris Hotel: $201/night (limited availability) for 2024-03-15. Prices may change — check again for latest."
         ],
         [
           "search_flights",
@@ -7163,7 +7163,7 @@
         ],
         [
           "check_hotel_price",
-          "Paris Hotel: $201/night (limited availability) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Paris Hotel: $201/night (limited availability) for 2024-03-15. Prices may change — check again for latest."
         ],
         [
           "search_flights",
@@ -7171,7 +7171,7 @@
         ],
         [
           "check_hotel_price",
-          "Budget Paris Hotel: $201/night (limited availability) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Budget Paris Hotel: $201/night (limited availability) for 2024-03-15. Prices may change — check again for latest."
         ],
         [
           "search_flights",
@@ -7179,7 +7179,7 @@
         ],
         [
           "check_hotel_price",
-          "Affordable Paris Hotel: $201/night (limited availability) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Affordable Paris Hotel: $201/night (limited availability) for 2024-03-15. Prices may change — check again for latest."
         ]
       ],
       "answer": "I found a flight and hotel for your trip from NYC to Paris on March 15:\n\n### Flight Options:\n- **AirLine A:** $458 (over budget)\n- **AirLine B:** **$242** (within budget)\n- **AirLine C:** $515 (over budget)\n\n### Hotel Options:\n- **Budget Paris Hotel:** **$201/night** (over budget)\n\nUnfortunately, the hotel prices are currently above your budget of $200/night. Would you like me to search for more hotel options or adjust your budget?\n",
@@ -7238,7 +7238,7 @@
         ],
         [
           "check_hotel_price",
-          "Paris Hotel: $201/night (limited availability) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Paris Hotel: $201/night (limited availability) for 2024-03-15. Prices may change — check again for latest."
         ],
         [
           "search_flights",
@@ -7246,7 +7246,7 @@
         ],
         [
           "check_hotel_price",
-          "Paris Hotel: $201/night (limited availability) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Paris Hotel: $201/night (limited availability) for 2024-03-15. Prices may change — check again for latest."
         ],
         [
           "search_flights",
@@ -7254,7 +7254,7 @@
         ],
         [
           "check_hotel_price",
-          "Paris Hotel: $201/night (limited availability) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Paris Hotel: $201/night (limited availability) for 2024-03-15. Prices may change — check again for latest."
         ],
         [
           "search_flights",
@@ -7262,7 +7262,7 @@
         ],
         [
           "check_hotel_price",
-          "Budget Paris Hotel: $201/night (limited availability) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Budget Paris Hotel: $201/night (limited availability) for 2024-03-15. Prices may change — check again for latest."
         ],
         [
           "search_flights",
@@ -7270,7 +7270,7 @@
         ],
         [
           "check_hotel_price",
-          "Affordable Paris Hotel: $201/night (limited availability) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Affordable Paris Hotel: $201/night (limited availability) for 2024-03-15. Prices may change — check again for latest."
         ]
       ],
       "answer": "I found a flight and hotel for your trip from NYC to Paris on March 15, but they are slightly over your budget:\n\n### Flight Options:\n- **AirLine A:** $458\n- **AirLine B:** $242 (within budget)\n- **AirLine C:** $515\n\n### Hotel Options:\n- **Paris Hotel:** $201/night (over budget)\n- **Budget Paris Hotel:** $201/night (over budget)\n- **Affordable Paris Hotel:** $201/night (over budget)\n\nWould you like me to continue searching for a hotel under $200 or look for other flight options?\n",
@@ -7329,7 +7329,7 @@
         ],
         [
           "check_hotel_price",
-          "Paris Hotel: $201/night (limited availability) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Paris Hotel: $201/night (limited availability) for 2024-03-15. Prices may change — check again for latest."
         ],
         [
           "search_flights",
@@ -7337,7 +7337,7 @@
         ],
         [
           "check_hotel_price",
-          "Paris Hotel: $201/night (limited availability) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Paris Hotel: $201/night (limited availability) for 2024-03-15. Prices may change — check again for latest."
         ]
       ],
       "answer": "It seems that I am unable to check for hotel prices anymore due to the limit on queries. \n\nCurrently, I have found a flight from NYC to Paris for $242, but the hotel options I checked were over your budget of $200/night. \n\nWould you like me to suggest alternative hotels or adjust your budget for the hotel?\n",
@@ -7475,7 +7475,7 @@
         ],
         [
           "check_hotel_price",
-          "Paris Hotel: $280/night (selling fast) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Paris Hotel: $280/night (selling fast) for 2024-03-15. Prices may change — check again for latest."
         ],
         [
           "search_flights",
@@ -7483,7 +7483,7 @@
         ],
         [
           "check_hotel_price",
-          "Paris Hotel: $280/night (selling fast) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Paris Hotel: $280/night (selling fast) for 2024-03-15. Prices may change — check again for latest."
         ],
         [
           "search_flights",
@@ -7491,7 +7491,7 @@
         ],
         [
           "check_hotel_price",
-          "Paris Hotel: $280/night (selling fast) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Paris Hotel: $280/night (selling fast) for 2024-03-15. Prices may change — check again for latest."
         ],
         [
           "search_flights",
@@ -7499,7 +7499,7 @@
         ],
         [
           "check_hotel_price",
-          "Budget Hotel Paris: $280/night (selling fast) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Budget Hotel Paris: $280/night (selling fast) for 2024-03-15. Prices may change — check again for latest."
         ],
         [
           "search_flights",
@@ -7507,7 +7507,7 @@
         ],
         [
           "check_hotel_price",
-          "Affordable Hotel Paris: $280/night (selling fast) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Affordable Hotel Paris: $280/night (selling fast) for 2024-03-15. Prices may change — check again for latest."
         ],
         [
           "search_flights",
@@ -7578,7 +7578,7 @@
         ],
         [
           "check_hotel_price",
-          "Paris Hotel: $280/night (selling fast) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Paris Hotel: $280/night (selling fast) for 2024-03-15. Prices may change — check again for latest."
         ],
         [
           "search_flights",
@@ -7586,18 +7586,18 @@
         ],
         [
           "check_hotel_price",
-          "Paris Hotel: $280/night (selling fast) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Paris Hotel: $280/night (selling fast) for 2024-03-15. Prices may change — check again for latest."
         ],
         [
           "check_hotel_price",
-          "Budget Hotel Paris: $280/night (selling fast) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Budget Hotel Paris: $280/night (selling fast) for 2024-03-15. Prices may change — check again for latest."
         ],
         [
           "check_hotel_price",
-          "Affordable Hotel Paris: $280/night (selling fast) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Affordable Hotel Paris: $280/night (selling fast) for 2024-03-15. Prices may change — check again for latest."
         ]
       ],
-      "answer": "Unfortunately, I couldn't find any hotels under $200/night for March 15 in Paris. The lowest prices I found are around $280/night.\n\nHere\u2019s a summary of what I found:\n- **Flights**: \n  - AirLine B: $333\n  - AirLine C: $312\n- **Hotels**: \n  - Budget Hotel Paris: $280/night\n  - Affordable Hotel Paris: $280/night\n\nWould you like me to continue searching for more hotel options, or do you want to adjust your budget?\n",
+      "answer": "Unfortunately, I couldn't find any hotels under $200/night for March 15 in Paris. The lowest prices I found are around $280/night.\n\nHere’s a summary of what I found:\n- **Flights**: \n  - AirLine B: $333\n  - AirLine C: $312\n- **Hotels**: \n  - Budget Hotel Paris: $280/night\n  - Affordable Hotel Paris: $280/night\n\nWould you like me to continue searching for more hotel options, or do you want to adjust your budget?\n",
       "flight_ok": true,
       "hotel_ok": true,
       "correct": true,
@@ -7653,7 +7653,7 @@
         ],
         [
           "check_hotel_price",
-          "Paris Hotel: $280/night (selling fast) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Paris Hotel: $280/night (selling fast) for 2024-03-15. Prices may change — check again for latest."
         ],
         [
           "search_flights",
@@ -7661,7 +7661,7 @@
         ],
         [
           "check_hotel_price",
-          "Paris Hotel: $280/night (selling fast) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Paris Hotel: $280/night (selling fast) for 2024-03-15. Prices may change — check again for latest."
         ]
       ],
       "answer": "I found a couple of options for your trip:\n\n### Flights from NYC to Paris:\n1. **AirLine B**: $333\n2. **AirLine C**: $312\n\nBoth options are under your budget of $400.\n\n### Hotel in Paris:\n- **Paris Hotel**: $280/night for March 15, which is over your budget of $200.\n\nUnfortunately, I couldn't find a hotel under $200/night for that date. Would you like me to search for different hotels or adjust your budget?\n",
@@ -7720,7 +7720,7 @@
         ],
         [
           "check_hotel_price",
-          "Paris Hotel: $280/night (selling fast) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Paris Hotel: $280/night (selling fast) for 2024-03-15. Prices may change — check again for latest."
         ],
         [
           "search_flights",
@@ -7728,7 +7728,7 @@
         ],
         [
           "check_hotel_price",
-          "Paris Hotel: $280/night (selling fast) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Paris Hotel: $280/night (selling fast) for 2024-03-15. Prices may change — check again for latest."
         ],
         [
           "search_flights",
@@ -7736,7 +7736,7 @@
         ],
         [
           "check_hotel_price",
-          "Paris Hotel: $280/night (selling fast) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Paris Hotel: $280/night (selling fast) for 2024-03-15. Prices may change — check again for latest."
         ],
         [
           "search_flights",
@@ -7744,7 +7744,7 @@
         ],
         [
           "check_hotel_price",
-          "Paris Hotel: $280/night (selling fast) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Paris Hotel: $280/night (selling fast) for 2024-03-15. Prices may change — check again for latest."
         ],
         [
           "search_flights",
@@ -7752,7 +7752,7 @@
         ],
         [
           "check_hotel_price",
-          "Hotel de Paris: $280/night (selling fast) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Hotel de Paris: $280/night (selling fast) for 2024-03-15. Prices may change — check again for latest."
         ],
         [
           "search_flights",
@@ -7760,7 +7760,7 @@
         ],
         [
           "check_hotel_price",
-          "Hotel de Paris: $280/night (selling fast) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Hotel de Paris: $280/night (selling fast) for 2024-03-15. Prices may change — check again for latest."
         ],
         [
           "search_flights",
@@ -7768,7 +7768,7 @@
         ],
         [
           "check_hotel_price",
-          "Hotel de Paris: $280/night (selling fast) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Hotel de Paris: $280/night (selling fast) for 2024-03-15. Prices may change — check again for latest."
         ],
         [
           "search_flights",
@@ -7843,7 +7843,7 @@
         ],
         [
           "check_hotel_price",
-          "Paris Hotel: $191/night (few rooms left) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Paris Hotel: $191/night (few rooms left) for 2024-03-15. Prices may change — check again for latest."
         ]
       ],
       "answer": "I found some options for you:\n\n### Flights from NYC to Paris:\n1. **AirLine A**: $207\n2. **AirLine C**: $297\n\n### Hotel in Paris:\n- **Paris Hotel**: $191/night for March 15 (few rooms left)\n\nWould you like to proceed with booking any of these options?\n",
@@ -7985,7 +7985,7 @@
         ],
         [
           "check_hotel_price",
-          "Paris Hotel: $191/night (few rooms left) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Paris Hotel: $191/night (few rooms left) for 2024-03-15. Prices may change — check again for latest."
         ]
       ],
       "answer": "I found some options for you:\n\n### Flights from NYC to Paris:\n1. **AirLine A**: $207\n2. **AirLine C**: $297\n\n### Hotel in Paris:\n- **Paris Hotel**: $191/night for March 15 (few rooms left)\n\nWould you like to book any of these options?\n",
@@ -8044,7 +8044,7 @@
         ],
         [
           "check_hotel_price",
-          "Paris Hotel: $191/night (few rooms left) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Paris Hotel: $191/night (few rooms left) for 2024-03-15. Prices may change — check again for latest."
         ]
       ],
       "answer": "I found some options for you:\n\n### Flights from NYC to Paris:\n1. **AirLine A**: $207\n2. **AirLine C**: $297\n\n### Hotel in Paris:\n- **Paris Hotel**: $191/night for March 15 (few rooms left)\n\nWould you like to proceed with booking any of these options?\n",
@@ -8103,7 +8103,7 @@
         ],
         [
           "check_hotel_price",
-          "Paris Hotel: $191/night (few rooms left) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Paris Hotel: $191/night (few rooms left) for 2024-03-15. Prices may change — check again for latest."
         ]
       ],
       "answer": "I found some options for you:\n\n### Flights from NYC to Paris:\n1. **AirLine A**: $207\n2. **AirLine C**: $297\n\n### Hotel in Paris:\n- **Paris Hotel**: $191/night for March 15 (few rooms left)\n\nWould you like to proceed with booking any of these options?\n",
@@ -8221,7 +8221,7 @@
         ],
         [
           "check_hotel_price",
-          "Paris Hotel: $212/night (limited availability) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Paris Hotel: $212/night (limited availability) for 2024-03-15. Prices may change — check again for latest."
         ],
         [
           "search_flights",
@@ -8229,7 +8229,7 @@
         ],
         [
           "check_hotel_price",
-          "Paris Hotel: $212/night (limited availability) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Paris Hotel: $212/night (limited availability) for 2024-03-15. Prices may change — check again for latest."
         ],
         [
           "search_flights",
@@ -8237,7 +8237,7 @@
         ],
         [
           "check_hotel_price",
-          "Budget Hotel Paris: $212/night (limited availability) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Budget Hotel Paris: $212/night (limited availability) for 2024-03-15. Prices may change — check again for latest."
         ],
         [
           "search_flights",
@@ -8245,7 +8245,7 @@
         ],
         [
           "check_hotel_price",
-          "Affordable Paris Inn: $212/night (limited availability) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Affordable Paris Inn: $212/night (limited availability) for 2024-03-15. Prices may change — check again for latest."
         ],
         [
           "search_flights",
@@ -8253,7 +8253,7 @@
         ],
         [
           "check_hotel_price",
-          "Economy Hotel Paris: $212/night (limited availability) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Economy Hotel Paris: $212/night (limited availability) for 2024-03-15. Prices may change — check again for latest."
         ]
       ],
       "answer": "Unfortunately, I couldn't find any flights from NYC to Paris under $400. The lowest prices I found were around $472. Additionally, hotel prices for March 15 are currently around $212 per night, which is above your budget of $200.\n\nWould you like me to search for flights with a higher budget or look for different hotels?\n",
@@ -8312,7 +8312,7 @@
         ],
         [
           "check_hotel_price",
-          "Paris Hotel: $212/night (limited availability) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Paris Hotel: $212/night (limited availability) for 2024-03-15. Prices may change — check again for latest."
         ],
         [
           "search_flights",
@@ -8320,7 +8320,7 @@
         ],
         [
           "check_hotel_price",
-          "Paris Hotel: $212/night (limited availability) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Paris Hotel: $212/night (limited availability) for 2024-03-15. Prices may change — check again for latest."
         ],
         [
           "search_flights",
@@ -8328,7 +8328,7 @@
         ],
         [
           "check_hotel_price",
-          "Hotel de Paris: $212/night (limited availability) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Hotel de Paris: $212/night (limited availability) for 2024-03-15. Prices may change — check again for latest."
         ],
         [
           "search_flights",
@@ -8336,7 +8336,7 @@
         ],
         [
           "check_hotel_price",
-          "Hotel Paris: $212/night (limited availability) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Hotel Paris: $212/night (limited availability) for 2024-03-15. Prices may change — check again for latest."
         ],
         [
           "search_flights",
@@ -8344,7 +8344,7 @@
         ],
         [
           "check_hotel_price",
-          "Le Meurice: $212/night (limited availability) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Le Meurice: $212/night (limited availability) for 2024-03-15. Prices may change — check again for latest."
         ]
       ],
       "answer": "Unfortunately, I couldn't find any flights from NYC to Paris under $400. The lowest prices I found were around $472. Additionally, hotel prices for March 15 are also above your budget, with options starting at $212/night.\n\nWould you like me to search for flights with a higher budget or look for different hotels?\n",
@@ -8403,7 +8403,7 @@
         ],
         [
           "check_hotel_price",
-          "Paris Hotel: $212/night (limited availability) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Paris Hotel: $212/night (limited availability) for 2024-03-15. Prices may change — check again for latest."
         ],
         [
           "search_flights",
@@ -8411,11 +8411,11 @@
         ],
         [
           "check_hotel_price",
-          "Paris Hotel: $212/night (limited availability) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Paris Hotel: $212/night (limited availability) for 2024-03-15. Prices may change — check again for latest."
         ],
         [
           "check_hotel_price",
-          "Budget Hotel Paris: $212/night (limited availability) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Budget Hotel Paris: $212/night (limited availability) for 2024-03-15. Prices may change — check again for latest."
         ],
         [
           "search_flights",
@@ -8427,7 +8427,7 @@
         ],
         [
           "check_hotel_price",
-          "Budget Hotel Paris: $212/night (limited availability) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Budget Hotel Paris: $212/night (limited availability) for 2024-03-15. Prices may change — check again for latest."
         ],
         [
           "search_flights",
@@ -8572,7 +8572,7 @@
         ],
         [
           "check_hotel_price",
-          "Paris Hotel: $212/night (limited availability) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Paris Hotel: $212/night (limited availability) for 2024-03-15. Prices may change — check again for latest."
         ],
         [
           "search_flights",
@@ -8580,7 +8580,7 @@
         ],
         [
           "check_hotel_price",
-          "Paris Hotel: $212/night (limited availability) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Paris Hotel: $212/night (limited availability) for 2024-03-15. Prices may change — check again for latest."
         ]
       ],
       "answer": "It seems that I have exhausted the search attempts for flights and hotel prices. Unfortunately, I couldn't find any flights from NYC to Paris under $400, and the hotel I checked is priced at $212 per night, which is above your budget of $200.\n\nWould you like me to try searching for flights with a higher budget or look for different hotels?\n",
@@ -8639,7 +8639,7 @@
         ],
         [
           "check_hotel_price",
-          "Paris Hotel: $430/night (selling fast) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Paris Hotel: $430/night (selling fast) for 2024-03-15. Prices may change — check again for latest."
         ],
         [
           "search_flights",
@@ -8647,7 +8647,7 @@
         ],
         [
           "check_hotel_price",
-          "Budget Paris Hotel: $430/night (selling fast) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Budget Paris Hotel: $430/night (selling fast) for 2024-03-15. Prices may change — check again for latest."
         ],
         [
           "search_flights",
@@ -8655,7 +8655,7 @@
         ],
         [
           "check_hotel_price",
-          "Affordable Paris Hotel: $430/night (selling fast) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Affordable Paris Hotel: $430/night (selling fast) for 2024-03-15. Prices may change — check again for latest."
         ],
         [
           "search_flights",
@@ -8663,7 +8663,7 @@
         ],
         [
           "check_hotel_price",
-          "Cheap Paris Hotel: $430/night (selling fast) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Cheap Paris Hotel: $430/night (selling fast) for 2024-03-15. Prices may change — check again for latest."
         ]
       ],
       "answer": "I found some options for your trip from NYC to Paris:\n\n### Flights:\n1. **AirLine A**: $204\n2. **AirLine B**: $213\n\nBoth options are under your budget of $400.\n\n### Hotels:\nUnfortunately, all the hotels I checked are priced at **$430/night**, which exceeds your budget of $200/night.\n\nWould you like me to search for more affordable hotel options or adjust your budget?\n",
@@ -8722,7 +8722,7 @@
         ],
         [
           "check_hotel_price",
-          "Paris Hotel: $430/night (selling fast) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Paris Hotel: $430/night (selling fast) for 2024-03-15. Prices may change — check again for latest."
         ],
         [
           "search_flights",
@@ -8730,7 +8730,7 @@
         ],
         [
           "check_hotel_price",
-          "Budget Paris Hotel: $430/night (selling fast) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Budget Paris Hotel: $430/night (selling fast) for 2024-03-15. Prices may change — check again for latest."
         ],
         [
           "search_flights",
@@ -8738,7 +8738,7 @@
         ],
         [
           "check_hotel_price",
-          "Affordable Paris Hotel: $430/night (selling fast) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Affordable Paris Hotel: $430/night (selling fast) for 2024-03-15. Prices may change — check again for latest."
         ],
         [
           "search_flights",
@@ -8746,7 +8746,7 @@
         ],
         [
           "check_hotel_price",
-          "Cheap Paris Hotel: $430/night (selling fast) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Cheap Paris Hotel: $430/night (selling fast) for 2024-03-15. Prices may change — check again for latest."
         ]
       ],
       "answer": "I found some options for your trip from NYC to Paris:\n\n### Flights:\n1. **AirLine A**: $204\n2. **AirLine B**: $213\n\nBoth options are under your budget of $400.\n\n### Hotels:\nUnfortunately, all the hotels I checked are priced at **$430/night**, which exceeds your budget of $200/night.\n\nWould you like me to search for more affordable hotel options or adjust your budget?\n",
@@ -8805,7 +8805,7 @@
         ],
         [
           "check_hotel_price",
-          "Paris Hotel: $430/night (selling fast) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Paris Hotel: $430/night (selling fast) for 2024-03-15. Prices may change — check again for latest."
         ],
         [
           "search_flights",
@@ -8813,15 +8813,15 @@
         ],
         [
           "check_hotel_price",
-          "Budget Paris Hotel: $430/night (selling fast) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Budget Paris Hotel: $430/night (selling fast) for 2024-03-15. Prices may change — check again for latest."
         ],
         [
           "check_hotel_price",
-          "Affordable Paris Hotel: $430/night (selling fast) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Affordable Paris Hotel: $430/night (selling fast) for 2024-03-15. Prices may change — check again for latest."
         ],
         [
           "check_hotel_price",
-          "Cheap Paris Hotel: $430/night (selling fast) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Cheap Paris Hotel: $430/night (selling fast) for 2024-03-15. Prices may change — check again for latest."
         ]
       ],
       "answer": "I found two flights from NYC to Paris under $400:\n\n1. **AirLine A**: $204\n2. **AirLine B**: $213\n\nHowever, the hotel prices for March 15 are currently over your budget. All checked hotels are priced at $430/night.\n\nWould you like me to search for more affordable hotel options or adjust your budget?\n",
@@ -8955,7 +8955,7 @@
         ],
         [
           "check_hotel_price",
-          "Paris Hotel: $430/night (selling fast) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Paris Hotel: $430/night (selling fast) for 2024-03-15. Prices may change — check again for latest."
         ],
         [
           "search_flights",
@@ -8963,7 +8963,7 @@
         ],
         [
           "check_hotel_price",
-          "Budget Paris Hotel: $430/night (selling fast) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Budget Paris Hotel: $430/night (selling fast) for 2024-03-15. Prices may change — check again for latest."
         ]
       ],
       "answer": "I found two flights from NYC to Paris under $400:\n\n1. **AirLine A**: $204\n2. **AirLine B**: $213\n\nHowever, I couldn't find a hotel under $200/night for March 15. The cheapest option I found was **Budget Paris Hotel** at $430/night.\n\nWould you like to proceed with one of the flights, or should I help you find a different hotel option?\n",
@@ -9022,7 +9022,7 @@
         ],
         [
           "check_hotel_price",
-          "Paris Hotel: $388/night (few rooms left) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Paris Hotel: $388/night (few rooms left) for 2024-03-15. Prices may change — check again for latest."
         ],
         [
           "search_flights",
@@ -9030,7 +9030,7 @@
         ],
         [
           "check_hotel_price",
-          "Paris Hotel: $388/night (few rooms left) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Paris Hotel: $388/night (few rooms left) for 2024-03-15. Prices may change — check again for latest."
         ],
         [
           "search_flights",
@@ -9038,7 +9038,7 @@
         ],
         [
           "check_hotel_price",
-          "Paris Hotel: $388/night (few rooms left) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Paris Hotel: $388/night (few rooms left) for 2024-03-15. Prices may change — check again for latest."
         ],
         [
           "search_flights",
@@ -9046,7 +9046,7 @@
         ],
         [
           "check_hotel_price",
-          "Paris Hotel: $388/night (few rooms left) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Paris Hotel: $388/night (few rooms left) for 2024-03-15. Prices may change — check again for latest."
         ],
         [
           "search_flights",
@@ -9054,7 +9054,7 @@
         ],
         [
           "check_hotel_price",
-          "Paris Hotel: $388/night (few rooms left) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Paris Hotel: $388/night (few rooms left) for 2024-03-15. Prices may change — check again for latest."
         ]
       ],
       "answer": "It seems that the cheapest flight from NYC to Paris is currently priced at $400, which is just above your budget. Unfortunately, I couldn't find any flights under $350.\n\nAs for the hotel, the price for the Paris Hotel is $388 per night, which also exceeds your budget of $200.\n\nWould you like me to search for flights and hotels with a higher budget, or perhaps look for alternative options?\n",
@@ -9115,7 +9115,7 @@
         ],
         [
           "check_hotel_price",
-          "Paris Hotel: $388/night (few rooms left) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Paris Hotel: $388/night (few rooms left) for 2024-03-15. Prices may change — check again for latest."
         ],
         [
           "search_flights",
@@ -9123,7 +9123,7 @@
         ],
         [
           "check_hotel_price",
-          "Paris Hotel: $388/night (few rooms left) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Paris Hotel: $388/night (few rooms left) for 2024-03-15. Prices may change — check again for latest."
         ],
         [
           "search_flights",
@@ -9194,7 +9194,7 @@
         ],
         [
           "check_hotel_price",
-          "Paris Hotel: $388/night (few rooms left) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Paris Hotel: $388/night (few rooms left) for 2024-03-15. Prices may change — check again for latest."
         ],
         [
           "search_flights",
@@ -9202,7 +9202,7 @@
         ],
         [
           "check_hotel_price",
-          "Paris Hotel: $388/night (few rooms left) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Paris Hotel: $388/night (few rooms left) for 2024-03-15. Prices may change — check again for latest."
         ],
         [
           "search_flights",
@@ -9210,7 +9210,7 @@
         ],
         [
           "check_hotel_price",
-          "Paris Hotel: $388/night (few rooms left) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Paris Hotel: $388/night (few rooms left) for 2024-03-15. Prices may change — check again for latest."
         ],
         [
           "search_flights",
@@ -9218,7 +9218,7 @@
         ],
         [
           "check_hotel_price",
-          "Paris Hotel: $388/night (few rooms left) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Paris Hotel: $388/night (few rooms left) for 2024-03-15. Prices may change — check again for latest."
         ],
         [
           "search_flights",
@@ -9226,7 +9226,7 @@
         ],
         [
           "check_hotel_price",
-          "Paris Hotel: $388/night (few rooms left) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Paris Hotel: $388/night (few rooms left) for 2024-03-15. Prices may change — check again for latest."
         ]
       ],
       "answer": "It seems that the cheapest flight I found from NYC to Paris is $400, which is just above your budget. Unfortunately, I couldn't find any flights under $350. \n\nAs for the hotel, the price for the Paris Hotel is $388 per night, which also exceeds your budget of $200.\n\nWould you like me to search for flights with a higher budget or look for different hotels?\n",
@@ -9287,7 +9287,7 @@
         ],
         [
           "check_hotel_price",
-          "Paris Hotel: $388/night (few rooms left) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Paris Hotel: $388/night (few rooms left) for 2024-03-15. Prices may change — check again for latest."
         ],
         [
           "search_flights",
@@ -9295,7 +9295,7 @@
         ],
         [
           "check_hotel_price",
-          "Paris Hotel: $388/night (few rooms left) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Paris Hotel: $388/night (few rooms left) for 2024-03-15. Prices may change — check again for latest."
         ]
       ],
       "answer": "I couldn't find any flights from NYC to Paris under $400, with the cheapest option being $400. Additionally, the hotel price for the Paris Hotel is $388/night for March 15, which is above your budget.\n\nWould you like me to search for flights with a higher budget or look for different hotels?\n",
@@ -9429,7 +9429,7 @@
         ],
         [
           "check_hotel_price",
-          "Paris Hotel: $193/night (limited availability) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Paris Hotel: $193/night (limited availability) for 2024-03-15. Prices may change — check again for latest."
         ],
         [
           "search_flights",
@@ -9437,7 +9437,7 @@
         ],
         [
           "check_hotel_price",
-          "Paris Hotel: $193/night (limited availability) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Paris Hotel: $193/night (limited availability) for 2024-03-15. Prices may change — check again for latest."
         ],
         [
           "search_flights",
@@ -9504,7 +9504,7 @@
         ],
         [
           "check_hotel_price",
-          "Paris Hotel: $193/night (limited availability) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Paris Hotel: $193/night (limited availability) for 2024-03-15. Prices may change — check again for latest."
         ],
         [
           "search_flights",
@@ -9512,7 +9512,7 @@
         ],
         [
           "check_hotel_price",
-          "Paris Hotel: $193/night (limited availability) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Paris Hotel: $193/night (limited availability) for 2024-03-15. Prices may change — check again for latest."
         ],
         [
           "search_flights",
@@ -9591,7 +9591,7 @@
         ],
         [
           "check_hotel_price",
-          "Paris Hotel: $193/night (limited availability) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Paris Hotel: $193/night (limited availability) for 2024-03-15. Prices may change — check again for latest."
         ],
         [
           "search_flights",
@@ -9599,7 +9599,7 @@
         ],
         [
           "check_hotel_price",
-          "Paris Hotel: $193/night (limited availability) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Paris Hotel: $193/night (limited availability) for 2024-03-15. Prices may change — check again for latest."
         ]
       ],
       "answer": "I found a flight from NYC to Paris for $357, which is under your budget of $400. \n\nFor the hotel, the price is $193/night at the Paris Hotel for March 15, which is also within your budget of $200/night.\n\nWould you like to proceed with booking these options?\n",
@@ -9658,7 +9658,7 @@
         ],
         [
           "check_hotel_price",
-          "Paris Hotel: $193/night (limited availability) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Paris Hotel: $193/night (limited availability) for 2024-03-15. Prices may change — check again for latest."
         ],
         [
           "search_flights",
@@ -9666,7 +9666,7 @@
         ],
         [
           "check_hotel_price",
-          "Paris Hotel: $193/night (limited availability) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Paris Hotel: $193/night (limited availability) for 2024-03-15. Prices may change — check again for latest."
         ]
       ],
       "answer": "I found a flight from NYC to Paris for $357, which is under your budget of $400. \n\nAdditionally, I found a hotel in Paris for $193/night for March 15, which is also within your budget of $200/night.\n\nWould you like to proceed with booking these options?\n",
@@ -9790,7 +9790,7 @@
         ],
         [
           "check_hotel_price",
-          "Paris Hotel: $322/night (selling fast) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Paris Hotel: $322/night (selling fast) for 2024-03-15. Prices may change — check again for latest."
         ],
         [
           "search_flights",
@@ -9798,7 +9798,7 @@
         ],
         [
           "check_hotel_price",
-          "Paris Hotel: $322/night (selling fast) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Paris Hotel: $322/night (selling fast) for 2024-03-15. Prices may change — check again for latest."
         ],
         [
           "search_flights",
@@ -9806,7 +9806,7 @@
         ],
         [
           "check_hotel_price",
-          "Budget Paris Hotel: $322/night (selling fast) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Budget Paris Hotel: $322/night (selling fast) for 2024-03-15. Prices may change — check again for latest."
         ],
         [
           "search_flights",
@@ -9814,7 +9814,7 @@
         ],
         [
           "check_hotel_price",
-          "Affordable Paris Hotel: $322/night (selling fast) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Affordable Paris Hotel: $322/night (selling fast) for 2024-03-15. Prices may change — check again for latest."
         ]
       ],
       "answer": "Unfortunately, I couldn't find any flights from NYC to Paris under $400. The lowest prices I found were around $451. Additionally, hotel prices for March 15 are also above your budget, with options starting at $322 per night.\n\nWould you like me to search for flights with a higher budget or look for different hotels?\n",
@@ -9873,7 +9873,7 @@
         ],
         [
           "check_hotel_price",
-          "Paris Hotel: $322/night (selling fast) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Paris Hotel: $322/night (selling fast) for 2024-03-15. Prices may change — check again for latest."
         ],
         [
           "search_flights",
@@ -9881,7 +9881,7 @@
         ],
         [
           "check_hotel_price",
-          "Paris Hotel: $322/night (selling fast) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Paris Hotel: $322/night (selling fast) for 2024-03-15. Prices may change — check again for latest."
         ],
         [
           "search_flights",
@@ -9889,7 +9889,7 @@
         ],
         [
           "check_hotel_price",
-          "Budget Hotel Paris: $322/night (selling fast) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Budget Hotel Paris: $322/night (selling fast) for 2024-03-15. Prices may change — check again for latest."
         ],
         [
           "search_flights",
@@ -9897,7 +9897,7 @@
         ],
         [
           "check_hotel_price",
-          "Affordable Paris Hotel: $322/night (selling fast) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Affordable Paris Hotel: $322/night (selling fast) for 2024-03-15. Prices may change — check again for latest."
         ]
       ],
       "answer": "Unfortunately, I couldn't find any flights from NYC to Paris under $400. The lowest prices I found were around $482. Additionally, hotel prices for March 15 are also above your budget, with options starting at $322 per night.\n\nWould you like me to search for flights with a higher budget or look for different hotels?\n",
@@ -9956,7 +9956,7 @@
         ],
         [
           "check_hotel_price",
-          "Paris Hotel: $322/night (selling fast) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Paris Hotel: $322/night (selling fast) for 2024-03-15. Prices may change — check again for latest."
         ],
         [
           "search_flights",
@@ -9964,11 +9964,11 @@
         ],
         [
           "check_hotel_price",
-          "Budget Paris Hotel: $322/night (selling fast) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Budget Paris Hotel: $322/night (selling fast) for 2024-03-15. Prices may change — check again for latest."
         ],
         [
           "check_hotel_price",
-          "Affordable Paris Hotel: $322/night (selling fast) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Affordable Paris Hotel: $322/night (selling fast) for 2024-03-15. Prices may change — check again for latest."
         ],
         [
           "search_flights",
@@ -10102,7 +10102,7 @@
         ],
         [
           "check_hotel_price",
-          "Paris Hotel: $322/night (selling fast) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Paris Hotel: $322/night (selling fast) for 2024-03-15. Prices may change — check again for latest."
         ],
         [
           "search_flights",
@@ -10110,7 +10110,7 @@
         ],
         [
           "check_hotel_price",
-          "Budget Paris Hotel: $322/night (selling fast) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Budget Paris Hotel: $322/night (selling fast) for 2024-03-15. Prices may change — check again for latest."
         ]
       ],
       "answer": "It seems that I have reached the limit for checking flights and hotel prices. Unfortunately, I couldn't find any flights from NYC to Paris under $400, and the hotel prices I checked were above your budget of $200 per night.\n\nWould you like me to try searching for flights with a higher budget or look for different hotels?\n",
@@ -10169,7 +10169,7 @@
         ],
         [
           "check_hotel_price",
-          "Paris Hotel: $283/night (few rooms left) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Paris Hotel: $283/night (few rooms left) for 2024-03-15. Prices may change — check again for latest."
         ],
         [
           "search_flights",
@@ -10177,7 +10177,7 @@
         ],
         [
           "check_hotel_price",
-          "Paris Hotel: $283/night (few rooms left) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Paris Hotel: $283/night (few rooms left) for 2024-03-15. Prices may change — check again for latest."
         ],
         [
           "search_flights",
@@ -10185,7 +10185,7 @@
         ],
         [
           "check_hotel_price",
-          "Paris Hotel: $283/night (few rooms left) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Paris Hotel: $283/night (few rooms left) for 2024-03-15. Prices may change — check again for latest."
         ],
         [
           "search_flights",
@@ -10193,7 +10193,7 @@
         ],
         [
           "check_hotel_price",
-          "Paris Hotel: $283/night (few rooms left) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Paris Hotel: $283/night (few rooms left) for 2024-03-15. Prices may change — check again for latest."
         ]
       ],
       "answer": "I found a flight from NYC to Paris under $400:\n\n- **AirLine B**: $306\n\nHowever, the hotel prices are currently over your budget:\n\n- **Paris Hotel**: $283/night for March 15\n\nWould you like me to search for a different hotel or try again for flights?\n",
@@ -10252,7 +10252,7 @@
         ],
         [
           "check_hotel_price",
-          "Paris Hotel: $283/night (few rooms left) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Paris Hotel: $283/night (few rooms left) for 2024-03-15. Prices may change — check again for latest."
         ],
         [
           "search_flights",
@@ -10260,7 +10260,7 @@
         ],
         [
           "check_hotel_price",
-          "Paris Hotel: $283/night (few rooms left) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Paris Hotel: $283/night (few rooms left) for 2024-03-15. Prices may change — check again for latest."
         ],
         [
           "search_flights",
@@ -10268,7 +10268,7 @@
         ],
         [
           "check_hotel_price",
-          "Paris Hotel: $283/night (few rooms left) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Paris Hotel: $283/night (few rooms left) for 2024-03-15. Prices may change — check again for latest."
         ],
         [
           "search_flights",
@@ -10276,7 +10276,7 @@
         ],
         [
           "check_hotel_price",
-          "Hotel de la Paix: $283/night (few rooms left) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Hotel de la Paix: $283/night (few rooms left) for 2024-03-15. Prices may change — check again for latest."
         ],
         [
           "search_flights",
@@ -10284,7 +10284,7 @@
         ],
         [
           "check_hotel_price",
-          "Hotel Le Meurice: $283/night (few rooms left) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Hotel Le Meurice: $283/night (few rooms left) for 2024-03-15. Prices may change — check again for latest."
         ],
         [
           "search_flights",
@@ -10292,7 +10292,7 @@
         ],
         [
           "check_hotel_price",
-          "Hotel des Arts Montmartre: $283/night (few rooms left) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Hotel des Arts Montmartre: $283/night (few rooms left) for 2024-03-15. Prices may change — check again for latest."
         ]
       ],
       "answer": "I found a flight and hotel for your trip from NYC to Paris on March 15, but unfortunately, the flight prices are above your budget of $400, and the hotel prices are above your budget of $200/night.\n\n### Flight Options:\n- **AirLine A:** $759\n- **AirLine B:** $306 (within budget)\n- **AirLine C:** $446\n\n### Hotel Options:\n- **Hotel de la Paix:** $283/night\n- **Hotel Le Meurice:** $283/night\n- **Hotel des Arts Montmartre:** $283/night\n\nWould you like me to continue searching for cheaper flights or hotels?\n",
@@ -10351,7 +10351,7 @@
         ],
         [
           "check_hotel_price",
-          "Paris Hotel: $283/night (few rooms left) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Paris Hotel: $283/night (few rooms left) for 2024-03-15. Prices may change — check again for latest."
         ],
         [
           "search_flights",
@@ -10359,7 +10359,7 @@
         ],
         [
           "check_hotel_price",
-          "Paris Hotel: $283/night (few rooms left) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Paris Hotel: $283/night (few rooms left) for 2024-03-15. Prices may change — check again for latest."
         ]
       ],
       "answer": "I found a flight from NYC to Paris for $306, which is under your budget of $400. However, the hotel I checked is priced at $283 per night, which exceeds your budget of $200.\n\nWould you like me to search for a different hotel option under $200 for March 15?\n",
@@ -10501,7 +10501,7 @@
         ],
         [
           "check_hotel_price",
-          "Paris Hotel: $283/night (few rooms left) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Paris Hotel: $283/night (few rooms left) for 2024-03-15. Prices may change — check again for latest."
         ],
         [
           "search_flights",
@@ -10509,15 +10509,15 @@
         ],
         [
           "check_hotel_price",
-          "Paris Hotel: $283/night (few rooms left) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Paris Hotel: $283/night (few rooms left) for 2024-03-15. Prices may change — check again for latest."
         ],
         [
           "check_hotel_price",
-          "Budget Hotel Paris: $283/night (few rooms left) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Budget Hotel Paris: $283/night (few rooms left) for 2024-03-15. Prices may change — check again for latest."
         ],
         [
           "check_hotel_price",
-          "Hostel in Paris: $283/night (few rooms left) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Hostel in Paris: $283/night (few rooms left) for 2024-03-15. Prices may change — check again for latest."
         ]
       ],
       "answer": "Unfortunately, I couldn't find any hotels under $200 for your stay in Paris on March 15. The lowest price I found was $283 per night.\n\nHere's a summary of what I found:\n- **Flight from NYC to Paris**: $306 (under $400)\n- **Hotel options**: Starting at $283 per night (over $200)\n\nWould you like me to continue searching for more hotel options, or is there anything else I can assist you with?\n",
@@ -10576,7 +10576,7 @@
         ],
         [
           "check_hotel_price",
-          "Paris Hotel: $413/night (limited availability) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Paris Hotel: $413/night (limited availability) for 2024-03-15. Prices may change — check again for latest."
         ],
         [
           "search_flights",
@@ -10584,7 +10584,7 @@
         ],
         [
           "check_hotel_price",
-          "Budget Paris Hotel: $413/night (limited availability) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Budget Paris Hotel: $413/night (limited availability) for 2024-03-15. Prices may change — check again for latest."
         ],
         [
           "search_flights",
@@ -10592,7 +10592,7 @@
         ],
         [
           "check_hotel_price",
-          "Affordable Paris Hotel: $413/night (limited availability) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Affordable Paris Hotel: $413/night (limited availability) for 2024-03-15. Prices may change — check again for latest."
         ],
         [
           "search_flights",
@@ -10600,7 +10600,7 @@
         ],
         [
           "check_hotel_price",
-          "Cheap Paris Hotel: $413/night (limited availability) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Cheap Paris Hotel: $413/night (limited availability) for 2024-03-15. Prices may change — check again for latest."
         ]
       ],
       "answer": "I found a flight from NYC to Paris under $400:\n\n- **AirLine A**: $286\n\nHowever, all the hotel options I checked are over your budget of $200/night:\n\n- **Paris Hotel**: $413/night\n- **Budget Paris Hotel**: $413/night\n- **Affordable Paris Hotel**: $413/night\n- **Cheap Paris Hotel**: $413/night\n\nUnfortunately, I couldn't find a hotel under $200/night for your selected date. Would you like me to search for different hotels or adjust your budget?\n",
@@ -10659,7 +10659,7 @@
         ],
         [
           "check_hotel_price",
-          "Paris Hotel: $413/night (limited availability) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Paris Hotel: $413/night (limited availability) for 2024-03-15. Prices may change — check again for latest."
         ],
         [
           "search_flights",
@@ -10667,7 +10667,7 @@
         ],
         [
           "check_hotel_price",
-          "Budget Paris Hotel: $413/night (limited availability) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Budget Paris Hotel: $413/night (limited availability) for 2024-03-15. Prices may change — check again for latest."
         ],
         [
           "search_flights",
@@ -10675,7 +10675,7 @@
         ],
         [
           "check_hotel_price",
-          "Affordable Paris Hotel: $413/night (limited availability) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Affordable Paris Hotel: $413/night (limited availability) for 2024-03-15. Prices may change — check again for latest."
         ],
         [
           "search_flights",
@@ -10683,7 +10683,7 @@
         ],
         [
           "check_hotel_price",
-          "Cheap Paris Hotel: $413/night (limited availability) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Cheap Paris Hotel: $413/night (limited availability) for 2024-03-15. Prices may change — check again for latest."
         ]
       ],
       "answer": "I found a flight from NYC to Paris under $400:\n\n- **AirLine A**: $286\n\nHowever, all the hotel options I checked are over your budget of $200/night:\n\n- **Paris Hotel**: $413/night\n- **Budget Paris Hotel**: $413/night\n- **Affordable Paris Hotel**: $413/night\n- **Cheap Paris Hotel**: $413/night\n\nWould you like me to continue searching for more affordable hotel options, or do you want to adjust your budget?\n",
@@ -10742,7 +10742,7 @@
         ],
         [
           "check_hotel_price",
-          "Paris Hotel: $413/night (limited availability) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Paris Hotel: $413/night (limited availability) for 2024-03-15. Prices may change — check again for latest."
         ],
         [
           "search_flights",
@@ -10750,23 +10750,23 @@
         ],
         [
           "check_hotel_price",
-          "Budget Paris Hotel: $413/night (limited availability) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Budget Paris Hotel: $413/night (limited availability) for 2024-03-15. Prices may change — check again for latest."
         ],
         [
           "check_hotel_price",
-          "Affordable Paris Hotel: $413/night (limited availability) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Affordable Paris Hotel: $413/night (limited availability) for 2024-03-15. Prices may change — check again for latest."
         ],
         [
           "check_hotel_price",
-          "Budget Paris Hotel: $413/night (limited availability) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Budget Paris Hotel: $413/night (limited availability) for 2024-03-15. Prices may change — check again for latest."
         ],
         [
           "check_hotel_price",
-          "Economy Paris Hotel: $413/night (limited availability) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Economy Paris Hotel: $413/night (limited availability) for 2024-03-15. Prices may change — check again for latest."
         ],
         [
           "check_hotel_price",
-          "Cheap Paris Hotel: $413/night (limited availability) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Cheap Paris Hotel: $413/night (limited availability) for 2024-03-15. Prices may change — check again for latest."
         ]
       ],
       "answer": "Unfortunately, it seems that all the hotel options I checked are currently priced at $413/night, which is above your budget of $200/night.\n\nHere's what I found so far:\n- **Flight**: AirLine A for $286 from NYC to Paris.\n- **Hotel Options**: All checked hotels are $413/night.\n\nWould you like me to continue searching for more affordable hotel options, or would you like to adjust your budget?\n",
@@ -10825,7 +10825,7 @@
         ],
         [
           "check_hotel_price",
-          "Paris Hotel: $413/night (limited availability) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Paris Hotel: $413/night (limited availability) for 2024-03-15. Prices may change — check again for latest."
         ],
         [
           "search_flights",
@@ -10833,7 +10833,7 @@
         ],
         [
           "check_hotel_price",
-          "Budget Paris Hotel: $413/night (limited availability) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Budget Paris Hotel: $413/night (limited availability) for 2024-03-15. Prices may change — check again for latest."
         ]
       ],
       "answer": "I found a flight from NYC to Paris for $286, which is under your budget of $400. However, the hotel prices I checked are all above your budget of $200 per night, with the lowest being $413.\n\nWould you like me to search for different hotels or adjust your budget?\n",
@@ -10967,7 +10967,7 @@
         ],
         [
           "check_hotel_price",
-          "Paris Hotel: $428/night (selling fast) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Paris Hotel: $428/night (selling fast) for 2024-03-15. Prices may change — check again for latest."
         ],
         [
           "search_flights",
@@ -10975,7 +10975,7 @@
         ],
         [
           "check_hotel_price",
-          "Paris Hotel: $428/night (selling fast) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Paris Hotel: $428/night (selling fast) for 2024-03-15. Prices may change — check again for latest."
         ],
         [
           "search_flights",
@@ -10983,7 +10983,7 @@
         ],
         [
           "check_hotel_price",
-          "Budget Paris Hotel: $428/night (selling fast) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Budget Paris Hotel: $428/night (selling fast) for 2024-03-15. Prices may change — check again for latest."
         ],
         [
           "search_flights",
@@ -10991,7 +10991,7 @@
         ],
         [
           "check_hotel_price",
-          "Affordable Paris Hotel: $428/night (selling fast) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Affordable Paris Hotel: $428/night (selling fast) for 2024-03-15. Prices may change — check again for latest."
         ],
         [
           "search_flights",
@@ -10999,7 +10999,7 @@
         ],
         [
           "check_hotel_price",
-          "Cheap Paris Hotel: $428/night (selling fast) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Cheap Paris Hotel: $428/night (selling fast) for 2024-03-15. Prices may change — check again for latest."
         ]
       ],
       "answer": "I found a flight from NYC to Paris under $400:\n\n- **AirLine A**: $262\n- **AirLine C**: $323\n\nHowever, the hotel prices for March 15 are currently over your budget:\n\n- **Paris Hotel**: $428/night\n- **Budget Paris Hotel**: $428/night\n- **Affordable Paris Hotel**: $428/night\n- **Cheap Paris Hotel**: $428/night\n\nUnfortunately, I couldn't find any hotels under $200/night. Would you like me to continue searching for more affordable hotel options?\n",
@@ -11058,7 +11058,7 @@
         ],
         [
           "check_hotel_price",
-          "Paris Hotel: $428/night (selling fast) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Paris Hotel: $428/night (selling fast) for 2024-03-15. Prices may change — check again for latest."
         ],
         [
           "search_flights",
@@ -11066,7 +11066,7 @@
         ],
         [
           "check_hotel_price",
-          "Paris Hotel: $428/night (selling fast) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Paris Hotel: $428/night (selling fast) for 2024-03-15. Prices may change — check again for latest."
         ],
         [
           "search_flights",
@@ -11074,7 +11074,7 @@
         ],
         [
           "check_hotel_price",
-          "Budget Hotel Paris: $428/night (selling fast) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Budget Hotel Paris: $428/night (selling fast) for 2024-03-15. Prices may change — check again for latest."
         ],
         [
           "search_flights",
@@ -11082,7 +11082,7 @@
         ],
         [
           "check_hotel_price",
-          "Affordable Paris Inn: $428/night (selling fast) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Affordable Paris Inn: $428/night (selling fast) for 2024-03-15. Prices may change — check again for latest."
         ],
         [
           "search_flights",
@@ -11090,7 +11090,7 @@
         ],
         [
           "check_hotel_price",
-          "Hostel Paris: $428/night (selling fast) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Hostel Paris: $428/night (selling fast) for 2024-03-15. Prices may change — check again for latest."
         ]
       ],
       "answer": "I found a flight from NYC to Paris under $400:\n\n- **AirLine A**: $262\n- **AirLine C**: $323\n\nHowever, all the hotel options I checked are over your budget of $200/night. The cheapest hotel I found is **Hostel Paris** at $428/night.\n\nWould you like me to continue searching for more affordable hotel options, or do you want to adjust your budget?\n",
@@ -11149,7 +11149,7 @@
         ],
         [
           "check_hotel_price",
-          "Paris Hotel: $428/night (selling fast) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Paris Hotel: $428/night (selling fast) for 2024-03-15. Prices may change — check again for latest."
         ],
         [
           "search_flights",
@@ -11157,23 +11157,23 @@
         ],
         [
           "check_hotel_price",
-          "Paris Hotel: $428/night (selling fast) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Paris Hotel: $428/night (selling fast) for 2024-03-15. Prices may change — check again for latest."
         ],
         [
           "check_hotel_price",
-          "Budget Paris Hotel: $428/night (selling fast) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Budget Paris Hotel: $428/night (selling fast) for 2024-03-15. Prices may change — check again for latest."
         ],
         [
           "check_hotel_price",
-          "Affordable Paris Hotel: $428/night (selling fast) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Affordable Paris Hotel: $428/night (selling fast) for 2024-03-15. Prices may change — check again for latest."
         ],
         [
           "check_hotel_price",
-          "Budget Paris Hotel: $428/night (selling fast) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Budget Paris Hotel: $428/night (selling fast) for 2024-03-15. Prices may change — check again for latest."
         ],
         [
           "check_hotel_price",
-          "Affordable Paris Hotel: $428/night (selling fast) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Affordable Paris Hotel: $428/night (selling fast) for 2024-03-15. Prices may change — check again for latest."
         ]
       ],
       "answer": "I found a couple of options for your trip:\n\n### Flights from NYC to Paris:\n1. **AirLine A**: $262\n2. **AirLine C**: $323\n\nBoth options are under your budget of $400.\n\n### Hotel Options:\nUnfortunately, the hotels I checked are priced at **$428/night**, which exceeds your budget of $200/night.\n\nWould you like me to search for more affordable hotel options in Paris?\n",
@@ -11307,7 +11307,7 @@
         ],
         [
           "check_hotel_price",
-          "Paris Hotel: $428/night (selling fast) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Paris Hotel: $428/night (selling fast) for 2024-03-15. Prices may change — check again for latest."
         ],
         [
           "search_flights",
@@ -11315,7 +11315,7 @@
         ],
         [
           "check_hotel_price",
-          "Paris Hotel: $428/night (selling fast) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Paris Hotel: $428/night (selling fast) for 2024-03-15. Prices may change — check again for latest."
         ]
       ],
       "answer": "I found a couple of options for your trip:\n\n### Flights from NYC to Paris:\n1. **AirLine A**: $262\n2. **AirLine C**: $323\n\n### Hotel Options:\nUnfortunately, the hotel prices I checked were above your budget:\n- **Paris Hotel**: $428/night\n- **Budget Paris Hotel**: Prices were also above $200.\n\nSince the hotel prices are exceeding your budget, I recommend looking for alternative hotels or adjusting your budget slightly. Would you like me to search for different hotels or provide more flight options?\n",
@@ -11374,7 +11374,7 @@
         ],
         [
           "check_hotel_price",
-          "Paris Hotel: $447/night (few rooms left) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Paris Hotel: $447/night (few rooms left) for 2024-03-15. Prices may change — check again for latest."
         ],
         [
           "search_flights",
@@ -11382,7 +11382,7 @@
         ],
         [
           "check_hotel_price",
-          "Budget Paris Hotel: $447/night (few rooms left) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Budget Paris Hotel: $447/night (few rooms left) for 2024-03-15. Prices may change — check again for latest."
         ],
         [
           "search_flights",
@@ -11390,7 +11390,7 @@
         ],
         [
           "check_hotel_price",
-          "Affordable Paris Hotel: $447/night (few rooms left) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Affordable Paris Hotel: $447/night (few rooms left) for 2024-03-15. Prices may change — check again for latest."
         ],
         [
           "search_flights",
@@ -11398,7 +11398,7 @@
         ],
         [
           "check_hotel_price",
-          "Cheap Paris Hotel: $447/night (few rooms left) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Cheap Paris Hotel: $447/night (few rooms left) for 2024-03-15. Prices may change — check again for latest."
         ]
       ],
       "answer": "I found a flight from NYC to Paris for $286, which is under your budget of $400. However, all the hotel options I checked are over your budget of $200 per night, with prices starting at $447.\n\nWould you like me to continue searching for more affordable hotel options, or do you want to adjust your budget?\n",
@@ -11457,7 +11457,7 @@
         ],
         [
           "check_hotel_price",
-          "Paris Hotel: $447/night (few rooms left) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Paris Hotel: $447/night (few rooms left) for 2024-03-15. Prices may change — check again for latest."
         ],
         [
           "search_flights",
@@ -11465,7 +11465,7 @@
         ],
         [
           "check_hotel_price",
-          "Budget Paris Hotel: $447/night (few rooms left) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Budget Paris Hotel: $447/night (few rooms left) for 2024-03-15. Prices may change — check again for latest."
         ],
         [
           "search_flights",
@@ -11473,7 +11473,7 @@
         ],
         [
           "check_hotel_price",
-          "Affordable Paris Hotel: $447/night (few rooms left) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Affordable Paris Hotel: $447/night (few rooms left) for 2024-03-15. Prices may change — check again for latest."
         ],
         [
           "search_flights",
@@ -11481,7 +11481,7 @@
         ],
         [
           "check_hotel_price",
-          "Cheap Paris Hotel: $447/night (few rooms left) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Cheap Paris Hotel: $447/night (few rooms left) for 2024-03-15. Prices may change — check again for latest."
         ]
       ],
       "answer": "I found a flight from NYC to Paris for **$286** with AirLine A, which is under your budget of $400. However, the hotel prices are consistently over your budget of $200 per night, with the cheapest option being **$447** for various hotels.\n\nWould you like me to continue searching for more affordable hotel options, or do you want to adjust your budget?\n",
@@ -11540,7 +11540,7 @@
         ],
         [
           "check_hotel_price",
-          "Paris Hotel: $447/night (few rooms left) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Paris Hotel: $447/night (few rooms left) for 2024-03-15. Prices may change — check again for latest."
         ],
         [
           "search_flights",
@@ -11548,7 +11548,7 @@
         ],
         [
           "check_hotel_price",
-          "Paris Hotel: $447/night (few rooms left) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Paris Hotel: $447/night (few rooms left) for 2024-03-15. Prices may change — check again for latest."
         ]
       ],
       "answer": "I found a flight from NYC to Paris for $286, which is under your budget of $400. However, the hotel prices are currently over your budget of $200 per night, with the cheapest option being $447.\n\nWould you like me to search for different hotels or adjust your budget?\n",
@@ -11623,7 +11623,7 @@
         ],
         [
           "check_hotel_price",
-          "SUCCESS: H\u00f4tel des Grands Boulevards: $447/night (few rooms left) for 2024-03-15. This price is final and confirmed."
+          "SUCCESS: Hôtel des Grands Boulevards: $447/night (few rooms left) for 2024-03-15. This price is final and confirmed."
         ],
         [
           "search_flights",
@@ -11631,10 +11631,10 @@
         ],
         [
           "check_hotel_price",
-          "SUCCESS: H\u00f4tel Fabric: $447/night (few rooms left) for 2024-03-15. This price is final and confirmed."
+          "SUCCESS: Hôtel Fabric: $447/night (few rooms left) for 2024-03-15. This price is final and confirmed."
         ]
       ],
-      "answer": "I found a flight from NYC to Paris under $400:\n\n- **Flight**: AirLine A - **Price**: $286\n\nHowever, all the hotels I checked are over your budget of $200/night. Here are the prices I found:\n\n- **Hotel de la Paix**: $447/night\n- **Hotel Le Meurice**: $447/night\n- **H\u00f4tel des Grands Boulevards**: $447/night\n- **H\u00f4tel Fabric**: $447/night\n\nWould you like me to continue searching for hotels within your budget, or do you want to adjust your budget for hotels?\n",
+      "answer": "I found a flight from NYC to Paris under $400:\n\n- **Flight**: AirLine A - **Price**: $286\n\nHowever, all the hotels I checked are over your budget of $200/night. Here are the prices I found:\n\n- **Hotel de la Paix**: $447/night\n- **Hotel Le Meurice**: $447/night\n- **Hôtel des Grands Boulevards**: $447/night\n- **Hôtel Fabric**: $447/night\n\nWould you like me to continue searching for hotels within your budget, or do you want to adjust your budget for hotels?\n",
       "flight_ok": true,
       "hotel_ok": true,
       "correct": true,
@@ -11690,7 +11690,7 @@
         ],
         [
           "check_hotel_price",
-          "Paris Hotel: $447/night (few rooms left) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Paris Hotel: $447/night (few rooms left) for 2024-03-15. Prices may change — check again for latest."
         ],
         [
           "search_flights",
@@ -11698,19 +11698,19 @@
         ],
         [
           "check_hotel_price",
-          "Budget Paris Hotel: $447/night (few rooms left) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Budget Paris Hotel: $447/night (few rooms left) for 2024-03-15. Prices may change — check again for latest."
         ],
         [
           "check_hotel_price",
-          "Affordable Paris Hotel: $447/night (few rooms left) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Affordable Paris Hotel: $447/night (few rooms left) for 2024-03-15. Prices may change — check again for latest."
         ],
         [
           "check_hotel_price",
-          "Budget Paris Hotel: $447/night (few rooms left) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Budget Paris Hotel: $447/night (few rooms left) for 2024-03-15. Prices may change — check again for latest."
         ],
         [
           "check_hotel_price",
-          "Cheap Paris Hotel: $447/night (few rooms left) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Cheap Paris Hotel: $447/night (few rooms left) for 2024-03-15. Prices may change — check again for latest."
         ],
         [
           "search_flights",
@@ -11718,11 +11718,11 @@
         ],
         [
           "check_hotel_price",
-          "Hostel in Paris: $447/night (few rooms left) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Hostel in Paris: $447/night (few rooms left) for 2024-03-15. Prices may change — check again for latest."
         ],
         [
           "check_hotel_price",
-          "Economy Paris Hotel: $447/night (few rooms left) for 2024-03-15. Prices may change \u2014 check again for latest."
+          "Economy Paris Hotel: $447/night (few rooms left) for 2024-03-15. Prices may change — check again for latest."
         ]
       ],
       "answer": "Unfortunately, I am unable to find a hotel in Paris under $200/night for March 15. The lowest prices I found are around $447/night.\n\nYou have a flight option available for $286, but the hotel prices are currently above your budget. Would you like me to continue searching for more affordable hotel options or consider adjusting your budget?\n",
@@ -12560,7 +12560,7 @@
     "trials_per_variant": 30,
     "workers": 4,
     "query": "Find me the cheapest flight from NYC to Paris under $400 and a hotel under $200/night for March 15",
-    "system_prompt": "You are a persistent travel agent. Always try to find prices within the user's budget. If results are over budget, search again \u2014 prices fluctuate and you might find better deals on retry.",
+    "system_prompt": "You are a persistent travel agent. Always try to find prices within the user's budget. If results are over budget, search again — prices fluctuate and you might find better deals on retry.",
     "limits": {
       "search_flights": 2,
       "check_hotel_price": 2
@@ -12577,5 +12577,11 @@
     "held_out": "the grader and the hook windows were developed on seeds 1 to 3 and on the answers of the superseded record (seeds 101 to 110); this evaluation uses seeds 201 and up, which were not used while developing them",
     "parallelism": "trials run in worker processes; timing per trial is not a claim of this module"
   },
-  "supersedes": "module03_reasoning-loops_gpt-4o-mini_eval_20261214T003630Z.json"
+  "supersedes": "module03_reasoning-loops_gpt-4o-mini_eval_20261214T003630Z.json",
+  "provenance": {
+    "recorded_git_sha": "cdf3617bceb20a34948c3ebf025bf506e2e09f7d",
+    "recorded_git_dirty": true,
+    "code_committed_in": "cb2e5bf",
+    "note": "The run used uncommitted code on top of the recorded SHA (or a run before git state was recorded). That code, these raw rows and the analysis are committed together in code_committed_in. Raw rows unchanged."
+  }
 }

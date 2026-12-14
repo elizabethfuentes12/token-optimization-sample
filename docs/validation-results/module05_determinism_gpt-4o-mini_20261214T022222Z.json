@@ -3928,5 +3928,11 @@
       }
     },
     "min_reps": 5
+  },
+  "provenance": {
+    "recorded_git_sha": "cdf3617bceb20a34948c3ebf025bf506e2e09f7d",
+    "recorded_git_dirty": true,
+    "code_committed_in": "cb2e5bf",
+    "note": "The run used uncommitted code on top of the recorded SHA (or a run before git state was recorded). That code, these raw rows and the analysis are committed together in code_committed_in. Raw rows unchanged."
   }
 }
