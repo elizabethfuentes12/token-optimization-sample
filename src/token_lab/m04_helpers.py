@@ -110,7 +110,7 @@ def task_for_seed(seed: int) -> str:
 def expected_rows(task: str) -> int:
     """The row count the server returns for ``task``. Same formula as ``mcp_server.result_rows`` (a test asserts
     they agree), so the expected answer is computed in Python and not read from the tool output."""
-    return 1000 + int(hashlib.sha1(task.encode()).hexdigest(), 16) % 9000
+    return 1000 + int(hashlib.sha1(task.encode(), usedforsecurity=False).hexdigest(), 16) % 9000
 
 
 def grade_trial(scenario: str, answer: str, tool_texts, task: str, sync: bool, tool_errors: int = 0) -> dict:

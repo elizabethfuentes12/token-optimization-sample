@@ -2,8 +2,8 @@
 
 Requests are written from the scenarios already in this repository (flight search from module 05,
 log analysis from module 01, tool pool from module 02, retry loops from module 03, slow MCP tools
-from module 04). Labels were assigned by the tutorial's author-assistant using one written rule and have
-NOT been reviewed by the repository owner yet. Review them before you quote any accuracy number.
+from module 04). Labels were assigned using one written rule and are not independently labeled. Treat any
+accuracy number against them as agreement with these labels.
 
 Rule: "small" = one lookup or one tool call with arguments the user already gave.
       "large" = several dependent steps, comparison across sources, or open-ended analysis.

@@ -1,8 +1,10 @@
-# Instructor guide: 4 blocks, buffers and fallbacks
+# Teaching guide: 4 blocks, buffers and fallbacks
+
+For anyone who teaches this material as a 3-hour hands-on session. The repository also works for self study: follow the same block order and skip the timing.
 
 ## Audience and pacing ("Some experience")
 
-The target level is PyCon's "Some experience: some background knowledge/context is required". Attendees can write Python functions and classes and use a virtual environment, have called an LLM API with tool calling once, and know what a token is. They are not expected to know hooks, MCP or Strands. Consequences for delivery:
+The target level is "some experience": some background knowledge is required. Attendees can write Python functions and classes and use a virtual environment, have called an LLM API with tool calling once, and know what a token is. They are not expected to know hooks, MCP or Strands. Consequences for delivery:
 
 - Spend 3 minutes per idea and go to the offline experiment. Module 00 is a measurement refresher, not a lecture on tokens.
 - Ask attendees to predict the measured result before each live run, then compare. Several results are negative (see "Say these out loud").
@@ -11,7 +13,7 @@ The target level is PyCon's "Some experience: some background knowledge/context 
 
 ## Schedule: 4 blocks, 180 minutes of teaching
 
-The coffee break is outside the 3 hours (PyCon: "3 full hours plus a break"). Put it after block B. Module order to follow: **00, 05, 01, 02, 09, 03, 08, 07, 04, 06**. Folder numbers do not change; the blocks define the order.
+Plan a coffee break of 10 to 15 minutes outside the 180 minutes of teaching, after block B. Module order to follow: **00, 05, 01, 02, 09, 03, 08, 07, 04, 06**. Folder numbers do not change; the blocks define the order.
 
 | Teaching time | Block | Min | Modules |
 |------|-------|--:|---------|
@@ -104,11 +106,11 @@ The full evaluations are for you, before the event, not for the room. Rerun them
 | 08 | `modules/08-validate-and-verify/run_eval.py --seeds 15` (450 task runs) | 240,910 | about 20 minutes (module README) |
 | 09 | `modules/09-graph-instead-of-guessing/run_eval.py --seeds 12` (288 trials: 12 seeds x 6 questions x 4 variants; needs `relate-db`) | 566,152 | about 14 minutes sequential (file timestamps; the record stores no wall time) |
 
-Total of the 12 records in use: 8,172,250 measured tokens (7,606,098 before module 09, which added 566,152). The superseded runs of modules 03, 04 and 08 add 1,448,503 (see [credits.md](credits.md#honest-status-of-the-live-paths)). Modules 03, 04, 08 and 09 accept `--summarize <record>` or `--reanalyse <record>` (module 09 also `--regrade <record>`) to reprint or recompute a record without calling the model, and `scripts/restat.py` recomputes the paired statistics of any record. Time the "not timed" rows on your network when you rerun them and write the figure here.
+The token total of all records in use is in [results.md](results.md#token-budget-of-the-records). Modules 03, 04, 08 and 09 accept `--summarize <record>` or `--reanalyse <record>` (module 09 also `--regrade <record>`) to reprint or recompute a record without calling the model, and `scripts/restat.py` recomputes the paired statistics of any record. Time the "not timed" rows on your network when you rerun them and write the figure here.
 
 ## Say these out loud
 
-These results are negative, partial or costly. Teach them as results from the evaluation records, not as footnotes. Quote each with its k/n and interval from the [README table](../README.md#what-do-the-measurements-show).
+These results are negative, partial or costly. Teach them as results from the evaluation records, not as footnotes. Quote each with its k/n and interval from the [results table](results.md).
 
 - **Module 01: the native `ContextOffloader` did not help.** It was right in 0/30 and used more tokens than the naive variant (ratio 1.09). Python counting (pointer, selective tool) was right 30/30.
 - **Module 02: top-k filters lost correctness on held-out questions.** Top-3 was right in 18/41 and top-5 in 21/41, against 38/41 with all 33 tools. The fallback (35/41, no detectable loss) saved fewer tokens (ratio 0.68) because, offline, it sent all 33 tools on 26 of 41 held-out questions. The typed decision (41/41) has no token verdict: its own call reports no usage.
@@ -116,7 +118,7 @@ These results are negative, partial or costly. Teach them as results from the ev
 - **Module 04 handles cost tokens.** 3.2x to 160x the blocking tool's tokens per scenario, 3.2x to 7.1x with `wait_seconds=10`; correctness was the same in all variants (12/12 per scenario, below the standard's 30 trials; 36/36 pooled). The handle returns control early but does not shorten the time to result: median per-trial ratio against the blocking tool 1.09 (1.05 to 1.10) with `wait_seconds=0` and 1.06 (1.03 to 1.07) with `wait_seconds=10`, pooled.
 - **Module 05 and 06: the saving holds, and the correctness gain does not carry to `gpt-4o`.** Naive was 28/36 (62% to 88%) on `gpt-4o-mini` and 35/36 (86% to 100%) on `gpt-4o` (no detectable change in correctness); lean was 36/36 on both at about 0.12 of the tokens. On `gpt-4o-mini` the gain passes the trial-level McNemar (p = 0.008) and the seed-level sign test (7 / 0 / 5 seeds, p = 0.016). This is a token saving on `gpt-4o`, not evidence that a harness beats a bigger model.
 - **Determinism is narrower than "more deterministic".** At temperature 0.7 with 5 repetitions per seed, the harness variants were right in every repetition on 10/10 seeds (module 01) and 12/12 seeds (module 05), naive on 0/10 and 6/12. The graded outcome repeating more often is not supported (p = 0.25): naive was already consistent, mostly by being consistently wrong.
-- **Module 07: routing showed no detectable benefit.** The LLM router agreed with the assistant-written labels on 26/48 requests, always large on 24/48 (by construction). Only the length rule (43/48) is above always large, with a threshold that was not blind. On capability, `gpt-4o-mini` failed where `gpt-4o` succeeded on 3 requests and the reverse never happened (p = 0.25). The labels have not been reviewed by the owner.
+- **Module 07: routing showed no detectable benefit.** The LLM router agreed with the labels on 26/48 requests, always large on 24/48 (by construction). Only the length rule (43/48) is above always large, with a threshold that was not blind. On capability, `gpt-4o-mini` failed where `gpt-4o` succeeded on 3 requests and the reverse never happened (p = 0.25). The labels were written for this tutorial and have not been independently labeled.
 - **Module 08: the verifier costs tokens, and rules in the prompt are not a substitute.** Baseline 25/75, gate 45/75, gate + verifier 75/75 at 1.29x the baseline tokens. With the rules written in the prompt `gpt-4o-mini` saved 0 of 30 valid bookings: it was graded more correct (45/75) only because it refused every booking, and it compared dates wrongly (it read 2030-07-10 as before 2026-12-13).
 - **Module 09: model-written Cypher gave back most of the graph's gain, and "NONE" is not proof of understanding.** The harness templates were right in 72/72 trials, vector RAG in 42/72 and model-written read-only Cypher in 54/72 at 1.32 times the template tokens. The vector agent answered NONE to every "which cities have none" question, so it was right only where the truth is NONE. The templates were written for the six question kinds, the embedder is a weak offline one and the data is synthetic.
 - **The core claim is limited.** The harness moves counting, comparison and outcome checks into code. Where the model had to do those itself (modules 01, 05 and 08 on `gpt-4o-mini`) the best harness variants were right in every measured trial and the baseline was not; on `gpt-4o` (module 06) the baseline was already right in 35/36, and modules 02, 03, 04 and 07 show no correctness gain. It saves tokens when the code also shrinks what the model reads, and costs tokens when it adds checks or polling. It was tested on one vendor, one model family, mostly at temperature 0, with synthetic seeds.
@@ -126,14 +128,14 @@ These results are negative, partial or costly. Teach them as results from the ev
 
 1. Standard library only, no install beyond `pip install -e .`: `check_setup.py`, the `token_lab` helpers, `modules/01-context-overflow/offline_demo.py`, `modules/03-reasoning-loops/offline_demo.py` and the module 07 rule router.
 2. **Module 04's offline demo needs `requirements.txt`** (its local MCP server imports `mcp`, which comes with `strands-agents`; the live part uses Strands), so it needs `pip install -r requirements.txt` like the notebooks. Ask attendees to install before the session, and keep a wheelhouse on a USB stick (`pip download -r requirements.txt -d wheels`, then `pip install --no-index --find-links wheels -r requirements.txt`; not tested here, build it per operating system) for those who did not.
-3. Credits and keys: no credits are confirmed (see [credits.md](credits.md)). The tested live path is OpenAI `gpt-4o-mini`. Plan for most attendees to read the saved records and run the offline parts, and for you to run the live cells. Do not hand out a shared key unless you have read the shared-key caveats in credits.md.
-4. Open models (Ollama, `qwen2.5:3b`, 1.9 GB) are the next phase and are NOT re-tested on a laptop with the reworked modules. Do not promise them in the room.
+3. Keys: the tested live path is OpenAI `gpt-4o-mini`, which needs a key per person. Plan for attendees without a key to read the saved records and run the offline parts, and for you to run the live cells. Do not share one key across a room: it is billed to its owner and can be rate limited.
+4. Open models (Ollama, `qwen2.5:3b`, 1.9 GB) are supported in code but have not been measured on a laptop with the current modules. Do not promise them in the room.
 5. The Strands Decider E2B (10.3 GB) is optional for module 07 and never needed in the room: the rule router and the LLM router cover the module, and the saved decider record is in [validation-plan.md](validation-plan.md).
 6. tiktoken downloads its vocabulary on first use; if offline, `count_tokens` falls back to chars / 4 and `counter_name()` says so.
 
-## Recording
+## After the session
 
-PyCon US 2027 tutorials are not recorded (see [pycon-notes.md](pycon-notes.md)). Attendees keep only the repository, so the executed notebooks and the saved records matter.
+Attendees keep only the repository, so the executed notebooks and the saved records matter. Point them to [results.md](results.md) for every comparison and to [evaluation-standard.md](evaluation-standard.md) for how to repeat the method on their own agent.
 
 ## Before you teach
 

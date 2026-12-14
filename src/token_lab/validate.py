@@ -5,7 +5,7 @@ Two checks, both deterministic: the same input gives the same answer on every ru
 * ``validate_booking``  BEFORE a tool runs: are the arguments allowed? Returns a list of violations.
 * ``verify_confirmation``  AFTER a tool runs: does the tool's "confirmed" match what was really saved?
 
-Pattern sources (the owner's earlier repositories, see modules/08-validate-and-verify/README.md):
+Pattern sources (earlier repositories by the same author, see modules/08-validate-and-verify/README.md):
 constraint validation of tool parameters (how-to-evaluate-ai-agents-sample-for-aws), schema plus ground-truth
 cross-check (how-agents-evolve-sample-for-aws, 01-memory-guardrails), verify against a ledger
 (how-agents-evolve-sample-for-aws, 00-agent-resilience-journey).

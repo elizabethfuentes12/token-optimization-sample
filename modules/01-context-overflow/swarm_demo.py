@@ -12,8 +12,8 @@ The Swarm handles handoffs and coordination automatically.
 
 Collector → Analyzer → Reporter
 
-See: https://strandsagents.com/docs/user-guide/concepts/multi-agent/swarm/
-See: https://strandsagents.com/docs/user-guide/concepts/multi-agent/multi-agent-patterns/
+See: https://strandsagents.com/docs/user-guide/sdk/multi-agent/swarm/
+See: https://strandsagents.com/docs/user-guide/sdk/multi-agent/multi-agent-patterns/
 """
 import os
 os.environ['OTEL_SDK_DISABLED'] = 'true'

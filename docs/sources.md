@@ -1,6 +1,6 @@
 # Sources and attribution
 
-All source repositories are by Elizabeth Fuentes (elizabethfuentes12), MIT-0 licensed. Content was reviewed from her public GitHub repositories and adapted for this tutorial.
+The source repositories are by Elizabeth Fuentes (elizabethfuentes12), MIT-0 licensed. This tutorial adapts content from them.
 
 | Module | Adapted from | What was kept | What changed |
 |--------|--------------|---------------|--------------|
@@ -12,12 +12,12 @@ All source repositories are by Elizabeth Fuentes (elizabethfuentes12), MIT-0 lic
 | 06 Second model and spread | [how-to-evaluate-ai-agents-sample-for-aws](https://github.com/elizabethfuentes12/how-to-evaluate-ai-agents-sample-for-aws) | the variance-first measurement idea | new harness (`token_lab.bench`), reuses module 05 scenario |
 | 07 Decision routing | scenarios from modules 01 to 05 (so from the repos above); [strands-decider](https://github.com/strands-labs/strands-decider) (Apache-2.0) and its [E2B v2 model card](https://huggingface.co/StrandsAgents/strands-decider-E2B-gemma4-v2-2611) | the routing use case from the model card | new code: three routers, labeled set, confidence gate, `route_and_run.py` real branch |
 | 08 Validate and verify | [how-to-evaluate-ai-agents-sample-for-aws](https://github.com/elizabethfuentes12/how-to-evaluate-ai-agents-sample-for-aws) `evaluate-tool-use/02-constraint-validation/constraint_checker.py` (constraint validation of tool parameters); [resilient-agent-harness-sample-for-aws](https://github.com/elizabethfuentes12/resilient-agent-harness-sample-for-aws) (published under this name; it was renamed "how-agents-evolve-sample-for-aws" and the old URL redirects here) `01-memory-guardrails/guardrail.py` (schema plus ground-truth cross-check in a `BeforeToolCallEvent` hook), `00-agent-resilience-journey/journey_tools.py` (`VerifyAgainstLedger`, an `AfterToolCallEvent` hook) and `03-multi-step-task-planning` (the multi-step booking task shape) | the gate-before and verify-after pattern, the ledger as ground truth | new code in `src/token_lab/validate.py` and `modules/08-validate-and-verify/`: a booking tool with injected save failures, `BookingGate`, `BookingVerifier`, six fixed tasks, ledger-based counting |
-| 09 Graph instead of guessing | The owner's hotel FAQ GraphRAG demos: [stop-ai-agent-hallucinations-workshop](https://github.com/elizabethfuentes12/stop-ai-agent-hallucinations-workshop) (local folder `sample-stop-ai-agent-hallucinations-workshop/01-graphrag-demo`: `build_graph.py`, `hotel_tools.py`, the hotel FAQ documents) and [why-agents-fail-sample-for-amazon-agentcore](https://github.com/elizabethfuentes12/why-agents-fail-sample-for-amazon-agentcore) `01-faq-graphrag-demo`; technology: [Relate by Neo4j](https://neo4j.com/labs/genai-ecosystem/relate) (Apache 2.0, `pip install relate-db`) | the lesson (vector RAG returns chunks and the model guesses counts; a graph computes the answer or returns nothing), the entities (Hotel, Room, Amenity), the read-only query tool with a schema in its docstring, the honest "no results" | no Neo4j server, FAISS or Bedrock: everything is local (Relate in process, `HashingEmbedder` for the vector baseline). Hotel documents are generated from a seeded generator (`token_lab.m09_helpers`) instead of the 300 text files, so the ground truth is computed in Python; the headline graph tool uses harness-written parameterized templates, and model-written Cypher is a separate, read-only variant |
+| 09 Graph instead of guessing | The author's hotel FAQ GraphRAG demos: [stop-ai-agent-hallucinations-workshop](https://github.com/elizabethfuentes12/stop-ai-agent-hallucinations-workshop) (`01-graphrag-demo`: `build_graph.py`, `hotel_tools.py`, the hotel FAQ documents) and [why-agents-fail-sample-for-amazon-agentcore](https://github.com/elizabethfuentes12/why-agents-fail-sample-for-amazon-agentcore) `01-faq-graphrag-demo`; technology: [Relate by Neo4j](https://neo4j.com/labs/genai-ecosystem/relate) (Apache 2.0, `pip install relate-db`) | the lesson (vector RAG returns chunks and the model guesses counts; a graph computes the answer or returns nothing), the entities (Hotel, Room, Amenity), the read-only query tool with a schema in its docstring, the honest "no results" | no Neo4j server, FAISS or Bedrock: everything is local (Relate in process, `HashingEmbedder` for the vector baseline). Hotel documents are generated from a seeded generator (`token_lab.m09_helpers`) instead of the 300 text files, so the ground truth is computed in Python; the headline graph tool uses harness-written parameterized templates, and model-written Cypher is a separate, read-only variant |
 
-## Related repositories to point attendees to
+## Related repositories
 
 - [stop-ai-agents-losing-memory-sample-for-aws](https://github.com/elizabethfuentes12/stop-ai-agents-losing-memory-sample-for-aws): memory types (key-value, vector, graph, selective).
-- [resilient-agent-harness-sample-for-aws](https://github.com/elizabethfuentes12/resilient-agent-harness-sample-for-aws): hooks and gates for resilient agents (the repository module 08 draws on; its local folder is named how-agents-evolve-sample-for-aws).
+- [resilient-agent-harness-sample-for-aws](https://github.com/elizabethfuentes12/resilient-agent-harness-sample-for-aws): hooks and gates for resilient agents (the repository module 08 draws on).
 - [why-agents-fail-sample-for-amazon-agentcore](https://github.com/elizabethfuentes12/why-agents-fail-sample-for-amazon-agentcore): Graph-RAG, multi-agent validation, guardrails.
 - [stop-ai-agent-hallucinations-workshop](https://github.com/elizabethfuentes12/stop-ai-agent-hallucinations-workshop): workshop version of the hallucination demos.
 
@@ -28,12 +28,11 @@ All source repositories are by Elizabeth Fuentes (elizabethfuentes12), MIT-0 lic
 ## Research referenced
 
 - IBM Research, [Solving Context Window Overflow in AI Agents](https://arxiv.org/html/2511.22729v1) (Module 01).
-- Octopus, [Resilient AI Agents With MCP](https://octopus.com/blog/resilient-ai-agents-with-mcp) (Module 04).
+- Octopus, [Resilient AI Agents With MCP](https://octopus.com/blog/mcp-timeout-retry) (Module 04).
 
 ## Model and SDK references (read 2026-12-12)
 
 - [Decision models in the Strands SDK](https://strandsagents.com/docs/user-guide/sdk/decision-models/?trk=87c4c426-cddf-4799-a299-273337552ad8&sc_channel=el) and [Strands Decider overview](https://strandsagents.com/docs/labs/strands-decider/overview/?trk=87c4c426-cddf-4799-a299-273337552ad8&sc_channel=el).
 - Model cards: [E2B v2](https://huggingface.co/StrandsAgents/strands-decider-E2B-gemma4-v2-2611), [E4B v2](https://huggingface.co/StrandsAgents/strands-decider-E4B-gemma4-v2-2611), [26B-A4B v2](https://huggingface.co/StrandsAgents/strands-decider-26B-A4B-gemma4-v2-2611), [E2B v1](https://huggingface.co/StrandsAgents/strands-decider-E2B-gemma4-v1-2610).
 - Laptop model sizes: Ollama library pages for [qwen2.5](https://ollama.com/library/qwen2.5/tags), [llama3.2](https://ollama.com/library/llama3.2/tags), [gemma4](https://ollama.com/library/gemma4/tags).
-- Strands features for the harness: installed `strands-agents 1.69.0` source, summarized in [strands-harness-features.md](strands-harness-features.md).
-- Amazon Ergo license: [LICENSE.md](https://huggingface.co/Amazon-FMR/Ergo/blob/main/LICENSE.md) (optional note in open-models.md only).
+- Strands features for the harness: `strands-agents 1.69.0` source, summarized in [strands-harness-features.md](strands-harness-features.md).

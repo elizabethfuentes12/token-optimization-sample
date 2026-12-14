@@ -1,6 +1,6 @@
 """HELD-OUT routing set (module 07): 48 requests written BEFORE any router was run on them.
 
-Written by the tutorial's author-assistant, NOT reviewed by the repository owner yet (labels pending owner review).
+Written for this tutorial; the labels are not independently labeled.
 No router rule, prompt or threshold was changed after seeing results on this set. Two things WERE changed after
 seeing results, and the record discloses both: H06's wording (it now asks for the offer_id the grader requires) and
 the grader (v2, H32: "overall" and "fewest_stops" must commit to one offer id). H20 has the same defect as H06 (its

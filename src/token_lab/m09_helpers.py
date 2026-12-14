@@ -4,7 +4,7 @@ Standard library only (no Relate, no model). The same facts feed both stores the
 FAQ-style text chunks for the vector baseline and a property graph in Relate (modules/09-graph-instead-of-guessing/hotel_graph.py).
 The correct answer of every question is computed here from the generated facts, before any model runs.
 
-Adapted from the owner's hotel FAQ demos (sample-stop-ai-agent-hallucinations-workshop/01-graphrag-demo and
+Adapted from the author's hotel FAQ demos (stop-ai-agent-hallucinations-workshop/01-graphrag-demo and
 why-agents-fail-sample-for-amazon-agentcore/01-faq-graphrag-demo): same entities (Hotel, Room, Amenity, City),
 same lesson (vector RAG returns chunks and the model guesses counts; a graph computes them or returns nothing).
 """

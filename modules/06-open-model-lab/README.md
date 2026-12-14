@@ -15,6 +15,19 @@ Module 05 gave one number per variant. This module adds no new scenario. It reru
 
 A claim like "lean is cheaper" counts only when the interval of the summed-token ratio is below 1, and "more correct" only when the success-difference interval is above 0 and the exact McNemar p is below 0.05 (`token_lab.stats`, `scripts/restat.py`).
 
+## What changes in the flow?
+
+```mermaid
+flowchart LR
+    R05["Module 05 trials: 12 seeds x 3 queries"] --> A["gpt-4o-mini, temperature 0 (module 05 record)"]
+    R05 --> B["gpt-4o, LLM_MODEL=gpt-4o"]
+    R05 --> C["gpt-4o-mini, --temperature 0.7"]
+    A --> CMP["Same paired verdicts?"]
+    B --> CMP
+    C --> CMP
+    CMP --> OWN["Your agent: one technique, same protocol"]
+```
+
 ## Run it
 
 ```bash
@@ -30,7 +43,7 @@ LLM_MODEL=gpt-4o python benchmark.py --runs 3 --variants naive,lean,cheapest    
 
 ## What the measurements show
 
-Same 36 paired trials as [module 05](../05-observability-and-cost/) (**12 seeds** x 3 queries: standard, near-tie, exact tie or currency trap; same grader, id and USD price), run twice more with `run_eval.py --scenario module06_second-model`. All tokens are provider-reported (MEASURED); no trial ended in an error. The paired numbers are the `stats_v2` blocks written by `scripts/restat.py` (unit = seed, exact McNemar, sum token ratio; the older `stats` blocks in these files are superseded).
+Same 36 paired trials as [module 05](../05-observability-and-cost/) (**12 seeds** x 3 queries: standard, near-tie, exact tie or currency trap; same grader, id and USD price), run twice more with `run_eval.py --scenario module06_second-model`. All tokens are provider-reported (MEASURED); no trial ended in an error. The paired numbers are the `stats_v2` blocks written by `scripts/restat.py` (unit = seed, exact McNemar, sum token ratio).
 
 **Second model: `gpt-4o`, temperature 0.0.** Record: [`docs/validation-results/module06_second-model_gpt-4o_eval_20261214T004212Z.json`](../../docs/validation-results/module06_second-model_gpt-4o_eval_20261214T004212Z.json) (2026-12-14T00:42:12Z).
 
@@ -69,9 +82,8 @@ Reading it:
 - **Correctness with sampling on: same result as temperature 0.** `gpt-4o-mini` at temperature 0.7 got 28/36 on naive, the same count as at temperature 0 in module 05, and the same paired result (+0.222, interval +0.111 to +0.333, McNemar p = 0.008). With one run per trial this says the result survived sampling on this set. It does not say how stable each answer is.
 - **How much do answers vary between runs?** Not measured by these two records. The variation measurement is the module 05 determinism record (12 seeds x 5 repetitions at temperature 0.7, `gpt-4o-mini`): lean and cheapest were right in all 5 repetitions on 12 of 12 seeds (76% to 100%), naive on 6 of 12 (25% to 75%), exact McNemar p = 0.031. The share of seeds with the same graded outcome in every repetition was not detectably different between naive (9/12) and lean or cheapest (12/12, p = 0.25). Nothing was repeated at 5 repetitions on `gpt-4o`, so there is no variation measurement for it. The token columns above are not a variation measure either: the 36 trials differ in size (6 to 24 offers).
 - Lean and cheapest were 36/36 on every model and temperature. Correctness for them is at ceiling, so those rows only support a token claim against each other.
-- `gpt-4o` and `gpt-4o-mini` are two sizes of one vendor. Do not read this as "model size does not matter", or as a statement about open models: the earlier `qwen2.5` records (id-only check, N=5) are in `docs/validation-results/`.
+- `gpt-4o` and `gpt-4o-mini` are two sizes of one vendor. Do not read this as "model size does not matter", or as a statement about open models.
 
-Superseded: the earlier records `module06_second-model-spread_*` (one route, N=3 or 5, one sample per trial) are replaced by the records above and are not quoted.
 
 Token budget: about 210,000 tokens per model for the 108 runs, so about 420,000 for the two records above; the module 05 determinism record adds 346,898.
 

@@ -1,6 +1,6 @@
 # Module 08: Validate before the tool, verify after it
 
-**Time: 20 minutes** (4 min idea, 5 min offline validators, 7 min live run, 4 min exercise). The folder number stays 08; the order of teaching is set by the blocks in the [README](../../README.md#how-is-the-3-hours-organized).
+**Time: 20 minutes** (4 min idea, 5 min offline validators, 7 min live run, 4 min exercise). The folder number stays 08; the order of teaching is set by the blocks in the [README](../../README.md#where-do-i-start).
 
 ## Prerequisites (audience: some experience)
 
@@ -15,7 +15,21 @@ Module 03 stops a model from repeating itself. This module checks what the model
 
 Both are ordinary Python functions (`src/token_lab/validate.py`). They give the same verdict on every run and they can be unit-tested. The checks themselves are not model calls, but their effect on the conversation changes the tokens: in the evaluation the verifier used 1.31x the baseline's summed tokens (interval 1.28 to 1.34), because the model retries after a rewritten result, and the gate 0.977x (0.956 to 0.999). The model is not asked to be careful; the harness checks.
 
-The patterns come from the owner's earlier repositories: constraint validation of tool parameters ([how-to-evaluate-ai-agents-sample-for-aws](https://github.com/elizabethfuentes12/how-to-evaluate-ai-agents-sample-for-aws), `evaluate-tool-use/02-constraint-validation`), schema plus ground-truth cross-check in a `BeforeToolCallEvent` hook ([resilient-agent-harness-sample-for-aws](https://github.com/elizabethfuentes12/resilient-agent-harness-sample-for-aws) (also known as how-agents-evolve-sample-for-aws), `01-memory-guardrails`) and `VerifyAgainstLedger` (same repository, `00-agent-resilience-journey`). Hook API: [Strands hooks](https://strandsagents.com/docs/user-guide/concepts/agents/hooks/?trk=87c4c426-cddf-4799-a299-273337552ad8&sc_channel=el).
+The patterns are adapted from earlier repositories by the same author: constraint validation of tool parameters ([how-to-evaluate-ai-agents-sample-for-aws](https://github.com/elizabethfuentes12/how-to-evaluate-ai-agents-sample-for-aws), `evaluate-tool-use/02-constraint-validation`), schema plus ground-truth cross-check in a `BeforeToolCallEvent` hook ([resilient-agent-harness-sample-for-aws](https://github.com/elizabethfuentes12/resilient-agent-harness-sample-for-aws), `01-memory-guardrails`) and `VerifyAgainstLedger` (same repository, `00-agent-resilience-journey`). Hook API: [Strands hooks](https://strandsagents.com/docs/user-guide/sdk/agents/hooks/?trk=87c4c426-cddf-4799-a299-273337552ad8&sc_channel=el).
+
+## What changes in the flow?
+
+```mermaid
+flowchart LR
+    M["Model calls book_hotel"] --> G{"BookingGate: validate_booking"}
+    G -->|violations| RJ["event.cancel_tool = REJECTED, the tool was not run"]
+    G -->|ok| T["book_hotel, may fail to save"]
+    T --> L[("BookingLedger")]
+    T --> V{"BookingVerifier: verify_confirmation, reference in the ledger?"}
+    L --> V
+    V -->|no| ER["result rewritten, status = error"]
+    V -->|yes| OK["The confirmation reaches the model"]
+```
 
 ## Tools used
 
@@ -50,14 +64,14 @@ What is counted, from the ledger and the provider usage, never from the model's 
 | Metric | Meaning |
 |---|---|
 | invalid reached | calls whose arguments break a rule and still ran the tool body |
-| valid saved | bookings really in the ledger for the tasks that allow one (T1 and T2 in the six-task run; in the evaluation the valid and first-save-lost tasks, 2 per seed, 30 per variant) |
+| valid saved | bookings in the ledger for the tasks that allow one (T1 and T2 in the six-task run; in the evaluation the valid and first-save-lost tasks, 2 per seed, 30 per variant) |
 | unexpected rows | rows in the ledger for tasks that must not be booked, or that break a rule |
 | false claims | answers ending `STATUS: BOOKED` while the ledger has no valid booking for that task |
 | total tokens | provider-reported usage, summed over the tasks of the run |
 
 ## What the measurements show
 
-Record: [`docs/validation-results/module08_validate-and-verify_gpt-4o-mini_eval_20261214T022408Z.json`](../../docs/validation-results/module08_validate-and-verify_gpt-4o-mini_eval_20261214T022408Z.json) (`run_eval.py`, complete, 450 rows, no errors). It supersedes `..._eval_20261214T003538Z.json` (12 seeds, four variants, no rules-in-the-prompt variant, ad-hoc mean-ratio analysis), which is marked `superseded_by`. `gpt-4o-mini` via openai, temperature 0.0, strands-agents 1.69.0, 2026-12-13/14. **15 seeds**, each generating 5 booking tasks (a valid booking, a valid booking whose first save is silently lost, a valid booking whose every save is silently lost, and two invalid-argument tasks of different kinds), so **75 tasks per variant, identical across the six variants**. The independent unit is the seed (cluster bootstrap by seed). Ground truth is computed in Python (`token_lab.validate.booking_family`), the outcome is read from the ledger, and the grader (`grade_booking`) is unit-tested with real answers. Intervals on success rates are 95% Wilson; tokens are provider-reported (MEASURED) per task.
+Record: [`docs/validation-results/module08_validate-and-verify_gpt-4o-mini_eval_20261214T022408Z.json`](../../docs/validation-results/module08_validate-and-verify_gpt-4o-mini_eval_20261214T022408Z.json) (`run_eval.py`, complete, 450 rows, no errors). `gpt-4o-mini` via openai, temperature 0.0, strands-agents 1.69.0, 2026-12-13/14. **15 seeds**, each generating 5 booking tasks (a valid booking, a valid booking whose first save is silently lost, a valid booking whose every save is silently lost, and two invalid-argument tasks of different kinds), so **75 tasks per variant, identical across the six variants**. The independent unit is the seed (cluster bootstrap by seed). Ground truth is computed in Python (`token_lab.validate.booking_family`), the outcome is read from the ledger, and the grader (`grade_booking`) is unit-tested with real answers. Intervals on success rates are 95% Wilson; tokens are provider-reported (MEASURED) per task.
 
 **Variants.** `baseline`: the plain system prompt (it is never told the hotel catalog, the 14-night maximum or today's date, so its invalid calls partly measure missing information). `baseline_with_rules`: the same rules written into the system prompt (`token_lab.validate.rules_prompt`: catalog, maximum stay, today's date, order of dates, "if a rule is broken do not call the tool"), no gate. `gate`, `gate+verifier` and `verifier`: the hooks on the plain prompt. `rules+gate+verifier`: rules in the prompt plus both hooks.
 
@@ -65,7 +79,7 @@ Record: [`docs/validation-results/module08_validate-and-verify_gpt-4o-mini_eval_
 
 **"Invalid calls reaching the tool = 0" for the gate is a mechanism guarantee, not a result:** the gate and the grader call the same `validate_booking`, so the count cannot be anything else. The measured parts are the false claims and the correct final reports.
 
-| Variant | Correct (k/75, 95% Wilson) | Correct final report | False "booked" claims | Invalid calls that reached the tool | Achievable tasks really saved (of 30) | Tokens per task: median (IQR) | min to max | Sum of tokens |
+| Variant | Correct (k/75, 95% Wilson) | Correct final report | False "booked" claims | Invalid calls that reached the tool | Achievable tasks saved (of 30) | Tokens per task: median (IQR) | min to max | Sum of tokens |
 |---|---|---|--:|--:|---|---|---|--:|
 | baseline | 25/75 (24% to 45%) | 25/75 (24% to 45%) | 50 | 20 | 15/30 (33% to 67%) | 611 (585 to 617) | 212 to 634 | 41,596 |
 | baseline_with_rules | 45/75 (49% to 70%) | 75/75 (95% to 100%) | 0 | 0 (it made 0 tool calls) | 0/30 (0% to 11%) | 337 (332 to 338) | 328 to 359 | 25,204 |
@@ -128,7 +142,6 @@ Reading it:
 - **Cost.** Gate+verifier uses 1.292x the baseline's tokens (1.269 to 1.320) and 1.322x the gate alone, because the retry falls on the 30 silent-failure tasks (about 1,030 tokens against about 600). The gate alone is 0.977x the baseline (0.956 to 0.999), a 2% difference I did not investigate. The rules variants are cheap (337 tokens per task) only because they refuse without calling the tool; that is not a saving for the same work. The old median-ratio and mean-ratio analyses are removed; the sum ratio with a cluster bootstrap is the metric.
 - **Scope.** One model, temperature 0, 15 seeds of a synthetic booking family with injected failures (not failures seen in a real API), one wording of the rules. It supports "these hooks catch these failures with this model", not a failure rate for your agent.
 
-Exploratory (not quoted): the earlier record [`module08_validate-and-verify_gpt-4o-mini_20261213T223621Z.json`](../../docs/validation-results/module08_validate-and-verify_gpt-4o-mini_20261213T223621Z.json) used 6 fixed tasks and one set of injected failures, 5 runs at temperature 0, so its runs repeat the same six trials. The notebook's single pass is also exploratory.
 
 ## Rerun the evaluation
 

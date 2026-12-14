@@ -1,6 +1,6 @@
 # Using open models instead of OpenAI
 
-Every module calls `token_lab.get_model()`. The provider comes from `.env`, so no code changes are needed. OpenAI (`gpt-4o-mini`) stays the default external provider because it needs only an API key. **For live content in the room, prefer a model that runs on the attendee's laptop:** it is free, works without conference Wi-Fi, and keeps before/after comparisons on one machine. The recommended open-model default is `qwen2.5:3b` on Ollama, the open chat model this repository has run for real.
+Every module calls `token_lab.get_model()`. The provider comes from `.env`, so no code changes are needed. OpenAI (`gpt-4o-mini`) is the default and the only provider measured with the current modules, because it needs only an API key. **A model on your own laptop is free, works without a network and keeps before/after comparisons on one machine.** The open-model default in code is `qwen2.5:3b` on Ollama. It ran on earlier versions of the modules and has not been measured with the current ones.
 
 ## Quick table
 
@@ -90,17 +90,7 @@ The default `HashingEmbedder` is offline. For real embeddings set `EMBED_PROVIDE
 
 ## Tested so far
 
-`qwen2.5:3b` on Ollama 0.40.22 (modules 01 to 07; module 03 partial) and `qwen2.5:7b` (modules 00, 05, 06), plus Strands Decider E2B v2 on CPU (module 07). See [validation-plan.md](validation-plan.md). Install note for locked-down machines: the Ollama Linux tarball can be extracted without root; set `HOME` and `OLLAMA_MODELS` to writable folders before `ollama serve`.
-
-## Amazon Ergo: allowed, but not for laptops
-
-Not part of any recommended or default path. Can it be used? Yes. The license file in the [Hugging Face repo](https://huggingface.co/Amazon-FMR/Ergo/blob/main/LICENSE.md) (repo revision `6c3135eb42c8ef2ae46eb693e1a503f57432ff26`) grants permission "to use, run, deploy, copy, fine-tune or otherwise modify, merge, publish, distribute, sublicense, and/or sell copies of the Model", and requires that use "adhere to the Acceptable Use Policy attached as Exhibit A". A Model as a Service business whose "aggregate gross revenue of Licensee and its affiliates exceeds US$20,000,000 (or the equivalent in other currencies) during any consecutive 12 month period" must "enter into a separate written agreement with Amazon"; that section "does not apply to (a) Licensee's internal use, research, or any commercial activity that is not part of a Model as a Service business".
-
-It is impractical for this tutorial: 1.1T parameters (55B active) and 626 GB for the smallest official checkpoint (MXFP4), per the [model card](https://huggingface.co/Amazon-FMR/Ergo), so it needs a multi-GPU server or Amazon Bedrock. No Ergo run has been done for this repository. For an instructor demo, point `LLM_PROVIDER=openai_compatible` at a server that already hosts it.
-
-## Credits and free tiers
-
-See [credits.md](credits.md) for verified findings on provider credits and free tiers.
+Earlier exploratory runs on older versions of the modules: `qwen2.5:3b` on Ollama 0.40.22 (modules 01 to 07; module 03 partial), `qwen2.5:7b` (modules 00, 05, 06) and Strands Decider E2B v2 on CPU (module 07). Their records are in `docs/validation-results/` and are not quoted as results. See [validation-plan.md](validation-plan.md). Install note for locked-down machines: the Ollama Linux tarball can be extracted without root; set `HOME` and `OLLAMA_MODELS` to writable folders before `ollama serve`.
 
 ## Security
 

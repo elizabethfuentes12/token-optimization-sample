@@ -1,6 +1,6 @@
 # Module 09: Use a graph instead of letting the model guess
 
-**Time: 20 minutes** (4 min idea, 6 min offline part, 6 min saved evaluation and one live question, 4 min exercise). The folder number is 09; the order of teaching is set by the blocks in the [README](../../README.md#how-is-the-3-hours-organized): this module sits in block B, "Show the model less".
+**Time: 20 minutes** (4 min idea, 6 min offline part, 6 min saved evaluation and one live question, 4 min exercise). The folder number is 09; the order of teaching is set by the blocks in the [README](../../README.md#where-do-i-start): this module sits in block B, "Show the model less".
 
 ## Prerequisites (audience: some experience)
 
@@ -10,7 +10,7 @@ Module 05 (measured tokens and a Python-checked answer). Part A needs only `pip 
 
 Vector RAG returns text chunks. For "how many hotels in Oslo have a spa and a rating of at least 4.0" the model has to find every Oslo hotel in a handful of chunks, filter them and count. If the chunks do not hold all of them, it counts the ones it sees and answers with a confident number. The same happens with averages and "which cities have none". A knowledge graph can compute these in the database, or return an empty result when nothing matches.
 
-This module adapts the owner's hotel FAQ GraphRAG demos (sources in [docs/sources.md](../../docs/sources.md)), which used a Neo4j server and Bedrock embeddings. Here everything is local: [Relate by Neo4j](https://neo4j.com/labs/genai-ecosystem/relate), an open-source (Apache 2.0) embedded graph database that runs inside the Python process (`pip install relate-db`, about 30 MB, no other dependencies), and the offline `HashingEmbedder` from `token_lab` for the vector baseline. No server, no Docker, no cloud account.
+This module adapts the author's hotel FAQ GraphRAG demos (sources in [docs/sources.md](../../docs/sources.md)), which used a Neo4j server and Bedrock embeddings. Here everything is local: [Relate by Neo4j](https://neo4j.com/labs/genai-ecosystem/relate), an open-source (Apache 2.0) embedded graph database that runs inside the Python process (`pip install relate-db`, about 30 MB, no other dependencies), and the offline `HashingEmbedder` from `token_lab` for the vector baseline. No server, no Docker, no cloud account.
 
 ## Fix
 
@@ -20,6 +20,19 @@ The harness gives the model a tool that asks the database, and writes the querie
 2. **Model-written Cypher, read-only (the trade-off variant).** `run_cypher(query)` lets the model write the query, with the schema in the tool description. The harness refuses anything `db.classify()` does not report as read-only, the connection itself is opened read-only, results are capped at 25 rows and the statement timeout is 5 s.
 
 The graph and the chunk vectors live in the same Relate database (`Chunk` nodes with an `embedding` property, ranked with `vector.similarity.cosine`), so the vector baseline also runs inside Relate.
+
+## What changes in the flow?
+
+```mermaid
+flowchart TB
+    Q["Question: count, average or cities without"] --> V["vector: search_hotel_faqs, top 5 chunks, model counts"]
+    Q --> GT["graph: hotel_query with aggregate, city, amenity, min_rating, hotel"]
+    Q --> GC["graph_cypher: run_cypher, read-only, guarded by classify"]
+    GT --> HS["HotelStore.graph_query: Cypher templates in Relate, one dedicated database thread"]
+    GC --> HS
+    HS --> ANS["Answer computed in Python and the database"]
+    V --> ANS2["Answer guessed from a few chunks"]
+```
 
 ## Tools used
 

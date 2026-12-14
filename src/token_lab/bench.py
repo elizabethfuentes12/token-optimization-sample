@@ -31,6 +31,8 @@ def server_version(base_url: str | None, timeout: float = 3.0) -> str | None:
     if not base_url:
         return None
     u = urlparse(base_url)
+    if u.scheme not in ("http", "https"):   # never open file:, ftp: or other schemes with urlopen
+        return None
     root = f"{u.scheme}://{u.netloc}"
     for path, key in (("/api/version", "version"), ("/version", "version")):
         try:

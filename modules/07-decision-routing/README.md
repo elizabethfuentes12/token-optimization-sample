@@ -18,11 +18,11 @@ Three routers share one interface (`routers.py`):
 | `llm` | `strands.LLMDecisionModel` on `get_model()`: one forced structured-output call per request, `uncertainty` ON so the model may answer "uncertain" | local server or API | one LLM call per request; usage is not reported by this path, so tokens print as "not reported" |
 | `decider` | [Strands Decider](https://strandsagents.com/docs/labs/strands-decider/overview/?trk=87c4c426-cddf-4799-a299-273337552ad8&sc_channel=el) E2B: one forward pass, no text generation, calibrated confidence | none after download | input tokens of one forward pass |
 
-The labeled set (`scenarios.py`) has 24 requests written from this repository's own scenarios (flight search, log analysis, tool pool, retry loops, slow MCP jobs): 13 labeled `small`, 11 labeled `large`. The labels follow one written rule and have not been reviewed by the repository owner yet.
+The labeled set (`scenarios.py`) has 24 requests written from this repository's own scenarios (flight search, log analysis, tool pool, retry loops, slow MCP jobs): 13 labeled `small`, 11 labeled `large`. The labels follow one written rule and were written for this tutorial and not independently labeled.
 
 ## Held-out set and labeling rubric (written before any router was run on it)
 
-`heldout.py` holds 48 requests that were **not** used to write the rule router, its keyword list, the LLM prompt or any threshold. The 24 requests in `scenarios.py` are the *tuned* set: they are reported separately and never quoted as a result. **The held-out labels were written by the tutorial's author-assistant and have not been reviewed by the repository owner yet (pending owner review).** Treat every held-out number as provisional until she has reviewed the labels. **"Agreement" below always means agreement with these labels, not proof that a request needed a large model.** The capability view further down measures that directly.
+`heldout.py` holds 48 requests that were **not** used to write the rule router, its keyword list, the LLM prompt or any threshold. The 24 requests in `scenarios.py` are the *tuned* set: they are reported separately and never quoted as a result. **The held-out labels were written for this tutorial and not independently labeled.** **"Agreement" below always means agreement with these labels, not proof that a request needed a large model.** The capability view further down measures that directly.
 
 Rubric, applied to the *reference solution* of a request, not to its wording:
 
@@ -35,11 +35,23 @@ Composition: 36 requests are *checkable* (flight data of module 05, graded in co
 
 Baselines: `always_large` (everything to the large model; it agrees with 24 of 48 labels **by construction**, because the set is balanced 24/24) and `length_rule` (more than 15 words means large). **The 15-word threshold is not blind:** it was fixed before the run but after I had written the 48 requests, and 29 of the 48 requests are longer than 15 words (all 24 large-labeled ones and 5 of the 24 small-labeled ones). A set written by someone else may not have that correlation.
 
-**Grader changes after the first run (found in an audit; both made after seeing results).** (1) H32 ("find the lowest fare in each route and report the offer_id of the best one") passed the first grader when the answer listed the cheapest offer of every route without choosing one. The grader now requires the answer to commit: the candidate offer ids named in its final paragraph must be exactly the right one (same rule for the "fewest stops" requests). That changed one outcome, H32 for the small model, from correct to wrong. (2) H06 asked for "which offer is the cheapest, with its price" and the grader required an offer id. The request now says "with its offer_id and price". Because this changes a held-out item after the results, the tables report three scenarios: `as_run` (original text and first grader), `h06_excluded` (35 requests) and `h06_fixed` (primary, H06 re-run on both models).
+**Grader changes after the first run (both made after seeing results).** (1) H32 ("find the lowest fare in each route and report the offer_id of the best one") passed the first grader when the answer listed the cheapest offer of every route without choosing one. The grader now requires the answer to commit: the candidate offer ids named in its final paragraph must be exactly the right one (same rule for the "fewest stops" requests). That changed one outcome, H32 for the small model, from correct to wrong. (2) H06 asked for "which offer is the cheapest, with its price" and the grader required an offer id. The request now says "with its offer_id and price". Because this changes a held-out item after the results, the tables report three scenarios: `as_run` (original text and first grader), `h06_excluded` (35 requests) and `h06_fixed` (primary, H06 re-run on both models).
 
 **Known defect, not fixed: H20.** H20 ("Cheapest offer for each leg, plus what the pair costs together.") has the same problem H06 had: the request does not ask for offer ids, but the grader requires them (H19, H21, H22 and H23 ask for them explicitly). In the record (`rows`, id H20) both models gave the correct prices (160.15 and 255.98) and the correct total 416.13 and are graded wrong only for the missing ids. Counting H20 as correct would give always large 36/36 (reported: 35/36) and always small 33/36 (reported: 32/36); the small-wrong/large-right cases stay 3 against 0, and no verdict in this README changes (all pairwise verdicts recomputed with `token_lab.stats`). The tables below keep the record as graded.
 
 Run: `python run_heldout.py --save ../../docs/validation-results` (72 agent runs and 72 routing calls), then `python reanalyze_heldout.py --source <that record>` for the fixed grader, the H06 re-run and every pairwise comparison.
+
+## What changes in the flow?
+
+```mermaid
+flowchart LR
+    REQ["Request"] --> RT{"Router: RuleRouter offline, LLMRouter with LLMDecisionModel, LengthRule, DeciderRouter optional"}
+    RT -->|small| MS["gpt-4o-mini"]
+    RT -->|large| ML["gpt-4o"]
+    MS --> CH["Grader checks the answer in code"]
+    ML --> CH
+    RT -.-> EV["Agreement with the labels of heldout.py, 48 requests"]
+```
 
 ## Offline part
 
@@ -59,20 +71,20 @@ python run_routing.py --routers llm --runs 3 --save ../../docs/validation-result
 # Held-out evaluation and the real branch (small -> gpt-4o-mini, large -> gpt-4o, answers checked in code)
 python run_heldout.py --save ../../docs/validation-results
 
-# Earlier six-request smoke test (exploratory)
+# Six-request smoke test (exploratory)
 python route_and_run.py --small gpt-4o-mini --large gpt-4o --runs 3 --save ../../docs/validation-results
 
-# Optional, not needed in the room: Strands Decider E2B on CPU (pip install strands-decider pulls torch and transformers)
+# Optional: Strands Decider E2B on CPU (pip install strands-decider pulls torch and transformers)
 python run_routing.py --routers decider --runs 3 --save results
 ```
 
 The LLM router asks `LLMDecisionModel` one closed question with `uncertainty` ON. The model can answer `small`, `large` or `uncertain`; `uncertain` is escalated to `large` and recorded as `uncertain: true`. There is no numeric confidence on this path (the Decider gives one). When the backend returns no usage, the routing tokens print as "not reported", never as 0.
 
-The first decider run downloads `StrandsAgents/strands-decider-E2B-gemma4-v2-2611` (10.3 GB). Pre-download it on a USB stick if you want it in the room. Set `DECIDER_MODEL` to a local folder to use a copy.
+The first decider run downloads `StrandsAgents/strands-decider-E2B-gemma4-v2-2611` (10.3 GB). Download it ahead of time if you plan to run it in a session. Set `DECIDER_MODEL` to a local folder to use a copy.
 
 ## What the measurements show
 
-Record: [`docs/validation-results/module07_routing_gpt-4o-mini_eval2_20261214T022138Z.json`](../../docs/validation-results/module07_routing_gpt-4o-mini_eval2_20261214T022138Z.json) (`run_heldout.py` + `reanalyze_heldout.py`). It supersedes `module07_routing_gpt-4o-mini_eval_20261214T004022Z.json`, which stays in the repository for its raw rows and is marked `superseded_by`. `gpt-4o-mini` (small) and `gpt-4o` (large) via openai, temperature 0.0, strands-agents 1.69.0, 2026-12-14. **The labels were written by the tutorial's author-assistant and are pending review by the repository owner.** The unit of independence is the request (each request is its own cluster in the bootstrap); n is 48 requests for routing and 36 for the real branch, one pass each at temperature 0. All numbers are provisional until the labels are reviewed. Claims are scoped to what was measured: flight-search requests from one tool, one model pair, one pass.
+Record: [`docs/validation-results/module07_routing_gpt-4o-mini_eval2_20261214T022138Z.json`](../../docs/validation-results/module07_routing_gpt-4o-mini_eval2_20261214T022138Z.json) (`run_heldout.py` + `reanalyze_heldout.py`). `gpt-4o-mini` (small) and `gpt-4o` (large) via openai, temperature 0.0, strands-agents 1.69.0, 2026-12-14. **The labels were written for this tutorial and not independently labeled.** The unit of independence is the request (each request is its own cluster in the bootstrap); n is 48 requests for routing and 36 for the real branch, one pass each at temperature 0. Claims are scoped to what was measured: flight-search requests from one tool, one model pair, one pass.
 
 ### 1. Routing decisions: agreement with the labels (48 requests)
 
@@ -160,9 +172,8 @@ A label is an opinion; the behaviour of the two models is the routing ground tru
 - **What this means.** With n = 3 requests that needed the large model, no router comparison on protecting them is detectable. The data do not show that the large model is needed for the labeled-large requests; they show a small number of misses that a larger sample would have to confirm.
 - **Real branch cost.** The large model used fewer total tokens than the small one on the same requests (ratio 0.984, 0.972 to 0.995). These are tokens of two different models, not prices: a large-model token costs more. Routed policies differ from "always large" by 0% to 1.3% of tokens (the rule router: 1.013, 1.005 to 1.022, more tokens). So the token saving from routing is not detectable here and the cost of routing is not either; a saving, if any, would be in price per token, which this record does not measure.
 
-Scope: labels written by the assistant and not reviewed; the checkable requests are all flight searches from one tool; one pass at temperature 0; one model pair; request-level clusters but n = 36 to 48. This does not show that routing never helps. It shows that on this set, with these routers, it was not detectably useful.
+Scope: labels written for this tutorial and not independently labeled; the checkable requests are all flight searches from one tool; one pass at temperature 0; one model pair; request-level clusters but n = 36 to 48. This does not show that routing never helps. It shows that on this set, with these routers, it was not detectably useful.
 
-Exploratory only (not quoted as rates): an earlier six-request real branch (the LLM router sent all six requests to large) and the 24 tuned labels. The 2026-12-12 local-model records (decider E2B, `qwen2.5:3b`) used tuned labels and N = 3 repeats of one set; they are exploratory mechanism demos and their rates are not repeated here. See [docs/validation-plan.md](../../docs/validation-plan.md).
 
 ## Rerun the evaluation
 

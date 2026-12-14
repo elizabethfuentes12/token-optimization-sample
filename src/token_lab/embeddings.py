@@ -35,7 +35,7 @@ class HashingEmbedder:
         padded = f" {text} "
         for n in self.ngram:
             for i in range(len(padded) - n + 1):
-                h = int(hashlib.md5(padded[i : i + n].encode()).hexdigest(), 16)
+                h = int(hashlib.md5(padded[i : i + n].encode(), usedforsecurity=False).hexdigest(), 16)
                 vec[h % self.dim] += 1.0
         return vec
 
