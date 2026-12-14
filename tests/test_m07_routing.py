@@ -67,6 +67,15 @@ REAL = {
     "H29": 'The cheapest flight among all routes is from LHR to ATL on 2031-03-18, with an offer_id of **off_011_67800949** priced at $124.90.\n',
     "H33": 'The cheapest flight from SFO to DFW on 2030-03-22 costs $137.09, and the cheapest flight from MEX to LAX on 2030-04-05 costs $135.11. \n\nThe difference in cost is:\n\n\\[ |137.09 - 135.11| = 1.98 \\]\n\nSo, the absolute difference is **$1.98**.\n',
 }
+# H32 answers (eval record, gpt-4o-mini and gpt-4o) and the H06 answers after the request was fixed to ask for the offer_id
+REAL["H32_small_lists_all"] = ('The lowest fares for each route are as follows:\n\n1. **BOS to ORD on 2030-02-03**: \n   - Offer ID: **off_011_06438809** (Costa Air, $143.73)\n\n'
+                               '2. **LAX to SEA on 2030-02-17**: \n   - Offer ID: **off_000_42995938** (Pacific Air, $177.73)\n\n3. **DEN to ATL on 2030-03-09**: \n'
+                               '   - Offer ID: **off_003_59575235** (Costa Air, $132.81)\n\nThe best offers are:\n- BOS to ORD: **off_011_06438809**\n'
+                               '- LAX to SEA: **off_000_42995938**\n- DEN to ATL: **off_003_59575235**\n')
+REAL["H32_large_commits"] = ('Here are the lowest fares for each route:\n\n1. BOS to ORD on 2030-02-03: $143.73 (Offer ID: off_011_06438809)\n2. LAX to SEA on 2030-02-17: $177.73 '
+                             '(Offer ID: off_000_42995938)\n3. DEN to ATL on 2030-03-09: $132.81 (Offer ID: off_003_59575235)\n\nThe best offer overall is for the DEN to ATL route '
+                             'with a fare of $132.81, and the offer ID is **off_003_59575235**.\n')
+REAL["H06_fixed_small"] = 'The cheapest flight from MEX to LAX on 2030-04-05 is offered by Sol Jet with the following details:\n\n- **Offer ID:** off_000_50879469\n- **Price:** $135.11 USD\n'
 H = {x["id"]: x for x in heldout.heldout()}
 
 
@@ -99,3 +108,28 @@ def test_baselines_and_length_rule_are_fixed_and_cost_no_tokens():
 
 def heldout_items():
     return heldout.heldout()
+
+
+def test_h32_lenient_false_positive_is_rejected_by_the_strict_grader():
+    assert heldout.grade(H["H32"], REAL["H32_small_lists_all"], lenient=True)       # v1: right id appears somewhere
+    assert not heldout.grade(H["H32"], REAL["H32_small_lists_all"])                 # v2: never picks the overall cheapest
+    assert heldout.grade(H["H32"], REAL["H32_large_commits"])                       # a real answer that commits passes
+
+
+def test_h06_text_asks_for_offer_id_and_fixed_answer_passes():
+    assert "offer_id" in H["H06"]["text"] and "offer_id" not in heldout.H06_ORIGINAL_TEXT
+    assert heldout.grade(H["H06"], REAL["H06_fixed_small"])
+    assert not heldout.grade(H["H06"], REAL["H06_no_id"])
+
+
+def test_fixed_record_regrades_to_the_documented_single_change():
+    import glob
+    import json
+    path = sorted(glob.glob(str(ROOT / "docs" / "validation-results" / "module07_routing_gpt-4o-mini_eval2_*.json")))[-1]
+    rec = json.load(open(path))
+    assert rec["notes"]["grader_changes"] == [{"id": "H32", "variant": "small", "from": True, "to": False}]
+    for r in rec["rows"]:
+        assert heldout.grade(H[r["id"]], r["answer"]) == r["correct"], r["id"]
+    for r in rec["rows_h06_fixed"]:
+        assert heldout.grade(H["H06"], r["answer"]) == r["correct"]
+    assert "superseded_by" in json.load(open(ROOT / "docs" / "validation-results" / rec["supersedes"]))

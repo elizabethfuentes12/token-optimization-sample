@@ -4673,5 +4673,555 @@
       "selective": 0
     }
   },
-  "complete": true
+  "complete": true,
+  "stats_v2": {
+    "stats_version": {
+      "module": "token_lab.stats",
+      "sha256_12": "f9ba65998676",
+      "date_utc": "2026-12-14T02:23:46Z",
+      "rules": "docs/evaluation-standard.md rules 6, 7, 8 (cluster bootstrap by seed, exact McNemar, sum ratio)"
+    },
+    "n_rows": 120,
+    "seeds": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "by_variant": {
+      "naive": {
+        "success": {
+          "successes": 1,
+          "n": 30,
+          "rate": 0.0333,
+          "ci95": [
+            0.0059,
+            0.1667
+          ]
+        },
+        "tokens": {
+          "n": 30,
+          "median": 24145.5,
+          "p25": 12610.0,
+          "p75": 69431.5,
+          "min": 11597.0,
+          "max": 74625.0,
+          "mean": 36116.5333
+        },
+        "errors": 1
+      },
+      "pointer": {
+        "success": {
+          "successes": 30,
+          "n": 30,
+          "rate": 1.0,
+          "ci95": [
+            0.8865,
+            1.0
+          ]
+        },
+        "tokens": {
+          "n": 30,
+          "median": 961.5,
+          "p25": 938.0,
+          "p75": 969.0,
+          "min": 926.0,
+          "max": 1034.0,
+          "mean": 958.5667
+        },
+        "errors": 0
+      },
+      "native": {
+        "success": {
+          "successes": 0,
+          "n": 30,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.1135
+          ]
+        },
+        "tokens": {
+          "n": 30,
+          "median": 29344.5,
+          "p25": 18669.75,
+          "p75": 75575.25,
+          "min": 4148.0,
+          "max": 80668.0,
+          "mean": 39245.2667
+        },
+        "errors": 0
+      },
+      "selective": {
+        "success": {
+          "successes": 30,
+          "n": 30,
+          "rate": 1.0,
+          "ci95": [
+            0.8865,
+            1.0
+          ]
+        },
+        "tokens": {
+          "n": 30,
+          "median": 436.0,
+          "p25": 435.0,
+          "p75": 440.75,
+          "min": 430.0,
+          "max": 491.0,
+          "mean": 438.3333
+        },
+        "errors": 0
+      }
+    },
+    "paired": {
+      "naive->pointer": {
+        "pairs": 30,
+        "clusters": 10,
+        "success_table": {
+          "both": 1,
+          "only_naive": 0,
+          "only_pointer": 29,
+          "neither": 0
+        },
+        "mcnemar_p": 3.73e-09,
+        "success_diff_mean": 0.9667,
+        "success_diff_ci95": [
+          0.9,
+          1.0
+        ],
+        "token_ratio_sum": 0.0265,
+        "token_ratio_sum_ci95": [
+          0.0259,
+          0.0271
+        ],
+        "token_ratio_median": 0.0399,
+        "token_ratio_ci95": [
+          0.0259,
+          0.0271
+        ],
+        "verdict": "more correct (interval above 0); fewer tokens"
+      },
+      "naive->selective": {
+        "pairs": 30,
+        "clusters": 10,
+        "success_table": {
+          "both": 1,
+          "only_naive": 0,
+          "only_selective": 29,
+          "neither": 0
+        },
+        "mcnemar_p": 3.73e-09,
+        "success_diff_mean": 0.9667,
+        "success_diff_ci95": [
+          0.9,
+          1.0
+        ],
+        "token_ratio_sum": 0.0121,
+        "token_ratio_sum_ci95": [
+          0.0118,
+          0.0124
+        ],
+        "token_ratio_median": 0.0179,
+        "token_ratio_ci95": [
+          0.0118,
+          0.0124
+        ],
+        "verdict": "more correct (interval above 0); fewer tokens"
+      },
+      "naive->native": {
+        "pairs": 30,
+        "clusters": 10,
+        "success_table": {
+          "both": 0,
+          "only_naive": 1,
+          "only_native": 0,
+          "neither": 29
+        },
+        "mcnemar_p": 1.0,
+        "success_diff_mean": -0.0333,
+        "success_diff_ci95": [
+          -0.1,
+          0.0
+        ],
+        "token_ratio_sum": 1.0866,
+        "token_ratio_sum_ci95": [
+          1.0335,
+          1.1374
+        ],
+        "token_ratio_median": 1.1293,
+        "token_ratio_ci95": [
+          1.0335,
+          1.1374
+        ],
+        "verdict": "no detectable change in correctness; more tokens"
+      },
+      "pointer->selective": {
+        "pairs": 30,
+        "clusters": 10,
+        "success_table": {
+          "both": 30,
+          "only_pointer": 0,
+          "only_selective": 0,
+          "neither": 0
+        },
+        "mcnemar_p": 1.0,
+        "success_diff_mean": 0.0,
+        "success_diff_ci95": [
+          0.0,
+          0.0
+        ],
+        "token_ratio_sum": 0.4573,
+        "token_ratio_sum_ci95": [
+          0.4545,
+          0.4593
+        ],
+        "token_ratio_median": 0.4534,
+        "token_ratio_ci95": [
+          0.4545,
+          0.4593
+        ],
+        "verdict": "no detectable change in correctness; fewer tokens"
+      }
+    },
+    "paired_by_size": {
+      "100": {
+        "naive->pointer": {
+          "pairs": 10,
+          "clusters": 10,
+          "success_table": {
+            "both": 0,
+            "only_naive": 0,
+            "only_pointer": 10,
+            "neither": 0
+          },
+          "mcnemar_p": 0.00195,
+          "success_diff_mean": 1.0,
+          "success_diff_ci95": [
+            1.0,
+            1.0
+          ],
+          "token_ratio_sum": 0.0759,
+          "token_ratio_sum_ci95": [
+            0.0746,
+            0.0774
+          ],
+          "token_ratio_median": 0.0756,
+          "token_ratio_ci95": [
+            0.0746,
+            0.0774
+          ],
+          "verdict": "more correct (interval above 0); fewer tokens"
+        },
+        "naive->selective": {
+          "pairs": 10,
+          "clusters": 10,
+          "success_table": {
+            "both": 0,
+            "only_naive": 0,
+            "only_selective": 10,
+            "neither": 0
+          },
+          "mcnemar_p": 0.00195,
+          "success_diff_mean": 1.0,
+          "success_diff_ci95": [
+            1.0,
+            1.0
+          ],
+          "token_ratio_sum": 0.0357,
+          "token_ratio_sum_ci95": [
+            0.035,
+            0.0366
+          ],
+          "token_ratio_median": 0.0356,
+          "token_ratio_ci95": [
+            0.035,
+            0.0366
+          ],
+          "verdict": "more correct (interval above 0); fewer tokens"
+        },
+        "naive->native": {
+          "pairs": 10,
+          "clusters": 10,
+          "success_table": {
+            "both": 0,
+            "only_naive": 0,
+            "only_native": 0,
+            "neither": 10
+          },
+          "mcnemar_p": 1.0,
+          "success_diff_mean": 0.0,
+          "success_diff_ci95": [
+            0.0,
+            0.0
+          ],
+          "token_ratio_sum": 1.1372,
+          "token_ratio_sum_ci95": [
+            0.8004,
+            1.3951
+          ],
+          "token_ratio_median": 1.4824,
+          "token_ratio_ci95": [
+            0.8004,
+            1.3951
+          ],
+          "verdict": "no detectable change in correctness; no detectable change in tokens"
+        },
+        "pointer->selective": {
+          "pairs": 10,
+          "clusters": 10,
+          "success_table": {
+            "both": 10,
+            "only_pointer": 0,
+            "only_selective": 0,
+            "neither": 0
+          },
+          "mcnemar_p": 1.0,
+          "success_diff_mean": 0.0,
+          "success_diff_ci95": [
+            0.0,
+            0.0
+          ],
+          "token_ratio_sum": 0.4711,
+          "token_ratio_sum_ci95": [
+            0.468,
+            0.4741
+          ],
+          "token_ratio_median": 0.4713,
+          "token_ratio_ci95": [
+            0.468,
+            0.4741
+          ],
+          "verdict": "no detectable change in correctness; fewer tokens"
+        }
+      },
+      "200": {
+        "naive->pointer": {
+          "pairs": 10,
+          "clusters": 10,
+          "success_table": {
+            "both": 1,
+            "only_naive": 0,
+            "only_pointer": 9,
+            "neither": 0
+          },
+          "mcnemar_p": 0.00391,
+          "success_diff_mean": 0.9,
+          "success_diff_ci95": [
+            0.7,
+            1.0
+          ],
+          "token_ratio_sum": 0.038,
+          "token_ratio_sum_ci95": [
+            0.0336,
+            0.0415
+          ],
+          "token_ratio_median": 0.0399,
+          "token_ratio_ci95": [
+            0.0336,
+            0.0415
+          ],
+          "verdict": "more correct (interval above 0); fewer tokens"
+        },
+        "naive->selective": {
+          "pairs": 10,
+          "clusters": 10,
+          "success_table": {
+            "both": 1,
+            "only_naive": 0,
+            "only_selective": 9,
+            "neither": 0
+          },
+          "mcnemar_p": 0.00391,
+          "success_diff_mean": 0.9,
+          "success_diff_ci95": [
+            0.7,
+            1.0
+          ],
+          "token_ratio_sum": 0.0171,
+          "token_ratio_sum_ci95": [
+            0.0149,
+            0.0187
+          ],
+          "token_ratio_median": 0.0179,
+          "token_ratio_ci95": [
+            0.0149,
+            0.0187
+          ],
+          "verdict": "more correct (interval above 0); fewer tokens"
+        },
+        "naive->native": {
+          "pairs": 10,
+          "clusters": 10,
+          "success_table": {
+            "both": 0,
+            "only_naive": 1,
+            "only_native": 0,
+            "neither": 9
+          },
+          "mcnemar_p": 1.0,
+          "success_diff_mean": -0.1,
+          "success_diff_ci95": [
+            -0.3,
+            0.0
+          ],
+          "token_ratio_sum": 1.063,
+          "token_ratio_sum_ci95": [
+            0.8152,
+            1.2563
+          ],
+          "token_ratio_median": 1.2514,
+          "token_ratio_ci95": [
+            0.8152,
+            1.2563
+          ],
+          "verdict": "no detectable change in correctness; no detectable change in tokens"
+        },
+        "pointer->selective": {
+          "pairs": 10,
+          "clusters": 10,
+          "success_table": {
+            "both": 10,
+            "only_pointer": 0,
+            "only_selective": 0,
+            "neither": 0
+          },
+          "mcnemar_p": 1.0,
+          "success_diff_mean": 0.0,
+          "success_diff_ci95": [
+            0.0,
+            0.0
+          ],
+          "token_ratio_sum": 0.4485,
+          "token_ratio_sum_ci95": [
+            0.4441,
+            0.452
+          ],
+          "token_ratio_median": 0.4494,
+          "token_ratio_ci95": [
+            0.4441,
+            0.452
+          ],
+          "verdict": "no detectable change in correctness; fewer tokens"
+        }
+      },
+      "600": {
+        "naive->pointer": {
+          "pairs": 10,
+          "clusters": 10,
+          "success_table": {
+            "both": 0,
+            "only_naive": 0,
+            "only_pointer": 10,
+            "neither": 0
+          },
+          "mcnemar_p": 0.00195,
+          "success_diff_mean": 1.0,
+          "success_diff_ci95": [
+            1.0,
+            1.0
+          ],
+          "token_ratio_sum": 0.0138,
+          "token_ratio_sum_ci95": [
+            0.0136,
+            0.014
+          ],
+          "token_ratio_median": 0.0138,
+          "token_ratio_ci95": [
+            0.0136,
+            0.014
+          ],
+          "verdict": "more correct (interval above 0); fewer tokens"
+        },
+        "naive->selective": {
+          "pairs": 10,
+          "clusters": 10,
+          "success_table": {
+            "both": 0,
+            "only_naive": 0,
+            "only_selective": 10,
+            "neither": 0
+          },
+          "mcnemar_p": 0.00195,
+          "success_diff_mean": 1.0,
+          "success_diff_ci95": [
+            1.0,
+            1.0
+          ],
+          "token_ratio_sum": 0.0063,
+          "token_ratio_sum_ci95": [
+            0.0062,
+            0.0064
+          ],
+          "token_ratio_median": 0.0062,
+          "token_ratio_ci95": [
+            0.0062,
+            0.0064
+          ],
+          "verdict": "more correct (interval above 0); fewer tokens"
+        },
+        "naive->native": {
+          "pairs": 10,
+          "clusters": 10,
+          "success_table": {
+            "both": 0,
+            "only_naive": 0,
+            "only_native": 0,
+            "neither": 10
+          },
+          "mcnemar_p": 1.0,
+          "success_diff_mean": 0.0,
+          "success_diff_ci95": [
+            0.0,
+            0.0
+          ],
+          "token_ratio_sum": 1.0864,
+          "token_ratio_sum_ci95": [
+            1.0846,
+            1.0883
+          ],
+          "token_ratio_median": 1.0861,
+          "token_ratio_ci95": [
+            1.0846,
+            1.0883
+          ],
+          "verdict": "no detectable change in correctness; more tokens"
+        },
+        "pointer->selective": {
+          "pairs": 10,
+          "clusters": 10,
+          "success_table": {
+            "both": 10,
+            "only_pointer": 0,
+            "only_selective": 0,
+            "neither": 0
+          },
+          "mcnemar_p": 1.0,
+          "success_diff_mean": 0.0,
+          "success_diff_ci95": [
+            0.0,
+            0.0
+          ],
+          "token_ratio_sum": 0.4528,
+          "token_ratio_sum_ci95": [
+            0.4494,
+            0.4582
+          ],
+          "token_ratio_median": 0.4499,
+          "token_ratio_ci95": [
+            0.4494,
+            0.4582
+          ],
+          "verdict": "no detectable change in correctness; fewer tokens"
+        }
+      }
+    }
+  },
+  "stats_v2_note": "Recomputed from the raw rows with the stats version above. The older 'summary'/'stats' paired numbers (median ratio, no McNemar) are superseded by stats_v2."
 }

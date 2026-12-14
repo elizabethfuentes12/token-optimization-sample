@@ -21,8 +21,9 @@ TURN_SECONDS = 0.5
 
 
 async def drive(scenario: str, wait_seconds: int):
+    srv.FORCED_SCENARIO = scenario  # the harness decides the outcome; the tool itself takes no scenario
     t0 = time.perf_counter()
-    started = await srv.start_long_job("customer records", scenario)
+    started = await srv.start_long_job("customer records")
     to_handle = time.perf_counter() - t0
     job_id = started.split(":")[1].split(".")[0].strip()
     polls = 0

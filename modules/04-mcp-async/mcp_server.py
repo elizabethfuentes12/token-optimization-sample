@@ -6,11 +6,18 @@ Synchronous tools (the problem):
   failing_api       raises an error after 5 s
   unresponsive_api  accepts the call and never answers (300 s sleep)
 
+Blocking job tool (the same work as ``start_long_job``, in one call):
+  run_job_blocking  returns the result when the job finishes (about 10 s), raises an error (after 5 s) or never
+                    answers, depending on the scenario the SERVER picked for this job
+
 Async handle pair (the fix), every job reaches a terminal state:
-  start_long_job    returns a job id right away; scenario 'ok' (about 10 s), 'fail' (error after 5 s)
-                    or 'hang' (never finishes)
+  start_long_job    returns a job id right away; the job finishes in about 10 s, fails after 5 s or never finishes
   check_job_status  PROCESSING, COMPLETED, FAILED or TIMED_OUT. wait_seconds (0 to 10) waits inside the
                     call, so the agent needs fewer calls (each call costs a model turn, which costs tokens)
+
+The outcome (ok, fail or hang) is chosen by the server, never by the model: ``pick_scenario`` reads the
+``JOB_SCENARIO`` environment variable (set by the evaluation harness, invisible to the agent) or, if unset,
+derives it from the task text. The tools take no scenario argument and no tool text reveals it.
 
 Results carry a number derived from the task text (``result_rows``). A model cannot guess it, so an answer
 that contains it provably came from the tool result.
@@ -18,6 +25,7 @@ that contains it provably came from the tool result.
 
 import asyncio
 import hashlib
+import os
 import time
 import uuid
 
@@ -27,13 +35,26 @@ mcp = FastMCP("Timeout Scenarios Server", log_level="WARNING")
 
 JOB_SECONDS = 10          # how long a normal background job takes
 JOB_FAIL_AFTER = 5        # a "fail" job errors after this many seconds
-JOB_TIMEOUT_SECONDS = 30  # a job still processing after this is reported as timed_out
+JOB_TIMEOUT_SECONDS = float(os.environ.get("JOB_TIMEOUT_SECONDS", "30"))  # a job still processing after this is reported as timed_out
 MAX_WAIT_SECONDS = 10     # longest check_job_status may wait in one call
 POLL_INTERVAL = 0.5
+SCENARIOS = ("ok", "fail", "hang")
+# Set by the harness (environment), or None. The agent cannot read or set it.
+FORCED_SCENARIO = os.environ.get("JOB_SCENARIO") or None
+# 1 = a PROCESSING answer also says when a job that is still running will be reported TIMED_OUT.
+PROCESSING_HINT = os.environ.get("PROCESSING_HINT", "") == "1"
 
 # In-process job store. A real server would use a durable store (database, queue) shared by its workers.
 # Finished jobs stay readable (asking twice returns the same answer); see test_harness_fixes.
 JOBS: dict[str, dict] = {}
+
+
+def pick_scenario(task: str) -> str:
+    """The outcome of the job for ``task``: ``FORCED_SCENARIO`` if the harness set one, else derived from the task text
+    (a stable hash, so the model can neither choose it nor learn it from the tool description)."""
+    if FORCED_SCENARIO in SCENARIOS:
+        return FORCED_SCENARIO
+    return SCENARIOS[int(hashlib.sha1(f"scenario:{task}".encode()).hexdigest(), 16) % 3]
 
 
 def result_rows(text: str) -> int:
@@ -71,6 +92,20 @@ async def failing_api(query: str) -> str:
     raise Exception("External service unavailable (failed dependency)")
 
 
+@mcp.tool(description="Process a long-running job and wait for its result. The call stays open until the job ends.")
+async def run_job_blocking(task: str) -> str:
+    """The blocking version of start_long_job + check_job_status: one call, open until the job ends."""
+    scenario = pick_scenario(task)
+    if scenario == "ok":
+        await asyncio.sleep(JOB_SECONDS)
+        return f"SUCCESS: Processed: {task}, {result_rows(task)} rows"
+    if scenario == "fail":
+        await asyncio.sleep(JOB_FAIL_AFTER)
+        raise Exception("External service unavailable (failed dependency)")
+    await asyncio.sleep(300)  # hang: the dependency never answers
+    return f"This will never be reached for '{task}'"
+
+
 # ── Async handle pair: the fix ───────────────────────────────────────────────
 
 def _sweep_expired() -> None:
@@ -79,20 +114,18 @@ def _sweep_expired() -> None:
     for job in JOBS.values():
         if job["status"] == "processing" and now - job.get("started", now) > JOB_TIMEOUT_SECONDS:
             job["status"] = "timed_out"
-            job["error"] = f"no result after {JOB_TIMEOUT_SECONDS}s"
+            job["error"] = f"no result after {JOB_TIMEOUT_SECONDS:g}s"
             if job.get("worker"):
                 job["worker"].cancel()
 
 
 @mcp.tool(description=(
     "Start a long-running job and return a job id immediately. "
-    "scenario: 'ok' (finishes in about 10 s), 'fail' (errors after 5 s) or 'hang' (never finishes). "
     "Then call check_job_status with the job id until the status is no longer PROCESSING."
 ))
-async def start_long_job(task: str, scenario: str = "ok") -> str:
-    """Return a handle right away; the work runs in the background."""
-    if scenario not in ("ok", "fail", "hang"):
-        return f"ERROR: unknown scenario '{scenario}', use ok, fail or hang"
+async def start_long_job(task: str) -> str:
+    """Return a handle right away; the work runs in the background. The server decides how the job ends."""
+    scenario = pick_scenario(task)
 
     job_id = str(uuid.uuid4())[:8]
     job = {"status": "processing", "task": task, "result": None, "error": None,
@@ -132,7 +165,11 @@ async def check_job_status(job_id: str, wait_seconds: int = 0) -> str:
 
     status = job["status"]
     if status == "processing":
-        return f"PROCESSING: job {job_id} still running after {time.monotonic() - job.get('started', 0):.0f}s. Check again."
+        age = f"still running after {time.monotonic() - job.get('started', 0):.0f}s"
+        if PROCESSING_HINT:
+            return (f"PROCESSING: job {job_id} {age}. Jobs usually finish within {JOB_SECONDS:.0f}s; a job still running "
+                    f"after {JOB_TIMEOUT_SECONDS:g}s is reported as TIMED_OUT. Check again.")
+        return f"PROCESSING: job {job_id} {age}. Check again."
     if status == "completed":
         return f"COMPLETED: {job['result']}"
     if status == "failed":

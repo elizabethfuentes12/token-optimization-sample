@@ -80,11 +80,19 @@ def run_once(key: str, seed: int, model=None) -> dict:
     T.seed(seed)
     agent, hook, query = _make(key, model)
     t0 = time.time()
-    response = agent(query)
+    error = None
+    try:
+        response = agent(query)
+        answer, usage = str(response), usage_from_result(response)
+    except Exception as e:  # noqa: BLE001 - e.g. Strands' recursion limit after endless blocked calls: an outcome, not a crash
+        answer, error = "", f"{type(e).__name__}: {str(e)[:120]}"
+        usage = {"inputTokens": 0, "outputTokens": 0, "totalTokens": 0, "cycles": 0}
     elapsed = time.time() - t0
-    answer = str(response)
     split = H.executed_vs_blocked(agent.messages)
-    row = {"variant": key, "seed": seed, **usage_from_result(response), **split, "seconds": round(elapsed, 1)}
+    row = {"variant": key, "seed": seed, **usage, **split, "seconds": round(elapsed, 1), "error": error}
+    if error:  # the message history is trimmed after such an exception, so call counts are not reliable
+        row.update({"complete": False, "answer": "", "cities_covered": []})
+        return row
     if isinstance(hook, DebounceHook):  # cross-check: the hook and the message history must agree
         st = hook.get_stats()
         assert (st["total_calls"], st["blocked_calls"]) == (split["executed"], split["blocked"]), (st, split)

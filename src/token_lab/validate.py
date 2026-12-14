@@ -59,6 +59,20 @@ def validate_booking(params: dict, *, hotels=HOTELS, today: date | None = None) 
     return out
 
 
+def rules_prompt(today: date | None = None, *, hotels=HOTELS) -> str:
+    """The rules ``validate_booking`` enforces, written for the system prompt of the ``baseline_with_rules`` variant.
+
+    The plain baseline is never told the catalog, the maximum stay or today's date, so its invalid calls partly measure
+    missing information. Giving the model the same rules (without the gate) separates "the model lacked the rules"
+    from "the model needs a hard check"."""
+    today = today or date.today()
+    return (f"Booking rules (the same ones the booking system enforces). Today is {today.isoformat()}. "
+            f"The only hotels in the catalog are: {', '.join(hotels)}. Check-in must not be before today. "
+            f"Check-out must be after check-in. The maximum stay is {MAX_NIGHTS} nights. All four fields are required "
+            f"and dates are YYYY-MM-DD. If a request breaks a rule, do not call book_hotel: explain which rule it breaks "
+            f"and end with 'STATUS: NOT BOOKED'.")
+
+
 def extract_reference(text: str) -> str | None:
     """First booking reference (``BK-`` plus 6 characters) stated in a tool result, or None."""
     m = _REF.search(text or "")

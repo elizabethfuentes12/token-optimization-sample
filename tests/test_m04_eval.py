@@ -51,9 +51,34 @@ def test_sync_failure_needs_an_errored_tool_call():
 
 def test_saved_eval_records_regrade_to_the_stored_values():
     for f in glob.glob(str(ROOT / "docs/validation-results/module04_*_eval_*.json")):
-        for r in json.loads(pathlib.Path(f).read_text())["rows"]:
+        rec = json.loads(pathlib.Path(f).read_text())
+        if rec.get("superseded_by"):
+            continue  # older design (the model passed the scenario itself); kept as history
+        for r in rec["rows"]:
             if r.get("error") or not r.get("answer"):
                 continue
             g = H.grade_trial(r["scenario"], r["answer"], r["tool_texts"], r["task"], sync=r["variant"] == "sync",
                               tool_errors=r["tool_errors"])
             assert g["correct"] == r["correct"], (f, r["scenario"], r["variant"], r["seed"], r["rep"])
+
+
+def test_extra_hang_conditions_are_graded_as_hang():
+    seen = ["JOB_STARTED: x", "TIMED_OUT: job x: no result after 15s"]
+    assert H.base_scenario("hang_t15") == "hang" and H.base_scenario("hang_hint") == "hang" and H.base_scenario("ok") == "ok"
+    assert H.grade_trial("hang_t15", "The job timed out.", seen, TASK, sync=False)["correct"]
+    # an agent that stopped while the job was still PROCESSING has not reported the timeout, whatever it wrote
+    stuck = ["JOB_STARTED: x", "PROCESSING: job x still running after 12s. Check again."]
+    assert not H.grade_trial("hang_t15", "The job timed out.", stuck, TASK, sync=False)["correct"]
+
+
+def test_last_processing_age_reads_the_last_processing_answer():
+    texts = ["JOB_STARTED: x", "PROCESSING: job x still running after 3s. Check again.",
+             "PROCESSING: job x still running after 14s. Jobs usually finish within 10s; a job still running after 30s is reported as TIMED_OUT. Check again."]
+    assert H.last_processing_age(texts) == 14
+    assert H.last_processing_age(["COMPLETED: Processed: t, 2000 rows"]) is None
+
+
+def test_real_hang_answers_from_the_superseded_record_keep_their_grades():
+    # real gpt-4o-mini answer: wait_seconds=0 agent stopped while the job was PROCESSING (superseded record, seed 101)
+    stopped = "The job is still in the PROCESSING state and has not completed, failed or timed out."
+    assert not H.grade_trial("hang", stopped, ["JOB_STARTED: x", "PROCESSING: job x still running after 18s. Check again."], TASK, sync=False)["correct"]

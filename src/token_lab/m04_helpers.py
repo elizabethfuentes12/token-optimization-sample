@@ -61,6 +61,24 @@ def grade(scenario: str, answer: str, tool_texts) -> bool:
     raise ValueError(scenario)
 
 
+_AGE = re.compile(r"still running after (\d+)s")
+
+
+def last_processing_age(tool_texts) -> int | None:
+    """Seconds the server said the job had been running in the LAST PROCESSING answer the agent saw (None if it saw none).
+    With a terminal state seen, this is the age at the last non-terminal check."""
+    for t in reversed(list(tool_texts)):
+        m = _AGE.search(t)
+        if m:
+            return int(m.group(1))
+    return None
+
+
+def base_scenario(scenario: str) -> str:
+    """'hang_t15' and 'hang_hint' are conditions of the 'hang' scenario (see eval_mcp_async.py)."""
+    return scenario.split("_")[0]
+
+
 def poll_calls(tool_names) -> int:
     return sum(1 for n in tool_names if n == "check_job_status")
 
@@ -105,6 +123,7 @@ def grade_trial(scenario: str, answer: str, tool_texts, task: str, sync: bool, t
     fail/hang with a blocking tool: a tool call must have ended in an error (``tool_errors`` > 0, the caller's
           timeout counts) and the answer must report it without claiming success.
     """
+    scenario = base_scenario(scenario)
     texts = list(tool_texts)
     if scenario == "ok":
         exp = str(expected_rows(task))

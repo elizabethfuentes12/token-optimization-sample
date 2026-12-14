@@ -89,14 +89,35 @@ def print_summary(summary: dict) -> None:
     table("All trials", summary["by_variant"])
     for sz, bv in summary["by_size"].items():
         table(f"Size {sz} events", bv)
-    print("\nPaired comparisons (all shared trials): b vs a")
+    print("\nPaired comparisons (all shared trials): b vs a. Unit = seed (cluster bootstrap); McNemar exact on discordant pairs")
     for k, c in summary["comparisons"].items():
         st = c["success_table"]
-        tr = (f"token ratio median {c['token_ratio_median']:.3f} CI [{c['token_ratio_ci95'][0]:.3f}, {c['token_ratio_ci95'][1]:.3f}]"
-              if "token_ratio_median" in c else "no token ratio")
-        print(f"  {k}: pairs={c['pairs']} table={st} diff={c['success_diff_mean']:+.3f} "
-              f"CI [{c['success_diff_ci95'][0]:+.3f}, {c['success_diff_ci95'][1]:+.3f}]; {tr}\n      -> {c['verdict']}")
+        tr = (f"sum token ratio {c['token_ratio_sum']:.3f} CI [{c['token_ratio_sum_ci95'][0]:.3f}, {c['token_ratio_sum_ci95'][1]:.3f}]"
+              if "token_ratio_sum" in c else "no token ratio")
+        print(f"  {k}: pairs={c['pairs']} seeds={c.get('clusters')} table={st} diff={c['success_diff_mean']:+.3f} "
+              f"CI [{c['success_diff_ci95'][0]:+.3f}, {c['success_diff_ci95'][1]:+.3f}] McNemar p={c['mcnemar_p']:.3g}; {tr}\n      -> {c['verdict']}")
     print("Tokens: MEASURED (server-reported). errors = agent call raised (e.g. MaxTokensReachedException), counted as not correct.")
+
+
+def summary_v2(rec: dict) -> dict:
+    """The record's summary with per-variant and paired numbers taken from ``stats_v2`` (scripts/restat.py:
+    cluster bootstrap by seed, exact McNemar, sum token ratio) when the record has it."""
+    s = dict(rec["summary"])
+    v2 = rec.get("stats_v2")
+    if v2:
+        s["by_variant"], s["comparisons"] = v2["by_variant"], v2["paired"]
+    return s
+
+
+def print_determinism(rec: dict) -> None:
+    """Table of a ``module01_determinism_*`` record: per variant, seeds with the same graded outcome in every repetition."""
+    d = rec["determinism"]["per_variant"]
+    print(f"{'Variant':<12}{'seeds':>6}{'same outcome in all reps':>26}{'95% Wilson':>16}{'right in all reps':>19}{'one total only':>16}")
+    for v, x in d.items():
+        c, a = x["consistent"], x["all_correct"]
+        one = x.get("distinct_values", {}).get("seeds_with_one_value", {})
+        print(f"{v:<12}{x['seeds']:>6}{c['k']:>20}/{c['n']:<5}[{c['ci95'][0]:.2f}, {c['ci95'][1]:.2f}]{a['k']:>14}/{a['n']:<4}"
+              f"{one.get('k', 'n/a')!s:>10}/{one.get('n', '')}")
 
 
 def load_record(path=None) -> dict:

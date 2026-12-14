@@ -63,6 +63,28 @@ def is_correct(tool_names: list[str], expected: str) -> bool:
     return bool(tool_names) and tool_names[0] in expected_set(expected)
 
 
+def grade_sequence(tool_names: list[str], expected) -> dict:
+    """Grade the FULL sequence of tools an agent called for one request (not only the first one).
+
+    first_correct       the first tool called is an acceptable one (the primary metric of the module)
+    any_expected_called an acceptable tool was called at any point of the request
+    any_wrong_called    at least one tool outside the acceptable set was called (a wasted call, or a wrong action)
+    n_calls             how many tool calls the request made
+    """
+    exp = set(expected_set(expected))
+    return {
+        "first_correct": bool(tool_names) and tool_names[0] in exp,
+        "any_expected_called": any(t in exp for t in tool_names),
+        "any_wrong_called": any(t not in exp for t in tool_names),
+        "n_calls": len(tool_names),
+    }
+
+
+def first_tool_flips(runs: list[list[str]]) -> bool:
+    """True when the first tool differs between repeated runs of the same request (``[]`` counts as no tool)."""
+    return len({tool_called(r) for r in runs}) > 1
+
+
 def summarize_rows(rows: list[dict]) -> dict:
     """Per variant and per question set: n, correct, mean total tokens (rows come from the live run).
     ``total_tokens`` may be missing/None when a provider reports no usage; those rows are left out of the mean."""

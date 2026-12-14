@@ -23,6 +23,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from token_lab import stats  # noqa: E402
 from token_lab import m03_helpers as H  # noqa: E402
+from token_lab.bench import round_floats  # noqa: E402
 
 VARIANTS = ["ambiguous", "debounce", "debounce_w6", "limit_budget", "clear_search"]
 LABELS = {"ambiguous": "ambiguous tools, no hook (baseline)", "debounce": "DebounceHook(window_size=3)",
@@ -58,10 +59,18 @@ def run_trial(key: str, seed: int, rep: int) -> dict:
 
 
 def grade_row(row: dict) -> dict:
-    """Add the deterministic grade and the loop flag to a row that has answer, tool_results and executed."""
-    g = H.grade_budget_answer(row["answer"], [tuple(r) for r in row["tool_results"]])
+    """Add the deterministic grades and the loop flag to a row that has answer, tool_results, seed and executed.
+
+    PRIMARY (``correct``, ``valid``, ``faithful``): the answer against the truth computed from the SEED
+    (``H.seed_truth``): the cheapest in-budget fare and hotel price the tools can return for that seed, or "none within
+    budget". It does not depend on how many calls the run made.
+    SECONDARY (``correct_seen``): the answer against the prices the executed tool results of the same run showed."""
+    g = H.grade_seed_answer(row["answer"], row["seed"])
+    s = H.grade_budget_answer(row["answer"], [tuple(r) for r in row["tool_results"]])
     row.update({"flight_ok": g["flight_ok"], "hotel_ok": g["hotel_ok"], "correct": g["correct"] and not row.get("error"),
-                "faithful": g["faithful"], "valid": g["valid"] and not row.get("error"), "ungrounded_figures": g["ungrounded_figures"], "truth": g["truth"]})
+                "valid": g["valid"] and not row.get("error"), "faithful": g["faithful"],
+                "ungrounded_figures": g["ungrounded_figures"], "truth": g["truth"],
+                "correct_seen": s["correct"] and not row.get("error"), "truth_seen": s["truth"]})
     # An exception (recursion limit after endless blocked calls) leaves a trimmed message history, so the call
     # counts of that trial are not reliable: loop is undefined (None) and the trial is left out of the loop analysis.
     row["loop"] = None if row.get("error") else H.loop_occurred(row["executed"])
@@ -70,14 +79,25 @@ def grade_row(row: dict) -> dict:
     return row
 
 
+def _secondary(rows: list[dict], a: str, b: str, field: str) -> dict:
+    """Paired comparison on a secondary outcome (valid, correct_seen, loop_free): same statistics, correctness part only."""
+    c = stats.paired(rows, a, b, key=("seed", "rep"), success_field=field)
+    out = {k: c[k] for k in ("pairs", "clusters", "success_table", "success_diff_mean", "success_diff_ci95", "mcnemar_p") if k in c}
+    if c.get("pairs"):
+        out["verdict"] = stats.verdict({**c, "token_ratio_ci95": [0, 2]}).split(";")[0]
+    return out
+
+
 def build_summary(rows: list[dict]) -> dict:
     per = stats.summarize(rows)
     ok_rows = [r for r in rows if not r.get("error")]
     for v in per:
         rs = [r for r in rows if r["variant"] == v]
         rs_ok = [r for r in rs if not r.get("error")]
+        per[v]["seeds"] = len({r["seed"] for r in rs})
         per[v]["loop"] = stats.success_summary(r["loop"] for r in rs_ok)
         per[v]["valid"] = stats.success_summary(r["valid"] for r in rs)
+        per[v]["correct_seen"] = stats.success_summary(r["correct_seen"] for r in rs)
         per[v]["faithful"] = stats.success_summary(r["faithful"] for r in rs)
         per[v]["executed"] = stats.describe_tokens(r["executed"] for r in rs_ok)
         per[v]["blocked"] = stats.describe_tokens(r["blocked"] for r in rs_ok)
@@ -85,44 +105,53 @@ def build_summary(rows: list[dict]) -> dict:
     cmp_ = {}
     for a, b in COMPARISONS:
         c = stats.paired(rows, a, b, key=("seed", "rep"))
-        lf = stats.paired(ok_rows, a, b, key=("seed", "rep"), success_field="loop_free")
         c["verdict"] = stats.verdict(c)
-        va = stats.paired(rows, a, b, key=("seed", "rep"), success_field="valid")
-        c["valid"] = {k: va[k] for k in ("success_table", "success_diff_mean", "success_diff_ci95") if k in va}
-        c["valid"]["verdict"] = stats.verdict({**va, "token_ratio_ci95": [0, 2]}).split(";")[0]
-        c["loop_free"] = {k: lf[k] for k in ("success_table", "success_diff_mean", "success_diff_ci95") if k in lf}
-        c["loop_free"]["verdict"] = (stats.verdict({**lf, "token_ratio_ci95": [0, 2]}).split(";")[0]
-                                     .replace("more correct", "fewer loops").replace("less correct", "more loops")
-                                     .replace("correctness", "loops"))
+        c["valid"] = _secondary(rows, a, b, "valid")
+        c["correct_seen"] = _secondary(rows, a, b, "correct_seen")
+        lf = _secondary(ok_rows, a, b, "loop_free")
+        lf["verdict"] = (lf.get("verdict", "").replace("more correct", "fewer loops").replace("less correct", "more loops")
+                         .replace("correctness", "loops"))
+        c["loop_free"] = lf
         cmp_[f"{a}->{b}"] = c
-    return {"per_variant": per, "paired_vs_baseline": cmp_}
+    return {"unit_of_independence": "seed (cluster bootstrap by seed; repetitions are not independent)",
+            "per_variant": per, "paired_vs_baseline": cmp_}
+
+
+def _p(x: float) -> str:
+    return "<0.0001" if x < 1e-4 else f"{x:.4f}"
 
 
 def fmt_tables(summary: dict) -> str:
-    out = ["| Variant | Correct (cheapest) k/n (95% Wilson) | Valid (any in-budget price) k/n | Loop k/n, completed trials (95% Wilson) | Executed median (IQR) | Blocked median (calls blocked in k trials) | "
-           "Tokens median (IQR) [min-max] | Faithful k/n | Errors |", "|---|---|---|---|---|---|---|---|---|"]
+    pc = lambda x: f"{x['successes']}/{x['n']} ({x['ci95'][0]:.2f}-{x['ci95'][1]:.2f})"  # noqa: E731
+    out = ["| Variant | Seeds | Correct vs seed truth k/n (95% Wilson) | Valid (any in-budget price) k/n | Correct vs what it saw k/n | "
+           "Loop k/n, completed (95% Wilson) | Executed median (IQR) | Blocked median (calls blocked in k trials) | "
+           "Tokens median (IQR) [min-max] | Faithful k/n | Errors |", "|---|---|---|---|---|---|---|---|---|---|---|"]
     for v in VARIANTS:
         s = summary["per_variant"].get(v)
         if not s:
             continue
-        sc, lp, ex, bl, tk, fa = s["success"], s["loop"], s["executed"], s["blocked"], s["tokens"], s["faithful"]
-        pc = lambda x: f"{x['successes']}/{x['n']} ({x['ci95'][0]:.2f}-{x['ci95'][1]:.2f})"  # noqa: E731
-        out.append(f"| {LABELS[v]} | {pc(sc)} | {pc(s['valid'])} | {pc(lp)} | {ex['median']:g} ({ex['p25']:g}-{ex['p75']:g}) | "
-                   f"{bl['median']:g} ({s['blocked_any']}) | {tk['median']:,.0f} ({tk['p25']:,.0f}-{tk['p75']:,.0f}) "
-                   f"[{tk['min']:,.0f}-{tk['max']:,.0f}] | {fa['successes']}/{fa['n']} | {s['errors']} |")
-    out += ["", "| Comparison (baseline -> variant) | Pairs | Correct: both / only base / only variant / neither | "
-            "Correct diff (95% CI) | Valid diff (95% CI) | Loop-free diff (95% CI) | Token ratio median (95% CI) | Verdict |", "|---|---|---|---|---|---|---|---|"]
+        ex, bl, tk = s["executed"], s["blocked"], s["tokens"]
+        out.append(f"| {LABELS[v]} | {s['seeds']} | {pc(s['success'])} | {pc(s['valid'])} | {pc(s['correct_seen'])} | {pc(s['loop'])} | "
+                   f"{ex['median']:g} ({ex['p25']:g}-{ex['p75']:g}) | {bl['median']:g} ({s['blocked_any']}) | "
+                   f"{tk['median']:,.0f} ({tk['p25']:,.0f}-{tk['p75']:,.0f}) [{tk['min']:,.0f}-{tk['max']:,.0f}] | "
+                   f"{s['faithful']['successes']}/{s['faithful']['n']} | {s['errors']} |")
+    out += ["", "| Comparison (baseline -> variant) | Seeds | Correct: both / only base / only variant / neither | McNemar exact p | "
+            "Correct diff (cluster 95% CI) | Token ratio, sum (cluster 95% CI) | Token ratio, median | Verdict |", "|---|---|---|---|---|---|---|---|"]
     for k, c in summary["paired_vs_baseline"].items():
         if not c.get("pairs"):
             continue
         t = list(c["success_table"].values())
-        lf = c["loop_free"]
-        out.append(f"| {k} | {c['pairs']} | {t[0]} / {t[1]} / {t[2]} / {t[3]} | {c['success_diff_mean']:+.2f} "
-                   f"({c['success_diff_ci95'][0]:+.2f}, {c['success_diff_ci95'][1]:+.2f}) | {c['valid']['success_diff_mean']:+.2f} "
-                   f"({c['valid']['success_diff_ci95'][0]:+.2f}, {c['valid']['success_diff_ci95'][1]:+.2f}) [{c['valid']['verdict']}] | {lf['success_diff_mean']:+.2f} "
-                   f"({lf['success_diff_ci95'][0]:+.2f}, {lf['success_diff_ci95'][1]:+.2f}) [{lf['verdict']}] | "
-                   f"{c.get('token_ratio_median', float('nan')):.2f} ({c['token_ratio_ci95'][0]:.2f}, {c['token_ratio_ci95'][1]:.2f}) | "
-                   f"correctness: {c['verdict']} |")
+        out.append(f"| {k} | {c['clusters']} | {t[0]} / {t[1]} / {t[2]} / {t[3]} | {_p(c['mcnemar_p'])} | {c['success_diff_mean']:+.2f} "
+                   f"({c['success_diff_ci95'][0]:+.2f}, {c['success_diff_ci95'][1]:+.2f}) | {c.get('token_ratio_sum', float('nan')):.2f} "
+                   f"({c['token_ratio_sum_ci95'][0]:.2f}, {c['token_ratio_sum_ci95'][1]:.2f}) | {c.get('token_ratio_median', float('nan')):.2f} | {c['verdict']} |")
+    out += ["", "Secondary outcomes (baseline -> variant): mean paired difference (cluster 95% CI), McNemar p, reading.", "",
+            "| Comparison | Valid diff | p | Correct-vs-seen diff | p | Loop-free diff | p |", "|---|---|---|---|---|---|---|"]
+    for k, c in summary["paired_vs_baseline"].items():
+        if not c.get("pairs"):
+            continue
+        cell = lambda d: (f"{d['success_diff_mean']:+.2f} ({d['success_diff_ci95'][0]:+.2f}, {d['success_diff_ci95'][1]:+.2f}) [{d['verdict']}] | "  # noqa: E731
+                          f"{_p(d['mcnemar_p'])}")
+        out.append(f"| {k} | {cell(c['valid'])} | {cell(c['correct_seen'])} | {cell(c['loop_free'])} |")
     return "\n".join(out)
 
 
@@ -135,8 +164,8 @@ def parse_seeds(spec: str) -> list[int]:
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
-    ap.add_argument("--seeds", default="101-110")
-    ap.add_argument("--reps", type=int, default=3)
+    ap.add_argument("--seeds", default="201-230")
+    ap.add_argument("--reps", type=int, default=1)
     ap.add_argument("--workers", type=int, default=4)
     ap.add_argument("--variants", default=",".join(VARIANTS))
     ap.add_argument("--summarize", default="")
@@ -145,11 +174,9 @@ if __name__ == "__main__":
     if args.regrade:
         pth = Path(args.regrade)
         rec = json.loads(pth.read_text())
-        before = [r["correct"] for r in rec["rows"]]
         rec["rows"] = [grade_row(r) for r in rec["rows"]]
-        assert before == [r["correct"] for r in rec["rows"]], "regrade changed the stored primary grade"
         rec["summary"] = build_summary(rec["rows"])
-        pth.write_text(json.dumps(rec, indent=2) + "\n")
+        pth.write_text(json.dumps(round_floats(rec), indent=2) + "\n")
         print(fmt_tables(rec["summary"]))
         sys.exit(0)
     if args.summarize:
@@ -173,15 +200,21 @@ if __name__ == "__main__":
                          "workers": args.workers, "query": R.BUDGET_QUERY, "system_prompt": R.PERSISTENT_PROMPT,
                          "limits": R.LIMITS, "loop_definition": f"more than {H.LOOP_THRESHOLD} executed tool calls",
                          "budgets": {"flight": H.FLIGHT_BUDGET, "hotel_per_night": H.HOTEL_BUDGET},
-                         "ground_truth": "cheapest flight and hotel price among EXECUTED tool results of the same run; "
-                                         "correct = both parts right (see token_lab/m03_helpers.grade_budget_answer)",
-                         "held_out": "the grader and the hook windows were developed on seeds 1 to 3 (earlier records); "
-                                     "the evaluation seeds were not used while developing them",
+                         "unit_of_independence": "seed (one generated price catalog); repetitions at temperature 0 are not independent, "
+                                                 "so intervals resample whole seeds (cluster bootstrap)",
+                         "n_independent": len(seeds),
+                         "ground_truth": "PRIMARY: computed from the seed (token_lab.m03_helpers.seed_truth): the cheapest in-budget fare and "
+                                         "hotel price the tools can return for that seed (prices are fixed per seed), or 'none within budget'. "
+                                         "SECONDARY correct_seen: the answer against the prices the executed tool results showed in the same run.",
+                         "grader": "token_lab.m03_helpers.grade_with_truth: clause-level reading with negation handling (over / above / "
+                                   "exceeds budget, no option under ...); known-wrong real answers are unit tests",
+                         "held_out": "the grader and the hook windows were developed on seeds 1 to 3 and on the answers of the superseded record "
+                                     "(seeds 101 to 110); this evaluation uses seeds 201 and up, which were not used while developing them",
                          "parallelism": "trials run in worker processes; timing per trial is not a claim of this module"}}
 
     def save():
         record["summary"] = build_summary(record["rows"]) if record["rows"] else {}
-        path.write_text(json.dumps(record, indent=2) + "\n")
+        path.write_text(json.dumps(round_floats(record), indent=2) + "\n")
 
     save()
     trials = [(v, s, r) for s in seeds for r in range(1, args.reps + 1) for v in variants]

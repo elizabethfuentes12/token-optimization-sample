@@ -22,7 +22,7 @@ The labeled set (`scenarios.py`) has 24 requests written from this repository's 
 
 ## Held-out set and labeling rubric (written before any router was run on it)
 
-`heldout.py` holds 48 requests that were **not** used to write the rule router, its keyword list, the LLM prompt or any threshold. The 24 requests in `scenarios.py` are the *tuned* set: they are reported separately and never quoted as a result. **The held-out labels were written by the tutorial's author-assistant and have not been reviewed by the repository owner yet (pending owner review).** Treat every held-out number as provisional until she has reviewed the labels.
+`heldout.py` holds 48 requests that were **not** used to write the rule router, its keyword list, the LLM prompt or any threshold. The 24 requests in `scenarios.py` are the *tuned* set: they are reported separately and never quoted as a result. **The held-out labels were written by the tutorial's author-assistant and have not been reviewed by the repository owner yet (pending owner review).** Treat every held-out number as provisional until she has reviewed the labels. **"Agreement" below always means agreement with these labels, not proof that a request needed a large model.** The capability view further down measures that directly.
 
 Rubric, applied to the *reference solution* of a request, not to its wording:
 
@@ -33,9 +33,13 @@ Rubric, applied to the *reference solution* of a request, not to its wording:
 
 Composition: 36 requests are *checkable* (flight data of module 05, graded in code): 18 small (cheapest offer id and price, airline of the cheapest offer, departure time of the cheapest offer) and 18 large (two-leg total, fewest stops among the three cheapest, overall cheapest across three routes, price difference between two routes). 12 requests are in other domains (6 small, 6 large) and are used for routing accuracy only. The grader requires numbers to the cent; for "fewest stops" and "overall cheapest" it only requires the right offer id to be present (lenient on extra text).
 
-Baselines fixed before the run: `always_large` (everything to the large model) and `length_rule` (more than 15 words means large; 15 was chosen before running and not changed).
+Baselines: `always_large` (everything to the large model; it agrees with 24 of 48 labels **by construction**, because the set is balanced 24/24) and `length_rule` (more than 15 words means large). **The 15-word threshold is not blind:** it was fixed before the run but after I had written the 48 requests, and 29 of the 48 requests are longer than 15 words (all 24 large-labeled ones and 5 of the 24 small-labeled ones). A set written by someone else may not have that correlation.
 
-Run: `python run_heldout.py --save ../../docs/validation-results` (about 72 agent runs and 72 routing calls; roughly 0.15M tokens).
+**Grader changes after the first run (found in an audit; both made after seeing results).** (1) H32 ("find the lowest fare in each route and report the offer_id of the best one") passed the first grader when the answer listed the cheapest offer of every route without choosing one. The grader now requires the answer to commit: the candidate offer ids named in its final paragraph must be exactly the right one (same rule for the "fewest stops" requests). That changed one outcome, H32 for the small model, from correct to wrong. (2) H06 asked for "which offer is the cheapest, with its price" and the grader required an offer id. The request now says "with its offer_id and price". Because this changes a held-out item after the results, the tables report three scenarios: `as_run` (original text and first grader), `h06_excluded` (35 requests) and `h06_fixed` (primary, H06 re-run on both models).
+
+**Known defect, not fixed: H20.** H20 ("Cheapest offer for each leg, plus what the pair costs together.") has the same problem H06 had: the request does not ask for offer ids, but the grader requires them (H19, H21, H22 and H23 ask for them explicitly). In the record (`rows`, id H20) both models gave the correct prices (160.15 and 255.98) and the correct total 416.13 and are graded wrong only for the missing ids. Counting H20 as correct would give always large 36/36 (reported: 35/36) and always small 33/36 (reported: 32/36); the small-wrong/large-right cases stay 3 against 0, and no verdict in this README changes (all pairwise verdicts recomputed with `token_lab.stats`). The tables below keep the record as graded.
+
+Run: `python run_heldout.py --save ../../docs/validation-results` (72 agent runs and 72 routing calls), then `python reanalyze_heldout.py --source <that record>` for the fixed grader, the H06 re-run and every pairwise comparison.
 
 ## Offline part
 
@@ -68,82 +72,107 @@ The first decider run downloads `StrandsAgents/strands-decider-E2B-gemma4-v2-261
 
 ## What the measurements show
 
-Record: [`docs/validation-results/module07_routing_gpt-4o-mini_eval_20261214T004022Z.json`](../../docs/validation-results/module07_routing_gpt-4o-mini_eval_20261214T004022Z.json) (`run_heldout.py`). `gpt-4o-mini` via openai, temperature 0.0, strands-agents 1.69.0, 2026-12-14T00:40:22Z. **The labels were written by the tutorial's author-assistant and are pending review by the repository owner; every number below is provisional until she reviews them.** The held-out set (48 requests, 24 small and 24 large, rubric above) was written before any router ran on it, and no rule, prompt or threshold changed after the results.
+Record: [`docs/validation-results/module07_routing_gpt-4o-mini_eval2_20261214T022138Z.json`](../../docs/validation-results/module07_routing_gpt-4o-mini_eval2_20261214T022138Z.json) (`run_heldout.py` + `reanalyze_heldout.py`). It supersedes `module07_routing_gpt-4o-mini_eval_20261214T004022Z.json`, which stays in the repository for its raw rows and is marked `superseded_by`. `gpt-4o-mini` (small) and `gpt-4o` (large) via openai, temperature 0.0, strands-agents 1.69.0, 2026-12-14. **The labels were written by the tutorial's author-assistant and are pending review by the repository owner.** The unit of independence is the request (each request is its own cluster in the bootstrap); n is 48 requests for routing and 36 for the real branch, one pass each at temperature 0. All numbers are provisional until the labels are reviewed. Claims are scoped to what was measured: flight-search requests from one tool, one model pair, one pass.
 
-### Routing decisions on the held-out set (48 requests, one pass, the numbers to quote)
+### 1. Routing decisions: agreement with the labels (48 requests)
 
-| Router | Correct (k/48, 95% Wilson) | Under-routed (large sent to small, of 24) | Over-routed (small sent to large, of 24) | Uncertain (escalated to large) | Routing tokens |
-|---|---|---|---|---|---|
-| rule router (tuned on the 24 tuned labels) | 35/48 (59% to 83%) | 13/24 (35% to 72%) | 0/24 (0% to 14%) | 0/48 | 0 (rule, no call) |
-| LLM router, `gpt-4o-mini`, uncertainty on | 26/48 (40% to 67%) | 0/24 (0% to 14%) | 22/24 (74% to 98%) | 15/48 | not reported |
-| always large | 24/48 (36% to 64%) | 0/24 (0% to 14%) | 24/24 (86% to 100%) | 0/48 | 0 (rule, no call) |
-| length rule (more than 15 words is large) | 43/48 (78% to 95%) | 0/24 (0% to 14%) | 5/24 (9% to 40%) | 0/48 | 0 (rule, no call) |
-
-Paired accuracy comparisons on the same 48 requests (`token_lab.stats.paired`; difference in accuracy, b minus a, bootstrap 95% interval):
-
-| a -> b | Paired table | Mean diff (95% CI) | Verdict |
-|---|---|---|---|
-| always_large->rule | both=11 / only_always_large=13 / only_rule=24 / neither=0 | +0.229 (+0.000 to +0.458) | no detectable change in correctness |
-| always_large->llm | both=24 / only_always_large=0 / only_llm=2 / neither=22 | +0.042 (+0.000 to +0.104) | no detectable change in correctness |
-| length_rule->rule | both=30 / only_length_rule=13 / only_rule=5 / neither=0 | -0.167 (-0.333 to +0.000) | no detectable change in correctness |
-| length_rule->llm | both=26 / only_length_rule=17 / only_llm=0 / neither=5 | -0.354 (-0.500 to -0.229) | less correct (interval below 0) |
-| rule->llm | both=13 / only_rule=22 / only_llm=13 / neither=0 | -0.188 (-0.417 to +0.042) | no detectable change in correctness |
-
-The 24 tuned labels are reported separately and are **not** a result: the rule router and the LLM question were written while reading them. On them the rule router scores 24/24, the LLM router 13/24, always large 11/24 and the length rule 24/24. The length rule's 15-word threshold was fixed before it was run, but after I had written the held-out requests, so its held-out score is not a blind result either.
-
-### Real branch: small to `gpt-4o-mini`, large to `gpt-4o` (36 checkable held-out requests, answers graded in code)
-
-Each of the 36 requests ran once on each model with the module 05 lean flight tool. A policy picks the tier per request, so its correctness and its MEASURED answer tokens are those of the tier it picked. Tokens of two models are not prices. The LLM router's own call tokens are **not reported** (the decision call returns no usage on this path), so the routed rows count answer tokens only.
-
-| Policy | Correct (k/36, 95% Wilson) | Answer tokens per request: median (IQR) | Sent to large |
-|---|---|---|--:|
-| always `gpt-4o-mini` | 32/36 (75% to 96%) | 636 (565 to 941) | 0 |
-| always `gpt-4o` | 34/36 (82% to 98%) | 608 (558 to 921) | 36 |
-| oracle (the labels) | 34/36 (82% to 98%) | 618 (565 to 921) | 18 |
-| routed by the rule router | 32/36 (75% to 96%) | 627 (565 to 941) | 8 |
-| routed by the LLM router | 34/36 (82% to 98%) | 618 (558 to 921) | 35 |
-| routed by the length rule | 34/36 (82% to 98%) | 618 (565 to 921) | 23 |
-
-| a -> b | Paired table | Mean diff in correct (95% CI) | Median token ratio (95% CI) | Verdict |
+| Router | Agreement with labels (k/48, 95% Wilson) | Large-labeled sent to small (of 24) | Small-labeled sent to large (of 24) | Uncertain (escalated) |
 |---|---|---|---|---|
-| always_small->always_large | both=32 / only_always_small=0 / only_always_large=2 / neither=2 | +0.056 (+0.000 to +0.139) | 0.995 (0.985 to 0.998) | no detectable change in correctness; fewer tokens |
-| always_large->routed_rule | both=32 / only_always_large=2 / only_routed_rule=0 / neither=2 | -0.056 (-0.139 to +0.000) | 1.001 (1.000 to 1.005) | no detectable change in correctness; no detectable change in tokens |
-| always_large->routed_llm | both=34 / only_always_large=0 / only_routed_llm=0 / neither=2 | +0.000 (+0.000 to +0.000) | 1.000 (1.000 to 1.000) | no detectable change in correctness; no detectable change in tokens |
-| always_small->routed_rule | both=32 / only_always_small=0 / only_routed_rule=0 / neither=4 | +0.000 (+0.000 to +0.000) | 1.000 (1.000 to 1.000) | no detectable change in correctness; no detectable change in tokens |
-| always_small->routed_llm | both=32 / only_always_small=0 / only_routed_llm=2 / neither=2 | +0.056 (+0.000 to +0.139) | 0.995 (0.988 to 0.999) | no detectable change in correctness; fewer tokens |
-| always_large->routed_length_rule | both=34 / only_always_large=0 / only_routed_length_rule=0 / neither=2 | +0.000 (+0.000 to +0.000) | 1.000 (1.000 to 1.000) | no detectable change in correctness; no detectable change in tokens |
+| rule (tuned on the 24 tuned labels) | 35/48 (59% to 83%) | 13/24 (35% to 72%) | 0/24 (0% to 14%) | 0/48 |
+| LLM router, `gpt-4o-mini`, uncertainty on | 26/48 (40% to 67%) | 0/24 (0% to 14%) | 22/24 (74% to 98%) | 15/48 |
+| always large | 24/48 (36% to 64%) | 0/24 (0% to 14%) | 24/24 (86% to 100%) | 0/48 |
+| length rule (more than 15 words, not blind) | 43/48 (78% to 95%) | 0/24 (0% to 14%) | 5/24 (9% to 40%) | 0/48 |
+
+Routing tokens of the LLM router are not reported by this backend path, so there is no token claim for routing calls. "Always large" scores 24/48 by construction.
+
+All six pairwise comparisons on agreement with the labels (b minus a; exact McNemar p; cluster bootstrap 95% interval):
+
+| a -> b | Paired table | McNemar p | Mean diff (95% CI) | Verdict |
+|---|---|---|---|---|
+| rule -> llm | both=13 / only rule=22 / only llm=13 / neither=0 | 0.175 | -0.188 (-0.417 to +0.042) | no detectable change in correctness |
+| rule -> always_large | both=11 / only rule=24 / only always_large=13 / neither=0 | 0.099 | -0.229 (-0.458 to +0.000) | no detectable change in correctness |
+| rule -> length_rule | both=30 / only rule=5 / only length_rule=13 / neither=0 | 0.096 | +0.167 (+0.000 to +0.333) | no detectable change in correctness |
+| llm -> always_large | both=24 / only llm=2 / only always_large=0 / neither=22 | 0.500 | -0.042 (-0.104 to +0.000) | no detectable change in correctness |
+| llm -> length_rule | both=26 / only llm=0 / only length_rule=17 / neither=5 | <0.001 | +0.354 (+0.229 to +0.500) | more agreement with the labels |
+| always_large -> length_rule | both=24 / only always_large=0 / only length_rule=19 / neither=5 | <0.001 | +0.396 (+0.271 to +0.542) | more agreement with the labels |
 
 Reading it:
 
-- **A rule written on 24 labels does not carry over.** The rule router scored 24/24 on the tuned labels and 35/48 on the held-out set (59% to 83%). On held-out it sends 13 of the 24 large requests to the small model (under-routing, 35% to 72%) and none of the small ones to large. Against "always large" the difference is +0.229 but its interval starts at 0.000, so the stats read "no detectable change in correctness".
-- **The LLM router escalates almost everything.** With `uncertainty` on, `gpt-4o-mini` answered "uncertain" for 15 of 48 requests and sent 22 of the 24 small requests to large (over-routing 74% to 98%). It never under-routed (0 of 24, 0% to 14%). Its accuracy (26/48) is not detectably different from "always large" (+0.042, interval 0.000 to +0.104) and is lower than the length rule's (-0.354, -0.500 to -0.229). Its routing tokens are not reported by this backend path, so there is no token claim for the router.
-- **The simplest baseline was the most accurate.** "More than 15 words means large" scored 43/48 (78% to 95%) with no under-routing. Treat that as a warning about this set rather than a recommendation: I wrote the large requests with more words than the small ones, and 29 of the 48 requests are longer than 15 words. A set written by someone else, or taken from real traffic, may not have that correlation.
-- **Routing saved nothing measurable on the real branch.** Correctness over the 36 checkable requests was 32/36 for always-small (75% to 96%) and 34/36 for always-large and for the LLM-routed and length-routed policies (82% to 98%); the rule-routed policy got 32/36. No paired difference in correctness has an interval above 0 (the largest is +0.056, interval 0.000 to +0.139). Answer tokens are nearly identical across policies (medians 608 to 636), because the two models spend about the same tokens on these requests; the one comparison flagged "fewer tokens" (always-small to always-large, ratio 0.995) is a 0.5% difference. A saving, if any, would be in price per token, which this record does not measure.
-- **What the misses were.** Both models missed H06 and H20 (H06's wording does not ask for an offer id, and the grader requires one: a flaw in my request that I found after the run and left unchanged; in H20 both models omitted the offer ids the request asked for). `gpt-4o-mini` alone also missed H22 (a wrong offer on one leg) and H26 (not the fewest-stops offer). `gpt-4o` is therefore ahead by two requests, which the interval cannot tell apart from chance.
-- **Scope.** Labels written by the assistant and not reviewed; the checkable requests are all flight searches from one tool; one pass at temperature 0; one model pair. This does not show that routing never helps. It shows that on this set, with these routers, it did not.
+- **Two comparisons are supported, and both are about the length rule.** The length rule agrees with the labels more often than the LLM router (+0.354) and than "always large" (+0.396). The second one is the comparison the first version of this README said was "not in the record"; it is in the record and it is large. Neither shows the length rule picks the right model, only that it matches labels I wrote with longer text for the large requests (see the non-blind threshold above).
+- **The rule router (tuned on 24 labels) is not detectably different from the others.** It scored 24/24 on the tuned labels (a fit, not a result) and 35/48 on held-out. It sends 13 of the 24 large-labeled requests to the small model (35% to 72%). Against "always large" the interval starts at 0.000 and p is 0.099.
+- **The LLM router escalates almost everything.** It answered "uncertain" for 15 of 48 requests and sent 22 of 24 small-labeled requests to large. It is not detectably different from "always large" (p 0.500).
 
-Exploratory (not quoted): the earlier records (24 tuned labels, LLM router 39/72 over 3 passes; a six-request real branch where the router sent all six to large) described below.
+### 2. Real branch: small to `gpt-4o-mini`, large to `gpt-4o` (36 checkable requests, answers graded in code)
+
+Each request ran once on each model with the module 05 lean flight tool. A policy picks the tier per request, so its correctness and tokens are those of the tier it picked. Tokens of two models are not prices. Primary scenario `h06_fixed` (H06 re-run with the corrected request):
+
+| Policy | Correct (k/36, 95% Wilson) | Answer tokens per request: median (IQR) | Sum of tokens | Sent to large |
+|---|---|---|--:|--:|
+| always `gpt-4o-mini` | 32/36 (75% to 96%) | 636 (565 to 941) | 27,377 | 0 |
+| always `gpt-4o` | 35/36 (86% to 100%) | 617 (558 to 921) | 26,929 | 36 |
+| oracle on the labels | 35/36 (86% to 100%) | 618 (565 to 921) | 27,002 | 18 |
+| oracle on capability (small if the small model was right) | 35/36 (86% to 100%) | 618 (565 to 941) | 27,283 | 4 |
+| routed by the rule router | 32/36 (75% to 96%) | 628 (565 to 941) | 27,267 | 8 |
+| routed by the LLM router | 35/36 (86% to 100%) | 618 (558 to 921) | 26,956 | 35 |
+| routed by the length rule | 35/36 (86% to 100%) | 618 (565 to 921) | 26,990 | 23 |
+
+The same table in the other two scenarios, correct k/n: `as_run` (original H06 text, first grader): always-small 32/36, always-large 34/36, rule 32/36, LLM 34/36, length 34/36. `h06_excluded` (35 requests): always-small 31/35, always-large 34/35, rule 31/35, LLM 34/35, length 34/35. The conclusions below hold in all three; the fixed grader moved H32 from correct to wrong for the small model, and the H06 fix made H06 correct for both models.
+
+All pairwise comparisons in the primary scenario (b minus a; sum ratio = sum(b) / sum(a) over the shared requests, cluster bootstrap 95% interval):
+
+| a -> b | Paired table | McNemar p | Mean diff in correct (95% CI) | Token sum ratio (95% CI) | Verdict |
+|---|---|---|---|---|---|
+| always_small -> always_large | both=32 / only small=0 / only large=3 / neither=1 | 0.250 | +0.083 (+0.000 to +0.194) | 0.984 (0.972 to 0.995) | no detectable change in correctness; fewer tokens |
+| always_small -> oracle_label | both=32 / only small=0 / only oracle=3 / neither=1 | 0.250 | +0.083 (+0.000 to +0.194) | 0.986 (0.975 to 0.997) | no detectable change in correctness; fewer tokens |
+| always_small -> oracle_capability | both=32 / only small=0 / only oracle=3 / neither=1 | 0.250 | +0.083 (+0.000 to +0.194) | 0.997 (0.992 to 1.000) | no detectable change in correctness; fewer tokens |
+| always_small -> routed_rule | both=32 / only small=0 / only routed=0 / neither=4 | 1.000 | +0.000 (+0.000 to +0.000) | 0.996 (0.987 to 1.004) | no detectable change in correctness; no detectable change in tokens |
+| always_small -> routed_llm | both=32 / only small=0 / only routed=3 / neither=1 | 0.250 | +0.083 (+0.000 to +0.194) | 0.985 (0.973 to 0.996) | no detectable change in correctness; fewer tokens |
+| always_small -> routed_length_rule | both=32 / only small=0 / only routed=3 / neither=1 | 0.250 | +0.083 (+0.000 to +0.194) | 0.986 (0.974 to 0.996) | no detectable change in correctness; fewer tokens |
+| always_large -> oracle_label | both=35 / 0 / 0 / neither=1 | 1.000 | +0.000 (+0.000 to +0.000) | 1.003 (1.000 to 1.006) | no detectable change in correctness; more tokens |
+| always_large -> oracle_capability | both=35 / 0 / 0 / neither=1 | 1.000 | +0.000 (+0.000 to +0.000) | 1.013 (1.003 to 1.025) | no detectable change in correctness; more tokens |
+| always_large -> routed_rule | both=32 / only large=3 / only routed=0 / neither=1 | 0.250 | -0.083 (-0.194 to +0.000) | 1.013 (1.005 to 1.022) | no detectable change in correctness; more tokens |
+| always_large -> routed_llm | both=35 / 0 / 0 / neither=1 | 1.000 | +0.000 (+0.000 to +0.000) | 1.001 (1.000 to 1.003) | no detectable change in correctness; no detectable change in tokens |
+| always_large -> routed_length_rule | both=35 / 0 / 0 / neither=1 | 1.000 | +0.000 (+0.000 to +0.000) | 1.002 (1.000 to 1.006) | no detectable change in correctness; no detectable change in tokens |
+| oracle_label -> oracle_capability | both=35 / 0 / 0 / neither=1 | 1.000 | +0.000 (+0.000 to +0.000) | 1.010 (1.000 to 1.023) | no detectable change in correctness; more tokens |
+| oracle_label -> routed_rule | both=32 / only oracle=3 / only routed=0 / neither=1 | 0.250 | -0.083 (-0.194 to +0.000) | 1.010 (1.003 to 1.019) | no detectable change in correctness; more tokens |
+| oracle_label -> routed_llm | both=35 / 0 / 0 / neither=1 | 1.000 | +0.000 (+0.000 to +0.000) | 0.998 (0.996 to 1.000) | no detectable change in correctness; no detectable change in tokens |
+| oracle_label -> routed_length_rule | both=35 / 0 / 0 / neither=1 | 1.000 | +0.000 (+0.000 to +0.000) | 1.000 (0.999 to 1.000) | no detectable change in correctness; fewer tokens (0.0% to 0.1%) |
+| oracle_capability -> routed_rule | both=32 / only oracle=3 / only routed=0 / neither=1 | 0.250 | -0.083 (-0.194 to +0.000) | 0.999 (0.990 to 1.008) | no detectable change in correctness; no detectable change in tokens |
+| oracle_capability -> routed_llm | both=35 / 0 / 0 / neither=1 | 1.000 | +0.000 (+0.000 to +0.000) | 0.988 (0.976 to 0.998) | no detectable change in correctness; fewer tokens |
+| oracle_capability -> routed_length_rule | both=35 / 0 / 0 / neither=1 | 1.000 | +0.000 (+0.000 to +0.000) | 0.989 (0.977 to 0.999) | no detectable change in correctness; fewer tokens |
+| routed_rule -> routed_llm | both=32 / only rule=0 / only llm=3 / neither=1 | 0.250 | +0.083 (+0.000 to +0.194) | 0.989 (0.979 to 0.996) | no detectable change in correctness; fewer tokens |
+| routed_rule -> routed_length_rule | both=32 / only rule=0 / only length=3 / neither=1 | 0.250 | +0.083 (+0.000 to +0.194) | 0.990 (0.981 to 0.997) | no detectable change in correctness; fewer tokens |
+| routed_llm -> routed_length_rule | both=35 / 0 / 0 / neither=1 | 1.000 | +0.000 (+0.000 to +0.000) | 1.001 (0.999 to 1.004) | no detectable change in correctness; no detectable change in tokens |
+
+("0 / 0" in the paired table means no request where only one policy was right.)
+
+### 3. Capability view: did the small model fail where the large one succeeded?
+
+A label is an opinion; the behaviour of the two models is the routing ground truth. On the 36 checkable requests (`h06_fixed`, one pass per tier):
+
+| | large model right | large model wrong |
+|---|--:|--:|
+| **small model right** | 32 | 0 |
+| **small model wrong** | 3 (H22, H26, H32) | 1 (H20, graded wrong for missing offer ids the request never asked for; see the known defect above) |
+
+- **`gpt-4o-mini` solved most of the requests I labeled "large".** It was right on 14/18 of them (55% to 91%) and on 18/18 of the small-labeled ones (82% to 100%); `gpt-4o` was right on 17/18 (74% to 99%) and 18/18. The three requests where the small model failed and the large one succeeded are all large-labeled (H22 a wrong offer on one leg, H26 not the fewest-stops offer, H32 no overall cheapest chosen). In McNemar terms this is 3 against 0, p = 0.250: no detectable difference in correctness between the two models on this set.
+- **Do the routers send those three to the large model?** `always large`, the LLM router and the length rule did, 3 of 3 (44% to 100%); the rule router did 0 of 3 (0% to 56%). Looked at the other way, among the 32 requests the small model got right, the rule router sent 7 to large (11% to 39%), the length rule 19 (42% to 74%), the LLM router 31 (84% to 99%) and "always large" all 32.
+- **What this means.** With n = 3 requests that needed the large model, no router comparison on protecting them is detectable. The data do not show that the large model is needed for the labeled-large requests; they show a small number of misses that a larger sample would have to confirm.
+- **Real branch cost.** The large model used fewer total tokens than the small one on the same requests (ratio 0.984, 0.972 to 0.995). These are tokens of two different models, not prices: a large-model token costs more. Routed policies differ from "always large" by 0% to 1.3% of tokens (the rule router: 1.013, 1.005 to 1.022, more tokens). So the token saving from routing is not detectable here and the cost of routing is not either; a saving, if any, would be in price per token, which this record does not measure.
+
+Scope: labels written by the assistant and not reviewed; the checkable requests are all flight searches from one tool; one pass at temperature 0; one model pair; request-level clusters but n = 36 to 48. This does not show that routing never helps. It shows that on this set, with these routers, it was not detectably useful.
+
+Exploratory only (not quoted as rates): an earlier six-request real branch (the LLM router sent all six requests to large) and the 24 tuned labels. The 2026-12-12 local-model records (decider E2B, `qwen2.5:3b`) used tuned labels and N = 3 repeats of one set; they are exploratory mechanism demos and their rates are not repeated here. See [docs/validation-plan.md](../../docs/validation-plan.md).
 
 ## Rerun the evaluation
 
 ```bash
-python run_heldout.py --save ../../docs/validation-results     # held-out routing and the real branch
-python run_heldout.py --skip-branch                            # routing decisions only
+python run_heldout.py --save ../../docs/validation-results                # held-out routing and the real branch
+python run_heldout.py --skip-branch                                       # routing decisions only
+python reanalyze_heldout.py --source ../../docs/validation-results/<record from run_heldout.py>   # fixed grader, H06 re-run, all pairs
 ```
 
-Token budget: the real branch used about 54,000 provider-reported answer tokens (72 agent runs). The 120 routing calls of the LLM router (48 held-out, 24 tuned, in one pass) report no usage on this backend, so their cost is not measured.
-
-## Earlier measurements (exploratory: tuned labels, local models, 2026-12-12)
-
-See [docs/validation-plan.md](../../docs/validation-plan.md) for the records, environment and caveats. One CPU sandbox (8 vCPU Intel Xeon Platinum 8488C, 30 GB RAM, no GPU), N = 3 passes over the 24 requests (72 decisions per router):
-
-| Router | Correct | Under-routed (hard sent to small) | Over-routed (easy sent to large) | Mean seconds per decision | Routing tokens |
-|---|--:|--:|--:|--:|--:|
-| decider E2B v2, bf16, CPU | 69/72 | 3 | 0 | 0.36 | 8,238 input+output (reported by the engine) |
-| `LLMDecisionModel` on qwen2.5:3b, Ollama | 41/72 | 27 | 4 | 1.88 | not reported by this server path (0), so no token claim |
-| always-large baseline | n/a | 0 | 39 | n/a | 0, but every request pays large-model tokens |
-
-All 3 decider misses are the same request, run three times (module 03 trace review, confidence 0.86). Peak resident memory of the decider process after loading and one decision: 4.2 GB. This is one machine and one hand-labeled set of 24; it does not show the decider is accurate on your traffic.
+Token budget: the first held-out run used about 54,000 provider-reported answer tokens (72 agent runs); the re-analysis adds 2 agent runs (about 1,200 tokens) and one routing call. The 72 routing calls of the LLM router (48 held-out, 24 tuned) report no usage on this backend, so their cost is not measured. A rerun of `run_heldout.py` costs about 60,000 tokens and `reanalyze_heldout.py` about 2,000.
 
 ## Questions to answer
 
@@ -153,7 +182,7 @@ All 3 decider misses are the same request, run three times (module 03 trace revi
 
 ## Exercise
 
-Add a confidence gate: below a threshold, escalate to `large`. With the LLM router the gate is the `uncertain` answer (no number); with the decider it is a numeric threshold. Run `python ../../solutions/07_confidence_gate.py <your record.json>` afterwards to compare. On the record above, the sweep (computed offline from the saved decisions) gives 0 under-routed at threshold 0.9 at the cost of 6 over-routed decisions.
+Add a confidence gate: below a threshold, escalate to `large`. With the LLM router the gate is the `uncertain` answer (no number); with the decider it is a numeric threshold. Run `python ../../solutions/07_confidence_gate.py <your record.json>` afterwards to compare. (The earlier decider record, 24 tuned labels, is an exploratory mechanism demo; do not quote its rates.)
 
 ## Stretch exercises
 

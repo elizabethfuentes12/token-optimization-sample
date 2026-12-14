@@ -7592,5 +7592,7 @@
     "order": "seed, rep, scenario, variant; strictly sequential, one trial at a time (timing is a metric)",
     "correct": "ok: answer has the expected row count and the tool returned it; fail/hang: answer reports the failure/timeout without claiming success, backed by the server state (FAILED/TIMED_OUT) for handle variants and by an errored tool call for the blocking variant",
     "held_out": "grader developed on the earlier N=3 record (fixed task text); evaluation payloads are new"
-  }
+  },
+  "superseded_by": "module04_mcp-async_gpt-4o-mini_eval_20261214T022800Z.json",
+  "superseded_reason": "The model passed scenario='hang' in its own tool call (it knew the outcome); results were pooled across scenarios; two repetitions of a seed were treated as independent; the quoted wall time differed from the record. Its finding that wait_seconds=0 fails the hang scenario did not replicate with the outcome hidden. Do not quote it."
 }

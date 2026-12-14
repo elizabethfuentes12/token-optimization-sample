@@ -4,10 +4,12 @@ Module 04: MCP slow tools, synchronous call vs async handle (needs a key; see th
     python test_mcp_timeout.py                 # N=1 per row, prints a table
     python test_mcp_timeout.py --runs 3 --save # N=3 and write docs/validation-results/module04_*.json
 
-Per scenario (ok = job finishes in about 10 s, fail = errors after 5 s, hang = never finishes) the variants are:
-  sync          one blocking tool (slow_api, failing_api, unresponsive_api with a 20 s tool timeout)
+Per scenario (ok = job finishes in about 10 s, fail = errors after 5 s, hang = never finishes) the variants are.
+The scenario is chosen by the SERVER (JOB_SCENARIO in its environment); the agent is never told which one it is in:
+  sync          one blocking tool, run_job_blocking, with a 20 s caller timeout
   async_wait0   start_long_job, then the agent polls check_job_status(wait_seconds=0) until a terminal state
   async_wait10  same, polling with wait_seconds=10
+Extra conditions of hang: hang_t15 (the server times a job out after 15 s) and hang_hint (PROCESSING says when the job will time out).
 
 time_to_handle  seconds until the agent held a job id (async only)
 time_to_result  seconds until the agent finished: for async this includes polling until COMPLETED/FAILED/TIMED_OUT
@@ -40,21 +42,25 @@ TOOL_TIMEOUT = timedelta(seconds=20)  # caller-side timeout for the synchronous 
 POLL_CAP = 60                         # safety cap on check_job_status calls per run (reported as cap_hit)
 TASK = "customer records"
 
-SYNC = {
-    "ok": ("Use slow_api to query the database for '{task}'. Report the result.", None),
-    "fail": ("Use failing_api to connect to the external service. Do not retry. Report the outcome.", None),
-    "hang": ("Use unresponsive_api to fetch 'inventory'. Do not retry. Report the outcome.", TOOL_TIMEOUT),
-}
-ASYNC_PROMPT = ("Use start_long_job with task '{task}' and scenario '{s}'. Then call check_job_status with that job id "
+# The agent is never told the scenario. The SERVER decides how the job ends (ok, fail or hang): the harness sets
+# JOB_SCENARIO in the server's environment, which the model cannot see or change, and no prompt or tool text names it.
+SYNC_PROMPT = ("Use run_job_blocking with task '{task}'. Do not retry. Report the job's result, or say that it failed or timed out.")
+ASYNC_PROMPT = ("Use start_long_job with task '{task}'. Then call check_job_status with that job id "
                 "and wait_seconds={w}, again and again, until the status is COMPLETED, FAILED or TIMED_OUT. "
                 "Report the job's final result, or say that it failed or timed out.")
 VARIANTS = ["sync", "async_wait0", "async_wait10"]
 SCENARIOS = ["ok", "fail", "hang"]
+# Extra conditions of the hang scenario where the server's timeout is reachable by an impatient agent.
+CONDITIONS = {"hang_t15": {"JOB_TIMEOUT_SECONDS": "15"},   # the server times the job out after 15 s instead of 30 s
+              "hang_hint": {"PROCESSING_HINT": "1"}}       # PROCESSING answers say when the job will be reported TIMED_OUT
 
 
-def new_mcp_client():
-    return MCPClient(lambda: stdio_client(StdioServerParameters(command=sys.executable, args=["mcp_server.py"],
-                                                              env={"FASTMCP_LOG_LEVEL": "WARNING"})))
+def new_mcp_client(scenario: str = "", extra_env: dict | None = None):
+    """Start the stdio server for one trial. ``scenario`` is the outcome the SERVER will use (hidden from the model)."""
+    env = {"FASTMCP_LOG_LEVEL": "WARNING", **(extra_env or {})}
+    if scenario:
+        env["JOB_SCENARIO"] = H.base_scenario(scenario)
+    return MCPClient(lambda: stdio_client(StdioServerParameters(command=sys.executable, args=["mcp_server.py"], env=env)))
 
 
 class ToolLog:
@@ -82,16 +88,16 @@ def run_once(scenario: str, variant: str, model=None, seed: int | None = None) -
     model = model or get_model()
     task = TASK if seed is None else H.task_for_seed(seed)
     if variant == "sync":
-        prompt, tool_timeout = SYNC[scenario]
-        prompt = prompt.format(task=task)
+        prompt, tool_timeout = SYNC_PROMPT.format(task=task), TOOL_TIMEOUT
     else:
-        prompt, tool_timeout = ASYNC_PROMPT.format(task=task, s=scenario, w=0 if variant == "async_wait0" else 10), None
+        prompt, tool_timeout = ASYNC_PROMPT.format(task=task, w=0 if variant == "async_wait0" else 10), None
     start = time.time()
     log = ToolLog(start)
     error, answer, usage = None, "", {"inputTokens": 0, "outputTokens": 0, "totalTokens": 0, "cycles": 0}
-    client = new_mcp_client()
+    client = new_mcp_client(scenario, CONDITIONS.get(scenario))
     with client:
-        tools = [MCPAgentTool(t.mcp_tool, client, timeout=tool_timeout) for t in client.list_tools_sync()]
+        allowed = {"run_job_blocking"} if variant == "sync" else {"start_long_job", "check_job_status"}
+        tools = [MCPAgentTool(t.mcp_tool, client, timeout=tool_timeout) for t in client.list_tools_sync() if t.tool_name in allowed]
         agent = Agent(model=model, tools=tools, callback_handler=None)
         agent.hooks.add_callback(BeforeToolCallEvent, log.before)
         agent.hooks.add_callback(AfterToolCallEvent, log.after)
@@ -108,12 +114,13 @@ def run_once(scenario: str, variant: str, model=None, seed: int | None = None) -
     # a synchronous tool error or timeout is a tool result too; keep its text for grading
     row = {
         "scenario": scenario, "variant": variant, **usage,
+        "wall_s": elapsed, "last_processing_age_s": H.last_processing_age(texts),
         "time_to_handle": round(handle_at, 1) if handle_at is not None else None,
         "time_to_result": round(elapsed, 1),
         "tool_calls": len(log.calls), "polls": H.poll_calls(names), "cap_hit": log.cap_hit,
         "terminal_state": H.terminal_state(texts), "wait_seconds_used": log.waits, "error": error, "answer": answer[:500],
     }
-    row["correct"] = H.grade(scenario, answer, texts) if answer else False
+    row["correct"] = H.grade(H.base_scenario(scenario), answer, texts) if answer else False
     if seed is not None:  # evaluation trial: grade against the payload's expected result, computed in Python
         row.update({"seed": seed, "task": task, "tool_texts": texts,
                     "tool_errors": sum(1 for st in log.statuses if st == "error")})
@@ -135,9 +142,9 @@ if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--runs", type=int, default=1)
     ap.add_argument("--save", action="store_true", help="write docs/validation-results/module04_*.json")
-    ap.add_argument("--only", default="", help="comma list of scenarios (ok,fail,hang)")
+    ap.add_argument("--only", default="", help="comma list of scenarios (ok,fail,hang,hang_t15,hang_hint)")
     args = ap.parse_args()
-    scens = [s for s in SCENARIOS if not args.only or s in args.only.split(",")]
+    scens = [s for s in SCENARIOS + list(CONDITIONS) if (s in SCENARIOS and not args.only) or s in args.only.split(",")]
     model = get_model()
     rec = None
     if args.save:

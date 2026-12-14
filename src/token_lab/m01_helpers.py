@@ -126,3 +126,30 @@ def grade_answer(answer: str, truth: dict) -> dict:
 def answer_correct(answer: str, truth: dict) -> bool:
     """True when ``grade_answer`` says the total and the top service are both right."""
     return grade_answer(answer, truth)["correct"]
+
+
+_AFTER_LABEL = re.compile(r"^[^\d\n]{0,25}errors?[^\d\n]{0,25}[:\-]\s*\**\s*(\d+)(?![\d.])", re.I)
+_BEFORE_ERROR = re.compile(r"(?<![\w.])(\d+)\**\s+(?:were\s+|was\s+)?errors?\b", re.I)
+
+
+def reported_total(answer: str) -> int | None:
+    """The ERROR total an answer states, read from the first line that mentions both 'total' and 'error'.
+
+    On that line: a number after a label ('Total ERROR events: 38'), else the number written right before
+    'ERROR' ('a total of 54 ERROR events', 'of which 48 were ERROR events'; '200 events' is skipped).
+    If the line is a heading with no number, the next non-empty line is read the same way, then by its first
+    number. HEURISTIC, used only to count how many distinct totals were reported across repetitions; it never
+    decides whether an answer is correct (``grade_answer`` does)."""
+    lines = answer.replace(",", "").splitlines()
+    for i, line in enumerate(lines):
+        low = line.lower()
+        if "total" in low and "error" in low:
+            text = line[low.index("total") + 5:]
+            m = _AFTER_LABEL.match(text) or _BEFORE_ERROR.search(text)
+            if m:
+                return int(m.group(1))
+            nxt = next((l for l in lines[i + 1:] if l.strip()), "")
+            m = _BEFORE_ERROR.search(nxt) or re.search(r"(?<![\w.])(\d+)(?![\d.])", nxt)
+            if m:
+                return int(m.group(1))
+    return None

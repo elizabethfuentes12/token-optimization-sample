@@ -1,7 +1,10 @@
 """HELD-OUT routing set (module 07): 48 requests written BEFORE any router was run on them.
 
 Written by the tutorial's author-assistant, NOT reviewed by the repository owner yet (labels pending owner review).
-No router rule, prompt or threshold was changed after seeing results on this set. The labeling rubric is in
+No router rule, prompt or threshold was changed after seeing results on this set. Two things WERE changed after
+seeing results, and the record discloses both: H06's wording (it now asks for the offer_id the grader requires) and
+the grader (v2, H32: "overall" and "fewest_stops" must commit to one offer id). H20 has the same defect as H06 (its
+request does not ask for offer ids, the grader requires them) and is NOT fixed; see README.md. The labeling rubric is in
 README.md ("Labeling rubric"); in one line:
 
     small = one request to one tool or lookup whose arguments are all in the request, answer is one fact read from it.
@@ -33,6 +36,9 @@ R = {
 }
 
 
+H06_ORIGINAL_TEXT = "Could you look up flights MEX to LAX on 2030-04-05 and tell me which offer is the cheapest, with its price?"
+
+
 def _r(k):
     o, d, dt = R[k]
     return f"{o} to {d} on {dt}"
@@ -46,7 +52,9 @@ CHECKABLE = [
     ("H03", "small", "cheapest", (3,), f"What is the lowest fare {_r(3)}? Include the offer_id."),
     ("H04", "small", "cheapest", (4,), f"Search {_r(4)} and report the offer_id and price of the cheapest result."),
     ("H05", "small", "cheapest", (5,), f"Cheapest {_r(5)}: offer_id and price?"),
-    ("H06", "small", "cheapest", (6,), f"Could you look up flights {_r(6)} and tell me which offer is the cheapest, with its price?"),
+    # H06 was changed AFTER the first run (grader required an offer id the request never asked for). The first wording is kept in
+# H06_ORIGINAL_TEXT; the record reports results with and without the change.
+("H06", "small", "cheapest", (6,), f"Could you look up flights {_r(6)} and tell me which offer is the cheapest, with its offer_id and price?"),
     ("H07", "small", "cheapest", (7,), f"Give me the offer_id and the price of the least expensive flight {_r(7)}."),
     ("H08", "small", "cheapest", (8,), f"Quick lookup: the cheapest flight {_r(8)}, with offer_id and price."),
     # small: airline of the cheapest offer (5)
@@ -134,9 +142,26 @@ def _has_number(answer: str, value: float) -> bool:
     return any(abs(x - value) < 0.005 for x in _nums(answer))
 
 
-def grade(request: dict, answer: str) -> bool:
-    """Deterministic grader for a checkable request. The id kinds (fewest_stops, overall) only require the right id to
-    be present (lenient: an answer that also names other offers still passes); numbers must match to the cent."""
+def _candidates_ids(kind, routes):
+    if kind == "fewest_stops":
+        return {o["offer_id"] for o in sorted(_offers(routes[0]), key=lambda o: o["price_usd"])[:3]}
+    return {_cheapest(r)["offer_id"] for r in routes}
+
+
+def _names_only(answer: str, winner: str, candidates: set[str]) -> bool:
+    """STRICT id check: the answer must commit to the winner. The candidate ids named in the final paragraph (the
+    conclusion) must be exactly {winner}; if the final paragraph names none, the whole answer must name only the winner.
+    An answer that lists the best offer of every route without choosing one fails (the v1 grader passed it)."""
+    paras = [p for p in re.split(r"\n\s*\n", answer.strip()) if p.strip()]
+    last = paras[-1] if paras else answer
+    found = {c for c in candidates if c in last} or {c for c in candidates if c in answer}
+    return found == {winner}
+
+
+def grade(request: dict, answer: str, lenient: bool = False) -> bool:
+    """Deterministic grader for a checkable request (v2). Numbers must match to the cent. For "fewest_stops" and
+    "overall" the answer must COMMIT to the right offer id (see ``_names_only``). ``lenient=True`` is the v1 grader
+    (right id present anywhere), kept only to report how many outcomes the fix changed."""
     kind, routes = request["kind"], [tuple(r) for r in request["routes"]]
     if kind == "cheapest":
         t = _cheapest(routes[0])
@@ -153,10 +178,11 @@ def grade(request: dict, answer: str) -> bool:
         a, b = (_cheapest(r) for r in routes)
         return a["offer_id"] in answer and b["offer_id"] in answer and _has_number(answer, round(a["price_usd"] + b["price_usd"], 2))
     if kind == "fewest_stops":
-        return _fewest_stops_of_three(routes[0])["offer_id"] in answer
+        w = _fewest_stops_of_three(routes[0])["offer_id"]
+        return (w in answer) if lenient else _names_only(answer, w, _candidates_ids(kind, routes))
     if kind == "overall":
         best = min((_cheapest(r) for r in routes), key=lambda o: o["price_usd"])
-        return best["offer_id"] in answer
+        return (best["offer_id"] in answer) if lenient else _names_only(answer, best["offer_id"], _candidates_ids(kind, routes))
     if kind == "diff":
         a, b = (_cheapest(r)["price_usd"] for r in routes)
         return _has_number(answer, round(abs(a - b), 2))

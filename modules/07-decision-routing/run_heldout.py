@@ -3,7 +3,7 @@
     python run_heldout.py --small gpt-4o-mini --large gpt-4o --save ../../docs/validation-results
 
 Part 1, routing decisions (no answer needed): rule router, LLM router (uncertainty on, uncertain goes to large),
-"always large" and "length rule" (more than 15 words means large; the threshold was fixed before the run) on the
+"always large" and "length rule" (more than 15 words means large; the threshold was fixed before the run but AFTER the requests were written: not blind) on the
 48 held-out requests. The 24 tuned labels are scored separately and are never the quoted numbers.
 
 Part 2, real branch: the 36 checkable held-out requests are run once on the small and once on the large model with
@@ -11,7 +11,8 @@ the module 05 lean flight tool; answers are graded in code. A policy picks the t
 and MEASURED answer tokens are those of the tier it picked. The routing call's own tokens are reported only if the
 backend returned usage, otherwise "not reported".
 
-Token budget: about 72 agent runs (about 0.1M tokens for answers) plus 48 + 24 routing calls (about 0.05M).
+Token budget: 72 agent runs (about 54,000 provider-reported answer tokens) plus 72 routing calls (48 held-out, 24 tuned; usage not reported).
+The fixed grader and the all-pairs analysis live in reanalyze_heldout.py (the quoted record is the *_eval2_* one).
 """
 
 from __future__ import annotations
@@ -32,7 +33,7 @@ from token_lab.bench import IncrementalRecord, environment_info  # noqa: E402
 from token_lab.llm import load_env  # noqa: E402
 from token_lab.stats import describe_tokens, paired, success_summary, verdict, wilson  # noqa: E402
 
-LENGTH_WORDS = 15  # fixed BEFORE the held-out run
+LENGTH_WORDS = 15  # fixed before the run, but after the held-out requests were written: NOT a blind threshold
 SYSTEM = "You are a travel assistant. Use the tool as many times as needed, then answer concisely."
 
 

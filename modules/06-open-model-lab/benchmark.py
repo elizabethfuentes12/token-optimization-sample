@@ -1,9 +1,9 @@
-"""Second-model and spread exercise: run the module 05 comparison on ANOTHER model or with sampling on.
+"""Second-model and sampling exercise (EXPLORATORY: one route, repeated runs; the claims come from run_eval.py records): run the module 05 comparison on ANOTHER model or with sampling on.
 
     # another model (local open model or another OpenAI model id):
     LLM_PROVIDER=ollama LLM_MODEL=qwen2.5:3b python benchmark.py --runs 5
     LLM_MODEL=gpt-4o python benchmark.py --runs 3
-    # same model, sampling on, so the runs differ and the spread is not zero:
+    # same model, sampling on, so the runs can differ (this is not the determinism measurement, see module 05 run_determinism.py):
     python benchmark.py --runs 5 --temperature 0.7
 
 This file adds no scenario of its own. It calls ``run_comparison`` from module 05 (same tools, same prompt,

@@ -118,3 +118,28 @@ def test_trial_tools_have_the_same_shapes_as_the_originals():
     assert len(out["naive"]) == spec["n_offers"] and len(out["lean"]) == min(3, spec["n_offers"]) and len(out["cheapest"]) == 1
     assert out["lean"][0]["offer_id"] == out["cheapest"][0]["offer_id"] in spec["acceptable_ids"]
     assert set(out["cheapest"][0]) == {"offer_id", "airline", "price_usd", "departure", "duration_min", "stops"}
+
+
+def test_spread_report_consistency_mode_and_sum_ratio():
+    sol = _load("06_spread_report")
+    rows = []
+    for s in (1, 2):
+        for rep in range(1, 6):
+            rows.append({"variant": "naive", "seed": s, "size": 1, "rep": rep, "correct": s == 1 or rep < 3, "totalTokens": 1000})
+            rows.append({"variant": "lean", "seed": s, "size": 1, "rep": rep, "correct": True, "totalTokens": 100})
+    rep = sol.consistency_report(rows)
+    assert rep["lean"]["all_correct"]["k"] == 2 and rep["naive"]["all_correct"]["k"] == 1
+    assert rep["naive"]["consistent"]["k"] == 1 and rep["naive"]["mixed"]["k"] == 1
+    assert sol.sum_ratio(rows, "naive", "lean") == 0.1
+
+
+def test_named_ids_identifies_the_answer_for_the_spread_count():
+    sys.path.insert(0, str(ROOT / "modules" / "05-observability-and-cost"))
+    import run_determinism as rd
+    assert rd.named_ids("It is off_004_46090207 at 113.27 USD") == "off_004_46090207"
+    assert rd.named_ids("off_002_18282577 or off_004_46090207") == "off_002_18282577,off_004_46090207"
+    assert rd.named_ids("no id") == "none"
+    rows = [{"variant": "naive", "seed": 1, "size": 1, "rep": i, "correct": i < 3,
+             "answer": "off_004_46090207" if i < 3 else "off_002_18282577"} for i in range(1, 6)]
+    s = rd.summarize_determinism(rows, ["naive"])["per_variant"]["naive"]
+    assert s["distinct_values"]["max"] == 2 and s["mixed"]["k"] == 1

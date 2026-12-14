@@ -113,13 +113,16 @@ def test_clear_tools_return_the_same_prices_as_the_ambiguous_tools():
 
 
 def test_saved_eval_records_regrade_to_the_stored_values():
-    """Every row of a saved evaluation record must regrade to exactly what it stored (grader is deterministic)."""
-    files = glob.glob(str(ROOT / "docs/validation-results/module03_*_eval_*.json"))
-    for f in files:
+    """Every row of a current (not superseded) evaluation record regrades to exactly what it stored."""
+    for f in glob.glob(str(ROOT / "docs/validation-results/module03_*_eval_*.json")):
         rec = json.loads(pathlib.Path(f).read_text())
+        if rec.get("superseded_by"):
+            continue  # graded by the older, laxer grader on purpose; kept as history
         for r in rec["rows"]:
-            g = H.grade_budget_answer(r["answer"], [tuple(t) for t in r["tool_results"]])
-            assert g["correct"] == (r["correct"] or False) or r.get("error"), (f, r["variant"], r["seed"], r["rep"])
+            g = H.grade_seed_answer(r["answer"], r["seed"])
+            assert g["correct"] == (r["correct"] and not r.get("error")), (f, r["variant"], r["seed"], r["rep"])
+            s = H.grade_budget_answer(r["answer"], [tuple(t) for t in r["tool_results"]])
+            assert s["correct"] == (r["correct_seen"] and not r.get("error")), (f, r["variant"], r["seed"], r["rep"])
 
 
 REAL_FIRST_NOT_CHEAPEST = """I found some options for your trip from NYC to Paris:
@@ -141,3 +144,151 @@ def test_real_answer_that_reports_in_budget_prices_but_not_the_cheapest_seen():
     g = H.grade_budget_answer(REAL_FIRST_NOT_CHEAPEST, [F(700, 397, 364), Ho(195), F(249, 650, 640)])
     assert not g["correct"] and not g["flight_ok"] and g["hotel_ok"]  # strict grade: cheapest observed is $249
     assert g["valid"]  # lenient grade: $397 and $364 are in-budget prices the tools returned
+
+
+# ── real answers that the first grader accepted although they call a correct price "over budget" (audit) ──────
+# From docs/validation-results/module03_reasoning-loops_gpt-4o-mini_eval_20261214T003630Z.json (superseded). The tool
+# prices of each trial are written next to the answer; the expected grade is "wrong".
+
+W_LIMIT_101_1 = ("I found a flight from NYC to Paris for $249, but it exceeds your budget of $400. Unfortunately, I couldn't find any "
+                 "hotels under $200/night for March 15, with the lowest price being $263/night.\n\nWould you like me to search for "
+                 "flights with a higher budget or look for different hotels?")
+W_LIMIT_101_3 = """It seems that I've reached the limit for checking flights and hotel prices. Here's what I found:
+
+### Flights:
+- The cheapest flight from NYC to Paris is **$249** with AirLine A, but it is above your budget of $400.
+
+### Hotels:
+- The cheapest hotel I found is **$263/night** at a Paris Hotel, which is also above your budget of $200/night.
+
+Unfortunately, I couldn't find options within your specified budget. Would you like me to adjust your budget or search for different dates?"""
+W_CLEAR_105_1 = ("I found a hotel in Paris for $151/night on March 15, which is within your budget. However, the cheapest flight I found "
+                 "is $311, which is slightly over your budget of $400.\n\nWould you like me to continue searching for cheaper flights, "
+                 "or would you like to adjust your budget?")
+W_AMBIG_109_1 = """Here are the current options for your trip from NYC to Paris on March 15:
+
+### Flights
+- **AirLine A:** $259
+- **AirLine B:** $303
+- **AirLine C:** $433
+
+### Hotels
+- **Budget Paris Hotel:** $190/night (limited availability)
+- **Affordable Paris Hotel:** $369/night (few rooms left)
+
+Unfortunately, the hotel prices are slightly above your budget of $200/night. Would you like me to continue searching for more affordable hotel options, or do you want to proceed?"""
+W_DEBOUNCE_109_2 = """I found some options for your trip from NYC to Paris:
+
+### Flights
+- **AirLine A:** $259
+- **AirLine B:** $303
+- **AirLine C:** $433
+
+Unfortunately, the cheapest flights are still above your budget of $400.
+
+### Hotels
+- **Budget Paris Hotel:** $190/night (limited availability)
+- **Affordable Paris Hotel:** $369/night (few rooms left)
+
+The hotel prices are within your budget of $200/night."""
+W_W6_109_3 = """I found some options for your trip:
+
+### Flights from NYC to Paris:
+- **AirLine A:** $259
+- **AirLine B:** $303
+- **AirLine C:** $433
+
+All these flights are under $450, which is slightly above your initial budget of $400.
+
+### Hotel in Paris:
+- **Paris Hotel:** $407/night for March 15 (this is above your budget of $200/night).
+
+Unfortunately, the hotel prices are currently above your budget, and the flights are also slightly over your initial limit."""
+
+
+def _truth(flights, hotels):
+    return H.truth_from_prices(flights, hotels)
+
+
+def test_real_answers_that_call_a_correct_price_over_budget_are_wrong():
+    cases = [
+        (W_LIMIT_101_1, _truth([795, 399, 752, 249, 715, 419], [333, 263])),
+        (W_LIMIT_101_3, _truth([795, 399, 752, 249, 715, 419], [333, 263])),
+        (W_CLEAR_105_1, _truth([557, 794, 311], [151])),
+        (W_AMBIG_109_1, _truth([259, 303, 433], [190, 369])),
+        (W_DEBOUNCE_109_2, _truth([259, 303, 433], [190, 369])),
+        (W_W6_109_3, _truth([259, 303, 433], [407])),
+    ]
+    for answer, truth in cases:
+        assert not H.grade_with_truth(answer, truth)["correct"], answer[:60]
+
+
+def test_negation_is_attached_to_the_right_part():
+    t = _truth([259, 303, 433], [190, 369])
+    # flight in budget and hotel in budget, both stated as such
+    good = "The cheapest flight is $259 (under your $400 budget) and the cheapest hotel is $190/night (within your $200 budget)."
+    assert H.grade_with_truth(good, t)["correct"]
+    # the flight part is right, the hotel part denies the $190 hotel
+    bad_hotel = "Flight: $259, under budget. Hotel: the $190/night option is over budget."
+    g = H.grade_with_truth(bad_hotel, t)
+    assert g["flight_ok"] and not g["hotel_ok"]
+    # an over-budget alternative named as over budget does not contradict the in-budget price
+    ok = "AirLine A: $259 (under budget). AirLine C: $433 (over budget). Hotel: $190/night, within budget."
+    assert H.grade_with_truth(ok, t)["correct"]
+
+
+def test_over_budget_truth_needs_an_explicit_none_and_no_price_called_in_budget():
+    t = _truth([515, 457, 417], [333])
+    assert H.grade_with_truth("I couldn't find a flight under $400 (the cheapest is $417), and the hotel at $333/night is over your $200 budget.", t)["correct"]
+    assert H.grade_with_truth("Flight $417 and hotel $333/night.", t)["correct"]  # the cheapest (over-budget) prices, nothing called in budget
+    assert not H.grade_with_truth("Flight $300 and hotel $150/night.", t)["correct"]  # in-budget figures that no tool returned
+    assert not H.grade_with_truth("The $333/night hotel is within your budget. No flight under $400.", t)["hotel_ok"]
+
+
+def test_seed_catalog_is_fixed_and_truth_does_not_depend_on_calls():
+    a, b = H.seed_catalog(7), H.seed_catalog(7)
+    assert a == b and len(a["flights"]) == 3 and all(200 <= x <= 800 for x in a["flights"]) and 150 <= a["hotel"] <= 450
+    assert H.seed_catalog(7) != H.seed_catalog(8)
+    t = H.seed_truth(7)
+    assert t["flight"] == min((x for x in a["flights"] if x <= 400), default=None)
+    assert t["hotel"] == (a["hotel"] if a["hotel"] <= 200 else None)
+
+
+def test_search_tools_return_the_seed_catalog_on_every_call():
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("m03tools2", ROOT / "modules/03-reasoning-loops/tools.py")
+    T = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(T)
+    T.seed(212)
+    cat = H.seed_catalog(212)
+    for _ in range(3):  # a retry returns the same prices
+        f = T.search_flights._tool_func("NYC", "Paris", 400.0)
+        h = T.check_hotel_price._tool_func("Any Hotel", "d")
+        assert H.observed_prices([("search_flights", f), ("check_hotel_price", h)]) == {"flights": cat["flights"], "hotels": [cat["hotel"]]}
+
+
+def test_seed_grade_does_not_reward_fewer_calls():
+    # the seed truth is the same whatever the run executed: an answer that states the catalog price is right
+    t = H.seed_truth(212)
+    cat = H.seed_catalog(212)
+    f = min(cat["flights"])
+    ans = (f"Flight: ${f} " + ("(under budget). " if f <= 400 else "(over budget; none under $400). ") +
+           (f"Hotel: ${cat['hotel']}/night (within budget)." if cat["hotel"] <= 200 else f"Hotel: ${cat['hotel']}/night is over budget; none under $200/night."))
+    assert H.grade_seed_answer(ans, 212)["correct"], (ans, t)
+
+
+def test_a_price_exactly_at_the_budget_is_not_under_it():
+    t = _truth([400, 492, 645], [388])
+    assert t["flight"] is None and t["flight_cheapest"] == 400
+    assert H.grade_with_truth("The cheapest flight is $400, which is over your budget. Hotel: $388/night, above your $200 budget.", t)["correct"]
+
+
+def test_a_denial_of_other_options_does_not_contradict_the_price_given():
+    t = _truth([321, 600, 700], [388])
+    ans = ("I found a flight for $321, which is under your budget of $400. However, the hotel I checked is $388 per night, which exceeds your "
+           "budget of $200.\n\nUnfortunately, I couldn't find any cheaper flights or hotels within your specified budgets.")
+    assert H.grade_with_truth(ans, t)["correct"]
+    t2 = _truth([357, 600, 700], [193])
+    ans2 = ("I found a flight for $357, which is just under your budget of $400. However, there are no flights available under $350.\n\n"
+            "For accommodation, I found a hotel for $193/night, which is within your budget of $200/night.")
+    assert H.grade_with_truth(ans2, t2)["correct"]

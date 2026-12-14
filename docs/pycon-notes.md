@@ -47,17 +47,18 @@ The tutorial is 180 minutes of teaching. These are the four blocks, in 30-minute
 | C. Decide and check in code | 03, 08, 07, and 04 as a short demo | 60 |
 | D. Prove it and apply it | 06, then apply one technique to your own agent | 30 |
 
-Framing decided with the author: build better AI agents in Python. The harness (code around the model: pointers, tool filters, hooks, guards, validators, typed decisions) makes answers more deterministic, and saves tokens when it applies. Correctness first, tokens second.
+Framing decided with the author: build better AI agents in Python. The harness (code around the model: pointers, tool filters, hooks, guards, validators, typed decisions) makes agents more correct where code can do the counting, comparing and checking, and saves tokens when it also shrinks what the model reads. It costs tokens when it adds checks or polling. Correctness first, tokens second.
 
 ## What the evidence supports (so the proposal does not overclaim)
 
-All from `*_eval_*` records in [validation-results/](validation-results/) that meet [evaluation-standard.md](evaluation-standard.md), listed in [validation-plan.md](validation-plan.md), on OpenAI `gpt-4o-mini` unless noted (2026-12-14). Earlier records (N=3 or N=5) are exploratory and are not quoted:
+All from `*_eval_*` and `*_determinism_*` records in [validation-results/](validation-results/) that meet [evaluation-standard.md](evaluation-standard.md), listed in [validation-plan.md](validation-plan.md), on OpenAI `gpt-4o-mini` unless noted (2026-12-14). Earlier and superseded records are not quoted. The full table is in the [README](../README.md#what-do-the-measurements-show):
 
-- Python computing the answer was correct where the model reading the data was not: module 01, 30/30 for the manual pointer and for the selective tool against 1/30 for the naive variant (paired token ratios 0.040 and 0.018). The native `ContextOffloader` was 0/30 and used more tokens (ratio 1.13).
-- A gate before the tool and a verifier after it took booking tasks from 19/60 (baseline) to 60/60 correct, with no false "booked" claim in the 60/60 (module 08). The verifier costs tokens: mean ratio 1.27 against baseline (interval 1.17 to 1.37).
-- A lean tool output cut tokens on both `gpt-4o-mini` and `gpt-4o` (modules 05 and 06: paired median ratio 0.120 and 0.121), with 36/36 correct. Naive was 28/36 on `gpt-4o-mini` and 35/36 on `gpt-4o`, so that is a token saving, and a correctness gain only on `gpt-4o-mini`; it is not evidence that a harness beats a bigger model.
+- Python computing the answer was correct where the model reading the data was not: module 01, 30/30 (89% to 100%) for the manual pointer and 30/30 (89% to 100%) for the selective tool against 1/30 (1% to 17%) for the naive variant (summed-token ratios 0.0265 and 0.0121). The native `ContextOffloader` was 0/30 and used more tokens (ratio 1.09).
+- A gate before the tool and a verifier after it took booking tasks from 25/75 (baseline) to 75/75 correct (module 08). The verifier costs tokens: summed-token ratio 1.29 against baseline (interval 1.27 to 1.32). Rules written in the prompt did not replace it: `gpt-4o-mini` refused every valid booking.
+- A lean tool output cut tokens on both `gpt-4o-mini` and `gpt-4o` (modules 05 and 06: summed-token ratio 0.12 and 0.12), with 36/36 correct. Naive was 28/36 (62% to 88%) on `gpt-4o-mini` and 35/36 (86% to 100%) on `gpt-4o`, so that is a token saving, and a correctness gain only on `gpt-4o-mini` (p = 0.008; seed-level sign test 7 / 0 / 5 seeds, p = 0.016); it is not evidence that a harness beats a bigger model.
+- Determinism, from the two records with 5 repetitions per seed at temperature 0.7: the harness variants were right in every repetition on 10/10 seeds (module 01) and 12/12 seeds (module 05), the naive variant on 0/10 and 6/12. The graded outcome repeating more often is not supported (p = 0.25), because the naive variant was already consistent, mostly by being consistently wrong.
 
-State the negative and partial results, not hide them: the debounce hook with window 3 did nothing (module 03), the async handle costs tokens (module 04), top-3 tool filtering lost accuracy on held-out questions (module 02: 18/41 against 38/41), and routing showed no benefit (module 07; labels not owner-reviewed). Wording to avoid: "model size does not matter". Earlier open-model runs (`qwen2.5` 3b and 7b) are exploratory and are not comparable to the evaluation records.
+State the negative and partial results, not hide them: windows 3 and 6 of the debounce hook did nothing detectable (module 03), the async handle costs tokens (module 04), top-3 tool filtering lost accuracy on held-out questions (module 02: 18/41 against 38/41), and routing showed no detectable benefit (module 07; labels not owner-reviewed). Wording to avoid: "model size does not matter". Earlier open-model runs (`qwen2.5` 3b and 7b) are exploratory and are not comparable to the evaluation records.
 
 Still not run: the laptop open-model phase (Ollama), and the Strands Decider on this rework. Say so if asked.
 
@@ -68,7 +69,7 @@ Still not run: the laptop open-model phase (Ollama), and the Strands Decider on 
 - [ ] Audience level: **Some experience**. State the background: Python functions, classes and virtual environments; has called an LLM API with tool calling; knows what a token is. Say what you do not teach.
 - [ ] Format: how much is lecture, exercises, discussion.
 - [ ] Outline: the 4 blocks with timings in 30-minute increments, activities in each, and detail.
-- [ ] Learning goals attendees can verify (for example: label MEASURED against ESTIMATE, show a saving whose gap is larger than the run-to-run spread, replace a model check with a code check).
+- [ ] Learning goals attendees can verify (for example: label MEASURED against ESTIMATE, show a saving whose summed-token ratio interval is below 1, replace a model check with a code check).
 - [ ] Buffer plan: what you cut if slow and what you add if fast (per block in [instructor-guide.md](instructor-guide.md)).
 - [ ] Internet plan before and during the tutorial.
 - [ ] Past experience, and an English Example Presentation of your own materials.

@@ -2597,5 +2597,177 @@
         "cheapest": "6/6"
       }
     }
-  }
+  },
+  "stats_v2": {
+    "stats_version": {
+      "module": "token_lab.stats",
+      "sha256_12": "f9ba65998676",
+      "date_utc": "2026-12-14T02:23:47Z",
+      "rules": "docs/evaluation-standard.md rules 6, 7, 8 (cluster bootstrap by seed, exact McNemar, sum ratio)"
+    },
+    "n_rows": 108,
+    "seeds": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "by_variant": {
+      "naive": {
+        "success": {
+          "successes": 28,
+          "n": 36,
+          "rate": 0.7778,
+          "ci95": [
+            0.6192,
+            0.8828
+          ]
+        },
+        "tokens": {
+          "n": 36,
+          "median": 4861.0,
+          "p25": 3300.75,
+          "p75": 5765.5,
+          "min": 2178.0,
+          "max": 7966.0,
+          "mean": 4755.5833
+        },
+        "errors": 0
+      },
+      "lean": {
+        "success": {
+          "successes": 36,
+          "n": 36,
+          "rate": 1.0,
+          "ci95": [
+            0.9036,
+            1.0
+          ]
+        },
+        "tokens": {
+          "n": 36,
+          "median": 584.0,
+          "p25": 581.0,
+          "p75": 587.0,
+          "min": 577.0,
+          "max": 594.0,
+          "mean": 584.1111
+        },
+        "errors": 0
+      },
+      "cheapest": {
+        "success": {
+          "successes": 36,
+          "n": 36,
+          "rate": 1.0,
+          "ci95": [
+            0.9036,
+            1.0
+          ]
+        },
+        "tokens": {
+          "n": 36,
+          "median": 463.0,
+          "p25": 461.0,
+          "p75": 466.0,
+          "min": 456.0,
+          "max": 471.0,
+          "mean": 463.3611
+        },
+        "errors": 0
+      }
+    },
+    "paired": {
+      "naive->lean": {
+        "pairs": 36,
+        "clusters": 12,
+        "success_table": {
+          "both": 28,
+          "only_naive": 0,
+          "only_lean": 8,
+          "neither": 0
+        },
+        "mcnemar_p": 0.00781,
+        "success_diff_mean": 0.2222,
+        "success_diff_ci95": [
+          0.1111,
+          0.3333
+        ],
+        "token_ratio_sum": 0.1228,
+        "token_ratio_sum_ci95": [
+          0.113,
+          0.1355
+        ],
+        "token_ratio_median": 0.1205,
+        "token_ratio_ci95": [
+          0.113,
+          0.1355
+        ],
+        "verdict": "more correct (interval above 0); fewer tokens"
+      },
+      "naive->cheapest": {
+        "pairs": 36,
+        "clusters": 12,
+        "success_table": {
+          "both": 28,
+          "only_naive": 0,
+          "only_cheapest": 8,
+          "neither": 0
+        },
+        "mcnemar_p": 0.00781,
+        "success_diff_mean": 0.2222,
+        "success_diff_ci95": [
+          0.1111,
+          0.3333
+        ],
+        "token_ratio_sum": 0.0974,
+        "token_ratio_sum_ci95": [
+          0.0896,
+          0.1076
+        ],
+        "token_ratio_median": 0.0955,
+        "token_ratio_ci95": [
+          0.0896,
+          0.1076
+        ],
+        "verdict": "more correct (interval above 0); fewer tokens"
+      },
+      "lean->cheapest": {
+        "pairs": 36,
+        "clusters": 12,
+        "success_table": {
+          "both": 36,
+          "only_lean": 0,
+          "only_cheapest": 0,
+          "neither": 0
+        },
+        "mcnemar_p": 1.0,
+        "success_diff_mean": 0.0,
+        "success_diff_ci95": [
+          0.0,
+          0.0
+        ],
+        "token_ratio_sum": 0.7933,
+        "token_ratio_sum_ci95": [
+          0.7924,
+          0.7943
+        ],
+        "token_ratio_median": 0.7936,
+        "token_ratio_ci95": [
+          0.7924,
+          0.7943
+        ],
+        "verdict": "no detectable change in correctness; fewer tokens"
+      }
+    }
+  },
+  "stats_v2_note": "Recomputed from the raw rows with the stats version above. The older 'summary'/'stats' paired numbers (median ratio, no McNemar) are superseded by stats_v2."
 }

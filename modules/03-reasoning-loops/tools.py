@@ -7,12 +7,22 @@ endlessly. Tools WITH SUCCESS/FAILED states let agents know when to stop.
 from strands import tool
 import random
 
-# Seeded so runs are comparable. Call seed(n) before each run; the same seed and the same sequence of
-# calls return the same prices. (The original used `secrets`, which cannot be seeded.)
+from token_lab.m03_helpers import seed_catalog
+
+# Seeded so runs are comparable. Call seed(n) before each run.
+#  * The booking tools draw from a seeded stream (the same seed and sequence of calls give the same results).
+#  * The SEARCH tools (search_flights, check_hotel_price and their _clear twins) return the seed's FIXED price
+#    catalog (token_lab.m03_helpers.seed_catalog): the same three fares and the same nightly hotel price on every
+#    call, whatever the hotel name or date. "Prices change frequently" in the result text is the ambiguous
+#    wording that invites a retry; a retry never returns a different price. This makes the correct answer a
+#    function of the seed alone (ground truth does not depend on how many calls a run makes).
 _rng = random.Random(0)
+_SEED = 0
 
 
 def seed(n: int) -> None:
+    global _SEED
+    _SEED = n
     _rng.seed(n)
 
 
@@ -31,7 +41,7 @@ def search_flights(origin: str, destination: str, max_price: float = 500.0) -> s
         max_price: Maximum price in USD
     """
     # Always returns partial results — agent never knows if it found the best deal
-    prices = [_randbelow(601) + 200 for _ in range(3)]  # 200-800
+    prices = seed_catalog(_SEED)["flights"]  # 200-800, fixed per seed
     airlines = ["AirLine A", "AirLine B", "AirLine C"]
     results = [f"  {a}: ${p}" for a, p in zip(airlines, prices)]
     matching = [p for p in prices if p <= max_price]
@@ -51,9 +61,9 @@ def check_hotel_price(hotel: str, check_in: str) -> str:
         hotel: Hotel name
         check_in: Check-in date
     """
-    price = _randbelow(301) + 150  # 150-450
+    price = seed_catalog(_SEED)["hotel"]  # 150-450, fixed per seed
     statuses = ["limited availability", "selling fast", "few rooms left"]
-    status = statuses[_randbelow(len(statuses))]
+    status = statuses[_SEED % len(statuses)]
     return f"{hotel}: ${price}/night ({status}) for {check_in}. Prices may change — check again for latest."
 
 
@@ -100,7 +110,7 @@ def search_flights_clear(origin: str, destination: str, max_price: float = 500.0
         destination: Arrival city
         max_price: Maximum price in USD
     """
-    prices = [_randbelow(601) + 200 for _ in range(3)]  # same draws as search_flights
+    prices = seed_catalog(_SEED)["flights"]  # same prices as search_flights
     airlines = ["AirLine A", "AirLine B", "AirLine C"]
     results = [f"  {a}: ${p}" for a, p in zip(airlines, prices)]
     matching = [p for p in prices if p <= max_price]
@@ -119,7 +129,7 @@ def check_hotel_price_clear(hotel: str, check_in: str) -> str:
         hotel: Hotel name
         check_in: Check-in date
     """
-    price = _randbelow(301) + 150  # same draws as check_hotel_price
+    price = seed_catalog(_SEED)["hotel"]  # same price as check_hotel_price
     statuses = ["limited availability", "selling fast", "few rooms left"]
-    status = statuses[_randbelow(len(statuses))]
+    status = statuses[_SEED % len(statuses)]
     return f"SUCCESS: {hotel}: ${price}/night ({status}) for {check_in}. This price is final and confirmed."

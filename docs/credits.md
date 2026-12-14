@@ -30,7 +30,7 @@ Not verified: any hackathon or conference credit program for OpenAI or the provi
 1. **Offline first.** Every module has an offline part that needs only Python. This is what PyCon asks for and it is what you can promise.
 2. **Open-model fallback with Ollama** for the live parts (`LLM_PROVIDER=ollama`). This is the next phase: the path exists and earlier records ran on it, but the reworked modules have not been re-run on a laptop. When it is tested, prepare a local mirror or USB stick with the model files, because conference Wi-Fi may be under 1 Mbps per person. Small models loop and pick tools worse, but absolute token counts differ from OpenAI. Compare before and after on the same model.
 3. **Bring your own key (optional).** Attendees who already have an OpenAI key put it in `.env` as `OPENAI_API_KEY`. State in the proposal that this is optional.
-4. **Instructor demo on OpenAI.** Run the live comparisons yourself on your key and show the numbers, or show the saved records. The full 2026-12-14 evaluation used about 4.7 million measured tokens (see the last section); price it with the provider's current page. Check the current price page; the repo hard-codes no prices.
+4. **Instructor demo on OpenAI.** Run the live comparisons yourself on your key and show the numbers, or show the saved records. The full 2026-12-14 evaluation, including the superseded runs, used 9,054,601 measured tokens (see the last section); price it with the provider's current page. Check the current price page; the repo hard-codes no prices.
 5. **Shared key only as a last resort**, and only if a sponsor provides it in writing. If you do:
    - Never put the key on a slide, in the repository, in chat history that gets archived, or on a printed handout.
    - Create a dedicated project key with an expiry date and a hard spend limit (OpenAI guide above), and revoke it right after the session.
@@ -41,6 +41,36 @@ Not verified: any hackathon or conference credit program for OpenAI or the provi
 
 ## Honest status of the live paths
 
-The reworked modules 00 to 08 were evaluated live on OpenAI `gpt-4o-mini` on 2026-12-14 under the evaluation standard (module 06 also on `gpt-4o`, module 07's large model is `gpt-4o`). Earlier runs on 2026-12-13 are exploratory. Records are in [validation-results/](validation-results/) and listed in [validation-plan.md](validation-plan.md). `tests/test_live_wiring.py` still runs a real Strands agent against a **fake local server**, so it proves plumbing only. Not run: the reworked modules on a laptop with Ollama.
+The reworked modules 00 to 08 were evaluated live on OpenAI `gpt-4o-mini` on 2026-12-14 under the evaluation standard (module 06 also on `gpt-4o`, module 07's large model is `gpt-4o`), and re-run after an independent audit. Earlier runs on 2026-12-13 are exploratory, and the first evaluation records of modules 02, 03, 04, 07 and 08 are superseded. Records are in [validation-results/](validation-results/) and listed in [validation-plan.md](validation-plan.md). `tests/test_live_wiring.py` still runs a real Strands agent against a **fake local server**, so it proves plumbing only. Not run: the reworked modules on a laptop with Ollama.
 
-Tokens of the 2026-12-14 evaluation records (MEASURED, provider-reported): 4,696,978 in total, of which 4,461,208 are `gpt-4o-mini` and 235,770 are `gpt-4o` (module 06 and module 07's large-model runs). Module 01 alone is 2,302,761. The LLM router's routing calls in module 07 report no usage and are not counted, and module 01's cost probe (about 150,000 tokens) is not in a record. The earlier 2026-12-13 runs used an estimated 1.5M `gpt-4o-mini` and 30k `gpt-4o` tokens on top. No bill was checked. Convert any record with your own prices using `scripts/tokens_to_cost.py`. Run each live notebook once with your own key or model and record your own numbers before you teach.
+Tokens of the 2026-12-14 evaluation (MEASURED, provider-reported, summed from the `input` and `output` tokens of every row of each record):
+
+| Record | Model | Input tokens | Output tokens | Total tokens |
+|---|---|--:|--:|--:|
+| `module01_context-overflow_gpt-4o-mini_eval_20261214T003508Z.json` | `gpt-4o-mini` | 2,268,152 | 34,609 | 2,302,761 |
+| `module01_determinism_gpt-4o-mini_20261214T022110Z.json` | `gpt-4o-mini` | 1,241,724 | 18,033 | 1,259,757 |
+| `module02_tool-selection_gpt-4o-mini_eval_20261214T022709Z.json` | `gpt-4o-mini` | 432,012 | 34,429 | 466,441 |
+| `module03_reasoning-loops_gpt-4o-mini_eval_20261214T022451Z.json` | `gpt-4o-mini` | 441,974 | 53,671 | 495,645 |
+| `module04_mcp-async_gpt-4o-mini_eval_20261214T022800Z.json` | `gpt-4o-mini` | 1,764,525 | 47,090 | 1,811,615 |
+| `module05_cost-report_gpt-4o-mini_eval_20261214T003809Z.json` | `gpt-4o-mini` | 201,170 | 7,672 | 208,842 |
+| `module05_determinism_gpt-4o-mini_20261214T022222Z.json` | `gpt-4o-mini` | 334,115 | 12,783 | 346,898 |
+| `module06_second-model_gpt-4o_eval_20261214T004212Z.json` | `gpt-4o` | 201,170 | 7,690 | 208,860 |
+| `module06_second-model_gpt-4o-mini_eval_20261214T004453Z.json` | `gpt-4o-mini` | 201,170 | 7,740 | 208,910 |
+| `module07_routing_gpt-4o-mini_eval2_20261214T022138Z.json` (small model runs) | `gpt-4o-mini` | 23,001 | 4,951 | 27,952 |
+| `module07_routing_gpt-4o-mini_eval2_20261214T022138Z.json` (large model runs) | `gpt-4o` | 23,001 | 4,506 | 27,507 |
+| `module08_validate-and-verify_gpt-4o-mini_eval_20261214T022408Z.json` | `gpt-4o-mini` | 204,192 | 36,718 | 240,910 |
+| **Subtotal, records in use** | `gpt-4o-mini` | 7,112,035 | 257,696 | 7,369,731 |
+| **Subtotal, records in use** | `gpt-4o` | 224,171 | 12,196 | 236,367 |
+| `module03_reasoning-loops_gpt-4o-mini_eval_20261214T003630Z.json` (superseded run) | `gpt-4o-mini` | 400,489 | 52,781 | 453,270 |
+| `module04_mcp-async_gpt-4o-mini_eval_20261214T004725Z.json` (superseded run) | `gpt-4o-mini` | 812,951 | 29,469 | 842,420 |
+| `module08_validate-and-verify_gpt-4o-mini_eval_20261214T003538Z.json` (superseded run) | `gpt-4o-mini` | 128,386 | 24,427 | 152,813 |
+| **Total** | `gpt-4o-mini` | 8,453,861 | 364,373 | 8,818,234 |
+| **Total** | `gpt-4o` | 224,171 | 12,196 | 236,367 |
+| **Total, both models** | | 8,678,032 | 376,569 | 9,054,601 |
+
+- The superseded evaluation runs of modules 02 and 07 (264,840 and 54,262 tokens) are not added: their rows are carried unchanged inside the records in use, which already count them. The superseded runs of modules 03, 04 and 08 were separate model calls and are added.
+- 7,606,098 tokens are in the 11 records in use and 1,448,503 in the three extra superseded runs, 9,054,601 in total, of which 236,367 are `gpt-4o`.
+- Not counted: module 01's cost probe (about 150,000 tokens, not in a record), the LLM router's routing calls and the typed decision's own calls (the backend reports no usage), the exploratory notebook runs, and the runs of 2026-12-13 (an estimated 1.5M `gpt-4o-mini` and 30k `gpt-4o` tokens, estimated from measured counts).
+- **Estimated cost, not a bill.** Cost is `input_tokens / 1,000,000 x price_in + output_tokens / 1,000,000 x price_out` with the prices of your provider's current page, per model. The repo hard-codes no prices, and no bill was checked. `scripts/tokens_to_cost.py` does the same for one record.
+
+Run each live notebook once with your own key or model and record your own numbers before you teach.
