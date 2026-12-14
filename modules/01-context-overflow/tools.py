@@ -24,7 +24,7 @@ from strands import tool, ToolContext
 import json
 from datetime import datetime
 
-from token_lab.m01_helpers import DEFAULT_SEED, generate_log_events
+from token_lab.m01_helpers import active_seed, generate_log_events
 
 
 # ── Shared log generation ─────────────────────────────────────────────────────
@@ -35,7 +35,7 @@ def _generate_log_events(app_name: str, hours: int, include_trace: bool = True) 
     The generator lives in token_lab.m01_helpers (standard library only) so offline_demo.py can use it
     without importing strands. Ground truth (true error counts) is computed from the same data in Python.
     """
-    return generate_log_events(app_name, hours, include_trace, seed=DEFAULT_SEED)
+    return generate_log_events(app_name, hours, include_trace, seed=active_seed())
 
 
 # ── Single-agent tools (test_context_overflow.py) ────────────────────────────

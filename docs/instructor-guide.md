@@ -66,31 +66,51 @@ Module READMEs state each module's full length (15 to 25 minutes). The block min
 
 ## Live runs: what to pre-record or pre-run
 
+**Rule for the room.** A live demo in the room is a single exploratory run. Say so out loud ("one run, it teaches the mechanism, it is not a rate") and never read its numbers as a result. The slides quote only the `*_eval_*` records, which meet [evaluation-standard.md](evaluation-standard.md): k/n with a 95% Wilson interval, median tokens, and a paired verdict. If a live run disagrees with the record, show both and explain that one run is exploratory.
+
 Run every live notebook once on your provider before the session. The executed notebooks keep their outputs as the fallback in the room. Do not run these live with the whole room:
 
-| Run | Why pre-record | Fallback to show |
+| Run | Why pre-record | Fallback to show (evaluation record) |
 |-----|----------------|------------------|
-| Module 01, four variants N=3 | The naive variant can run to the output-token limit (two of three runs failed in the record) | [module01 record](validation-results/module01_context-overflow_gpt-4o-mini_20261213T223800Z.json) and the notebook outputs |
-| Module 02, `run_comparison.py` | 57 requests per variant, three variants | [module02 record](validation-results/module02_tool-selection_gpt-4o-mini_20261213T231410Z.json) |
-| Module 03, five scenarios, N=3 | Prices are seeded but the loop length varies from 4 to 8 calls | [module03 record](validation-results/module03_reasoning-loops_gpt-4o-mini_20261213T223953Z.json) |
-| Module 04, 3 scenarios x 3 variants, N=3 (about 8 minutes) | Jobs take 10 to 30 seconds of wall time | [module04 record](validation-results/module04_mcp-async_gpt-4o-mini_20261213T225741Z.json) |
-| Module 08, `run_validate.py --runs 5` | 15 agent runs of six tasks | [module08 record](validation-results/module08_validate-and-verify_gpt-4o-mini_20261213T223621Z.json) |
-| Module 07, LLM router and branch | 72 decisions, plus six requests on two models | [routing](validation-results/module07_routing_gpt-4o-mini_20261213T223946Z.json), [branch](validation-results/module07_routing-branch_gpt-4o-mini_20261213T224146Z.json) |
-| Module 06, second model | Needs `gpt-4o` access | [gpt-4o](validation-results/module06_second-model-spread_gpt-4o_20261213T223816Z.json), [gpt-4o-mini](validation-results/module06_second-model-spread_gpt-4o-mini_20261213T223738Z.json) |
+| Module 01, four variants | The naive variant can run to the output-token limit | [module01 eval record](validation-results/module01_context-overflow_gpt-4o-mini_eval_20261214T003508Z.json) and the notebook outputs |
+| Module 02, `run_comparison.py` | 5 variants x 51 questions | [module02 eval record](validation-results/module02_tool-selection_gpt-4o-mini_eval_20261214T003740Z.json) |
+| Module 03, five variants | Prices are seeded but the loop length varies from 5 to 14 executed calls | [module03 eval record](validation-results/module03_reasoning-loops_gpt-4o-mini_eval_20261214T003630Z.json) |
+| Module 04, 3 scenarios x 3 variants | Jobs take 10 to 30 seconds of wall time, and the evaluation runs one trial at a time | [module04 eval record](validation-results/module04_mcp-async_gpt-4o-mini_eval_20261214T004725Z.json) |
+| Module 08, four variants | 240 agent runs | [module08 eval record](validation-results/module08_validate-and-verify_gpt-4o-mini_eval_20261214T003538Z.json) |
+| Module 07, held-out routers and answers | 48 routing decisions per router, plus 72 agent runs on two models | [module07 eval record](validation-results/module07_routing_gpt-4o-mini_eval_20261214T004022Z.json) |
+| Module 06, second model | Needs `gpt-4o` access | [gpt-4o](validation-results/module06_second-model_gpt-4o_eval_20261214T004212Z.json), [gpt-4o-mini at 0.7](validation-results/module06_second-model_gpt-4o-mini_eval_20261214T004453Z.json) |
 
 Good live candidates: `check_setup.py --live`, module 05 (three variants, one run each), and a single module 02 question. Budget a few cents per attendee on `gpt-4o-mini` for those (check the provider's price page; the repo hard-codes no prices).
 
+### Evaluation budgets and runtimes
+
+The full evaluations are for you, before the event, not for the room. Rerun them to check that your provider and model still give the same verdicts, and expect the numbers to differ a little (the records were measured on 2026-12-14). Token counts below come from the records.
+
+| Module | Evaluation | Measured tokens in the record | Runtime |
+|:-:|---|--:|---|
+| 01 | `modules/01-context-overflow/test_context_overflow.py` (4 variants x 30 trials) | 2,302,761 (about 2.3M), plus about 150,000 for the cost probe it runs first | The largest token bill of all modules. `--naive-sizes 100,200` or `--seeds 5` shrink it, but fewer than 30 trials per variant is exploratory |
+| 02 | `modules/02-tool-selection/run_comparison.py` (5 variants x 51 questions) | 264,840 (agent calls only) | not timed |
+| 03 | `modules/03-reasoning-loops/eval_reasoning_loops.py` (150 trials) | 453,270 | about 25 minutes with 4 worker processes |
+| 04 | `modules/04-mcp-async/eval_mcp_async.py` (180 trials) | 842,420 | about 51 minutes, strictly sequential on purpose (timing is a metric) |
+| 05 | `modules/05-observability-and-cost/run_eval.py --seeds 12` (108 trials) | 208,842 | not timed |
+| 06 | the same `run_eval.py` with `LLM_MODEL=gpt-4o` or `--temperature 0.7` (108 trials each) | 208,860 and 208,910 | not timed |
+| 07 | `modules/07-decision-routing/run_heldout.py` (72 agent runs, 48 held-out requests per router) | 54,262 answer tokens; the LLM router's routing calls are not reported | not timed |
+| 08 | `modules/08-validate-and-verify/run_eval.py` (240 trials) | 152,813 | not timed |
+
+Total of the records: about 4.70 million measured tokens. Modules 03 and 04 accept `--summarize <record>` to reprint a record without calling the model. Time the "not timed" rows on your network when you rerun them and write the figure here.
+
 ## Say these out loud
 
-These results are negative, partial or costly. Teach them as results, not as footnotes:
+These results are negative, partial or costly. Teach them as results from the evaluation records, not as footnotes. Quote each with its k/n and interval from the README table.
 
-- **Module 03: the debounce hook saved nothing.** Window 3 blocked 0 calls because the loop alternates two tools; window 6 blocked some calls and the mean tokens did not drop (2,343 against 2,380). Clear tool states (502 tokens, no hook) beat guarding. The hard limit capped cost and cut completeness to 1/3.
-- **Module 04 costs tokens.** The handle gives a response in about 2 s, but every poll is a model turn (861 tokens blocking against 10,387 with `wait_seconds=0` on the `ok` scenario). `wait_seconds=10` brought it to 1,529. With `wait_seconds=0` the agent gave up on a hung job in 3 of 3 runs.
-- **Module 08 costs tokens.** The gate is free; the verifier added about 1,000 tokens per run (3,986 against 2,980) and took the runs from 0/5 to 5/5 on all six tasks.
-- **Module 07 saved nothing in the real branch.** The router sent all six requests to the large model. The labels are not owner-reviewed, and the rule router's 24/24 is a fit.
-- **Module 02: the hook lost accuracy on held-out questions** (15/27 against 27/27 with all tools).
-- **Module 01: the native `ContextOffloader` did not save tokens** on a question that needs every event.
-- **The core claim is limited.** Python deciding or checking gave correct answers where the model reading or claiming did not (modules 01 and 08). The gpt-4o-mini against gpt-4o data in module 06 shows a token saving, not that a harness beats a bigger model.
+- **Module 01: the native `ContextOffloader` did not help.** It was right in 0/30 and used more tokens than the naive variant (ratio 1.13). Python counting (pointer, selective tool) was right 30/30.
+- **Module 02: top-k filters lost correctness on held-out questions.** Top-3 was right in 18/41 and top-5 in 21/41, against 38/41 with all 33 tools. The fallback (35/41) and the typed decision (41/41) kept correctness; the typed decision's own call reports no usage, so its token cost is unknown.
+- **Module 03: window 3 did nothing and clear tool states did nothing on this task.** Window 6 had fewer loops (22/27 against 30/30) and used more tokens (ratio 1.17). `LimitToolCounts` ended the loop (0/30) with fewer tokens (ratio 0.672) and no detectable change in correctness.
+- **Module 04 costs tokens and, with `wait_seconds=0`, correctness.** 41/60 against 60/60 for the blocking tool, at about 11.7x the tokens. `wait_seconds=10` was 60/60 at 1.78x the tokens. The handle returns control early; the result does not arrive sooner.
+- **Module 05 and 06: the saving holds, the correctness gain does not carry to `gpt-4o`.** Naive was 28/36 on `gpt-4o-mini` and 35/36 on `gpt-4o` (no detectable change in correctness); lean was 36/36 on both at about 0.12 of the tokens. This is a token saving, not evidence that a harness beats a bigger model.
+- **Module 07: routing showed no benefit here.** On 48 held-out requests the LLM router was right 26/48, the length rule 43/48, the keyword rule 35/48 and always large 24/48, and routing saved no measurable tokens. The labels were written by the assistant and the owner has not reviewed them.
+- **Module 08: the verifier costs tokens.** Baseline 19/60, gate 36/60, gate + verifier 60/60. The gate costs no tokens; gate + verifier used a mean of 1.27 times the baseline tokens.
+- **The core claim is limited.** The harness improved correctness where the model had to count, compare or report outcomes it could not see (modules 01, 05, 08). It was tested on one vendor, one model family, temperature 0, with synthetic seeds.
 - **Metered models.** To show what a saving is worth, run `python scripts/tokens_to_cost.py <record.json> --price-in X --price-out Y` with the provider's current prices (an estimate from measured tokens, not a bill).
 
 ## Connectivity plan (conference Wi-Fi can be under 1 Mbps per person)
@@ -110,6 +130,7 @@ PyCon US 2027 tutorials are not recorded (see [pycon-notes.md](pycon-notes.md)).
 
 - [ ] `pip install -r requirements-dev.txt` and run `python -m pytest -q`.
 - [ ] Run `python scripts/check_setup.py --live` on the room's network.
-- [ ] Run each live notebook once on your chosen provider and keep your own numbers. The tables in the READMEs are from 2026-12-13; model output varies, so do not quote them as this run.
-- [ ] Repeat any claim of "A beats B" at least 3 times and show the spread (module 06).
+- [ ] Run each live notebook once on your chosen provider and keep your own numbers. The tables in the READMEs are from the 2026-12-14 evaluation records; model output varies, so do not quote a live run as a result.
+- [ ] Quote on slides only `*_eval_*` records. A claim of "A beats B" needs the evaluation standard (paired trials and an interval); a single live run is exploratory (module 06 shows the spread).
 - [ ] Practice the block C timings: it has four modules in 60 minutes.
+- [ ] Rerun the long evaluations before the event (module 03 about 25 minutes, module 04 about 51 minutes, module 01 about 2.3M tokens) and compare their verdicts with the records.

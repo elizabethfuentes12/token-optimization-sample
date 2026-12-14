@@ -914,7 +914,7 @@
     },
     "top-3": {
       "n": 30,
-      "mean_total_tokens": 587.1666666666666,
+      "mean_total_tokens": 587.1667,
       "min_total_tokens": 289,
       "max_total_tokens": 713,
       "correct": 24,

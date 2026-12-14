@@ -115,7 +115,7 @@
   "summary": {
     "naive": {
       "n": 3,
-      "mean_total_tokens": 19070.333333333332,
+      "mean_total_tokens": 19070.3333,
       "min_total_tokens": 19002,
       "max_total_tokens": 19188,
       "correct": 0,

@@ -67,3 +67,54 @@ def test_spread_report_solution():
     overlap = sol.spread([{"variant": "a", "totalTokens": 100}, {"variant": "a", "totalTokens": 120},
                           {"variant": "b", "totalTokens": 110}, {"variant": "b", "totalTokens": 130}])
     assert not sol.cheaper_beyond_spread(overlap, "a", "b")
+
+
+# ---- seeded family and grader (module 05/06 evaluation). The answers are REAL answers from
+# docs/validation-results/module05_cost-report_gpt-4o-mini_eval_20261214T003809Z.json (gpt-4o-mini, temperature 0).
+from local_tools import QUERY_KINDS, grade_cheapest, make_trial_tools, trial_spec  # noqa: E402
+
+REAL_NAIVE_WRONG = 'The cheapest flight from MEX to LHR on 2030-12-04 is offer_id "off_002_18282577" with a price of 113.28 USD.\n'
+REAL_LEAN_RIGHT = 'The cheapest flight from MEX to LHR on 2030-12-04 has an offer_id of "off_004_46090207" and costs 113.27 USD.\n'
+REAL_TIE_RIGHT = 'The cheapest flight from SEA to MEX on 2030-08-07 has an offer_id of "off_004_35275663" and costs $233.97 USD.\n'
+
+
+def test_trial_family_is_deterministic_and_covers_hard_cases():
+    assert trial_spec(1, 1)["offers"] == trial_spec(1, 1)["offers"] and trial_spec(1, 1)["route"] != trial_spec(2, 1)["route"]
+    kinds = {trial_spec(s, q)["kind"] for s in range(1, 13) for q in range(3)}
+    assert kinds == {"standard", "near_tie", "tie", "trap"} and QUERY_KINDS[1] == "near_tie"
+    sizes = {trial_spec(s, 0)["n_offers"] for s in range(1, 13)}
+    assert len(sizes) > 4 and min(sizes) >= 6 and max(sizes) <= 24
+    near = trial_spec(1, 1)
+    p = sorted(o["price_usd"] for o in near["offers"])
+    assert 0 < p[1] - p[0] <= 0.5
+    tie = trial_spec(2, 2)
+    assert tie["kind"] == "tie" and len(tie["acceptable_ids"]) == 2
+    trap = trial_spec(1, 2)
+    assert trap["kind"] == "trap" and all("price_eur" in o for o in trap["offers"])
+
+
+def test_grader_known_wrong_real_answer_is_off_by_one_cent():
+    g = grade_cheapest(REAL_NAIVE_WRONG, trial_spec(1, 1))
+    assert not g["id_ok"] and not g["price_ok"] and not g["correct"]
+
+
+def test_grader_known_correct_real_answers_and_tie():
+    assert grade_cheapest(REAL_LEAN_RIGHT, trial_spec(1, 1))["correct"]
+    assert grade_cheapest(REAL_TIE_RIGHT, trial_spec(2, 2))["correct"]            # either tied id is accepted
+    assert not grade_cheapest(REAL_LEAN_RIGHT, trial_spec(2, 2))["correct"]       # a real answer for another trial is wrong here
+
+
+def test_grader_rejects_a_list_of_every_offer_and_a_right_id_with_a_wrong_price():
+    spec = trial_spec(1, 1)
+    every = " ".join(o["offer_id"] for o in spec["offers"]) + f" {spec['min_price']}"
+    assert not grade_cheapest(every, spec)["correct"]
+    assert not grade_cheapest(f"{spec['acceptable_ids'][0]} costs 1.00", spec)["correct"]
+
+
+def test_trial_tools_have_the_same_shapes_as_the_originals():
+    spec = trial_spec(3, 0)
+    tools = make_trial_tools(spec["offers"])
+    out = {k: json.loads(t(*spec["route"])) for k, t in tools.items()}
+    assert len(out["naive"]) == spec["n_offers"] and len(out["lean"]) == min(3, spec["n_offers"]) and len(out["cheapest"]) == 1
+    assert out["lean"][0]["offer_id"] == out["cheapest"][0]["offer_id"] in spec["acceptable_ids"]
+    assert set(out["cheapest"][0]) == {"offer_id", "airline", "price_usd", "departure", "duration_min", "stops"}

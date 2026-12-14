@@ -22,7 +22,7 @@ from strands import tool
 from strands.hooks import BeforeInvocationEvent, BeforeToolCallEvent, HookProvider, HookRegistry
 
 from token_lab import HashingEmbedder, ToolSelector, tool_spec
-from token_lab.m02_helpers import query_from_messages, top_names
+from token_lab.m02_helpers import query_from_messages, select_with_fallback, top_names
 from tools_pool import EXTRA_TOOL_DESCRIPTIONS
 
 
@@ -101,6 +101,27 @@ class SemanticToolHook(HookProvider):
             return  # nothing to rank on: leave the tools as they are
         self.last_selected = top_names(self.selector, query, self.top_k)
         _swap_registry(event.agent, [self._by_name[n] for n in self.last_selected])
+
+
+class FallbackToolHook(SemanticToolHook):
+    """Top-k, but when the best similarity is below ``min_score`` the selector is unsure: offer ALL tools.
+
+    Trades tokens for recall on the requests the hashing embedder cannot place. ``fallbacks`` counts them."""
+
+    def __init__(self, tools, top_k: int = 3, min_score: float = 0.35, embedder=None):
+        super().__init__(tools, top_k=top_k, embedder=embedder)
+        self.min_score = min_score
+        self.fallbacks = 0
+        self.last_fell_back = False
+
+    def _trim(self, event: BeforeInvocationEvent) -> None:
+        query = query_from_messages(event.messages or getattr(event.agent, "messages", []))
+        if not query:
+            return
+        names, _, self.last_fell_back = select_with_fallback(self.selector, query, self.top_k, self.min_score)
+        self.fallbacks += self.last_fell_back
+        self.last_selected = names
+        _swap_registry(event.agent, [self._by_name[n] for n in names])
 
 
 class LLMDecisionToolHook(HookProvider):

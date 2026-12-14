@@ -14,8 +14,9 @@ sys.path.insert(0, str(ROOT / "modules" / "02-tool-selection"))
 sys.path.insert(0, str(Path(__file__).parent))
 
 from token_lab import HashingEmbedder, ToolSelector
-from token_lab.m02_helpers import NO_TOOL, is_correct, query_from_messages, recall_at_k, summarize_rows, tool_called
-from tools_pool import EXTRA_TOOL_DESCRIPTIONS, HELD_OUT_QUESTIONS, QUESTIONS, SPECS
+from token_lab.m02_helpers import (NO_TOOL, expected_set, is_correct, query_from_messages, recall_at_k,
+                                   select_with_fallback, summarize_rows, tool_called)
+from tools_pool import EXTRA_TOOL_DESCRIPTIONS, HELD_OUT_QUESTIONS, HELD_OUT_V1, QUESTIONS, SPECS
 
 
 def test_query_from_messages_takes_last_user_text():
@@ -36,11 +37,42 @@ def test_is_correct_uses_first_tool_only():
     assert tool_called([]) == NO_TOOL and tool_called(["x", "y"]) == "x"
 
 
+def _digest(obj):
+    import hashlib
+    import json
+    return hashlib.sha256(json.dumps(obj, sort_keys=True).encode()).hexdigest()
+
+
 def test_held_out_questions_are_new_and_expected_tools_exist():
-    assert 6 <= len(HELD_OUT_QUESTIONS) <= 10
+    assert len(HELD_OUT_QUESTIONS) >= 30
+    assert len(HELD_OUT_QUESTIONS) == len({q for q, _ in HELD_OUT_QUESTIONS})
     tuned = {q for q, _ in QUESTIONS}
     assert not tuned & {q for q, _ in HELD_OUT_QUESTIONS}
-    assert all(t in EXTRA_TOOL_DESCRIPTIONS for _, t in QUESTIONS + HELD_OUT_QUESTIONS)
+    assert all(t in EXTRA_TOOL_DESCRIPTIONS for _, e in QUESTIONS + HELD_OUT_QUESTIONS for t in expected_set(e))
+    assert HELD_OUT_QUESTIONS[:len(HELD_OUT_V1)] == HELD_OUT_V1
+    assert any(not isinstance(e, str) for _, e in HELD_OUT_QUESTIONS)  # multi-intent / ambiguous entries exist
+
+
+def test_held_out_set_and_descriptions_are_frozen():
+    """Pins the questions, their expected tools and the tool descriptions written BEFORE the evaluation. If this
+    fails, someone edited a held-out question or a description; the held-out number no longer means anything."""
+    assert _digest([[q, e if isinstance(e, str) else list(e)] for q, e in HELD_OUT_QUESTIONS]) == \
+        "ea9b4962ae8dd50cd74bd034db090e194276ccf4f5a27d8bdb748c5ad1aed686"
+    assert _digest(EXTRA_TOOL_DESCRIPTIONS) == "78e6e4bb7f81d31cdd4f68be9b675273e25480c3c6f36f255ad39803bd27b35f"
+    assert _digest([[q, e] for q, e in QUESTIONS]) == "370312655d7758d22e5836d7ee5c9470088d197d3730d5e09ddc03cc69884781"
+
+
+def test_expected_set_and_multi_tool_scoring():
+    assert expected_set("a") == ("a",) and expected_set(("a", "b")) == ("a", "b")
+    assert is_correct(["b", "x"], ("a", "b")) and not is_correct(["x", "a"], ("a", "b"))
+
+
+def test_select_with_fallback_returns_all_when_unsure():
+    sel = ToolSelector(SPECS, HashingEmbedder())
+    names, best, fb = select_with_fallback(sel, "Is flight AV204 delayed or on time today?", 3, 0.35)
+    assert len(names) == 3 and not fb and best >= 0.35
+    names, best, fb = select_with_fallback(sel, "Should I tip the waiter in Germany?", 3, 0.99)
+    assert fb and len(names) == len(SPECS)
 
 
 def test_recall_is_monotonic_in_k():
@@ -106,6 +138,21 @@ def test_without_the_hook_all_tools_are_offered():
     model = RecordingModel(["ok"])
     Agent(model=model, tools=make_tools(), callback_handler=None)("hello")
     assert len(model.offered[-1]) == 33
+
+
+def test_fallback_hook_in_module_offers_all_tools_when_unsure():
+    from strands import Agent
+    from semantic_hook import FallbackToolHook, make_tools
+
+    tools = make_tools()
+    hook = FallbackToolHook(tools, top_k=3, min_score=0.99)
+    model = RecordingModel(["ok"])
+    Agent(model=model, tools=tools, hooks=[hook], callback_handler=None)("Should I tip the waiter in Germany?")
+    assert len(model.offered[-1]) == 33 and hook.fallbacks == 1
+    hook2 = FallbackToolHook(tools, top_k=3, min_score=0.0)
+    model2 = RecordingModel(["ok"])
+    Agent(model=model2, tools=tools, hooks=[hook2], callback_handler=None)("Is flight AV204 delayed or on time today?")
+    assert len(model2.offered[-1]) == 3 and hook2.fallbacks == 0
 
 
 def test_fallback_hook_solution():

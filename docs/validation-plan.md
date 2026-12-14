@@ -6,7 +6,8 @@ The techniques in this tutorial are ideas adapted from the author's public repos
 
 - Offline suite (`python -m pytest -q`): passes. It tests helpers and, with a scripted fake model, the hook mechanisms of modules 03 and 08. It tests no model behavior.
 - Wiring test against a FAKE local server: proves plumbing only.
-- **Reworked modules 00 to 08 on OpenAI `gpt-4o-mini` (2026-12-13), plus module 06 on `gpt-4o`** (see the next section). Every notebook and live script was run live and the executed notebooks keep their outputs. This is the current validation.
+- **Evaluation under the standard (2026-12-14)**: every module re-evaluated on OpenAI `gpt-4o-mini` (module 06 also on `gpt-4o`) under [evaluation-standard.md](evaluation-standard.md), saved as `*_eval_*` records. This is the current validation and the only source of quoted results (next section).
+- Reworked modules 00 to 08 first run on `gpt-4o-mini` on 2026-12-13 (N=3 or N=5 on identical inputs). Those records are **earlier and exploratory, superseded** by the evaluation records; they are kept for the history only and are never quoted as results.
 - Earlier open-model runs on one CPU sandbox (`qwen2.5` 3B and 7B, 2026-12-11 and 12), kept below and marked as earlier. Several used different data, questions or scoring than the gpt-4o-mini records, so they are not comparable row by row.
 - NOT run: the reworked modules on a laptop with Ollama (next phase), the Strands Decider on the reworked module 07, and a metered-cost check (no bill was checked).
 
@@ -20,12 +21,34 @@ For every claim "A uses fewer tokens than B":
 2. Run `python modules/06-open-model-lab/benchmark.py --runs 5` (or add a scenario using `token_lab.bench`).
 3. The record stores: model, server version, date (UTC), N runs, temperature, Python, strands-agents and mcp versions, and per-run MEASURED input/output/total tokens, cycles, correctness, and any error. The API key is never stored.
 4. Check that "Usage reported" is yes. A server that reports no usage gives zeros and proves nothing.
-5. Claim a saving only if the ranges do not overlap AND correctness holds in both variants.
+5. Claim a saving only under [evaluation-standard.md](evaluation-standard.md): paired trials, token-ratio interval below 1, and correctness reported with its own interval. Runs with fewer trials are exploratory.
 6. Commit the JSON under `docs/validation-results/` and add one row below. Never edit numbers by hand.
 
 At temperature 0 on one machine repeated runs can be identical (zero spread). That shows repeatability, not that other models or servers behave the same.
 
-## OpenAI gpt-4o-mini runs (2026-12-13)
+## Evaluation under the standard (2026-12-14)
+
+Rules: [evaluation-standard.md](evaluation-standard.md) (at least 10 seeds and 30 trials per variant, paired, Python ground truth, held-out data for anything tuned, k/n with a 95% Wilson interval, median tokens with IQR, paired verdicts). Environment, from the saved records: provider `openai` (default endpoint), temperature 0.0 unless a row says otherwise, Python 3.11.7, strands-agents 1.69.0, mcp 1.30.0, macOS arm64, run on 2026-12-14. Tokens are provider-reported (MEASURED). Status: **VERIFIED** = record complete, standard met, module README matches the record; **PARTIAL** = run, with the stated limit.
+
+| Module | Record (in `validation-results/`) | Model | Trials and inputs | Measured tokens in the record | Status |
+|:-:|---|---|---|--:|---|
+| 01 | `module01_context-overflow_gpt-4o-mini_eval_20261214T003508Z.json` | `gpt-4o-mini` | 4 variants x 30 trials (10 seeds x 3 sizes: 100, 200, 600 hours), 1 repetition | 2,302,761 | VERIFIED (naive had 1 `MaxTokensReachedException`) |
+| 02 | `module02_tool-selection_gpt-4o-mini_eval_20261214T003740Z.json` | `gpt-4o-mini` | 5 variants x 41 held-out questions (and 10 tuned questions, not quoted), 1 repetition | 264,840 (agent calls only) | PARTIAL: the typed decision's own call reports no usage; held-out questions written by the assistant and pending owner review; 9 of the 41 had been run once before |
+| 03 | `module03_reasoning-loops_gpt-4o-mini_eval_20261214T003630Z.json` | `gpt-4o-mini` | 5 variants x 30 trials (seeds 101 to 110 x 3 repetitions), 4 worker processes | 453,270 | VERIFIED (window 6 had 3 errors, reported; repetitions at temperature 0 are not independent) |
+| 04 | `module04_mcp-async_gpt-4o-mini_eval_20261214T004725Z.json` | `gpt-4o-mini` | 3 variants x 60 trials (seeds 101 to 110 x 2 repetitions x 3 scenarios), sequential | 842,420 | VERIFIED (repetitions at temperature 0 are not independent) |
+| 05 | `module05_cost-report_gpt-4o-mini_eval_20261214T003809Z.json` | `gpt-4o-mini` | 3 variants x 36 trials (12 seeds x 3 queries) | 208,842 | VERIFIED |
+| 06 | `module06_second-model_gpt-4o_eval_20261214T004212Z.json` | `gpt-4o` | 3 variants x 36 trials, same trials as module 05 | 208,860 | VERIFIED (one vendor; naive 35/36, so no detectable correctness gap) |
+| 06 | `module06_second-model_gpt-4o-mini_eval_20261214T004453Z.json` | `gpt-4o-mini`, temperature 0.7 | 3 variants x 36 trials, same trials as module 05 | 208,910 | VERIFIED |
+| 07 | `module07_routing_gpt-4o-mini_eval_20261214T004022Z.json` | `gpt-4o-mini` (small), `gpt-4o` (large) | 48 held-out requests for the routers; 36 checkable requests, 72 agent runs, for downstream answers | 54,262 answer tokens (LLM routing calls not reported) | PARTIAL: labels written by the assistant, owner review pending; the keyword rule was tuned on the 24 tuned labels |
+| 08 | `module08_validate-and-verify_gpt-4o-mini_eval_20261214T003538Z.json` | `gpt-4o-mini` | 4 variants x 60 trials (12 seeds x 5 tasks) | 152,813 | VERIFIED (tool failures are injected) |
+
+Total measured tokens in these records: 4,696,978 (about 4.70 million), of which 235,770 are `gpt-4o` (module 06 and module 07's large-model runs). Module 01's README adds about 150,000 tokens for a cost probe that is not in the record. Budgets and runtimes for a rerun: [instructor-guide.md](instructor-guide.md#evaluation-budgets-and-runtimes).
+
+What these records support: Python computing or checking gave correct answers where the model counting, comparing or reporting did not (modules 01, 05 on `gpt-4o-mini`, 08); top-k tool filters saved tokens and lost correctness on held-out questions, and the fallback or typed decision kept it (module 02); `LimitToolCounts` ended the loop with fewer tokens, window 6 reduced loops at a token cost, window 3 and clear states had no effect on this task (module 03); handles cost tokens, and `wait_seconds=0` lost correctness (module 04); the lean tool output saved tokens on `gpt-4o-mini` and `gpt-4o` (modules 05 and 06); routing saved no measurable tokens (module 07); the verifier costs tokens (module 08). They do not support: results on other vendors or model families, a failure rate for your agent, any claim that a harness beats a bigger model, or the module 07 accuracies as final until the owner reviews the labels.
+
+## Earlier exploratory runs on gpt-4o-mini (2026-12-13), superseded
+
+Everything from here to the end of the `gpt-4o-mini` section is **earlier and exploratory** (N=3 or N=5 on identical inputs, temperature 0). The records are kept for the history. Do not quote them as results; use the evaluation section above. The Status column below describes those earlier runs only.
 
 Environment, from the saved records: provider `openai` (default endpoint), model `gpt-4o-mini` (module 06 also `gpt-4o`), macOS arm64, Python 3.11.7, strands-agents 1.69.0, mcp 1.30.0. Tokens are provider-reported (MEASURED, usage reported: yes) unless a row says "not reported". Status: **VERIFIED** = run live, record saved, numbers in the module README match the record; **PARTIAL** = run, with a stated limit on what it supports; **NOT RUN**.
 
@@ -47,7 +70,7 @@ Environment, from the saved records: provider `openai` (default endpoint), model
 | 07 | Strands Decider E2B on the reworked module | | | NOT RUN (optional, 10.3 GB; see the earlier decider row below) |
 | All | Reworked modules on a laptop with Ollama | | | NOT RUN (next phase) |
 
-What these records support: Python computing or checking gave correct answers where the model reading or claiming did not (modules 01 and 08); tool filtering by hashing recall saved tokens and lost accuracy on questions it was not tuned on (module 02); the debounce hook saved nothing, handles and the verifier cost tokens, and routing saved nothing in the real branch (modules 03, 04, 08, 07); a lean tool output cut tokens on two OpenAI models with every run correct (modules 05 and 06). They do not support: results on other model families or larger models, a failure rate for your agent, or any claim that a harness beats a bigger model (on module 06 the naive variant was already correct on both models). Cost: the runs used an estimated 1.5M `gpt-4o-mini` tokens and 30k `gpt-4o` tokens, estimated from measured token counts; no bill was checked (see [credits.md](credits.md)).
+What these records support: Python computing or checking gave correct answers where the model reading or claiming did not (modules 01 and 08); tool filtering by hashing recall saved tokens and lost accuracy on questions it was not tuned on (module 02); the debounce hook saved nothing, handles and the verifier cost tokens, and routing saved nothing in the real branch (modules 03, 04, 08, 07); a lean tool output cut tokens on two OpenAI models with every run correct (modules 05 and 06). They do not support: results on other model families or larger models, a failure rate for your agent, or any claim that a harness beats a bigger model (on module 06 the naive variant was already correct on both models). Cost of these earlier runs: an estimated 1.5M `gpt-4o-mini` tokens and 30k `gpt-4o` tokens, estimated from measured token counts; no bill was checked (see [credits.md](credits.md)).
 
 ## Earlier open-model runs: measured so far (qwen2.5, 2026-12-11)
 
@@ -125,11 +148,11 @@ python scripts/tokens_to_cost.py docs/validation-results/module06_flight-search-
 |---|---|
 | Reworked modules 00 to 08 on a laptop with Ollama (`qwen2.5:3b`, then `gemma4:e2b`) | NOT RUN. The next phase; the open-model path exists but is untested on the reworked code |
 | Strands Decider E2B on the reworked module 07, and downstream tokens saved per `small` route | NOT RUN. Optional, 10.3 GB. The earlier run was on the old module |
-| Module 07 labels reviewed by the owner | The 24 labels were written by the assistant from one rule |
+| Module 07 labels (24 tuned, 48 held-out) and module 02 held-out questions reviewed by the owner | Written by the assistant; the 9 original held-out questions of module 02 had been run once before |
 | Module 02 with a real embedder (`EMBED_PROVIDER=openai`) on the held-out set | Not run; the hook result is for the hashing embedder only |
-| Modules 01 to 04 and 08 with N>=5 and a second model | N=3 (N=5 for 08) and a single model so far |
-| Module 03 and 04 on a model other than `gpt-4o-mini` | Loop length and polling behavior depend on the model |
+| Evaluations on a second vendor or model family | One vendor (OpenAI) so far; temperature 0 except one module 06 record |
+| Modules 01 to 04 and 08 on a model other than `gpt-4o-mini` | Loop length and polling behavior depend on the model |
 
-**Second run (final integration check, 2026-12-13 23:47-23:49 UTC).** Every notebook was re-executed live on gpt-4o-mini after all changes, without errors; the saved notebook outputs come from this run. Modules 03 and 04 saved new records that agree with the first ones within the run-to-run spread:
+**Second run of the earlier exploratory set (final integration check, 2026-12-13 23:47-23:49 UTC; earlier and superseded).** Every notebook was re-executed live on gpt-4o-mini after all changes, without errors; the saved notebook outputs come from this run. Modules 03 and 04 saved new records that agree with the first ones within the run-to-run spread:
 - `module03_reasoning-loops_gpt-4o-mini_20261213T234745Z.json`: ambiguous 2,341 mean tokens (1,257 to 2,887), debounce window 3 2,041, window 6 2,494, clear states 503; all complete 3/3 except as listed in the record.
 - `module04_mcp-async_gpt-4o-mini_20261213T234934Z.json` (9 rows per variant across ok, fail, hang): sync 867 mean tokens, 9/9 correct; `wait_seconds=0` 11,453, 6/9 (the hang runs fail again); `wait_seconds=10` 2,015, 9/9.

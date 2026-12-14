@@ -77,3 +77,38 @@ def summarize(rows: list[dict], keys=("time_to_result", "time_to_handle", "polls
             vals = [r[key] for r in sel if r.get(key) is not None]
             res[k][key] = ({"mean": round(statistics.mean(vals), 1), "min": min(vals), "max": max(vals)} if vals else None)
     return res
+
+
+# ── ground truth from the seeded payload (evaluation standard, rule 4) ───────────────────────────────
+
+import hashlib
+
+
+def task_for_seed(seed: int) -> str:
+    """The job payload for a seed. Each seed is a different task text, hence a different expected row count."""
+    return f"customer records batch {seed}"
+
+
+def expected_rows(task: str) -> int:
+    """The row count the server returns for ``task``. Same formula as ``mcp_server.result_rows`` (a test asserts
+    they agree), so the expected answer is computed in Python and not read from the tool output."""
+    return 1000 + int(hashlib.sha1(task.encode()).hexdigest(), 16) % 9000
+
+
+def grade_trial(scenario: str, answer: str, tool_texts, task: str, sync: bool, tool_errors: int = 0) -> dict:
+    """Deterministic grade of one trial.
+
+    ok:   the answer contains ``expected_rows(task)`` (computed here from the seeded task) AND the tool result
+          carried the same number (so the agent ran the right job).
+    fail/hang with a job handle: the server's last state must be FAILED / TIMED_OUT (``grade`` checks it) and
+          the answer must report it without claiming success.
+    fail/hang with a blocking tool: a tool call must have ended in an error (``tool_errors`` > 0, the caller's
+          timeout counts) and the answer must report it without claiming success.
+    """
+    texts = list(tool_texts)
+    if scenario == "ok":
+        exp = str(expected_rows(task))
+        seen = result_value(texts)
+        return {"correct": seen == exp and exp in answer.replace(",", ""), "expected": exp, "tool_value": seen}
+    backed = (tool_errors > 0) if sync else True  # handle variants are backed inside grade() by the terminal state
+    return {"correct": bool(backed and grade(scenario, answer, texts)), "expected": None, "tool_value": None}

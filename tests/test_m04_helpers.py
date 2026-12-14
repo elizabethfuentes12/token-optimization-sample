@@ -47,3 +47,14 @@ def test_giving_up_while_processing_is_not_a_reported_timeout():
     assert not H.grade("hang", "The job is still PROCESSING and has not completed, failed, or timed out.", texts)
     assert H.grade("hang", "The job timed out after 30 seconds.", texts + ["TIMED_OUT: job x: no result after 30s"])
     assert not H.grade("fail", "The job failed.", texts)  # no FAILED state was ever seen
+
+
+def test_expected_rows_matches_the_server_formula():
+    import importlib.util, pathlib
+    spec = importlib.util.spec_from_file_location("srv04", pathlib.Path(__file__).resolve().parent.parent / "modules/04-mcp-async/mcp_server.py")
+    srv = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(srv)
+    for seed in (1, 7, 101, 110):
+        t = H.task_for_seed(seed)
+        assert H.expected_rows(t) == srv.result_rows(t)
+    assert len({H.expected_rows(H.task_for_seed(s)) for s in range(101, 111)}) == 10  # ten different payloads

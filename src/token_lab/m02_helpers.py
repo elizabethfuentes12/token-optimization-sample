@@ -5,6 +5,7 @@ The Strands hook that uses these lives in ``modules/02-tool-selection/semantic_h
 
 from __future__ import annotations
 
+from .embeddings import cosine
 from .tool_select import ToolSelector
 
 NO_TOOL = "no tool called"
@@ -25,10 +26,31 @@ def top_names(selector: ToolSelector, query: str, top_k: int = 3) -> list[str]:
     return [s["function"]["name"] for s in selector.select(query, top_k)]
 
 
+def expected_set(expected) -> tuple[str, ...]:
+    """``expected`` is one tool name or a collection of acceptable tools (multi-intent, ambiguous questions)."""
+    return (expected,) if isinstance(expected, str) else tuple(expected)
+
+
 def recall_at_k(selector: ToolSelector, questions, top_k: int = 3) -> tuple[int, int]:
-    """(hits, total): how often the expected tool is inside the top-k for ``questions`` = [(text, expected)]."""
-    hits = sum(expected in top_names(selector, q, top_k) for q, expected in questions)
+    """(hits, total): how often an expected tool is inside the top-k for ``questions`` = [(text, expected)].
+    When several tools are acceptable, ANY of them inside the top-k counts."""
+    hits = sum(bool(set(expected_set(expected)) & set(top_names(selector, q, top_k))) for q, expected in questions)
     return hits, len(questions)
+
+
+def select_with_fallback(selector: ToolSelector, query: str, top_k: int = 3, min_score: float = 0.35):
+    """Top-k tool names, or ALL tool names when the best similarity is below ``min_score``.
+
+    Returns (names, best_score, fell_back). Pure Python: the selector decides, no model call. The default
+    threshold 0.35 is the one fixed in solutions/02_selector_with_fallback.py before the held-out set was
+    extended; it was not chosen on the held-out questions."""
+    qv = selector.embedder.embed(query)
+    scores = [cosine(qv, v) for v in selector._vecs]
+    best = max(scores)
+    order = sorted(range(len(scores)), key=scores.__getitem__, reverse=True)
+    if best < min_score:
+        return [selector.specs[i]["function"]["name"] for i in order], best, True
+    return [selector.specs[i]["function"]["name"] for i in order[:top_k]], best, False
 
 
 def tool_called(tool_names: list[str]) -> str:
@@ -37,8 +59,8 @@ def tool_called(tool_names: list[str]) -> str:
 
 
 def is_correct(tool_names: list[str], expected: str) -> bool:
-    """Correct = the FIRST tool called is the expected one. Calling the right tool after a wrong one does not count."""
-    return bool(tool_names) and tool_names[0] == expected
+    """Correct = the FIRST tool called is the expected one (or one of the acceptable ones). Calling the right tool after a wrong one does not count."""
+    return bool(tool_names) and tool_names[0] in expected_set(expected)
 
 
 def summarize_rows(rows: list[dict]) -> dict:

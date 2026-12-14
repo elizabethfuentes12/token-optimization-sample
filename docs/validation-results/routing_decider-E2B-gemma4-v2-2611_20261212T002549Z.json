@@ -17,7 +17,7 @@
         "over_routed": 0,
         "routed_large": 30,
         "routing_tokens_total": 8238,
-        "mean_seconds": 0.3648597244583698
+        "mean_seconds": 0.3649
       },
       "rows": [
         {
@@ -26,7 +26,7 @@
           "label": "small",
           "pred": "small",
           "routing_tokens": 118,
-          "seconds": 0.4732902080004351,
+          "seconds": 0.4733,
           "confidence": 0.9231,
           "usage": {
             "input_tokens": 117,
@@ -39,7 +39,7 @@
           "label": "small",
           "pred": "small",
           "routing_tokens": 108,
-          "seconds": 0.5376431129998309,
+          "seconds": 0.5376,
           "confidence": 0.9733,
           "usage": {
             "input_tokens": 107,
@@ -52,7 +52,7 @@
           "label": "small",
           "pred": "small",
           "routing_tokens": 117,
-          "seconds": 0.38445916100044997,
+          "seconds": 0.3845,
           "confidence": 0.9649,
           "usage": {
             "input_tokens": 116,
@@ -65,7 +65,7 @@
           "label": "large",
           "pred": "large",
           "routing_tokens": 124,
-          "seconds": 0.4436800799994671,
+          "seconds": 0.4437,
           "confidence": 0.8047,
           "usage": {
             "input_tokens": 123,
@@ -78,7 +78,7 @@
           "label": "large",
           "pred": "large",
           "routing_tokens": 123,
-          "seconds": 0.41615066200029105,
+          "seconds": 0.4162,
           "confidence": 0.8539,
           "usage": {
             "input_tokens": 122,
@@ -91,7 +91,7 @@
           "label": "small",
           "pred": "small",
           "routing_tokens": 111,
-          "seconds": 0.4172826530002567,
+          "seconds": 0.4173,
           "confidence": 0.9764,
           "usage": {
             "input_tokens": 110,
@@ -104,7 +104,7 @@
           "label": "small",
           "pred": "small",
           "routing_tokens": 112,
-          "seconds": 0.3761538480002855,
+          "seconds": 0.3762,
           "confidence": 0.9292,
           "usage": {
             "input_tokens": 111,
@@ -117,7 +117,7 @@
           "label": "large",
           "pred": "large",
           "routing_tokens": 122,
-          "seconds": 0.39734675500039884,
+          "seconds": 0.3973,
           "confidence": 0.9073,
           "usage": {
             "input_tokens": 121,
@@ -130,7 +130,7 @@
           "label": "large",
           "pred": "large",
           "routing_tokens": 120,
-          "seconds": 0.3929743069993492,
+          "seconds": 0.393,
           "confidence": 0.9307,
           "usage": {
             "input_tokens": 119,
@@ -143,7 +143,7 @@
           "label": "small",
           "pred": "small",
           "routing_tokens": 105,
-          "seconds": 0.370047366000108,
+          "seconds": 0.37,
           "confidence": 0.9725,
           "usage": {
             "input_tokens": 104,
@@ -156,7 +156,7 @@
           "label": "small",
           "pred": "small",
           "routing_tokens": 103,
-          "seconds": 0.3581706149998354,
+          "seconds": 0.3582,
           "confidence": 0.9429,
           "usage": {
             "input_tokens": 102,
@@ -169,7 +169,7 @@
           "label": "small",
           "pred": "small",
           "routing_tokens": 104,
-          "seconds": 0.36072243400030857,
+          "seconds": 0.3607,
           "confidence": 0.992,
           "usage": {
             "input_tokens": 103,
@@ -182,7 +182,7 @@
           "label": "large",
           "pred": "large",
           "routing_tokens": 119,
-          "seconds": 0.38946662600028503,
+          "seconds": 0.3895,
           "confidence": 0.8347,
           "usage": {
             "input_tokens": 118,
@@ -195,7 +195,7 @@
           "label": "large",
           "pred": "large",
           "routing_tokens": 118,
-          "seconds": 0.38267576700036443,
+          "seconds": 0.3827,
           "confidence": 0.7815,
           "usage": {
             "input_tokens": 117,
@@ -208,7 +208,7 @@
           "label": "small",
           "pred": "small",
           "routing_tokens": 116,
-          "seconds": 0.3790041629999905,
+          "seconds": 0.379,
           "confidence": 0.9845,
           "usage": {
             "input_tokens": 115,
@@ -221,7 +221,7 @@
           "label": "small",
           "pred": "small",
           "routing_tokens": 106,
-          "seconds": 0.3471995740001148,
+          "seconds": 0.3472,
           "confidence": 0.8663,
           "usage": {
             "input_tokens": 105,
@@ -234,7 +234,7 @@
           "label": "large",
           "pred": "small",
           "routing_tokens": 124,
-          "seconds": 0.37294999200003076,
+          "seconds": 0.3729,
           "confidence": 0.857,
           "usage": {
             "input_tokens": 123,
@@ -247,7 +247,7 @@
           "label": "large",
           "pred": "large",
           "routing_tokens": 120,
-          "seconds": 0.3565714520000256,
+          "seconds": 0.3566,
           "confidence": 0.7441,
           "usage": {
             "input_tokens": 119,
@@ -260,7 +260,7 @@
           "label": "small",
           "pred": "small",
           "routing_tokens": 108,
-          "seconds": 0.31138380900029006,
+          "seconds": 0.3114,
           "confidence": 0.9401,
           "usage": {
             "input_tokens": 107,
@@ -273,7 +273,7 @@
           "label": "small",
           "pred": "small",
           "routing_tokens": 105,
-          "seconds": 0.48462101699988125,
+          "seconds": 0.4846,
           "confidence": 0.9516,
           "usage": {
             "input_tokens": 104,
@@ -286,7 +286,7 @@
           "label": "large",
           "pred": "large",
           "routing_tokens": 115,
-          "seconds": 0.39835229300024366,
+          "seconds": 0.3984,
           "confidence": 0.9175,
           "usage": {
             "input_tokens": 114,
@@ -299,7 +299,7 @@
           "label": "large",
           "pred": "large",
           "routing_tokens": 122,
-          "seconds": 0.3737825950001934,
+          "seconds": 0.3738,
           "confidence": 0.54,
           "usage": {
             "input_tokens": 121,
@@ -312,7 +312,7 @@
           "label": "small",
           "pred": "small",
           "routing_tokens": 105,
-          "seconds": 0.3370742019997124,
+          "seconds": 0.3371,
           "confidence": 0.7077,
           "usage": {
             "input_tokens": 104,
@@ -325,7 +325,7 @@
           "label": "large",
           "pred": "large",
           "routing_tokens": 121,
-          "seconds": 0.3853723610000088,
+          "seconds": 0.3854,
           "confidence": 0.0709,
           "usage": {
             "input_tokens": 120,
@@ -338,7 +338,7 @@
           "label": "small",
           "pred": "small",
           "routing_tokens": 118,
-          "seconds": 0.3701703680007995,
+          "seconds": 0.3702,
           "confidence": 0.9231,
           "usage": {
             "input_tokens": 117,
@@ -351,7 +351,7 @@
           "label": "small",
           "pred": "small",
           "routing_tokens": 108,
-          "seconds": 0.3432468950004477,
+          "seconds": 0.3432,
           "confidence": 0.9733,
           "usage": {
             "input_tokens": 107,
@@ -364,7 +364,7 @@
           "label": "small",
           "pred": "small",
           "routing_tokens": 117,
-          "seconds": 0.34261817900005553,
+          "seconds": 0.3426,
           "confidence": 0.9649,
           "usage": {
             "input_tokens": 116,
@@ -377,7 +377,7 @@
           "label": "large",
           "pred": "large",
           "routing_tokens": 124,
-          "seconds": 0.37005552499977057,
+          "seconds": 0.3701,
           "confidence": 0.8047,
           "usage": {
             "input_tokens": 123,
@@ -390,7 +390,7 @@
           "label": "large",
           "pred": "large",
           "routing_tokens": 123,
-          "seconds": 0.36757600300006743,
+          "seconds": 0.3676,
           "confidence": 0.8539,
           "usage": {
             "input_tokens": 122,
@@ -403,7 +403,7 @@
           "label": "small",
           "pred": "small",
           "routing_tokens": 111,
-          "seconds": 0.3490683599993645,
+          "seconds": 0.3491,
           "confidence": 0.9764,
           "usage": {
             "input_tokens": 110,
@@ -416,7 +416,7 @@
           "label": "small",
           "pred": "small",
           "routing_tokens": 112,
-          "seconds": 0.32849676000023464,
+          "seconds": 0.3285,
           "confidence": 0.9292,
           "usage": {
             "input_tokens": 111,
@@ -429,7 +429,7 @@
           "label": "large",
           "pred": "large",
           "routing_tokens": 122,
-          "seconds": 0.37165576799998234,
+          "seconds": 0.3717,
           "confidence": 0.9073,
           "usage": {
             "input_tokens": 121,
@@ -442,7 +442,7 @@
           "label": "large",
           "pred": "large",
           "routing_tokens": 120,
-          "seconds": 0.34080770699983987,
+          "seconds": 0.3408,
           "confidence": 0.9307,
           "usage": {
             "input_tokens": 119,
@@ -455,7 +455,7 @@
           "label": "small",
           "pred": "small",
           "routing_tokens": 105,
-          "seconds": 0.3226557050002157,
+          "seconds": 0.3227,
           "confidence": 0.9725,
           "usage": {
             "input_tokens": 104,
@@ -468,7 +468,7 @@
           "label": "small",
           "pred": "small",
           "routing_tokens": 103,
-          "seconds": 0.33580073499979335,
+          "seconds": 0.3358,
           "confidence": 0.9429,
           "usage": {
             "input_tokens": 102,
@@ -481,7 +481,7 @@
           "label": "small",
           "pred": "small",
           "routing_tokens": 104,
-          "seconds": 0.333159393000642,
+          "seconds": 0.3332,
           "confidence": 0.992,
           "usage": {
             "input_tokens": 103,
@@ -494,7 +494,7 @@
           "label": "large",
           "pred": "large",
           "routing_tokens": 119,
-          "seconds": 0.3699727229995915,
+          "seconds": 0.37,
           "confidence": 0.8347,
           "usage": {
             "input_tokens": 118,
@@ -507,7 +507,7 @@
           "label": "large",
           "pred": "large",
           "routing_tokens": 118,
-          "seconds": 0.366117124000084,
+          "seconds": 0.3661,
           "confidence": 0.7815,
           "usage": {
             "input_tokens": 117,
@@ -520,7 +520,7 @@
           "label": "small",
           "pred": "small",
           "routing_tokens": 116,
-          "seconds": 0.350522782000553,
+          "seconds": 0.3505,
           "confidence": 0.9845,
           "usage": {
             "input_tokens": 115,
@@ -533,7 +533,7 @@
           "label": "small",
           "pred": "small",
           "routing_tokens": 106,
-          "seconds": 0.33606227100062824,
+          "seconds": 0.3361,
           "confidence": 0.8663,
           "usage": {
             "input_tokens": 105,
@@ -546,7 +546,7 @@
           "label": "large",
           "pred": "small",
           "routing_tokens": 124,
-          "seconds": 0.38188690599963593,
+          "seconds": 0.3819,
           "confidence": 0.857,
           "usage": {
             "input_tokens": 123,
@@ -559,7 +559,7 @@
           "label": "large",
           "pred": "large",
           "routing_tokens": 120,
-          "seconds": 0.40437634399950184,
+          "seconds": 0.4044,
           "confidence": 0.7441,
           "usage": {
             "input_tokens": 119,
@@ -572,7 +572,7 @@
           "label": "small",
           "pred": "small",
           "routing_tokens": 108,
-          "seconds": 0.3452346289996058,
+          "seconds": 0.3452,
           "confidence": 0.9401,
           "usage": {
             "input_tokens": 107,
@@ -585,7 +585,7 @@
           "label": "small",
           "pred": "small",
           "routing_tokens": 105,
-          "seconds": 0.3408645819999947,
+          "seconds": 0.3409,
           "confidence": 0.9516,
           "usage": {
             "input_tokens": 104,
@@ -598,7 +598,7 @@
           "label": "large",
           "pred": "large",
           "routing_tokens": 115,
-          "seconds": 0.3459006760003831,
+          "seconds": 0.3459,
           "confidence": 0.9175,
           "usage": {
             "input_tokens": 114,
@@ -611,7 +611,7 @@
           "label": "large",
           "pred": "large",
           "routing_tokens": 122,
-          "seconds": 0.3768608150003274,
+          "seconds": 0.3769,
           "confidence": 0.54,
           "usage": {
             "input_tokens": 121,
@@ -624,7 +624,7 @@
           "label": "small",
           "pred": "small",
           "routing_tokens": 105,
-          "seconds": 0.3343862829997306,
+          "seconds": 0.3344,
           "confidence": 0.7077,
           "usage": {
             "input_tokens": 104,
@@ -637,7 +637,7 @@
           "label": "large",
           "pred": "large",
           "routing_tokens": 121,
-          "seconds": 0.35319204600000376,
+          "seconds": 0.3532,
           "confidence": 0.0709,
           "usage": {
             "input_tokens": 120,
@@ -650,7 +650,7 @@
           "label": "small",
           "pred": "small",
           "routing_tokens": 118,
-          "seconds": 0.3694739720003781,
+          "seconds": 0.3695,
           "confidence": 0.9231,
           "usage": {
             "input_tokens": 117,
@@ -663,7 +663,7 @@
           "label": "small",
           "pred": "small",
           "routing_tokens": 108,
-          "seconds": 0.3391808520000268,
+          "seconds": 0.3392,
           "confidence": 0.9733,
           "usage": {
             "input_tokens": 107,
@@ -676,7 +676,7 @@
           "label": "small",
           "pred": "small",
           "routing_tokens": 117,
-          "seconds": 0.3574763679998796,
+          "seconds": 0.3575,
           "confidence": 0.9649,
           "usage": {
             "input_tokens": 116,
@@ -689,7 +689,7 @@
           "label": "large",
           "pred": "large",
           "routing_tokens": 124,
-          "seconds": 0.3593692199992802,
+          "seconds": 0.3594,
           "confidence": 0.8047,
           "usage": {
             "input_tokens": 123,
@@ -702,7 +702,7 @@
           "label": "large",
           "pred": "large",
           "routing_tokens": 123,
-          "seconds": 0.3666510600005495,
+          "seconds": 0.3667,
           "confidence": 0.8539,
           "usage": {
             "input_tokens": 122,
@@ -715,7 +715,7 @@
           "label": "small",
           "pred": "small",
           "routing_tokens": 111,
-          "seconds": 0.36381959700065636,
+          "seconds": 0.3638,
           "confidence": 0.9764,
           "usage": {
             "input_tokens": 110,
@@ -728,7 +728,7 @@
           "label": "small",
           "pred": "small",
           "routing_tokens": 112,
-          "seconds": 0.33780842299984215,
+          "seconds": 0.3378,
           "confidence": 0.9292,
           "usage": {
             "input_tokens": 111,
@@ -741,7 +741,7 @@
           "label": "large",
           "pred": "large",
           "routing_tokens": 122,
-          "seconds": 0.3634087099999306,
+          "seconds": 0.3634,
           "confidence": 0.9073,
           "usage": {
             "input_tokens": 121,
@@ -754,7 +754,7 @@
           "label": "large",
           "pred": "large",
           "routing_tokens": 120,
-          "seconds": 0.3444550189997244,
+          "seconds": 0.3445,
           "confidence": 0.9307,
           "usage": {
             "input_tokens": 119,
@@ -767,7 +767,7 @@
           "label": "small",
           "pred": "small",
           "routing_tokens": 105,
-          "seconds": 0.322467480999876,
+          "seconds": 0.3225,
           "confidence": 0.9725,
           "usage": {
             "input_tokens": 104,
@@ -780,7 +780,7 @@
           "label": "small",
           "pred": "small",
           "routing_tokens": 103,
-          "seconds": 0.31858987099985825,
+          "seconds": 0.3186,
           "confidence": 0.9429,
           "usage": {
             "input_tokens": 102,
@@ -793,7 +793,7 @@
           "label": "small",
           "pred": "small",
           "routing_tokens": 104,
-          "seconds": 0.3279650329996002,
+          "seconds": 0.328,
           "confidence": 0.992,
           "usage": {
             "input_tokens": 103,
@@ -806,7 +806,7 @@
           "label": "large",
           "pred": "large",
           "routing_tokens": 119,
-          "seconds": 0.34133263799958513,
+          "seconds": 0.3413,
           "confidence": 0.8347,
           "usage": {
             "input_tokens": 118,
@@ -819,7 +819,7 @@
           "label": "large",
           "pred": "large",
           "routing_tokens": 118,
-          "seconds": 0.359260787000494,
+          "seconds": 0.3593,
           "confidence": 0.7815,
           "usage": {
             "input_tokens": 117,
@@ -832,7 +832,7 @@
           "label": "small",
           "pred": "small",
           "routing_tokens": 116,
-          "seconds": 0.3358570669997789,
+          "seconds": 0.3359,
           "confidence": 0.9845,
           "usage": {
             "input_tokens": 115,
@@ -845,7 +845,7 @@
           "label": "small",
           "pred": "small",
           "routing_tokens": 106,
-          "seconds": 0.3174474209999971,
+          "seconds": 0.3174,
           "confidence": 0.8663,
           "usage": {
             "input_tokens": 105,
@@ -858,7 +858,7 @@
           "label": "large",
           "pred": "small",
           "routing_tokens": 124,
-          "seconds": 0.358552724999754,
+          "seconds": 0.3586,
           "confidence": 0.857,
           "usage": {
             "input_tokens": 123,
@@ -871,7 +871,7 @@
           "label": "large",
           "pred": "large",
           "routing_tokens": 120,
-          "seconds": 0.34945092199996,
+          "seconds": 0.3495,
           "confidence": 0.7441,
           "usage": {
             "input_tokens": 119,
@@ -884,7 +884,7 @@
           "label": "small",
           "pred": "small",
           "routing_tokens": 108,
-          "seconds": 0.3268847540002753,
+          "seconds": 0.3269,
           "confidence": 0.9401,
           "usage": {
             "input_tokens": 107,
@@ -897,7 +897,7 @@
           "label": "small",
           "pred": "small",
           "routing_tokens": 105,
-          "seconds": 0.33496168500005297,
+          "seconds": 0.335,
           "confidence": 0.9516,
           "usage": {
             "input_tokens": 104,
@@ -910,7 +910,7 @@
           "label": "large",
           "pred": "large",
           "routing_tokens": 115,
-          "seconds": 0.34721942200030753,
+          "seconds": 0.3472,
           "confidence": 0.9175,
           "usage": {
             "input_tokens": 114,
@@ -923,7 +923,7 @@
           "label": "large",
           "pred": "large",
           "routing_tokens": 122,
-          "seconds": 0.3651351649996286,
+          "seconds": 0.3651,
           "confidence": 0.54,
           "usage": {
             "input_tokens": 121,
@@ -936,7 +936,7 @@
           "label": "small",
           "pred": "small",
           "routing_tokens": 105,
-          "seconds": 0.37993079499938176,
+          "seconds": 0.3799,
           "confidence": 0.7077,
           "usage": {
             "input_tokens": 104,
@@ -949,7 +949,7 @@
           "label": "large",
           "pred": "large",
           "routing_tokens": 121,
-          "seconds": 0.35613754200039693,
+          "seconds": 0.3561,
           "confidence": 0.0709,
           "usage": {
             "input_tokens": 120,

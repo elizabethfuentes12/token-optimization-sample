@@ -51,13 +51,14 @@ def make_hook_class():
 
 def held_out_report(min_score=0.35):
     from token_lab import HashingEmbedder, ToolSelector
+    from token_lab.m02_helpers import expected_set
     from tools_pool import HELD_OUT_QUESTIONS, SPECS
 
     sel = ToolSelector(SPECS, HashingEmbedder())
     hits = fell = 0
     for q, expected in HELD_OUT_QUESTIONS:
         names, _, fb = choose(sel, q, min_score=min_score)
-        hits += expected in names
+        hits += bool(set(expected_set(expected)) & set(names))  # any acceptable tool counts
         fell += fb
     return hits, fell, len(HELD_OUT_QUESTIONS)
 

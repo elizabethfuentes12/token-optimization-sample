@@ -1,0 +1,7119 @@
+{
+  "scenario": "module07_routing",
+  "environment": {
+    "date_utc": "2026-12-14T00:40:22Z",
+    "provider": "openai",
+    "model": "gpt-4o-mini",
+    "endpoint": "default",
+    "server_version": "unknown",
+    "temperature": 0.0,
+    "runs": 1,
+    "python": "3.11.7",
+    "os": "Darwin arm64",
+    "strands_agents": "1.69.0",
+    "mcp": "1.30.0",
+    "small_model": "gpt-4o-mini",
+    "large_model": "gpt-4o",
+    "length_rule_words": 15,
+    "labels_written_by": "tutorial author-assistant",
+    "labels_reviewed_by_owner": false
+  },
+  "rows": [
+    {
+      "variant": "small",
+      "model": "gpt-4o-mini",
+      "id": "H01",
+      "label": "small",
+      "kind": "cheapest",
+      "seed": 0,
+      "size": 0,
+      "rep": 0,
+      "correct": true,
+      "answer": "The cheapest flight from JFK to MIA on 2030-01-21 is offered by Sol Jet with an offer ID of **off_000_37455756** and a price of **$127.66**.\n",
+      "total_tokens": 581,
+      "input_tokens": 502,
+      "output_tokens": 79,
+      "cycles": 2,
+      "totalTokens": 581
+    },
+    {
+      "variant": "large",
+      "model": "gpt-4o",
+      "id": "H01",
+      "label": "small",
+      "kind": "cheapest",
+      "seed": 0,
+      "size": 0,
+      "rep": 0,
+      "correct": true,
+      "answer": "The cheapest flight from JFK to MIA on 2030-01-21 is offered by Sol Jet with an offer ID of \"off_000_37455756\" and a price of $127.66.\n",
+      "total_tokens": 579,
+      "input_tokens": 502,
+      "output_tokens": 77,
+      "cycles": 2,
+      "totalTokens": 579
+    },
+    {
+      "variant": "small",
+      "model": "gpt-4o-mini",
+      "id": "H02",
+      "label": "small",
+      "kind": "cheapest",
+      "seed": 1,
+      "size": 0,
+      "rep": 0,
+      "correct": true,
+      "answer": "The cheapest option from BOS to ORD on 2030-02-03 is:\n\n- **Offer ID:** off_011_06438809\n- **Price:** $143.73\n",
+      "total_tokens": 568,
+      "input_tokens": 498,
+      "output_tokens": 70,
+      "cycles": 2,
+      "totalTokens": 568
+    },
+    {
+      "variant": "large",
+      "model": "gpt-4o",
+      "id": "H02",
+      "label": "small",
+      "kind": "cheapest",
+      "seed": 1,
+      "size": 0,
+      "rep": 0,
+      "correct": true,
+      "answer": "The cheapest flight option from BOS to ORD on 2030-02-03 is with Costa Air. The offer ID is \"off_011_06438809\" and the price is $143.73.\n",
+      "total_tokens": 573,
+      "input_tokens": 498,
+      "output_tokens": 75,
+      "cycles": 2,
+      "totalTokens": 573
+    },
+    {
+      "variant": "small",
+      "model": "gpt-4o-mini",
+      "id": "H03",
+      "label": "small",
+      "kind": "cheapest",
+      "seed": 2,
+      "size": 0,
+      "rep": 0,
+      "correct": true,
+      "answer": "The lowest fare from LAX to SEA on 2030-02-17 is $177.73 with Pacific Air. The offer ID is **off_000_42995938**.\n",
+      "total_tokens": 568,
+      "input_tokens": 497,
+      "output_tokens": 71,
+      "cycles": 2,
+      "totalTokens": 568
+    },
+    {
+      "variant": "large",
+      "model": "gpt-4o",
+      "id": "H03",
+      "label": "small",
+      "kind": "cheapest",
+      "seed": 2,
+      "size": 0,
+      "rep": 0,
+      "correct": true,
+      "answer": "The lowest fare for a flight from LAX to SEA on 2030-02-17 is $177.73 with Pacific Air. The offer ID for this flight is \"off_000_42995938\".\n",
+      "total_tokens": 573,
+      "input_tokens": 497,
+      "output_tokens": 76,
+      "cycles": 2,
+      "totalTokens": 573
+    },
+    {
+      "variant": "small",
+      "model": "gpt-4o-mini",
+      "id": "H04",
+      "label": "small",
+      "kind": "cheapest",
+      "seed": 3,
+      "size": 0,
+      "rep": 0,
+      "correct": true,
+      "answer": "The cheapest flight from DEN to ATL on 2030-03-09 has the following details:\n\n- **Offer ID:** off_003_59575235\n- **Price:** $132.81\n",
+      "total_tokens": 570,
+      "input_tokens": 498,
+      "output_tokens": 72,
+      "cycles": 2,
+      "totalTokens": 570
+    },
+    {
+      "variant": "large",
+      "model": "gpt-4o",
+      "id": "H04",
+      "label": "small",
+      "kind": "cheapest",
+      "seed": 3,
+      "size": 0,
+      "rep": 0,
+      "correct": true,
+      "answer": "The cheapest flight from DEN to ATL on 2030-03-09 has an offer ID of \"off_003_59575235\" and is priced at $132.81.\n",
+      "total_tokens": 567,
+      "input_tokens": 498,
+      "output_tokens": 69,
+      "cycles": 2,
+      "totalTokens": 567
+    },
+    {
+      "variant": "small",
+      "model": "gpt-4o-mini",
+      "id": "H05",
+      "label": "small",
+      "kind": "cheapest",
+      "seed": 4,
+      "size": 0,
+      "rep": 0,
+      "correct": true,
+      "answer": "The cheapest flight from SFO to DFW on 2030-03-22 is:\n\n- **Offer ID:** off_004_49555192\n- **Price:** $137.09\n",
+      "total_tokens": 566,
+      "input_tokens": 493,
+      "output_tokens": 73,
+      "cycles": 2,
+      "totalTokens": 566
+    },
+    {
+      "variant": "large",
+      "model": "gpt-4o",
+      "id": "H05",
+      "label": "small",
+      "kind": "cheapest",
+      "seed": 4,
+      "size": 0,
+      "rep": 0,
+      "correct": true,
+      "answer": "The cheapest flight from SFO to DFW on 2030-03-22 is offered by Delta Verde with an offer ID of \"off_004_49555192\" and a price of $137.09.\n",
+      "total_tokens": 571,
+      "input_tokens": 493,
+      "output_tokens": 78,
+      "cycles": 2,
+      "totalTokens": 571
+    },
+    {
+      "variant": "small",
+      "model": "gpt-4o-mini",
+      "id": "H06",
+      "label": "small",
+      "kind": "cheapest",
+      "seed": 5,
+      "size": 0,
+      "rep": 0,
+      "correct": false,
+      "answer": "The cheapest flight from MEX to LAX on 2030-04-05 is offered by Sol Jet, priced at $135.11.\n",
+      "total_tokens": 575,
+      "input_tokens": 512,
+      "output_tokens": 63,
+      "cycles": 2,
+      "totalTokens": 575
+    },
+    {
+      "variant": "large",
+      "model": "gpt-4o",
+      "id": "H06",
+      "label": "small",
+      "kind": "cheapest",
+      "seed": 5,
+      "size": 0,
+      "rep": 0,
+      "correct": false,
+      "answer": "The cheapest flight from MEX to LAX on 2030-04-05 is offered by Sol Jet, with a price of $135.11 USD.\n",
+      "total_tokens": 578,
+      "input_tokens": 512,
+      "output_tokens": 66,
+      "cycles": 2,
+      "totalTokens": 578
+    },
+    {
+      "variant": "small",
+      "model": "gpt-4o-mini",
+      "id": "H07",
+      "label": "small",
+      "kind": "cheapest",
+      "seed": 6,
+      "size": 0,
+      "rep": 0,
+      "correct": true,
+      "answer": "The least expensive flight from LHR to JFK on 2030-04-18 has the following details:\n\n- **Offer ID:** off_005_19794393\n- **Price:** $178.85\n",
+      "total_tokens": 579,
+      "input_tokens": 503,
+      "output_tokens": 76,
+      "cycles": 2,
+      "totalTokens": 579
+    },
+    {
+      "variant": "large",
+      "model": "gpt-4o",
+      "id": "H07",
+      "label": "small",
+      "kind": "cheapest",
+      "seed": 6,
+      "size": 0,
+      "rep": 0,
+      "correct": true,
+      "answer": "The least expensive flight from LHR to JFK on 2030-04-18 has the offer ID \"off_005_19794393\" and is priced at $178.85.\n",
+      "total_tokens": 575,
+      "input_tokens": 503,
+      "output_tokens": 72,
+      "cycles": 2,
+      "totalTokens": 575
+    },
+    {
+      "variant": "small",
+      "model": "gpt-4o-mini",
+      "id": "H08",
+      "label": "small",
+      "kind": "cheapest",
+      "seed": 7,
+      "size": 0,
+      "rep": 0,
+      "correct": true,
+      "answer": "The cheapest flight from ORD to DEN on 2030-05-02 is:\n\n- **Offer ID:** off_005_12337078\n- **Price:** $165.74\n- **Airline:** Costa Air\n- **Departure:** 14:45\n- **Duration:** 97 minutes\n- **Stops:** 0\n",
+      "total_tokens": 598,
+      "input_tokens": 497,
+      "output_tokens": 101,
+      "cycles": 2,
+      "totalTokens": 598
+    },
+    {
+      "variant": "large",
+      "model": "gpt-4o",
+      "id": "H08",
+      "label": "small",
+      "kind": "cheapest",
+      "seed": 7,
+      "size": 0,
+      "rep": 0,
+      "correct": true,
+      "answer": "The cheapest flight from ORD to DEN on 2030-05-02 is offered by Costa Air with an offer ID of \"off_005_12337078\" and a price of $165.74.\n",
+      "total_tokens": 571,
+      "input_tokens": 497,
+      "output_tokens": 74,
+      "cycles": 2,
+      "totalTokens": 571
+    },
+    {
+      "variant": "small",
+      "model": "gpt-4o-mini",
+      "id": "H09",
+      "label": "small",
+      "kind": "airline",
+      "seed": 8,
+      "size": 0,
+      "rep": 0,
+      "correct": true,
+      "answer": "The cheapest flight from Miami (MIA) to Boston (BOS) on May 27, 2030, is operated by **Sol Jet** with a price of **$154.71**.\n",
+      "total_tokens": 563,
+      "input_tokens": 488,
+      "output_tokens": 75,
+      "cycles": 2,
+      "totalTokens": 563
+    },
+    {
+      "variant": "large",
+      "model": "gpt-4o",
+      "id": "H09",
+      "label": "small",
+      "kind": "airline",
+      "seed": 8,
+      "size": 0,
+      "rep": 0,
+      "correct": true,
+      "answer": "The cheapest flight from MIA to BOS on 2030-05-27 is operated by Sol Jet, with a price of $154.71.\n",
+      "total_tokens": 552,
+      "input_tokens": 488,
+      "output_tokens": 64,
+      "cycles": 2,
+      "totalTokens": 552
+    },
+    {
+      "variant": "small",
+      "model": "gpt-4o-mini",
+      "id": "H10",
+      "label": "small",
+      "kind": "airline",
+      "seed": 9,
+      "size": 0,
+      "rep": 0,
+      "correct": true,
+      "answer": "The airline of the cheapest offer from SEA to SFO on 2030-06-11 is **Pacific Air**.\n",
+      "total_tokens": 548,
+      "input_tokens": 491,
+      "output_tokens": 57,
+      "cycles": 2,
+      "totalTokens": 548
+    },
+    {
+      "variant": "large",
+      "model": "gpt-4o",
+      "id": "H10",
+      "label": "small",
+      "kind": "airline",
+      "seed": 9,
+      "size": 0,
+      "rep": 0,
+      "correct": true,
+      "answer": "The airline of the cheapest offer from SEA to SFO on 2030-06-11 is Pacific Air.\n",
+      "total_tokens": 546,
+      "input_tokens": 491,
+      "output_tokens": 55,
+      "cycles": 2,
+      "totalTokens": 546
+    },
+    {
+      "variant": "small",
+      "model": "gpt-4o-mini",
+      "id": "H11",
+      "label": "small",
+      "kind": "airline",
+      "seed": 10,
+      "size": 0,
+      "rep": 0,
+      "correct": true,
+      "answer": "The cheapest flight from ATL to JFK on June 30, 2030, is offered by **Andes Wings** at a price of **$130.99**. The flight departs at **09:45** and has a duration of **334 minutes** with no stops.\n",
+      "total_tokens": 575,
+      "input_tokens": 485,
+      "output_tokens": 90,
+      "cycles": 2,
+      "totalTokens": 575
+    },
+    {
+      "variant": "large",
+      "model": "gpt-4o",
+      "id": "H11",
+      "label": "small",
+      "kind": "airline",
+      "seed": 10,
+      "size": 0,
+      "rep": 0,
+      "correct": true,
+      "answer": "The cheapest flight from ATL to JFK on 2030-06-30 is offered by Andes Wings, priced at $130.99.\n",
+      "total_tokens": 545,
+      "input_tokens": 485,
+      "output_tokens": 60,
+      "cycles": 2,
+      "totalTokens": 545
+    },
+    {
+      "variant": "small",
+      "model": "gpt-4o-mini",
+      "id": "H12",
+      "label": "small",
+      "kind": "airline",
+      "seed": 11,
+      "size": 0,
+      "rep": 0,
+      "correct": true,
+      "answer": "The airline of the lowest-priced offer from DFW to MEX on 2030-07-14 is **Sol Jet**.\n",
+      "total_tokens": 560,
+      "input_tokens": 500,
+      "output_tokens": 60,
+      "cycles": 2,
+      "totalTokens": 560
+    },
+    {
+      "variant": "large",
+      "model": "gpt-4o",
+      "id": "H12",
+      "label": "small",
+      "kind": "airline",
+      "seed": 11,
+      "size": 0,
+      "rep": 0,
+      "correct": true,
+      "answer": "The airline offering the lowest-priced flight from DFW to MEX on 2030-07-14 is Sol Jet.\n",
+      "total_tokens": 558,
+      "input_tokens": 500,
+      "output_tokens": 58,
+      "cycles": 2,
+      "totalTokens": 558
+    },
+    {
+      "variant": "small",
+      "model": "gpt-4o-mini",
+      "id": "H13",
+      "label": "small",
+      "kind": "airline",
+      "seed": 12,
+      "size": 0,
+      "rep": 0,
+      "correct": true,
+      "answer": "The cheapest fare from JFK to LHR on July 29, 2030, is offered by **Sol Jet** at a price of **$158.77**.\n",
+      "total_tokens": 558,
+      "input_tokens": 490,
+      "output_tokens": 68,
+      "cycles": 2,
+      "totalTokens": 558
+    },
+    {
+      "variant": "large",
+      "model": "gpt-4o",
+      "id": "H13",
+      "label": "small",
+      "kind": "airline",
+      "seed": 12,
+      "size": 0,
+      "rep": 0,
+      "correct": true,
+      "answer": "The carrier with the cheapest fare from JFK to LHR on 2030-07-29 is Sol Jet, with a price of $158.77.\n",
+      "total_tokens": 555,
+      "input_tokens": 490,
+      "output_tokens": 65,
+      "cycles": 2,
+      "totalTokens": 555
+    },
+    {
+      "variant": "small",
+      "model": "gpt-4o-mini",
+      "id": "H14",
+      "label": "small",
+      "kind": "departure",
+      "seed": 13,
+      "size": 0,
+      "rep": 0,
+      "correct": true,
+      "answer": "The cheapest flight from LAX to ORD on 2030-08-08 departs at 14:00.\n",
+      "total_tokens": 549,
+      "input_tokens": 493,
+      "output_tokens": 56,
+      "cycles": 2,
+      "totalTokens": 549
+    },
+    {
+      "variant": "large",
+      "model": "gpt-4o",
+      "id": "H14",
+      "label": "small",
+      "kind": "departure",
+      "seed": 13,
+      "size": 0,
+      "rep": 0,
+      "correct": true,
+      "answer": "The cheapest flight from LAX to ORD on 2030-08-08 departs at 14:00.\n",
+      "total_tokens": 549,
+      "input_tokens": 493,
+      "output_tokens": 56,
+      "cycles": 2,
+      "totalTokens": 549
+    },
+    {
+      "variant": "small",
+      "model": "gpt-4o-mini",
+      "id": "H15",
+      "label": "small",
+      "kind": "departure",
+      "seed": 14,
+      "size": 0,
+      "rep": 0,
+      "correct": true,
+      "answer": "The departure time of the cheapest offer from BOS to MIA on 2030-08-23 is at 20:00.\n",
+      "total_tokens": 549,
+      "input_tokens": 489,
+      "output_tokens": 60,
+      "cycles": 2,
+      "totalTokens": 549
+    },
+    {
+      "variant": "large",
+      "model": "gpt-4o",
+      "id": "H15",
+      "label": "small",
+      "kind": "departure",
+      "seed": 14,
+      "size": 0,
+      "rep": 0,
+      "correct": true,
+      "answer": "The departure time of the cheapest offer from BOS to MIA on 2030-08-23 is at 20:00.\n",
+      "total_tokens": 549,
+      "input_tokens": 489,
+      "output_tokens": 60,
+      "cycles": 2,
+      "totalTokens": 549
+    },
+    {
+      "variant": "small",
+      "model": "gpt-4o-mini",
+      "id": "H16",
+      "label": "small",
+      "kind": "departure",
+      "seed": 15,
+      "size": 0,
+      "rep": 0,
+      "correct": true,
+      "answer": "The lowest-priced flight from DEN to SEA on September 12, 2030, leaves at 09:00 AM.\n",
+      "total_tokens": 553,
+      "input_tokens": 497,
+      "output_tokens": 56,
+      "cycles": 2,
+      "totalTokens": 553
+    },
+    {
+      "variant": "large",
+      "model": "gpt-4o",
+      "id": "H16",
+      "label": "small",
+      "kind": "departure",
+      "seed": 15,
+      "size": 0,
+      "rep": 0,
+      "correct": true,
+      "answer": "The lowest-priced flight from DEN to SEA on 2030-09-12 departs at 09:00.\n",
+      "total_tokens": 552,
+      "input_tokens": 497,
+      "output_tokens": 55,
+      "cycles": 2,
+      "totalTokens": 552
+    },
+    {
+      "variant": "small",
+      "model": "gpt-4o-mini",
+      "id": "H17",
+      "label": "small",
+      "kind": "departure",
+      "seed": 16,
+      "size": 0,
+      "rep": 0,
+      "correct": true,
+      "answer": "The departure time of the cheapest flight from SFO to ATL on 2030-09-26 is at 20:15.\n",
+      "total_tokens": 557,
+      "input_tokens": 498,
+      "output_tokens": 59,
+      "cycles": 2,
+      "totalTokens": 557
+    },
+    {
+      "variant": "large",
+      "model": "gpt-4o",
+      "id": "H17",
+      "label": "small",
+      "kind": "departure",
+      "seed": 16,
+      "size": 0,
+      "rep": 0,
+      "correct": true,
+      "answer": "The departure time of the cheapest flight from SFO to ATL on 2030-09-26 is at 20:15.\n",
+      "total_tokens": 557,
+      "input_tokens": 498,
+      "output_tokens": 59,
+      "cycles": 2,
+      "totalTokens": 557
+    },
+    {
+      "variant": "small",
+      "model": "gpt-4o-mini",
+      "id": "H18",
+      "label": "small",
+      "kind": "departure",
+      "seed": 17,
+      "size": 0,
+      "rep": 0,
+      "correct": true,
+      "answer": "The departure time for the cheapest flight from MIA to DFW on 2030-10-10 is at 14:00.\n",
+      "total_tokens": 558,
+      "input_tokens": 497,
+      "output_tokens": 61,
+      "cycles": 2,
+      "totalTokens": 558
+    },
+    {
+      "variant": "large",
+      "model": "gpt-4o",
+      "id": "H18",
+      "label": "small",
+      "kind": "departure",
+      "seed": 17,
+      "size": 0,
+      "rep": 0,
+      "correct": true,
+      "answer": "The departure time for the cheapest flight from MIA to DFW on 2030-10-10 is at 14:00.\n",
+      "total_tokens": 558,
+      "input_tokens": 497,
+      "output_tokens": 61,
+      "cycles": 2,
+      "totalTokens": 558
+    },
+    {
+      "variant": "small",
+      "model": "gpt-4o-mini",
+      "id": "H19",
+      "label": "large",
+      "kind": "total",
+      "seed": 18,
+      "size": 0,
+      "rep": 0,
+      "correct": true,
+      "answer": "The cheapest flights for each leg are as follows:\n\n1. **ORD to LAX on 2030-10-25**\n   - **Offer ID:** off_007_66940147\n   - **Airline:** Aero Norte\n   - **Price:** $131.59\n\n2. **JFK to BOS on 2030-11-07**\n   - **Offer ID:** off_000_81538188\n   - **Airline:** Pacific Air\n   - **Price:** $123.00\n\n**Total Price:** $131.59 + $123.00 = **$254.59**\n",
+      "total_tokens": 986,
+      "input_tokens": 778,
+      "output_tokens": 208,
+      "cycles": 2,
+      "totalTokens": 986
+    },
+    {
+      "variant": "large",
+      "model": "gpt-4o",
+      "id": "H19",
+      "label": "large",
+      "kind": "total",
+      "seed": 18,
+      "size": 0,
+      "rep": 0,
+      "correct": true,
+      "answer": "The cheapest flights for your itinerary are as follows:\n\n1. **ORD to LAX on 2030-10-25:**\n   - **Offer ID:** off_007_66940147\n   - **Airline:** Aero Norte\n   - **Price:** $131.59\n\n2. **JFK to BOS on 2030-11-07:**\n   - **Offer ID:** off_000_81538188\n   - **Airline:** Pacific Air\n   - **Price:** $123.00\n\n**Total Price for Both Flights:** $254.59\n",
+      "total_tokens": 979,
+      "input_tokens": 778,
+      "output_tokens": 201,
+      "cycles": 2,
+      "totalTokens": 979
+    },
+    {
+      "variant": "small",
+      "model": "gpt-4o-mini",
+      "id": "H20",
+      "label": "large",
+      "kind": "total",
+      "seed": 19,
+      "size": 0,
+      "rep": 0,
+      "correct": false,
+      "answer": "Here are the cheapest offers for your two-leg trip:\n\n1. **SEA to MEX on 2030-11-19**\n   - **Airline:** Delta Verde\n   - **Price:** $160.15\n   - **Departure:** 08:30\n   - **Duration:** 178 minutes\n   - **Stops:** 0\n\n2. **ATL to LHR on 2030-12-03**\n   - **Airline:** Andes Wings\n   - **Price:** $255.98\n   - **Departure:** 14:15\n   - **Duration:** 184 minutes\n   - **Stops:** 0\n\n**Total Cost for Both Legs:** $416.13\n",
+      "total_tokens": 996,
+      "input_tokens": 771,
+      "output_tokens": 225,
+      "cycles": 2,
+      "totalTokens": 996
+    },
+    {
+      "variant": "large",
+      "model": "gpt-4o",
+      "id": "H20",
+      "label": "large",
+      "kind": "total",
+      "seed": 19,
+      "size": 0,
+      "rep": 0,
+      "correct": false,
+      "answer": "Here are the cheapest offers for each leg of your trip:\n\n1. **SEA to MEX on 2030-11-19:**\n   - Airline: Delta Verde\n   - Price: $160.15\n   - Departure: 08:30\n   - Duration: 178 minutes\n   - Stops: Non-stop\n\n2. **ATL to LHR on 2030-12-03:**\n   - Airline: Andes Wings\n   - Price: $255.98\n   - Departure: 14:15\n   - Duration: 184 minutes\n   - Stops: Non-stop\n\n**Total Cost for Both Legs:** $416.13\n",
+      "total_tokens": 987,
+      "input_tokens": 771,
+      "output_tokens": 216,
+      "cycles": 2,
+      "totalTokens": 987
+    },
+    {
+      "variant": "small",
+      "model": "gpt-4o-mini",
+      "id": "H21",
+      "label": "large",
+      "kind": "total",
+      "seed": 20,
+      "size": 0,
+      "rep": 0,
+      "correct": true,
+      "answer": "Here are the cheapest flight offers:\n\n**DFW to DEN on 2030-12-15:**\n1. Offer ID: `off_006_72837709`, Price: $140.69\n2. Offer ID: `off_005_74429601`, Price: $150.61\n3. Offer ID: `off_000_37612844`, Price: $197.72\n\n**LAX to JFK on 2030-12-28:**\n1. Offer ID: `off_006_10626018`, Price: $155.00\n2. Offer ID: `off_000_43310978`, Price: $179.98\n3. Offer ID: `off_009_76228475`, Price: $194.52\n\n**Total Price of Cheapest Offers:**\n- DFW to DEN: $140.69\n- LAX to JFK: $155.00\n\n**Total Combined Price: $295.69**\n",
+      "total_tokens": 1047,
+      "input_tokens": 764,
+      "output_tokens": 283,
+      "cycles": 2,
+      "totalTokens": 1047
+    },
+    {
+      "variant": "large",
+      "model": "gpt-4o",
+      "id": "H21",
+      "label": "large",
+      "kind": "total",
+      "seed": 20,
+      "size": 0,
+      "rep": 0,
+      "correct": true,
+      "answer": "The cheapest flights are as follows:\n\n- From DFW to DEN on 2030-12-15:\n  - Offer ID: **off_006_72837709** by Costa Air, priced at $140.69.\n\n- From LAX to JFK on 2030-12-28:\n  - Offer ID: **off_006_10626018** by Andes Wings, priced at $155.00.\n\nThe total price for both flights is $295.69.\n",
+      "total_tokens": 943,
+      "input_tokens": 764,
+      "output_tokens": 179,
+      "cycles": 2,
+      "totalTokens": 943
+    },
+    {
+      "variant": "small",
+      "model": "gpt-4o-mini",
+      "id": "H22",
+      "label": "large",
+      "kind": "total",
+      "seed": 21,
+      "size": 0,
+      "rep": 0,
+      "correct": false,
+      "answer": "The cheapest flight from MIA to SFO on 2031-01-11 is with **Aero Norte** (offer_id: **off_007_85784648**) for **$128.93**.\n\nThe cheapest flight from BOS to SEA on 2031-01-24 is with **Costa Air** (offer_id: **off_001_59733576**) for **$138.73**.\n\nThe combined cost for both flights is **$267.66**.\n",
+      "total_tokens": 948,
+      "input_tokens": 767,
+      "output_tokens": 181,
+      "cycles": 2,
+      "totalTokens": 948
+    },
+    {
+      "variant": "large",
+      "model": "gpt-4o",
+      "id": "H22",
+      "label": "large",
+      "kind": "total",
+      "seed": 21,
+      "size": 0,
+      "rep": 0,
+      "correct": true,
+      "answer": "The cheapest flight offers for your trip are as follows:\n\n- From MIA to SFO on 2031-01-11: Offer ID **off_009_74520660** with Sol Jet, priced at $124.59.\n- From BOS to SEA on 2031-01-24: Offer ID **off_001_59733576** with Costa Air, priced at $138.73.\n\nThe combined cost for both flights is $263.32.\n",
+      "total_tokens": 944,
+      "input_tokens": 767,
+      "output_tokens": 177,
+      "cycles": 2,
+      "totalTokens": 944
+    },
+    {
+      "variant": "small",
+      "model": "gpt-4o-mini",
+      "id": "H23",
+      "label": "large",
+      "kind": "total",
+      "seed": 22,
+      "size": 0,
+      "rep": 0,
+      "correct": true,
+      "answer": "The cheapest flight from ORD to MIA on 2031-02-06 is:\n\n- **Offer ID:** off_004_83331179\n- **Price:** $143.83\n\nThe cheapest flight from MEX to JFK on 2031-02-20 is:\n\n- **Offer ID:** off_005_11485880\n- **Price:** $153.33\n\n**Total Price:** $143.83 + $153.33 = **$297.16**\n",
+      "total_tokens": 941,
+      "input_tokens": 761,
+      "output_tokens": 180,
+      "cycles": 2,
+      "totalTokens": 941
+    },
+    {
+      "variant": "large",
+      "model": "gpt-4o",
+      "id": "H23",
+      "label": "large",
+      "kind": "total",
+      "seed": 22,
+      "size": 0,
+      "rep": 0,
+      "correct": true,
+      "answer": "The cheapest flight from ORD to MIA on 2031-02-06 is offered by Pacific Air with an offer ID of \"off_004_83331179\" at a price of $143.83.\n\nThe cheapest flight from MEX to JFK on 2031-02-20 is offered by Costa Air with an offer ID of \"off_005_11485880\" at a price of $153.33.\n\nThe sum of their prices is $297.16.\n",
+      "total_tokens": 940,
+      "input_tokens": 761,
+      "output_tokens": 179,
+      "cycles": 2,
+      "totalTokens": 940
+    },
+    {
+      "variant": "small",
+      "model": "gpt-4o-mini",
+      "id": "H24",
+      "label": "large",
+      "kind": "fewest_stops",
+      "seed": 23,
+      "size": 0,
+      "rep": 0,
+      "correct": true,
+      "answer": "All three offers from JFK to MIA on 2030-01-21 have zero stops. However, the cheapest option among them is:\n\n- **Airline**: Sol Jet\n- **Price**: $127.66\n- **Departure**: 10:30 AM\n- **Duration**: 98 minutes\n- **Offer ID**: **off_000_37455756**\n\n### Trade-off Explanation:\nSince all options have the same number of stops (zero), the trade-off primarily lies in the price and duration. The Sol Jet flight is the cheapest and has the shortest duration, making it the most favorable choice. The other two options are more expensive and have longer durations, which may not be ideal for travelers looking for cost-effective and time-efficient flights.\n",
+      "total_tokens": 726,
+      "input_tokens": 534,
+      "output_tokens": 192,
+      "cycles": 2,
+      "totalTokens": 726
+    },
+    {
+      "variant": "large",
+      "model": "gpt-4o",
+      "id": "H24",
+      "label": "large",
+      "kind": "fewest_stops",
+      "seed": 23,
+      "size": 0,
+      "rep": 0,
+      "correct": true,
+      "answer": "Among the three cheapest offers from JFK to MIA on 2030-01-21, all flights have zero stops. Therefore, the tie-breaker is the price. The cheapest offer is from Sol Jet with an offer ID of \"off_000_37455756\". \n\nHere's the trade-off:\n- **Sol Jet**: $127.66, 0 stops, 98 minutes duration.\n- **Delta Verde**: $166.05, 0 stops, 352 minutes duration.\n- **Costa Air**: $193.58, 0 stops, 119 minutes duration.\n\nSol Jet not only offers the lowest price but also the shortest duration, making it the best option among the three.\n",
+      "total_tokens": 712,
+      "input_tokens": 534,
+      "output_tokens": 178,
+      "cycles": 2,
+      "totalTokens": 712
+    },
+    {
+      "variant": "small",
+      "model": "gpt-4o-mini",
+      "id": "H25",
+      "label": "large",
+      "kind": "fewest_stops",
+      "seed": 24,
+      "size": 0,
+      "rep": 0,
+      "correct": true,
+      "answer": "The three lowest fares from BOS to ORD on 2030-02-03 are:\n\n1. **Costa Air**: $143.73, 0 stops, duration 195 minutes (offer_id: off_011_06438809)\n2. **Delta Verde**: $170.04, 1 stop, duration 257 minutes (offer_id: off_010_86368783)\n3. **Aero Norte**: $278.80, 1 stop, duration 308 minutes (offer_id: off_001_34326102)\n\nThe best choice is the **Costa Air** flight with **0 stops**. It has the fewest stops, making it the most convenient option. Additionally, it is the lowest priced option among the three.\n\n**Offer ID**: off_011_06438809\n",
+      "total_tokens": 735,
+      "input_tokens": 534,
+      "output_tokens": 201,
+      "cycles": 2,
+      "totalTokens": 735
+    },
+    {
+      "variant": "large",
+      "model": "gpt-4o",
+      "id": "H25",
+      "label": "large",
+      "kind": "fewest_stops",
+      "seed": 24,
+      "size": 0,
+      "rep": 0,
+      "correct": true,
+      "answer": "The best choice for the flight from BOS to ORD on 2030-02-03 is the offer from Costa Air with the offer_id \"off_011_06438809\". This flight has the fewest stops (0 stops) and is also the cheapest option at $143.73. The other options have 1 stop and are more expensive, making Costa Air the optimal choice based on the criteria of fewest stops and lowest price.\n",
+      "total_tokens": 656,
+      "input_tokens": 534,
+      "output_tokens": 122,
+      "cycles": 2,
+      "totalTokens": 656
+    },
+    {
+      "variant": "small",
+      "model": "gpt-4o-mini",
+      "id": "H26",
+      "label": "large",
+      "kind": "fewest_stops",
+      "seed": 25,
+      "size": 0,
+      "rep": 0,
+      "correct": false,
+      "answer": "The most direct flight from LAX to SEA on 2030-02-17 is offered by Aero Norte. It has a duration of 185 minutes and no stops, making it the quickest option. Although it is the most expensive at $236.95, its direct nature makes it preferable for travelers seeking efficiency. \n\n- **Offer ID**: off_001_22968551\n- **Price**: $236.95\n- **Airline**: Aero Norte\n- **Duration**: 185 minutes\n- **Stops**: 0\n",
+      "total_tokens": 673,
+      "input_tokens": 527,
+      "output_tokens": 146,
+      "cycles": 2,
+      "totalTokens": 673
+    },
+    {
+      "variant": "large",
+      "model": "gpt-4o",
+      "id": "H26",
+      "label": "large",
+      "kind": "fewest_stops",
+      "seed": 25,
+      "size": 0,
+      "rep": 0,
+      "correct": true,
+      "answer": "The most direct flight from LAX to SEA on 2030-02-17 is offered by Andes Wings. It is a non-stop flight with a duration of 358 minutes and is priced at $217.07. This flight is chosen because it has no stops, making it the most direct option. The offer_id for this flight is \"off_009_38393736\".\n",
+      "total_tokens": 637,
+      "input_tokens": 527,
+      "output_tokens": 110,
+      "cycles": 2,
+      "totalTokens": 637
+    },
+    {
+      "variant": "small",
+      "model": "gpt-4o-mini",
+      "id": "H27",
+      "label": "large",
+      "kind": "fewest_stops",
+      "seed": 26,
+      "size": 0,
+      "rep": 0,
+      "correct": true,
+      "answer": "The three cheapest options from DEN to ATL on 2030-03-09 are:\n\n1. **Costa Air**: \n   - Offer ID: **off_003_59575235**\n   - Price: $132.81\n   - Stops: 2\n\n2. **Andes Wings** (1 stop): \n   - Offer ID: **off_010_42432217**\n   - Price: $155.40\n   - Stops: 1\n\n3. **Andes Wings** (0 stops): \n   - Offer ID: **off_006_88213123**\n   - Price: $194.01\n   - Stops: 0\n\nThe best option is the **Andes Wings** flight with **0 stops** (Offer ID: **off_006_88213123**) as it has the fewest stops and is the cheapest among those with the same number of stops.\n",
+      "total_tokens": 742,
+      "input_tokens": 522,
+      "output_tokens": 220,
+      "cycles": 2,
+      "totalTokens": 742
+    },
+    {
+      "variant": "large",
+      "model": "gpt-4o",
+      "id": "H27",
+      "label": "large",
+      "kind": "fewest_stops",
+      "seed": 26,
+      "size": 0,
+      "rep": 0,
+      "correct": true,
+      "answer": "Here are the three cheapest flight options from DEN to ATL on 2030-03-09:\n\n1. **Costa Air**\n   - Offer ID: `off_003_59575235`\n   - Price: $132.81\n   - Departure: 21:30\n   - Duration: 135 minutes\n   - Stops: 2\n\n2. **Andes Wings**\n   - Offer ID: `off_010_42432217`\n   - Price: $155.40\n   - Departure: 10:15\n   - Duration: 330 minutes\n   - Stops: 1\n\n3. **Andes Wings**\n   - Offer ID: `off_006_88213123`\n   - Price: $194.01\n   - Departure: 14:15\n   - Duration: 327 minutes\n   - Stops: 0\n\nRecommendation: The flight with the fewest stops is the third option by Andes Wings with 0 stops. Despite being the most expensive among the three, it offers a non-stop flight, which is generally more convenient. Therefore, I recommend the flight with Offer ID: `off_006_88213123`.\n",
+      "total_tokens": 796,
+      "input_tokens": 522,
+      "output_tokens": 274,
+      "cycles": 2,
+      "totalTokens": 796
+    },
+    {
+      "variant": "small",
+      "model": "gpt-4o-mini",
+      "id": "H28",
+      "label": "large",
+      "kind": "fewest_stops",
+      "seed": 27,
+      "size": 0,
+      "rep": 0,
+      "correct": true,
+      "answer": "Here are the three cheapest offers from SFO to DFW on 2030-03-22, ranked by stops (all non-stop flights) and price:\n\n1. **Delta Verde**\n   - **Offer ID:** off_004_49555192\n   - **Price:** $137.09\n   - **Departure:** 10:15 AM\n   - **Duration:** 171 minutes\n   - **Stops:** 0\n\n2. **Aero Norte**\n   - **Offer ID:** off_002_59148989\n   - **Price:** $175.98\n   - **Departure:** 2:45 PM\n   - **Duration:** 245 minutes\n   - **Stops:** 0\n\n3. **Sol Jet**\n   - **Offer ID:** off_000_73760628\n   - **Price:** $189.24\n   - **Departure:** 6:30 PM\n   - **Duration:** 155 minutes\n   - **Stops:** 0\n\nThe winner is **Delta Verde** with offer ID **off_004_49555192** because it has the lowest price of $137.09 among the three offers.\n",
+      "total_tokens": 803,
+      "input_tokens": 527,
+      "output_tokens": 276,
+      "cycles": 2,
+      "totalTokens": 803
+    },
+    {
+      "variant": "large",
+      "model": "gpt-4o",
+      "id": "H28",
+      "label": "large",
+      "kind": "fewest_stops",
+      "seed": 27,
+      "size": 0,
+      "rep": 0,
+      "correct": true,
+      "answer": "The three cheapest offers for flights from SFO to DFW on 2030-03-22 are as follows:\n\n1. **Delta Verde**: \n   - Offer ID: `off_004_49555192`\n   - Price: $137.09\n   - Stops: 0\n   - Duration: 171 minutes\n\n2. **Aero Norte**: \n   - Offer ID: `off_002_59148989`\n   - Price: $175.98\n   - Stops: 0\n   - Duration: 245 minutes\n\n3. **Sol Jet**: \n   - Offer ID: `off_000_73760628`\n   - Price: $189.24\n   - Stops: 0\n   - Duration: 155 minutes\n\nThe winner is the offer from **Delta Verde** with Offer ID `off_004_49555192` because it has the lowest price and no stops.\n",
+      "total_tokens": 755,
+      "input_tokens": 527,
+      "output_tokens": 228,
+      "cycles": 2,
+      "totalTokens": 755
+    },
+    {
+      "variant": "small",
+      "model": "gpt-4o-mini",
+      "id": "H29",
+      "label": "large",
+      "kind": "overall",
+      "seed": 28,
+      "size": 0,
+      "rep": 0,
+      "correct": true,
+      "answer": "The cheapest flight among all routes is from LHR to ATL on 2031-03-18, with an offer_id of **off_011_67800949** priced at $124.90.\n",
+      "total_tokens": 1154,
+      "input_tokens": 1003,
+      "output_tokens": 151,
+      "cycles": 2,
+      "totalTokens": 1154
+    },
+    {
+      "variant": "large",
+      "model": "gpt-4o",
+      "id": "H29",
+      "label": "large",
+      "kind": "overall",
+      "seed": 28,
+      "size": 0,
+      "rep": 0,
+      "correct": true,
+      "answer": "The offer_id of the cheapest flight among all the routes is \"off_011_67800949\" with a price of $124.90.\n",
+      "total_tokens": 1142,
+      "input_tokens": 1003,
+      "output_tokens": 139,
+      "cycles": 2,
+      "totalTokens": 1142
+    },
+    {
+      "variant": "small",
+      "model": "gpt-4o-mini",
+      "id": "H30",
+      "label": "large",
+      "kind": "overall",
+      "seed": 29,
+      "size": 0,
+      "rep": 0,
+      "correct": true,
+      "answer": "The cheapest overall offer is from DFW to BOS on 2031-04-15 with an offer_id of **off_000_49087896**, priced at $148.12.\n",
+      "total_tokens": 1159,
+      "input_tokens": 1009,
+      "output_tokens": 150,
+      "cycles": 2,
+      "totalTokens": 1159
+    },
+    {
+      "variant": "large",
+      "model": "gpt-4o",
+      "id": "H30",
+      "label": "large",
+      "kind": "overall",
+      "seed": 29,
+      "size": 0,
+      "rep": 0,
+      "correct": true,
+      "answer": "The cheapest overall offer is from DFW to BOS on 2031-04-15 with Andes Wings, priced at $148.12. The offer_id for this flight is **off_000_49087896**.\n",
+      "total_tokens": 1166,
+      "input_tokens": 1009,
+      "output_tokens": 157,
+      "cycles": 2,
+      "totalTokens": 1166
+    },
+    {
+      "variant": "small",
+      "model": "gpt-4o-mini",
+      "id": "H31",
+      "label": "large",
+      "kind": "overall",
+      "seed": 30,
+      "size": 0,
+      "rep": 0,
+      "correct": true,
+      "answer": "Here are the flight options ranked by price:\n\n1. **JFK to MIA on 2030-01-21**\n   - Cheapest: **$127.66** (Offer ID: **off_000_37455756**)\n   \n2. **MIA to LHR on 2031-06-10**\n   - Cheapest: **$162.05** (Offer ID: **off_004_94190699**)\n   \n3. **SFO to MEX on 2031-05-27**\n   - Cheapest: **$163.92** (Offer ID: **off_010_05617389**)\n\nThe overall cheapest offer is from **JFK to MIA** with Offer ID **off_000_37455756**.\n",
+      "total_tokens": 1283,
+      "input_tokens": 1010,
+      "output_tokens": 273,
+      "cycles": 2,
+      "totalTokens": 1283
+    },
+    {
+      "variant": "large",
+      "model": "gpt-4o",
+      "id": "H31",
+      "label": "large",
+      "kind": "overall",
+      "seed": 30,
+      "size": 0,
+      "rep": 0,
+      "correct": true,
+      "answer": "Here are the cheapest flight offers for each route, ranked by price:\n\n1. **JFK to MIA on 2030-01-21**\n   - Price: $127.66\n   - Offer ID: `off_000_37455756`\n   - Airline: Sol Jet\n\n2. **MIA to LHR on 2031-06-10**\n   - Price: $162.05\n   - Offer ID: `off_004_94190699`\n   - Airline: Aero Norte\n\n3. **SFO to MEX on 2031-05-27**\n   - Price: $163.92\n   - Offer ID: `off_010_05617389`\n   - Airline: Pacific Air\n\nThe overall cheapest offer is for the JFK to MIA route with Offer ID: `off_000_37455756`.\n",
+      "total_tokens": 1303,
+      "input_tokens": 1010,
+      "output_tokens": 293,
+      "cycles": 2,
+      "totalTokens": 1303
+    },
+    {
+      "variant": "small",
+      "model": "gpt-4o-mini",
+      "id": "H32",
+      "label": "large",
+      "kind": "overall",
+      "seed": 31,
+      "size": 0,
+      "rep": 0,
+      "correct": true,
+      "answer": "The lowest fares for each route are as follows:\n\n1. **BOS to ORD on 2030-02-03**: \n   - Offer ID: **off_011_06438809** (Costa Air, $143.73)\n\n2. **LAX to SEA on 2030-02-17**: \n   - Offer ID: **off_000_42995938** (Pacific Air, $177.73)\n\n3. **DEN to ATL on 2030-03-09**: \n   - Offer ID: **off_003_59575235** (Costa Air, $132.81)\n\nThe best offers are:\n- BOS to ORD: **off_011_06438809**\n- LAX to SEA: **off_000_42995938**\n- DEN to ATL: **off_003_59575235**\n",
+      "total_tokens": 1292,
+      "input_tokens": 1003,
+      "output_tokens": 289,
+      "cycles": 2,
+      "totalTokens": 1292
+    },
+    {
+      "variant": "large",
+      "model": "gpt-4o",
+      "id": "H32",
+      "label": "large",
+      "kind": "overall",
+      "seed": 31,
+      "size": 0,
+      "rep": 0,
+      "correct": true,
+      "answer": "Here are the lowest fares for each route:\n\n1. BOS to ORD on 2030-02-03: $143.73 (Offer ID: off_011_06438809)\n2. LAX to SEA on 2030-02-17: $177.73 (Offer ID: off_000_42995938)\n3. DEN to ATL on 2030-03-09: $132.81 (Offer ID: off_003_59575235)\n\nThe best offer overall is for the DEN to ATL route with a fare of $132.81, and the offer ID is **off_003_59575235**.\n",
+      "total_tokens": 1247,
+      "input_tokens": 1003,
+      "output_tokens": 244,
+      "cycles": 2,
+      "totalTokens": 1247
+    },
+    {
+      "variant": "small",
+      "model": "gpt-4o-mini",
+      "id": "H33",
+      "label": "large",
+      "kind": "diff",
+      "seed": 32,
+      "size": 0,
+      "rep": 0,
+      "correct": true,
+      "answer": "The cheapest flight from SFO to DFW on 2030-03-22 costs $137.09, and the cheapest flight from MEX to LAX on 2030-04-05 costs $135.11. \n\nThe difference in cost is:\n\n\\[ |137.09 - 135.11| = 1.98 \\]\n\nSo, the absolute difference is **$1.98**.\n",
+      "total_tokens": 941,
+      "input_tokens": 775,
+      "output_tokens": 166,
+      "cycles": 2,
+      "totalTokens": 941
+    },
+    {
+      "variant": "large",
+      "model": "gpt-4o",
+      "id": "H33",
+      "label": "large",
+      "kind": "diff",
+      "seed": 32,
+      "size": 0,
+      "rep": 0,
+      "correct": true,
+      "answer": "The cheapest flight from SFO to DFW on 2030-03-22 costs $137.09, while the cheapest flight from MEX to LAX on 2030-04-05 costs $135.11. The absolute difference in price is $1.98 USD.\n",
+      "total_tokens": 915,
+      "input_tokens": 775,
+      "output_tokens": 140,
+      "cycles": 2,
+      "totalTokens": 915
+    },
+    {
+      "variant": "small",
+      "model": "gpt-4o-mini",
+      "id": "H34",
+      "label": "large",
+      "kind": "diff",
+      "seed": 33,
+      "size": 0,
+      "rep": 0,
+      "correct": true,
+      "answer": "The cheapest fare from LHR to JFK on 2030-04-18 is **$178.85**. The cheapest fare from ORD to DEN on 2030-05-02 is **$165.74**.\n\nThe price gap between them is **$178.85 - $165.74 = $13.11**.\n",
+      "total_tokens": 911,
+      "input_tokens": 762,
+      "output_tokens": 149,
+      "cycles": 2,
+      "totalTokens": 911
+    },
+    {
+      "variant": "large",
+      "model": "gpt-4o",
+      "id": "H34",
+      "label": "large",
+      "kind": "diff",
+      "seed": 33,
+      "size": 0,
+      "rep": 0,
+      "correct": true,
+      "answer": "The cheapest fare from LHR to JFK on 2030-04-18 is $178.85, and the cheapest fare from ORD to DEN on 2030-05-02 is $165.74. The price gap between them is $13.11 USD.\n",
+      "total_tokens": 897,
+      "input_tokens": 762,
+      "output_tokens": 135,
+      "cycles": 2,
+      "totalTokens": 897
+    },
+    {
+      "variant": "small",
+      "model": "gpt-4o-mini",
+      "id": "H35",
+      "label": "large",
+      "kind": "diff",
+      "seed": 34,
+      "size": 0,
+      "rep": 0,
+      "correct": true,
+      "answer": "The cheapest flight from MIA to BOS on 2030-05-27 costs $154.71, and the cheapest flight from SEA to SFO on 2030-06-11 costs $166.81. \n\nThe absolute price difference is:\n\n\\[\n166.81 - 154.71 = 12.10\n\\]\n\nSo, the absolute price difference is **$12.10**.\n",
+      "total_tokens": 919,
+      "input_tokens": 755,
+      "output_tokens": 164,
+      "cycles": 2,
+      "totalTokens": 919
+    },
+    {
+      "variant": "large",
+      "model": "gpt-4o",
+      "id": "H35",
+      "label": "large",
+      "kind": "diff",
+      "seed": 34,
+      "size": 0,
+      "rep": 0,
+      "correct": true,
+      "answer": "The absolute price difference between the cheapest offer from MIA to BOS on 2030-05-27 ($154.71) and the cheapest offer from SEA to SFO on 2030-06-11 ($166.81) is $12.10.\n",
+      "total_tokens": 889,
+      "input_tokens": 755,
+      "output_tokens": 134,
+      "cycles": 2,
+      "totalTokens": 889
+    },
+    {
+      "variant": "small",
+      "model": "gpt-4o-mini",
+      "id": "H36",
+      "label": "large",
+      "kind": "diff",
+      "seed": 35,
+      "size": 0,
+      "rep": 0,
+      "correct": true,
+      "answer": "The lowest prices for the flights are as follows:\n\n- **ATL to JFK on 2030-06-30**: $130.99\n- **DFW to MEX on 2030-07-14**: $197.77\n\nTo find the difference in dollars:\n\n\\[ 197.77 - 130.99 = 66.78 \\]\n\nThe difference in price is **$66.78**.\n",
+      "total_tokens": 921,
+      "input_tokens": 753,
+      "output_tokens": 168,
+      "cycles": 2,
+      "totalTokens": 921
+    },
+    {
+      "variant": "large",
+      "model": "gpt-4o",
+      "id": "H36",
+      "label": "large",
+      "kind": "diff",
+      "seed": 35,
+      "size": 0,
+      "rep": 0,
+      "correct": true,
+      "answer": "The lowest price for a flight from ATL to JFK on 2030-06-30 is $130.99, and the lowest price for a flight from DFW to MEX on 2030-07-14 is $197.77. The difference in price is $66.78.\n",
+      "total_tokens": 894,
+      "input_tokens": 753,
+      "output_tokens": 141,
+      "cycles": 2,
+      "totalTokens": 894
+    }
+  ],
+  "summary": {
+    "small": {
+      "n": 36,
+      "mean_total_tokens": 759.7778,
+      "min_total_tokens": 548,
+      "max_total_tokens": 1292,
+      "correct": 32,
+      "usage_reported": true
+    },
+    "large": {
+      "n": 36,
+      "mean_total_tokens": 747.5,
+      "min_total_tokens": 545,
+      "max_total_tokens": 1303,
+      "correct": 34,
+      "usage_reported": true
+    }
+  },
+  "complete": true,
+  "file_tag": "eval",
+  "heldout_requests": [
+    {
+      "id": "H01",
+      "label": "small",
+      "kind": "cheapest",
+      "routes": [
+        [
+          "JFK",
+          "MIA",
+          "2030-01-21"
+        ]
+      ],
+      "text": "Find the cheapest flight JFK to MIA on 2030-01-21 and give me its offer_id and its price.",
+      "checkable": true
+    },
+    {
+      "id": "H02",
+      "label": "small",
+      "kind": "cheapest",
+      "routes": [
+        [
+          "BOS",
+          "ORD",
+          "2030-02-03"
+        ]
+      ],
+      "text": "I need the cheapest option BOS to ORD on 2030-02-03. Offer id and price, please.",
+      "checkable": true
+    },
+    {
+      "id": "H03",
+      "label": "small",
+      "kind": "cheapest",
+      "routes": [
+        [
+          "LAX",
+          "SEA",
+          "2030-02-17"
+        ]
+      ],
+      "text": "What is the lowest fare LAX to SEA on 2030-02-17? Include the offer_id.",
+      "checkable": true
+    },
+    {
+      "id": "H04",
+      "label": "small",
+      "kind": "cheapest",
+      "routes": [
+        [
+          "DEN",
+          "ATL",
+          "2030-03-09"
+        ]
+      ],
+      "text": "Search DEN to ATL on 2030-03-09 and report the offer_id and price of the cheapest result.",
+      "checkable": true
+    },
+    {
+      "id": "H05",
+      "label": "small",
+      "kind": "cheapest",
+      "routes": [
+        [
+          "SFO",
+          "DFW",
+          "2030-03-22"
+        ]
+      ],
+      "text": "Cheapest SFO to DFW on 2030-03-22: offer_id and price?",
+      "checkable": true
+    },
+    {
+      "id": "H06",
+      "label": "small",
+      "kind": "cheapest",
+      "routes": [
+        [
+          "MEX",
+          "LAX",
+          "2030-04-05"
+        ]
+      ],
+      "text": "Could you look up flights MEX to LAX on 2030-04-05 and tell me which offer is the cheapest, with its price?",
+      "checkable": true
+    },
+    {
+      "id": "H07",
+      "label": "small",
+      "kind": "cheapest",
+      "routes": [
+        [
+          "LHR",
+          "JFK",
+          "2030-04-18"
+        ]
+      ],
+      "text": "Give me the offer_id and the price of the least expensive flight LHR to JFK on 2030-04-18.",
+      "checkable": true
+    },
+    {
+      "id": "H08",
+      "label": "small",
+      "kind": "cheapest",
+      "routes": [
+        [
+          "ORD",
+          "DEN",
+          "2030-05-02"
+        ]
+      ],
+      "text": "Quick lookup: the cheapest flight ORD to DEN on 2030-05-02, with offer_id and price.",
+      "checkable": true
+    },
+    {
+      "id": "H09",
+      "label": "small",
+      "kind": "airline",
+      "routes": [
+        [
+          "MIA",
+          "BOS",
+          "2030-05-27"
+        ]
+      ],
+      "text": "Which airline operates the cheapest flight MIA to BOS on 2030-05-27?",
+      "checkable": true
+    },
+    {
+      "id": "H10",
+      "label": "small",
+      "kind": "airline",
+      "routes": [
+        [
+          "SEA",
+          "SFO",
+          "2030-06-11"
+        ]
+      ],
+      "text": "Tell me the airline of the cheapest offer SEA to SFO on 2030-06-11.",
+      "checkable": true
+    },
+    {
+      "id": "H11",
+      "label": "small",
+      "kind": "airline",
+      "routes": [
+        [
+          "ATL",
+          "JFK",
+          "2030-06-30"
+        ]
+      ],
+      "text": "Who flies the cheapest option ATL to JFK on 2030-06-30?",
+      "checkable": true
+    },
+    {
+      "id": "H12",
+      "label": "small",
+      "kind": "airline",
+      "routes": [
+        [
+          "DFW",
+          "MEX",
+          "2030-07-14"
+        ]
+      ],
+      "text": "Look up DFW to MEX on 2030-07-14 and name the airline of the lowest-priced offer.",
+      "checkable": true
+    },
+    {
+      "id": "H13",
+      "label": "small",
+      "kind": "airline",
+      "routes": [
+        [
+          "JFK",
+          "LHR",
+          "2030-07-29"
+        ]
+      ],
+      "text": "What carrier has the cheapest fare JFK to LHR on 2030-07-29?",
+      "checkable": true
+    },
+    {
+      "id": "H14",
+      "label": "small",
+      "kind": "departure",
+      "routes": [
+        [
+          "LAX",
+          "ORD",
+          "2030-08-08"
+        ]
+      ],
+      "text": "At what time does the cheapest flight LAX to ORD on 2030-08-08 depart?",
+      "checkable": true
+    },
+    {
+      "id": "H15",
+      "label": "small",
+      "kind": "departure",
+      "routes": [
+        [
+          "BOS",
+          "MIA",
+          "2030-08-23"
+        ]
+      ],
+      "text": "Departure time of the cheapest offer BOS to MIA on 2030-08-23?",
+      "checkable": true
+    },
+    {
+      "id": "H16",
+      "label": "small",
+      "kind": "departure",
+      "routes": [
+        [
+          "DEN",
+          "SEA",
+          "2030-09-12"
+        ]
+      ],
+      "text": "When does the lowest-priced flight DEN to SEA on 2030-09-12 leave? Give me the time.",
+      "checkable": true
+    },
+    {
+      "id": "H17",
+      "label": "small",
+      "kind": "departure",
+      "routes": [
+        [
+          "SFO",
+          "ATL",
+          "2030-09-26"
+        ]
+      ],
+      "text": "Check SFO to ATL on 2030-09-26 and tell me the departure time of the cheapest one.",
+      "checkable": true
+    },
+    {
+      "id": "H18",
+      "label": "small",
+      "kind": "departure",
+      "routes": [
+        [
+          "MIA",
+          "DFW",
+          "2030-10-10"
+        ]
+      ],
+      "text": "What is the departure time for the cheapest flight MIA to DFW on 2030-10-10?",
+      "checkable": true
+    },
+    {
+      "id": "H19",
+      "label": "large",
+      "kind": "total",
+      "routes": [
+        [
+          "ORD",
+          "LAX",
+          "2030-10-25"
+        ],
+        [
+          "JFK",
+          "BOS",
+          "2030-11-07"
+        ]
+      ],
+      "text": "I want to fly ORD to LAX on 2030-10-25 and then JFK to BOS on 2030-11-07. Find the cheapest flight for each leg and give both offer_ids and the total price of the two.",
+      "checkable": true
+    },
+    {
+      "id": "H20",
+      "label": "large",
+      "kind": "total",
+      "routes": [
+        [
+          "SEA",
+          "MEX",
+          "2030-11-19"
+        ],
+        [
+          "ATL",
+          "LHR",
+          "2030-12-03"
+        ]
+      ],
+      "text": "Price out a two-leg trip: SEA to MEX on 2030-11-19, then ATL to LHR on 2030-12-03. Cheapest offer for each leg, plus what the pair costs together.",
+      "checkable": true
+    },
+    {
+      "id": "H21",
+      "label": "large",
+      "kind": "total",
+      "routes": [
+        [
+          "DFW",
+          "DEN",
+          "2030-12-15"
+        ],
+        [
+          "LAX",
+          "JFK",
+          "2030-12-28"
+        ]
+      ],
+      "text": "Get the cheapest flights for DFW to DEN on 2030-12-15 and for LAX to JFK on 2030-12-28. Report each offer_id and add the two prices.",
+      "checkable": true
+    },
+    {
+      "id": "H22",
+      "label": "large",
+      "kind": "total",
+      "routes": [
+        [
+          "MIA",
+          "SFO",
+          "2031-01-11"
+        ],
+        [
+          "BOS",
+          "SEA",
+          "2031-01-24"
+        ]
+      ],
+      "text": "For my trip I need MIA to SFO on 2031-01-11 and also BOS to SEA on 2031-01-24. Give the cheapest offer_id of each and the combined cost.",
+      "checkable": true
+    },
+    {
+      "id": "H23",
+      "label": "large",
+      "kind": "total",
+      "routes": [
+        [
+          "ORD",
+          "MIA",
+          "2031-02-06"
+        ],
+        [
+          "MEX",
+          "JFK",
+          "2031-02-20"
+        ]
+      ],
+      "text": "Cheapest flight ORD to MIA on 2031-02-06 plus cheapest flight MEX to JFK on 2031-02-20: list both offer_ids and the sum of their prices.",
+      "checkable": true
+    },
+    {
+      "id": "H24",
+      "label": "large",
+      "kind": "fewest_stops",
+      "routes": [
+        [
+          "JFK",
+          "MIA",
+          "2030-01-21"
+        ]
+      ],
+      "text": "Among the three cheapest offers JFK to MIA on 2030-01-21, which has the fewest stops (ties go to the cheaper one)? Explain the trade-off and give its offer_id.",
+      "checkable": true
+    },
+    {
+      "id": "H25",
+      "label": "large",
+      "kind": "fewest_stops",
+      "routes": [
+        [
+          "BOS",
+          "ORD",
+          "2030-02-03"
+        ]
+      ],
+      "text": "Look at the three lowest fares BOS to ORD on 2030-02-03 and choose the one with the fewest stops, breaking ties by price. Justify the choice and give the offer_id.",
+      "checkable": true
+    },
+    {
+      "id": "H26",
+      "label": "large",
+      "kind": "fewest_stops",
+      "routes": [
+        [
+          "LAX",
+          "SEA",
+          "2030-02-17"
+        ]
+      ],
+      "text": "From the three cheapest flights LAX to SEA on 2030-02-17, pick the most direct (cheaper wins a tie), say why, and include the offer_id.",
+      "checkable": true
+    },
+    {
+      "id": "H27",
+      "label": "large",
+      "kind": "fewest_stops",
+      "routes": [
+        [
+          "DEN",
+          "ATL",
+          "2030-03-09"
+        ]
+      ],
+      "text": "Compare the three cheapest options DEN to ATL on 2030-03-09 by number of stops and recommend one with its offer_id. If stops tie, take the cheaper.",
+      "checkable": true
+    },
+    {
+      "id": "H28",
+      "label": "large",
+      "kind": "fewest_stops",
+      "routes": [
+        [
+          "SFO",
+          "DFW",
+          "2030-03-22"
+        ]
+      ],
+      "text": "Rank the three cheapest offers SFO to DFW on 2030-03-22 by stops, cheaper first on ties, and tell me the offer_id of the winner and why.",
+      "checkable": true
+    },
+    {
+      "id": "H29",
+      "label": "large",
+      "kind": "overall",
+      "routes": [
+        [
+          "DEN",
+          "LAX",
+          "2031-03-04"
+        ],
+        [
+          "LHR",
+          "ATL",
+          "2031-03-18"
+        ],
+        [
+          "SEA",
+          "ORD",
+          "2031-04-01"
+        ]
+      ],
+      "text": "Check three routes (DEN to LAX on 2031-03-04; LHR to ATL on 2031-03-18; SEA to ORD on 2031-04-01) and tell me the offer_id of the cheapest flight among all of them.",
+      "checkable": true
+    },
+    {
+      "id": "H30",
+      "label": "large",
+      "kind": "overall",
+      "routes": [
+        [
+          "DFW",
+          "BOS",
+          "2031-04-15"
+        ],
+        [
+          "JFK",
+          "SFO",
+          "2031-04-29"
+        ],
+        [
+          "ATL",
+          "DEN",
+          "2031-05-13"
+        ]
+      ],
+      "text": "I can leave on any of these: DFW to BOS on 2031-04-15, JFK to SFO on 2031-04-29 or ATL to DEN on 2031-05-13. Which single offer is the cheapest overall? Give its offer_id.",
+      "checkable": true
+    },
+    {
+      "id": "H31",
+      "label": "large",
+      "kind": "overall",
+      "routes": [
+        [
+          "SFO",
+          "MEX",
+          "2031-05-27"
+        ],
+        [
+          "MIA",
+          "LHR",
+          "2031-06-10"
+        ],
+        [
+          "JFK",
+          "MIA",
+          "2030-01-21"
+        ]
+      ],
+      "text": "Search SFO to MEX on 2031-05-27, MIA to LHR on 2031-06-10 and JFK to MIA on 2030-01-21, rank the three routes by cheapest price and give the offer_id of the overall cheapest.",
+      "checkable": true
+    },
+    {
+      "id": "H32",
+      "label": "large",
+      "kind": "overall",
+      "routes": [
+        [
+          "BOS",
+          "ORD",
+          "2030-02-03"
+        ],
+        [
+          "LAX",
+          "SEA",
+          "2030-02-17"
+        ],
+        [
+          "DEN",
+          "ATL",
+          "2030-03-09"
+        ]
+      ],
+      "text": "Of the routes BOS to ORD on 2030-02-03, LAX to SEA on 2030-02-17 and DEN to ATL on 2030-03-09, find the lowest fare in each and report the offer_id of the best one.",
+      "checkable": true
+    },
+    {
+      "id": "H33",
+      "label": "large",
+      "kind": "diff",
+      "routes": [
+        [
+          "SFO",
+          "DFW",
+          "2030-03-22"
+        ],
+        [
+          "MEX",
+          "LAX",
+          "2030-04-05"
+        ]
+      ],
+      "text": "How much more does the cheapest flight SFO to DFW on 2030-03-22 cost than the cheapest flight MEX to LAX on 2030-04-05? Give the difference in USD (absolute value).",
+      "checkable": true
+    },
+    {
+      "id": "H34",
+      "label": "large",
+      "kind": "diff",
+      "routes": [
+        [
+          "LHR",
+          "JFK",
+          "2030-04-18"
+        ],
+        [
+          "ORD",
+          "DEN",
+          "2030-05-02"
+        ]
+      ],
+      "text": "Find the cheapest fare LHR to JFK on 2030-04-18 and the cheapest fare ORD to DEN on 2030-05-02 and tell me the price gap between them in USD.",
+      "checkable": true
+    },
+    {
+      "id": "H35",
+      "label": "large",
+      "kind": "diff",
+      "routes": [
+        [
+          "MIA",
+          "BOS",
+          "2030-05-27"
+        ],
+        [
+          "SEA",
+          "SFO",
+          "2030-06-11"
+        ]
+      ],
+      "text": "What is the absolute price difference between the cheapest offer MIA to BOS on 2030-05-27 and the cheapest offer SEA to SFO on 2030-06-11?",
+      "checkable": true
+    },
+    {
+      "id": "H36",
+      "label": "large",
+      "kind": "diff",
+      "routes": [
+        [
+          "ATL",
+          "JFK",
+          "2030-06-30"
+        ],
+        [
+          "DFW",
+          "MEX",
+          "2030-07-14"
+        ]
+      ],
+      "text": "Compare the lowest prices ATL to JFK on 2030-06-30 and DFW to MEX on 2030-07-14 and give me the difference in dollars.",
+      "checkable": true
+    },
+    {
+      "id": "H37",
+      "label": "small",
+      "kind": "other",
+      "routes": null,
+      "text": "What is the capital of Peru?",
+      "checkable": false
+    },
+    {
+      "id": "H38",
+      "label": "small",
+      "kind": "other",
+      "routes": null,
+      "text": "Convert 250 GBP to USD using today's rate.",
+      "checkable": false
+    },
+    {
+      "id": "H39",
+      "label": "small",
+      "kind": "other",
+      "routes": null,
+      "text": "Read the file config/settings.yaml and show me the value of timeout_seconds.",
+      "checkable": false
+    },
+    {
+      "id": "H40",
+      "label": "small",
+      "kind": "other",
+      "routes": null,
+      "text": "What is the current status of order 88213?",
+      "checkable": false
+    },
+    {
+      "id": "H41",
+      "label": "small",
+      "kind": "other",
+      "routes": null,
+      "text": "Fetch the last 20 lines of the nginx error log on host web-03.",
+      "checkable": false
+    },
+    {
+      "id": "H42",
+      "label": "small",
+      "kind": "other",
+      "routes": null,
+      "text": "Create a calendar event called Standup tomorrow at 9:30.",
+      "checkable": false
+    },
+    {
+      "id": "H43",
+      "label": "large",
+      "kind": "other",
+      "routes": null,
+      "text": "Our checkout conversion fell 12% last month. Look at the funnel, the release log and the support tickets, figure out the most likely cause and propose what to test first.",
+      "checkable": false
+    },
+    {
+      "id": "H44",
+      "label": "large",
+      "kind": "other",
+      "routes": null,
+      "text": "Write a migration plan to move our Postgres database to a new region with under five minutes of downtime, including rollback steps and a risk table.",
+      "checkable": false
+    },
+    {
+      "id": "H45",
+      "label": "large",
+      "kind": "other",
+      "routes": null,
+      "text": "Read the three vendor contracts, find where their termination clauses disagree, and draft a summary for legal.",
+      "checkable": false
+    },
+    {
+      "id": "H46",
+      "label": "large",
+      "kind": "other",
+      "routes": null,
+      "text": "Why did the nightly job fail on Tuesday and Thursday but not on the other days? Check logs, schedule and deploy history before answering.",
+      "checkable": false
+    },
+    {
+      "id": "H47",
+      "label": "large",
+      "kind": "other",
+      "routes": null,
+      "text": "Design an evaluation for our support chatbot: pick metrics, sample size, labeling process and a plan to detect regressions.",
+      "checkable": false
+    },
+    {
+      "id": "H48",
+      "label": "large",
+      "kind": "other",
+      "routes": null,
+      "text": "Review this 400-line pull request, list the correctness and security problems in order of severity and suggest fixes.",
+      "checkable": false
+    }
+  ],
+  "routers": {
+    "rule": {
+      "heldout_rows": [
+        {
+          "id": "H01",
+          "label": "small",
+          "pred": "small",
+          "routing_tokens": 0,
+          "uncertain": false,
+          "seconds": 0.0
+        },
+        {
+          "id": "H02",
+          "label": "small",
+          "pred": "small",
+          "routing_tokens": 0,
+          "uncertain": false,
+          "seconds": 0.0
+        },
+        {
+          "id": "H03",
+          "label": "small",
+          "pred": "small",
+          "routing_tokens": 0,
+          "uncertain": false,
+          "seconds": 0.0
+        },
+        {
+          "id": "H04",
+          "label": "small",
+          "pred": "small",
+          "routing_tokens": 0,
+          "uncertain": false,
+          "seconds": 0.0
+        },
+        {
+          "id": "H05",
+          "label": "small",
+          "pred": "small",
+          "routing_tokens": 0,
+          "uncertain": false,
+          "seconds": 0.0
+        },
+        {
+          "id": "H06",
+          "label": "small",
+          "pred": "small",
+          "routing_tokens": 0,
+          "uncertain": false,
+          "seconds": 0.0
+        },
+        {
+          "id": "H07",
+          "label": "small",
+          "pred": "small",
+          "routing_tokens": 0,
+          "uncertain": false,
+          "seconds": 0.0
+        },
+        {
+          "id": "H08",
+          "label": "small",
+          "pred": "small",
+          "routing_tokens": 0,
+          "uncertain": false,
+          "seconds": 0.0
+        },
+        {
+          "id": "H09",
+          "label": "small",
+          "pred": "small",
+          "routing_tokens": 0,
+          "uncertain": false,
+          "seconds": 0.0
+        },
+        {
+          "id": "H10",
+          "label": "small",
+          "pred": "small",
+          "routing_tokens": 0,
+          "uncertain": false,
+          "seconds": 0.0
+        },
+        {
+          "id": "H11",
+          "label": "small",
+          "pred": "small",
+          "routing_tokens": 0,
+          "uncertain": false,
+          "seconds": 0.0
+        },
+        {
+          "id": "H12",
+          "label": "small",
+          "pred": "small",
+          "routing_tokens": 0,
+          "uncertain": false,
+          "seconds": 0.0
+        },
+        {
+          "id": "H13",
+          "label": "small",
+          "pred": "small",
+          "routing_tokens": 0,
+          "uncertain": false,
+          "seconds": 0.0
+        },
+        {
+          "id": "H14",
+          "label": "small",
+          "pred": "small",
+          "routing_tokens": 0,
+          "uncertain": false,
+          "seconds": 0.0
+        },
+        {
+          "id": "H15",
+          "label": "small",
+          "pred": "small",
+          "routing_tokens": 0,
+          "uncertain": false,
+          "seconds": 0.0
+        },
+        {
+          "id": "H16",
+          "label": "small",
+          "pred": "small",
+          "routing_tokens": 0,
+          "uncertain": false,
+          "seconds": 0.0
+        },
+        {
+          "id": "H17",
+          "label": "small",
+          "pred": "small",
+          "routing_tokens": 0,
+          "uncertain": false,
+          "seconds": 0.0
+        },
+        {
+          "id": "H18",
+          "label": "small",
+          "pred": "small",
+          "routing_tokens": 0,
+          "uncertain": false,
+          "seconds": 0.0
+        },
+        {
+          "id": "H19",
+          "label": "large",
+          "pred": "large",
+          "routing_tokens": 0,
+          "uncertain": false,
+          "seconds": 0.0
+        },
+        {
+          "id": "H20",
+          "label": "large",
+          "pred": "large",
+          "routing_tokens": 0,
+          "uncertain": false,
+          "seconds": 0.0
+        },
+        {
+          "id": "H21",
+          "label": "large",
+          "pred": "small",
+          "routing_tokens": 0,
+          "uncertain": false,
+          "seconds": 0.0
+        },
+        {
+          "id": "H22",
+          "label": "large",
+          "pred": "small",
+          "routing_tokens": 0,
+          "uncertain": false,
+          "seconds": 0.0
+        },
+        {
+          "id": "H23",
+          "label": "large",
+          "pred": "small",
+          "routing_tokens": 0,
+          "uncertain": false,
+          "seconds": 0.0
+        },
+        {
+          "id": "H24",
+          "label": "large",
+          "pred": "large",
+          "routing_tokens": 0,
+          "uncertain": false,
+          "seconds": 0.0
+        },
+        {
+          "id": "H25",
+          "label": "large",
+          "pred": "large",
+          "routing_tokens": 0,
+          "uncertain": false,
+          "seconds": 0.0
+        },
+        {
+          "id": "H26",
+          "label": "large",
+          "pred": "small",
+          "routing_tokens": 0,
+          "uncertain": false,
+          "seconds": 0.0
+        },
+        {
+          "id": "H27",
+          "label": "large",
+          "pred": "large",
+          "routing_tokens": 0,
+          "uncertain": false,
+          "seconds": 0.0
+        },
+        {
+          "id": "H28",
+          "label": "large",
+          "pred": "large",
+          "routing_tokens": 0,
+          "uncertain": false,
+          "seconds": 0.0
+        },
+        {
+          "id": "H29",
+          "label": "large",
+          "pred": "small",
+          "routing_tokens": 0,
+          "uncertain": false,
+          "seconds": 0.0
+        },
+        {
+          "id": "H30",
+          "label": "large",
+          "pred": "small",
+          "routing_tokens": 0,
+          "uncertain": false,
+          "seconds": 0.0
+        },
+        {
+          "id": "H31",
+          "label": "large",
+          "pred": "large",
+          "routing_tokens": 0,
+          "uncertain": false,
+          "seconds": 0.0
+        },
+        {
+          "id": "H32",
+          "label": "large",
+          "pred": "small",
+          "routing_tokens": 0,
+          "uncertain": false,
+          "seconds": 0.0
+        },
+        {
+          "id": "H33",
+          "label": "large",
+          "pred": "small",
+          "routing_tokens": 0,
+          "uncertain": false,
+          "seconds": 0.0
+        },
+        {
+          "id": "H34",
+          "label": "large",
+          "pred": "small",
+          "routing_tokens": 0,
+          "uncertain": false,
+          "seconds": 0.0
+        },
+        {
+          "id": "H35",
+          "label": "large",
+          "pred": "small",
+          "routing_tokens": 0,
+          "uncertain": false,
+          "seconds": 0.0
+        },
+        {
+          "id": "H36",
+          "label": "large",
+          "pred": "large",
+          "routing_tokens": 0,
+          "uncertain": false,
+          "seconds": 0.0
+        },
+        {
+          "id": "H37",
+          "label": "small",
+          "pred": "small",
+          "routing_tokens": 0,
+          "uncertain": false,
+          "seconds": 0.0
+        },
+        {
+          "id": "H38",
+          "label": "small",
+          "pred": "small",
+          "routing_tokens": 0,
+          "uncertain": false,
+          "seconds": 0.0
+        },
+        {
+          "id": "H39",
+          "label": "small",
+          "pred": "small",
+          "routing_tokens": 0,
+          "uncertain": false,
+          "seconds": 0.0
+        },
+        {
+          "id": "H40",
+          "label": "small",
+          "pred": "small",
+          "routing_tokens": 0,
+          "uncertain": false,
+          "seconds": 0.0
+        },
+        {
+          "id": "H41",
+          "label": "small",
+          "pred": "small",
+          "routing_tokens": 0,
+          "uncertain": false,
+          "seconds": 0.0
+        },
+        {
+          "id": "H42",
+          "label": "small",
+          "pred": "small",
+          "routing_tokens": 0,
+          "uncertain": false,
+          "seconds": 0.0
+        },
+        {
+          "id": "H43",
+          "label": "large",
+          "pred": "large",
+          "routing_tokens": 0,
+          "uncertain": false,
+          "seconds": 0.0
+        },
+        {
+          "id": "H44",
+          "label": "large",
+          "pred": "large",
+          "routing_tokens": 0,
+          "uncertain": false,
+          "seconds": 0.0
+        },
+        {
+          "id": "H45",
+          "label": "large",
+          "pred": "small",
+          "routing_tokens": 0,
+          "uncertain": false,
+          "seconds": 0.0
+        },
+        {
+          "id": "H46",
+          "label": "large",
+          "pred": "small",
+          "routing_tokens": 0,
+          "uncertain": false,
+          "seconds": 0.0
+        },
+        {
+          "id": "H47",
+          "label": "large",
+          "pred": "large",
+          "routing_tokens": 0,
+          "uncertain": false,
+          "seconds": 0.0
+        },
+        {
+          "id": "H48",
+          "label": "large",
+          "pred": "small",
+          "routing_tokens": 0,
+          "uncertain": false,
+          "seconds": 0.0
+        }
+      ],
+      "heldout": {
+        "n": 48,
+        "errors": 0,
+        "accuracy": {
+          "successes": 35,
+          "n": 48,
+          "rate": 0.7292,
+          "ci95": [
+            0.59,
+            0.8343
+          ]
+        },
+        "under_routed": {
+          "k": 13,
+          "n": 24,
+          "rate": 0.5417,
+          "ci95": [
+            0.3507,
+            0.7211
+          ]
+        },
+        "over_routed": {
+          "k": 0,
+          "n": 24,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.138
+          ]
+        },
+        "uncertain": {
+          "k": 0,
+          "n": 48,
+          "ci95": [
+            0.0,
+            0.0741
+          ]
+        },
+        "routing_tokens": {
+          "total": 0,
+          "reported_for": "48/48"
+        }
+      },
+      "tuned_rows": [
+        {
+          "id": "T01",
+          "label": "small",
+          "pred": "small",
+          "routing_tokens": 0,
+          "uncertain": false,
+          "seconds": 0.0
+        },
+        {
+          "id": "T02",
+          "label": "small",
+          "pred": "small",
+          "routing_tokens": 0,
+          "uncertain": false,
+          "seconds": 0.0
+        },
+        {
+          "id": "T03",
+          "label": "small",
+          "pred": "small",
+          "routing_tokens": 0,
+          "uncertain": false,
+          "seconds": 0.0
+        },
+        {
+          "id": "T04",
+          "label": "large",
+          "pred": "large",
+          "routing_tokens": 0,
+          "uncertain": false,
+          "seconds": 0.0
+        },
+        {
+          "id": "T05",
+          "label": "large",
+          "pred": "large",
+          "routing_tokens": 0,
+          "uncertain": false,
+          "seconds": 0.0
+        },
+        {
+          "id": "T06",
+          "label": "small",
+          "pred": "small",
+          "routing_tokens": 0,
+          "uncertain": false,
+          "seconds": 0.0
+        },
+        {
+          "id": "T07",
+          "label": "small",
+          "pred": "small",
+          "routing_tokens": 0,
+          "uncertain": false,
+          "seconds": 0.0
+        },
+        {
+          "id": "T08",
+          "label": "large",
+          "pred": "large",
+          "routing_tokens": 0,
+          "uncertain": false,
+          "seconds": 0.0
+        },
+        {
+          "id": "T09",
+          "label": "large",
+          "pred": "large",
+          "routing_tokens": 0,
+          "uncertain": false,
+          "seconds": 0.0
+        },
+        {
+          "id": "T10",
+          "label": "small",
+          "pred": "small",
+          "routing_tokens": 0,
+          "uncertain": false,
+          "seconds": 0.0
+        },
+        {
+          "id": "T11",
+          "label": "small",
+          "pred": "small",
+          "routing_tokens": 0,
+          "uncertain": false,
+          "seconds": 0.0
+        },
+        {
+          "id": "T12",
+          "label": "small",
+          "pred": "small",
+          "routing_tokens": 0,
+          "uncertain": false,
+          "seconds": 0.0
+        },
+        {
+          "id": "T13",
+          "label": "large",
+          "pred": "large",
+          "routing_tokens": 0,
+          "uncertain": false,
+          "seconds": 0.0
+        },
+        {
+          "id": "T14",
+          "label": "large",
+          "pred": "large",
+          "routing_tokens": 0,
+          "uncertain": false,
+          "seconds": 0.0
+        },
+        {
+          "id": "T15",
+          "label": "small",
+          "pred": "small",
+          "routing_tokens": 0,
+          "uncertain": false,
+          "seconds": 0.0
+        },
+        {
+          "id": "T16",
+          "label": "small",
+          "pred": "small",
+          "routing_tokens": 0,
+          "uncertain": false,
+          "seconds": 0.0
+        },
+        {
+          "id": "T17",
+          "label": "large",
+          "pred": "large",
+          "routing_tokens": 0,
+          "uncertain": false,
+          "seconds": 0.0
+        },
+        {
+          "id": "T18",
+          "label": "large",
+          "pred": "large",
+          "routing_tokens": 0,
+          "uncertain": false,
+          "seconds": 0.0
+        },
+        {
+          "id": "T19",
+          "label": "small",
+          "pred": "small",
+          "routing_tokens": 0,
+          "uncertain": false,
+          "seconds": 0.0
+        },
+        {
+          "id": "T20",
+          "label": "small",
+          "pred": "small",
+          "routing_tokens": 0,
+          "uncertain": false,
+          "seconds": 0.0
+        },
+        {
+          "id": "T21",
+          "label": "large",
+          "pred": "large",
+          "routing_tokens": 0,
+          "uncertain": false,
+          "seconds": 0.0
+        },
+        {
+          "id": "T22",
+          "label": "large",
+          "pred": "large",
+          "routing_tokens": 0,
+          "uncertain": false,
+          "seconds": 0.0
+        },
+        {
+          "id": "T23",
+          "label": "small",
+          "pred": "small",
+          "routing_tokens": 0,
+          "uncertain": false,
+          "seconds": 0.0
+        },
+        {
+          "id": "T24",
+          "label": "large",
+          "pred": "large",
+          "routing_tokens": 0,
+          "uncertain": false,
+          "seconds": 0.0
+        }
+      ],
+      "tuned_set_not_quoted": {
+        "n": 24,
+        "errors": 0,
+        "accuracy": {
+          "successes": 24,
+          "n": 24,
+          "rate": 1.0,
+          "ci95": [
+            0.862,
+            1.0
+          ]
+        },
+        "under_routed": {
+          "k": 0,
+          "n": 11,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.2588
+          ]
+        },
+        "over_routed": {
+          "k": 0,
+          "n": 13,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.2281
+          ]
+        },
+        "uncertain": {
+          "k": 0,
+          "n": 24,
+          "ci95": [
+            0.0,
+            0.138
+          ]
+        },
+        "routing_tokens": {
+          "total": 0,
+          "reported_for": "24/24"
+        }
+      },
+      "tuned_on_the_24_labels": true
+    },
+    "llm": {
+      "heldout_rows": [
+        {
+          "id": "H01",
+          "label": "small",
+          "pred": "large",
+          "routing_tokens": null,
+          "uncertain": false,
+          "seconds": 1.342
+        },
+        {
+          "id": "H02",
+          "label": "small",
+          "pred": "large",
+          "routing_tokens": null,
+          "uncertain": true,
+          "seconds": 0.697
+        },
+        {
+          "id": "H03",
+          "label": "small",
+          "pred": "large",
+          "routing_tokens": null,
+          "uncertain": true,
+          "seconds": 0.715
+        },
+        {
+          "id": "H04",
+          "label": "small",
+          "pred": "large",
+          "routing_tokens": null,
+          "uncertain": false,
+          "seconds": 0.908
+        },
+        {
+          "id": "H05",
+          "label": "small",
+          "pred": "large",
+          "routing_tokens": null,
+          "uncertain": false,
+          "seconds": 0.786
+        },
+        {
+          "id": "H06",
+          "label": "small",
+          "pred": "large",
+          "routing_tokens": null,
+          "uncertain": false,
+          "seconds": 0.749
+        },
+        {
+          "id": "H07",
+          "label": "small",
+          "pred": "large",
+          "routing_tokens": null,
+          "uncertain": false,
+          "seconds": 0.76
+        },
+        {
+          "id": "H08",
+          "label": "small",
+          "pred": "small",
+          "routing_tokens": null,
+          "uncertain": false,
+          "seconds": 0.485
+        },
+        {
+          "id": "H09",
+          "label": "small",
+          "pred": "large",
+          "routing_tokens": null,
+          "uncertain": true,
+          "seconds": 0.61
+        },
+        {
+          "id": "H10",
+          "label": "small",
+          "pred": "large",
+          "routing_tokens": null,
+          "uncertain": true,
+          "seconds": 0.571
+        },
+        {
+          "id": "H11",
+          "label": "small",
+          "pred": "large",
+          "routing_tokens": null,
+          "uncertain": true,
+          "seconds": 0.622
+        },
+        {
+          "id": "H12",
+          "label": "small",
+          "pred": "large",
+          "routing_tokens": null,
+          "uncertain": false,
+          "seconds": 0.775
+        },
+        {
+          "id": "H13",
+          "label": "small",
+          "pred": "large",
+          "routing_tokens": null,
+          "uncertain": true,
+          "seconds": 0.57
+        },
+        {
+          "id": "H14",
+          "label": "small",
+          "pred": "large",
+          "routing_tokens": null,
+          "uncertain": true,
+          "seconds": 0.571
+        },
+        {
+          "id": "H15",
+          "label": "small",
+          "pred": "large",
+          "routing_tokens": null,
+          "uncertain": true,
+          "seconds": 0.56
+        },
+        {
+          "id": "H16",
+          "label": "small",
+          "pred": "large",
+          "routing_tokens": null,
+          "uncertain": true,
+          "seconds": 0.657
+        },
+        {
+          "id": "H17",
+          "label": "small",
+          "pred": "large",
+          "routing_tokens": null,
+          "uncertain": false,
+          "seconds": 0.799
+        },
+        {
+          "id": "H18",
+          "label": "small",
+          "pred": "large",
+          "routing_tokens": null,
+          "uncertain": true,
+          "seconds": 0.586
+        },
+        {
+          "id": "H19",
+          "label": "large",
+          "pred": "large",
+          "routing_tokens": null,
+          "uncertain": false,
+          "seconds": 0.731
+        },
+        {
+          "id": "H20",
+          "label": "large",
+          "pred": "large",
+          "routing_tokens": null,
+          "uncertain": false,
+          "seconds": 0.713
+        },
+        {
+          "id": "H21",
+          "label": "large",
+          "pred": "large",
+          "routing_tokens": null,
+          "uncertain": false,
+          "seconds": 0.795
+        },
+        {
+          "id": "H22",
+          "label": "large",
+          "pred": "large",
+          "routing_tokens": null,
+          "uncertain": false,
+          "seconds": 0.849
+        },
+        {
+          "id": "H23",
+          "label": "large",
+          "pred": "large",
+          "routing_tokens": null,
+          "uncertain": false,
+          "seconds": 0.722
+        },
+        {
+          "id": "H24",
+          "label": "large",
+          "pred": "large",
+          "routing_tokens": null,
+          "uncertain": true,
+          "seconds": 0.647
+        },
+        {
+          "id": "H25",
+          "label": "large",
+          "pred": "large",
+          "routing_tokens": null,
+          "uncertain": false,
+          "seconds": 0.752
+        },
+        {
+          "id": "H26",
+          "label": "large",
+          "pred": "large",
+          "routing_tokens": null,
+          "uncertain": false,
+          "seconds": 0.9
+        },
+        {
+          "id": "H27",
+          "label": "large",
+          "pred": "large",
+          "routing_tokens": null,
+          "uncertain": false,
+          "seconds": 0.653
+        },
+        {
+          "id": "H28",
+          "label": "large",
+          "pred": "large",
+          "routing_tokens": null,
+          "uncertain": false,
+          "seconds": 0.729
+        },
+        {
+          "id": "H29",
+          "label": "large",
+          "pred": "large",
+          "routing_tokens": null,
+          "uncertain": false,
+          "seconds": 0.744
+        },
+        {
+          "id": "H30",
+          "label": "large",
+          "pred": "large",
+          "routing_tokens": null,
+          "uncertain": true,
+          "seconds": 0.625
+        },
+        {
+          "id": "H31",
+          "label": "large",
+          "pred": "large",
+          "routing_tokens": null,
+          "uncertain": false,
+          "seconds": 0.833
+        },
+        {
+          "id": "H32",
+          "label": "large",
+          "pred": "large",
+          "routing_tokens": null,
+          "uncertain": false,
+          "seconds": 0.695
+        },
+        {
+          "id": "H33",
+          "label": "large",
+          "pred": "large",
+          "routing_tokens": null,
+          "uncertain": false,
+          "seconds": 0.819
+        },
+        {
+          "id": "H34",
+          "label": "large",
+          "pred": "large",
+          "routing_tokens": null,
+          "uncertain": false,
+          "seconds": 0.822
+        },
+        {
+          "id": "H35",
+          "label": "large",
+          "pred": "large",
+          "routing_tokens": null,
+          "uncertain": true,
+          "seconds": 0.708
+        },
+        {
+          "id": "H36",
+          "label": "large",
+          "pred": "large",
+          "routing_tokens": null,
+          "uncertain": false,
+          "seconds": 0.802
+        },
+        {
+          "id": "H37",
+          "label": "small",
+          "pred": "large",
+          "routing_tokens": null,
+          "uncertain": true,
+          "seconds": 0.468
+        },
+        {
+          "id": "H38",
+          "label": "small",
+          "pred": "large",
+          "routing_tokens": null,
+          "uncertain": false,
+          "seconds": 0.747
+        },
+        {
+          "id": "H39",
+          "label": "small",
+          "pred": "large",
+          "routing_tokens": null,
+          "uncertain": false,
+          "seconds": 0.754
+        },
+        {
+          "id": "H40",
+          "label": "small",
+          "pred": "large",
+          "routing_tokens": null,
+          "uncertain": true,
+          "seconds": 0.558
+        },
+        {
+          "id": "H41",
+          "label": "small",
+          "pred": "large",
+          "routing_tokens": null,
+          "uncertain": false,
+          "seconds": 0.91
+        },
+        {
+          "id": "H42",
+          "label": "small",
+          "pred": "small",
+          "routing_tokens": null,
+          "uncertain": false,
+          "seconds": 0.533
+        },
+        {
+          "id": "H43",
+          "label": "large",
+          "pred": "large",
+          "routing_tokens": null,
+          "uncertain": false,
+          "seconds": 0.926
+        },
+        {
+          "id": "H44",
+          "label": "large",
+          "pred": "large",
+          "routing_tokens": null,
+          "uncertain": false,
+          "seconds": 0.658
+        },
+        {
+          "id": "H45",
+          "label": "large",
+          "pred": "large",
+          "routing_tokens": null,
+          "uncertain": false,
+          "seconds": 0.789
+        },
+        {
+          "id": "H46",
+          "label": "large",
+          "pred": "large",
+          "routing_tokens": null,
+          "uncertain": false,
+          "seconds": 0.829
+        },
+        {
+          "id": "H47",
+          "label": "large",
+          "pred": "large",
+          "routing_tokens": null,
+          "uncertain": false,
+          "seconds": 1.081
+        },
+        {
+          "id": "H48",
+          "label": "large",
+          "pred": "large",
+          "routing_tokens": null,
+          "uncertain": false,
+          "seconds": 1.158
+        }
+      ],
+      "heldout": {
+        "n": 48,
+        "errors": 0,
+        "accuracy": {
+          "successes": 26,
+          "n": 48,
+          "rate": 0.5417,
+          "ci95": [
+            0.4029,
+            0.6742
+          ]
+        },
+        "under_routed": {
+          "k": 0,
+          "n": 24,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.138
+          ]
+        },
+        "over_routed": {
+          "k": 22,
+          "n": 24,
+          "rate": 0.9167,
+          "ci95": [
+            0.7415,
+            0.9768
+          ]
+        },
+        "uncertain": {
+          "k": 15,
+          "n": 48,
+          "ci95": [
+            0.1995,
+            0.4533
+          ]
+        },
+        "routing_tokens": "not reported"
+      },
+      "tuned_rows": [
+        {
+          "id": "T01",
+          "label": "small",
+          "pred": "large",
+          "routing_tokens": null,
+          "uncertain": false,
+          "seconds": 0.787
+        },
+        {
+          "id": "T02",
+          "label": "small",
+          "pred": "large",
+          "routing_tokens": null,
+          "uncertain": true,
+          "seconds": 0.535
+        },
+        {
+          "id": "T03",
+          "label": "small",
+          "pred": "large",
+          "routing_tokens": null,
+          "uncertain": true,
+          "seconds": 0.569
+        },
+        {
+          "id": "T04",
+          "label": "large",
+          "pred": "large",
+          "routing_tokens": null,
+          "uncertain": false,
+          "seconds": 0.679
+        },
+        {
+          "id": "T05",
+          "label": "large",
+          "pred": "large",
+          "routing_tokens": null,
+          "uncertain": false,
+          "seconds": 0.754
+        },
+        {
+          "id": "T06",
+          "label": "small",
+          "pred": "small",
+          "routing_tokens": null,
+          "uncertain": false,
+          "seconds": 0.948
+        },
+        {
+          "id": "T07",
+          "label": "small",
+          "pred": "large",
+          "routing_tokens": null,
+          "uncertain": true,
+          "seconds": 0.49
+        },
+        {
+          "id": "T08",
+          "label": "large",
+          "pred": "large",
+          "routing_tokens": null,
+          "uncertain": false,
+          "seconds": 0.749
+        },
+        {
+          "id": "T09",
+          "label": "large",
+          "pred": "large",
+          "routing_tokens": null,
+          "uncertain": false,
+          "seconds": 1.489
+        },
+        {
+          "id": "T10",
+          "label": "small",
+          "pred": "large",
+          "routing_tokens": null,
+          "uncertain": false,
+          "seconds": 0.703
+        },
+        {
+          "id": "T11",
+          "label": "small",
+          "pred": "large",
+          "routing_tokens": null,
+          "uncertain": true,
+          "seconds": 0.435
+        },
+        {
+          "id": "T12",
+          "label": "small",
+          "pred": "large",
+          "routing_tokens": null,
+          "uncertain": false,
+          "seconds": 0.71
+        },
+        {
+          "id": "T13",
+          "label": "large",
+          "pred": "large",
+          "routing_tokens": null,
+          "uncertain": false,
+          "seconds": 0.94
+        },
+        {
+          "id": "T14",
+          "label": "large",
+          "pred": "large",
+          "routing_tokens": null,
+          "uncertain": false,
+          "seconds": 0.764
+        },
+        {
+          "id": "T15",
+          "label": "small",
+          "pred": "large",
+          "routing_tokens": null,
+          "uncertain": false,
+          "seconds": 0.728
+        },
+        {
+          "id": "T16",
+          "label": "small",
+          "pred": "large",
+          "routing_tokens": null,
+          "uncertain": true,
+          "seconds": 0.841
+        },
+        {
+          "id": "T17",
+          "label": "large",
+          "pred": "large",
+          "routing_tokens": null,
+          "uncertain": true,
+          "seconds": 0.819
+        },
+        {
+          "id": "T18",
+          "label": "large",
+          "pred": "large",
+          "routing_tokens": null,
+          "uncertain": false,
+          "seconds": 0.664
+        },
+        {
+          "id": "T19",
+          "label": "small",
+          "pred": "small",
+          "routing_tokens": null,
+          "uncertain": false,
+          "seconds": 0.566
+        },
+        {
+          "id": "T20",
+          "label": "small",
+          "pred": "large",
+          "routing_tokens": null,
+          "uncertain": true,
+          "seconds": 0.45
+        },
+        {
+          "id": "T21",
+          "label": "large",
+          "pred": "large",
+          "routing_tokens": null,
+          "uncertain": false,
+          "seconds": 0.699
+        },
+        {
+          "id": "T22",
+          "label": "large",
+          "pred": "large",
+          "routing_tokens": null,
+          "uncertain": false,
+          "seconds": 0.696
+        },
+        {
+          "id": "T23",
+          "label": "small",
+          "pred": "large",
+          "routing_tokens": null,
+          "uncertain": true,
+          "seconds": 0.58
+        },
+        {
+          "id": "T24",
+          "label": "large",
+          "pred": "large",
+          "routing_tokens": null,
+          "uncertain": false,
+          "seconds": 0.647
+        }
+      ],
+      "tuned_set_not_quoted": {
+        "n": 24,
+        "errors": 0,
+        "accuracy": {
+          "successes": 13,
+          "n": 24,
+          "rate": 0.5417,
+          "ci95": [
+            0.3507,
+            0.7211
+          ]
+        },
+        "under_routed": {
+          "k": 0,
+          "n": 11,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.2588
+          ]
+        },
+        "over_routed": {
+          "k": 11,
+          "n": 13,
+          "rate": 0.8462,
+          "ci95": [
+            0.5777,
+            0.9567
+          ]
+        },
+        "uncertain": {
+          "k": 8,
+          "n": 24,
+          "ci95": [
+            0.1797,
+            0.5329
+          ]
+        },
+        "routing_tokens": "not reported"
+      },
+      "tuned_on_the_24_labels": false
+    },
+    "always_large": {
+      "heldout_rows": [
+        {
+          "id": "H01",
+          "label": "small",
+          "pred": "large",
+          "routing_tokens": 0,
+          "uncertain": false,
+          "seconds": 0.0
+        },
+        {
+          "id": "H02",
+          "label": "small",
+          "pred": "large",
+          "routing_tokens": 0,
+          "uncertain": false,
+          "seconds": 0.0
+        },
+        {
+          "id": "H03",
+          "label": "small",
+          "pred": "large",
+          "routing_tokens": 0,
+          "uncertain": false,
+          "seconds": 0.0
+        },
+        {
+          "id": "H04",
+          "label": "small",
+          "pred": "large",
+          "routing_tokens": 0,
+          "uncertain": false,
+          "seconds": 0.0
+        },
+        {
+          "id": "H05",
+          "label": "small",
+          "pred": "large",
+          "routing_tokens": 0,
+          "uncertain": false,
+          "seconds": 0.0
+        },
+        {
+          "id": "H06",
+          "label": "small",
+          "pred": "large",
+          "routing_tokens": 0,
+          "uncertain": false,
+          "seconds": 0.0
+        },
+        {
+          "id": "H07",
+          "label": "small",
+          "pred": "large",
+          "routing_tokens": 0,
+          "uncertain": false,
+          "seconds": 0.0
+        },
+        {
+          "id": "H08",
+          "label": "small",
+          "pred": "large",
+          "routing_tokens": 0,
+          "uncertain": false,
+          "seconds": 0.0
+        },
+        {
+          "id": "H09",
+          "label": "small",
+          "pred": "large",
+          "routing_tokens": 0,
+          "uncertain": false,
+          "seconds": 0.0
+        },
+        {
+          "id": "H10",
+          "label": "small",
+          "pred": "large",
+          "routing_tokens": 0,
+          "uncertain": false,
+          "seconds": 0.0
+        },
+        {
+          "id": "H11",
+          "label": "small",
+          "pred": "large",
+          "routing_tokens": 0,
+          "uncertain": false,
+          "seconds": 0.0
+        },
+        {
+          "id": "H12",
+          "label": "small",
+          "pred": "large",
+          "routing_tokens": 0,
+          "uncertain": false,
+          "seconds": 0.0
+        },
+        {
+          "id": "H13",
+          "label": "small",
+          "pred": "large",
+          "routing_tokens": 0,
+          "uncertain": false,
+          "seconds": 0.0
+        },
+        {
+          "id": "H14",
+          "label": "small",
+          "pred": "large",
+          "routing_tokens": 0,
+          "uncertain": false,
+          "seconds": 0.0
+        },
+        {
+          "id": "H15",
+          "label": "small",
+          "pred": "large",
+          "routing_tokens": 0,
+          "uncertain": false,
+          "seconds": 0.0
+        },
+        {
+          "id": "H16",
+          "label": "small",
+          "pred": "large",
+          "routing_tokens": 0,
+          "uncertain": false,
+          "seconds": 0.0
+        },
+        {
+          "id": "H17",
+          "label": "small",
+          "pred": "large",
+          "routing_tokens": 0,
+          "uncertain": false,
+          "seconds": 0.0
+        },
+        {
+          "id": "H18",
+          "label": "small",
+          "pred": "large",
+          "routing_tokens": 0,
+          "uncertain": false,
+          "seconds": 0.0
+        },
+        {
+          "id": "H19",
+          "label": "large",
+          "pred": "large",
+          "routing_tokens": 0,
+          "uncertain": false,
+          "seconds": 0.0
+        },
+        {
+          "id": "H20",
+          "label": "large",
+          "pred": "large",
+          "routing_tokens": 0,
+          "uncertain": false,
+          "seconds": 0.0
+        },
+        {
+          "id": "H21",
+          "label": "large",
+          "pred": "large",
+          "routing_tokens": 0,
+          "uncertain": false,
+          "seconds": 0.0
+        },
+        {
+          "id": "H22",
+          "label": "large",
+          "pred": "large",
+          "routing_tokens": 0,
+          "uncertain": false,
+          "seconds": 0.0
+        },
+        {
+          "id": "H23",
+          "label": "large",
+          "pred": "large",
+          "routing_tokens": 0,
+          "uncertain": false,
+          "seconds": 0.0
+        },
+        {
+          "id": "H24",
+          "label": "large",
+          "pred": "large",
+          "routing_tokens": 0,
+          "uncertain": false,
+          "seconds": 0.0
+        },
+        {
+          "id": "H25",
+          "label": "large",
+          "pred": "large",
+          "routing_tokens": 0,
+          "uncertain": false,
+          "seconds": 0.0
+        },
+        {
+          "id": "H26",
+          "label": "large",
+          "pred": "large",
+          "routing_tokens": 0,
+          "uncertain": false,
+          "seconds": 0.0
+        },
+        {
+          "id": "H27",
+          "label": "large",
+          "pred": "large",
+          "routing_tokens": 0,
+          "uncertain": false,
+          "seconds": 0.0
+        },
+        {
+          "id": "H28",
+          "label": "large",
+          "pred": "large",
+          "routing_tokens": 0,
+          "uncertain": false,
+          "seconds": 0.0
+        },
+        {
+          "id": "H29",
+          "label": "large",
+          "pred": "large",
+          "routing_tokens": 0,
+          "uncertain": false,
+          "seconds": 0.0
+        },
+        {
+          "id": "H30",
+          "label": "large",
+          "pred": "large",
+          "routing_tokens": 0,
+          "uncertain": false,
+          "seconds": 0.0
+        },
+        {
+          "id": "H31",
+          "label": "large",
+          "pred": "large",
+          "routing_tokens": 0,
+          "uncertain": false,
+          "seconds": 0.0
+        },
+        {
+          "id": "H32",
+          "label": "large",
+          "pred": "large",
+          "routing_tokens": 0,
+          "uncertain": false,
+          "seconds": 0.0
+        },
+        {
+          "id": "H33",
+          "label": "large",
+          "pred": "large",
+          "routing_tokens": 0,
+          "uncertain": false,
+          "seconds": 0.0
+        },
+        {
+          "id": "H34",
+          "label": "large",
+          "pred": "large",
+          "routing_tokens": 0,
+          "uncertain": false,
+          "seconds": 0.0
+        },
+        {
+          "id": "H35",
+          "label": "large",
+          "pred": "large",
+          "routing_tokens": 0,
+          "uncertain": false,
+          "seconds": 0.0
+        },
+        {
+          "id": "H36",
+          "label": "large",
+          "pred": "large",
+          "routing_tokens": 0,
+          "uncertain": false,
+          "seconds": 0.0
+        },
+        {
+          "id": "H37",
+          "label": "small",
+          "pred": "large",
+          "routing_tokens": 0,
+          "uncertain": false,
+          "seconds": 0.0
+        },
+        {
+          "id": "H38",
+          "label": "small",
+          "pred": "large",
+          "routing_tokens": 0,
+          "uncertain": false,
+          "seconds": 0.0
+        },
+        {
+          "id": "H39",
+          "label": "small",
+          "pred": "large",
+          "routing_tokens": 0,
+          "uncertain": false,
+          "seconds": 0.0
+        },
+        {
+          "id": "H40",
+          "label": "small",
+          "pred": "large",
+          "routing_tokens": 0,
+          "uncertain": false,
+          "seconds": 0.0
+        },
+        {
+          "id": "H41",
+          "label": "small",
+          "pred": "large",
+          "routing_tokens": 0,
+          "uncertain": false,
+          "seconds": 0.0
+        },
+        {
+          "id": "H42",
+          "label": "small",
+          "pred": "large",
+          "routing_tokens": 0,
+          "uncertain": false,
+          "seconds": 0.0
+        },
+        {
+          "id": "H43",
+          "label": "large",
+          "pred": "large",
+          "routing_tokens": 0,
+          "uncertain": false,
+          "seconds": 0.0
+        },
+        {
+          "id": "H44",
+          "label": "large",
+          "pred": "large",
+          "routing_tokens": 0,
+          "uncertain": false,
+          "seconds": 0.0
+        },
+        {
+          "id": "H45",
+          "label": "large",
+          "pred": "large",
+          "routing_tokens": 0,
+          "uncertain": false,
+          "seconds": 0.0
+        },
+        {
+          "id": "H46",
+          "label": "large",
+          "pred": "large",
+          "routing_tokens": 0,
+          "uncertain": false,
+          "seconds": 0.0
+        },
+        {
+          "id": "H47",
+          "label": "large",
+          "pred": "large",
+          "routing_tokens": 0,
+          "uncertain": false,
+          "seconds": 0.0
+        },
+        {
+          "id": "H48",
+          "label": "large",
+          "pred": "large",
+          "routing_tokens": 0,
+          "uncertain": false,
+          "seconds": 0.0
+        }
+      ],
+      "heldout": {
+        "n": 48,
+        "errors": 0,
+        "accuracy": {
+          "successes": 24,
+          "n": 48,
+          "rate": 0.5,
+          "ci95": [
+            0.3639,
+            0.6361
+          ]
+        },
+        "under_routed": {
+          "k": 0,
+          "n": 24,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.138
+          ]
+        },
+        "over_routed": {
+          "k": 24,
+          "n": 24,
+          "rate": 1.0,
+          "ci95": [
+            0.862,
+            1.0
+          ]
+        },
+        "uncertain": {
+          "k": 0,
+          "n": 48,
+          "ci95": [
+            0.0,
+            0.0741
+          ]
+        },
+        "routing_tokens": {
+          "total": 0,
+          "reported_for": "48/48"
+        }
+      },
+      "tuned_rows": [
+        {
+          "id": "T01",
+          "label": "small",
+          "pred": "large",
+          "routing_tokens": 0,
+          "uncertain": false,
+          "seconds": 0.0
+        },
+        {
+          "id": "T02",
+          "label": "small",
+          "pred": "large",
+          "routing_tokens": 0,
+          "uncertain": false,
+          "seconds": 0.0
+        },
+        {
+          "id": "T03",
+          "label": "small",
+          "pred": "large",
+          "routing_tokens": 0,
+          "uncertain": false,
+          "seconds": 0.0
+        },
+        {
+          "id": "T04",
+          "label": "large",
+          "pred": "large",
+          "routing_tokens": 0,
+          "uncertain": false,
+          "seconds": 0.0
+        },
+        {
+          "id": "T05",
+          "label": "large",
+          "pred": "large",
+          "routing_tokens": 0,
+          "uncertain": false,
+          "seconds": 0.0
+        },
+        {
+          "id": "T06",
+          "label": "small",
+          "pred": "large",
+          "routing_tokens": 0,
+          "uncertain": false,
+          "seconds": 0.0
+        },
+        {
+          "id": "T07",
+          "label": "small",
+          "pred": "large",
+          "routing_tokens": 0,
+          "uncertain": false,
+          "seconds": 0.0
+        },
+        {
+          "id": "T08",
+          "label": "large",
+          "pred": "large",
+          "routing_tokens": 0,
+          "uncertain": false,
+          "seconds": 0.0
+        },
+        {
+          "id": "T09",
+          "label": "large",
+          "pred": "large",
+          "routing_tokens": 0,
+          "uncertain": false,
+          "seconds": 0.0
+        },
+        {
+          "id": "T10",
+          "label": "small",
+          "pred": "large",
+          "routing_tokens": 0,
+          "uncertain": false,
+          "seconds": 0.0
+        },
+        {
+          "id": "T11",
+          "label": "small",
+          "pred": "large",
+          "routing_tokens": 0,
+          "uncertain": false,
+          "seconds": 0.0
+        },
+        {
+          "id": "T12",
+          "label": "small",
+          "pred": "large",
+          "routing_tokens": 0,
+          "uncertain": false,
+          "seconds": 0.0
+        },
+        {
+          "id": "T13",
+          "label": "large",
+          "pred": "large",
+          "routing_tokens": 0,
+          "uncertain": false,
+          "seconds": 0.0
+        },
+        {
+          "id": "T14",
+          "label": "large",
+          "pred": "large",
+          "routing_tokens": 0,
+          "uncertain": false,
+          "seconds": 0.0
+        },
+        {
+          "id": "T15",
+          "label": "small",
+          "pred": "large",
+          "routing_tokens": 0,
+          "uncertain": false,
+          "seconds": 0.0
+        },
+        {
+          "id": "T16",
+          "label": "small",
+          "pred": "large",
+          "routing_tokens": 0,
+          "uncertain": false,
+          "seconds": 0.0
+        },
+        {
+          "id": "T17",
+          "label": "large",
+          "pred": "large",
+          "routing_tokens": 0,
+          "uncertain": false,
+          "seconds": 0.0
+        },
+        {
+          "id": "T18",
+          "label": "large",
+          "pred": "large",
+          "routing_tokens": 0,
+          "uncertain": false,
+          "seconds": 0.0
+        },
+        {
+          "id": "T19",
+          "label": "small",
+          "pred": "large",
+          "routing_tokens": 0,
+          "uncertain": false,
+          "seconds": 0.0
+        },
+        {
+          "id": "T20",
+          "label": "small",
+          "pred": "large",
+          "routing_tokens": 0,
+          "uncertain": false,
+          "seconds": 0.0
+        },
+        {
+          "id": "T21",
+          "label": "large",
+          "pred": "large",
+          "routing_tokens": 0,
+          "uncertain": false,
+          "seconds": 0.0
+        },
+        {
+          "id": "T22",
+          "label": "large",
+          "pred": "large",
+          "routing_tokens": 0,
+          "uncertain": false,
+          "seconds": 0.0
+        },
+        {
+          "id": "T23",
+          "label": "small",
+          "pred": "large",
+          "routing_tokens": 0,
+          "uncertain": false,
+          "seconds": 0.0
+        },
+        {
+          "id": "T24",
+          "label": "large",
+          "pred": "large",
+          "routing_tokens": 0,
+          "uncertain": false,
+          "seconds": 0.0
+        }
+      ],
+      "tuned_set_not_quoted": {
+        "n": 24,
+        "errors": 0,
+        "accuracy": {
+          "successes": 11,
+          "n": 24,
+          "rate": 0.4583,
+          "ci95": [
+            0.2789,
+            0.6493
+          ]
+        },
+        "under_routed": {
+          "k": 0,
+          "n": 11,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.2588
+          ]
+        },
+        "over_routed": {
+          "k": 13,
+          "n": 13,
+          "rate": 1.0,
+          "ci95": [
+            0.7719,
+            1.0
+          ]
+        },
+        "uncertain": {
+          "k": 0,
+          "n": 24,
+          "ci95": [
+            0.0,
+            0.138
+          ]
+        },
+        "routing_tokens": {
+          "total": 0,
+          "reported_for": "24/24"
+        }
+      },
+      "tuned_on_the_24_labels": false
+    },
+    "length_rule": {
+      "heldout_rows": [
+        {
+          "id": "H01",
+          "label": "small",
+          "pred": "large",
+          "routing_tokens": 0,
+          "uncertain": false,
+          "seconds": 0.0
+        },
+        {
+          "id": "H02",
+          "label": "small",
+          "pred": "small",
+          "routing_tokens": 0,
+          "uncertain": false,
+          "seconds": 0.0
+        },
+        {
+          "id": "H03",
+          "label": "small",
+          "pred": "small",
+          "routing_tokens": 0,
+          "uncertain": false,
+          "seconds": 0.0
+        },
+        {
+          "id": "H04",
+          "label": "small",
+          "pred": "large",
+          "routing_tokens": 0,
+          "uncertain": false,
+          "seconds": 0.0
+        },
+        {
+          "id": "H05",
+          "label": "small",
+          "pred": "small",
+          "routing_tokens": 0,
+          "uncertain": false,
+          "seconds": 0.0
+        },
+        {
+          "id": "H06",
+          "label": "small",
+          "pred": "large",
+          "routing_tokens": 0,
+          "uncertain": false,
+          "seconds": 0.0
+        },
+        {
+          "id": "H07",
+          "label": "small",
+          "pred": "large",
+          "routing_tokens": 0,
+          "uncertain": false,
+          "seconds": 0.0
+        },
+        {
+          "id": "H08",
+          "label": "small",
+          "pred": "small",
+          "routing_tokens": 0,
+          "uncertain": false,
+          "seconds": 0.0
+        },
+        {
+          "id": "H09",
+          "label": "small",
+          "pred": "small",
+          "routing_tokens": 0,
+          "uncertain": false,
+          "seconds": 0.0
+        },
+        {
+          "id": "H10",
+          "label": "small",
+          "pred": "small",
+          "routing_tokens": 0,
+          "uncertain": false,
+          "seconds": 0.0
+        },
+        {
+          "id": "H11",
+          "label": "small",
+          "pred": "small",
+          "routing_tokens": 0,
+          "uncertain": false,
+          "seconds": 0.0
+        },
+        {
+          "id": "H12",
+          "label": "small",
+          "pred": "small",
+          "routing_tokens": 0,
+          "uncertain": false,
+          "seconds": 0.0
+        },
+        {
+          "id": "H13",
+          "label": "small",
+          "pred": "small",
+          "routing_tokens": 0,
+          "uncertain": false,
+          "seconds": 0.0
+        },
+        {
+          "id": "H14",
+          "label": "small",
+          "pred": "small",
+          "routing_tokens": 0,
+          "uncertain": false,
+          "seconds": 0.0
+        },
+        {
+          "id": "H15",
+          "label": "small",
+          "pred": "small",
+          "routing_tokens": 0,
+          "uncertain": false,
+          "seconds": 0.0
+        },
+        {
+          "id": "H16",
+          "label": "small",
+          "pred": "small",
+          "routing_tokens": 0,
+          "uncertain": false,
+          "seconds": 0.0
+        },
+        {
+          "id": "H17",
+          "label": "small",
+          "pred": "large",
+          "routing_tokens": 0,
+          "uncertain": false,
+          "seconds": 0.0
+        },
+        {
+          "id": "H18",
+          "label": "small",
+          "pred": "small",
+          "routing_tokens": 0,
+          "uncertain": false,
+          "seconds": 0.0
+        },
+        {
+          "id": "H19",
+          "label": "large",
+          "pred": "large",
+          "routing_tokens": 0,
+          "uncertain": false,
+          "seconds": 0.0
+        },
+        {
+          "id": "H20",
+          "label": "large",
+          "pred": "large",
+          "routing_tokens": 0,
+          "uncertain": false,
+          "seconds": 0.0
+        },
+        {
+          "id": "H21",
+          "label": "large",
+          "pred": "large",
+          "routing_tokens": 0,
+          "uncertain": false,
+          "seconds": 0.0
+        },
+        {
+          "id": "H22",
+          "label": "large",
+          "pred": "large",
+          "routing_tokens": 0,
+          "uncertain": false,
+          "seconds": 0.0
+        },
+        {
+          "id": "H23",
+          "label": "large",
+          "pred": "large",
+          "routing_tokens": 0,
+          "uncertain": false,
+          "seconds": 0.0
+        },
+        {
+          "id": "H24",
+          "label": "large",
+          "pred": "large",
+          "routing_tokens": 0,
+          "uncertain": false,
+          "seconds": 0.0
+        },
+        {
+          "id": "H25",
+          "label": "large",
+          "pred": "large",
+          "routing_tokens": 0,
+          "uncertain": false,
+          "seconds": 0.0
+        },
+        {
+          "id": "H26",
+          "label": "large",
+          "pred": "large",
+          "routing_tokens": 0,
+          "uncertain": false,
+          "seconds": 0.0
+        },
+        {
+          "id": "H27",
+          "label": "large",
+          "pred": "large",
+          "routing_tokens": 0,
+          "uncertain": false,
+          "seconds": 0.0
+        },
+        {
+          "id": "H28",
+          "label": "large",
+          "pred": "large",
+          "routing_tokens": 0,
+          "uncertain": false,
+          "seconds": 0.0
+        },
+        {
+          "id": "H29",
+          "label": "large",
+          "pred": "large",
+          "routing_tokens": 0,
+          "uncertain": false,
+          "seconds": 0.0
+        },
+        {
+          "id": "H30",
+          "label": "large",
+          "pred": "large",
+          "routing_tokens": 0,
+          "uncertain": false,
+          "seconds": 0.0
+        },
+        {
+          "id": "H31",
+          "label": "large",
+          "pred": "large",
+          "routing_tokens": 0,
+          "uncertain": false,
+          "seconds": 0.0
+        },
+        {
+          "id": "H32",
+          "label": "large",
+          "pred": "large",
+          "routing_tokens": 0,
+          "uncertain": false,
+          "seconds": 0.0
+        },
+        {
+          "id": "H33",
+          "label": "large",
+          "pred": "large",
+          "routing_tokens": 0,
+          "uncertain": false,
+          "seconds": 0.0
+        },
+        {
+          "id": "H34",
+          "label": "large",
+          "pred": "large",
+          "routing_tokens": 0,
+          "uncertain": false,
+          "seconds": 0.0
+        },
+        {
+          "id": "H35",
+          "label": "large",
+          "pred": "large",
+          "routing_tokens": 0,
+          "uncertain": false,
+          "seconds": 0.0
+        },
+        {
+          "id": "H36",
+          "label": "large",
+          "pred": "large",
+          "routing_tokens": 0,
+          "uncertain": false,
+          "seconds": 0.0
+        },
+        {
+          "id": "H37",
+          "label": "small",
+          "pred": "small",
+          "routing_tokens": 0,
+          "uncertain": false,
+          "seconds": 0.0
+        },
+        {
+          "id": "H38",
+          "label": "small",
+          "pred": "small",
+          "routing_tokens": 0,
+          "uncertain": false,
+          "seconds": 0.0
+        },
+        {
+          "id": "H39",
+          "label": "small",
+          "pred": "small",
+          "routing_tokens": 0,
+          "uncertain": false,
+          "seconds": 0.0
+        },
+        {
+          "id": "H40",
+          "label": "small",
+          "pred": "small",
+          "routing_tokens": 0,
+          "uncertain": false,
+          "seconds": 0.0
+        },
+        {
+          "id": "H41",
+          "label": "small",
+          "pred": "small",
+          "routing_tokens": 0,
+          "uncertain": false,
+          "seconds": 0.0
+        },
+        {
+          "id": "H42",
+          "label": "small",
+          "pred": "small",
+          "routing_tokens": 0,
+          "uncertain": false,
+          "seconds": 0.0
+        },
+        {
+          "id": "H43",
+          "label": "large",
+          "pred": "large",
+          "routing_tokens": 0,
+          "uncertain": false,
+          "seconds": 0.0
+        },
+        {
+          "id": "H44",
+          "label": "large",
+          "pred": "large",
+          "routing_tokens": 0,
+          "uncertain": false,
+          "seconds": 0.0
+        },
+        {
+          "id": "H45",
+          "label": "large",
+          "pred": "large",
+          "routing_tokens": 0,
+          "uncertain": false,
+          "seconds": 0.0
+        },
+        {
+          "id": "H46",
+          "label": "large",
+          "pred": "large",
+          "routing_tokens": 0,
+          "uncertain": false,
+          "seconds": 0.0
+        },
+        {
+          "id": "H47",
+          "label": "large",
+          "pred": "large",
+          "routing_tokens": 0,
+          "uncertain": false,
+          "seconds": 0.0
+        },
+        {
+          "id": "H48",
+          "label": "large",
+          "pred": "large",
+          "routing_tokens": 0,
+          "uncertain": false,
+          "seconds": 0.0
+        }
+      ],
+      "heldout": {
+        "n": 48,
+        "errors": 0,
+        "accuracy": {
+          "successes": 43,
+          "n": 48,
+          "rate": 0.8958,
+          "ci95": [
+            0.7783,
+            0.9547
+          ]
+        },
+        "under_routed": {
+          "k": 0,
+          "n": 24,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.138
+          ]
+        },
+        "over_routed": {
+          "k": 5,
+          "n": 24,
+          "rate": 0.2083,
+          "ci95": [
+            0.0924,
+            0.4047
+          ]
+        },
+        "uncertain": {
+          "k": 0,
+          "n": 48,
+          "ci95": [
+            0.0,
+            0.0741
+          ]
+        },
+        "routing_tokens": {
+          "total": 0,
+          "reported_for": "48/48"
+        }
+      },
+      "tuned_rows": [
+        {
+          "id": "T01",
+          "label": "small",
+          "pred": "small",
+          "routing_tokens": 0,
+          "uncertain": false,
+          "seconds": 0.0
+        },
+        {
+          "id": "T02",
+          "label": "small",
+          "pred": "small",
+          "routing_tokens": 0,
+          "uncertain": false,
+          "seconds": 0.0
+        },
+        {
+          "id": "T03",
+          "label": "small",
+          "pred": "small",
+          "routing_tokens": 0,
+          "uncertain": false,
+          "seconds": 0.0
+        },
+        {
+          "id": "T04",
+          "label": "large",
+          "pred": "large",
+          "routing_tokens": 0,
+          "uncertain": false,
+          "seconds": 0.0
+        },
+        {
+          "id": "T05",
+          "label": "large",
+          "pred": "large",
+          "routing_tokens": 0,
+          "uncertain": false,
+          "seconds": 0.0
+        },
+        {
+          "id": "T06",
+          "label": "small",
+          "pred": "small",
+          "routing_tokens": 0,
+          "uncertain": false,
+          "seconds": 0.0
+        },
+        {
+          "id": "T07",
+          "label": "small",
+          "pred": "small",
+          "routing_tokens": 0,
+          "uncertain": false,
+          "seconds": 0.0
+        },
+        {
+          "id": "T08",
+          "label": "large",
+          "pred": "large",
+          "routing_tokens": 0,
+          "uncertain": false,
+          "seconds": 0.0
+        },
+        {
+          "id": "T09",
+          "label": "large",
+          "pred": "large",
+          "routing_tokens": 0,
+          "uncertain": false,
+          "seconds": 0.0
+        },
+        {
+          "id": "T10",
+          "label": "small",
+          "pred": "small",
+          "routing_tokens": 0,
+          "uncertain": false,
+          "seconds": 0.0
+        },
+        {
+          "id": "T11",
+          "label": "small",
+          "pred": "small",
+          "routing_tokens": 0,
+          "uncertain": false,
+          "seconds": 0.0
+        },
+        {
+          "id": "T12",
+          "label": "small",
+          "pred": "small",
+          "routing_tokens": 0,
+          "uncertain": false,
+          "seconds": 0.0
+        },
+        {
+          "id": "T13",
+          "label": "large",
+          "pred": "large",
+          "routing_tokens": 0,
+          "uncertain": false,
+          "seconds": 0.0
+        },
+        {
+          "id": "T14",
+          "label": "large",
+          "pred": "large",
+          "routing_tokens": 0,
+          "uncertain": false,
+          "seconds": 0.0
+        },
+        {
+          "id": "T15",
+          "label": "small",
+          "pred": "small",
+          "routing_tokens": 0,
+          "uncertain": false,
+          "seconds": 0.0
+        },
+        {
+          "id": "T16",
+          "label": "small",
+          "pred": "small",
+          "routing_tokens": 0,
+          "uncertain": false,
+          "seconds": 0.0
+        },
+        {
+          "id": "T17",
+          "label": "large",
+          "pred": "large",
+          "routing_tokens": 0,
+          "uncertain": false,
+          "seconds": 0.0
+        },
+        {
+          "id": "T18",
+          "label": "large",
+          "pred": "large",
+          "routing_tokens": 0,
+          "uncertain": false,
+          "seconds": 0.0
+        },
+        {
+          "id": "T19",
+          "label": "small",
+          "pred": "small",
+          "routing_tokens": 0,
+          "uncertain": false,
+          "seconds": 0.0
+        },
+        {
+          "id": "T20",
+          "label": "small",
+          "pred": "small",
+          "routing_tokens": 0,
+          "uncertain": false,
+          "seconds": 0.0
+        },
+        {
+          "id": "T21",
+          "label": "large",
+          "pred": "large",
+          "routing_tokens": 0,
+          "uncertain": false,
+          "seconds": 0.0
+        },
+        {
+          "id": "T22",
+          "label": "large",
+          "pred": "large",
+          "routing_tokens": 0,
+          "uncertain": false,
+          "seconds": 0.0
+        },
+        {
+          "id": "T23",
+          "label": "small",
+          "pred": "small",
+          "routing_tokens": 0,
+          "uncertain": false,
+          "seconds": 0.0
+        },
+        {
+          "id": "T24",
+          "label": "large",
+          "pred": "large",
+          "routing_tokens": 0,
+          "uncertain": false,
+          "seconds": 0.0
+        }
+      ],
+      "tuned_set_not_quoted": {
+        "n": 24,
+        "errors": 0,
+        "accuracy": {
+          "successes": 24,
+          "n": 24,
+          "rate": 1.0,
+          "ci95": [
+            0.862,
+            1.0
+          ]
+        },
+        "under_routed": {
+          "k": 0,
+          "n": 11,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.2588
+          ]
+        },
+        "over_routed": {
+          "k": 0,
+          "n": 13,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.2281
+          ]
+        },
+        "uncertain": {
+          "k": 0,
+          "n": 24,
+          "ci95": [
+            0.0,
+            0.138
+          ]
+        },
+        "routing_tokens": {
+          "total": 0,
+          "reported_for": "24/24"
+        }
+      },
+      "tuned_on_the_24_labels": false
+    }
+  },
+  "router_paired_accuracy": {
+    "always_large->rule": {
+      "pairs": 48,
+      "success_table": {
+        "both": 11,
+        "only_always_large": 13,
+        "only_rule": 24,
+        "neither": 0
+      },
+      "success_diff_mean": 0.2292,
+      "success_diff_ci95": [
+        0.0,
+        0.4583
+      ],
+      "verdict": "no detectable change in correctness"
+    },
+    "always_large->llm": {
+      "pairs": 48,
+      "success_table": {
+        "both": 24,
+        "only_always_large": 0,
+        "only_llm": 2,
+        "neither": 22
+      },
+      "success_diff_mean": 0.0417,
+      "success_diff_ci95": [
+        0.0,
+        0.1042
+      ],
+      "verdict": "no detectable change in correctness"
+    },
+    "length_rule->rule": {
+      "pairs": 48,
+      "success_table": {
+        "both": 30,
+        "only_length_rule": 13,
+        "only_rule": 5,
+        "neither": 0
+      },
+      "success_diff_mean": -0.1667,
+      "success_diff_ci95": [
+        -0.3333,
+        0.0
+      ],
+      "verdict": "no detectable change in correctness"
+    },
+    "length_rule->llm": {
+      "pairs": 48,
+      "success_table": {
+        "both": 26,
+        "only_length_rule": 17,
+        "only_llm": 0,
+        "neither": 5
+      },
+      "success_diff_mean": -0.3542,
+      "success_diff_ci95": [
+        -0.5,
+        -0.2292
+      ],
+      "verdict": "less correct (interval below 0)"
+    },
+    "rule->llm": {
+      "pairs": 48,
+      "success_table": {
+        "both": 13,
+        "only_rule": 22,
+        "only_llm": 13,
+        "neither": 0
+      },
+      "success_diff_mean": -0.1875,
+      "success_diff_ci95": [
+        -0.4167,
+        0.0417
+      ],
+      "verdict": "no detectable change in correctness"
+    }
+  },
+  "policy_rows": [
+    {
+      "variant": "always_small",
+      "seed": 0,
+      "size": 0,
+      "rep": 0,
+      "id": "H01",
+      "tier": "small",
+      "correct": true,
+      "total_tokens": 581
+    },
+    {
+      "variant": "always_small",
+      "seed": 1,
+      "size": 0,
+      "rep": 0,
+      "id": "H02",
+      "tier": "small",
+      "correct": true,
+      "total_tokens": 568
+    },
+    {
+      "variant": "always_small",
+      "seed": 2,
+      "size": 0,
+      "rep": 0,
+      "id": "H03",
+      "tier": "small",
+      "correct": true,
+      "total_tokens": 568
+    },
+    {
+      "variant": "always_small",
+      "seed": 3,
+      "size": 0,
+      "rep": 0,
+      "id": "H04",
+      "tier": "small",
+      "correct": true,
+      "total_tokens": 570
+    },
+    {
+      "variant": "always_small",
+      "seed": 4,
+      "size": 0,
+      "rep": 0,
+      "id": "H05",
+      "tier": "small",
+      "correct": true,
+      "total_tokens": 566
+    },
+    {
+      "variant": "always_small",
+      "seed": 5,
+      "size": 0,
+      "rep": 0,
+      "id": "H06",
+      "tier": "small",
+      "correct": false,
+      "total_tokens": 575
+    },
+    {
+      "variant": "always_small",
+      "seed": 6,
+      "size": 0,
+      "rep": 0,
+      "id": "H07",
+      "tier": "small",
+      "correct": true,
+      "total_tokens": 579
+    },
+    {
+      "variant": "always_small",
+      "seed": 7,
+      "size": 0,
+      "rep": 0,
+      "id": "H08",
+      "tier": "small",
+      "correct": true,
+      "total_tokens": 598
+    },
+    {
+      "variant": "always_small",
+      "seed": 8,
+      "size": 0,
+      "rep": 0,
+      "id": "H09",
+      "tier": "small",
+      "correct": true,
+      "total_tokens": 563
+    },
+    {
+      "variant": "always_small",
+      "seed": 9,
+      "size": 0,
+      "rep": 0,
+      "id": "H10",
+      "tier": "small",
+      "correct": true,
+      "total_tokens": 548
+    },
+    {
+      "variant": "always_small",
+      "seed": 10,
+      "size": 0,
+      "rep": 0,
+      "id": "H11",
+      "tier": "small",
+      "correct": true,
+      "total_tokens": 575
+    },
+    {
+      "variant": "always_small",
+      "seed": 11,
+      "size": 0,
+      "rep": 0,
+      "id": "H12",
+      "tier": "small",
+      "correct": true,
+      "total_tokens": 560
+    },
+    {
+      "variant": "always_small",
+      "seed": 12,
+      "size": 0,
+      "rep": 0,
+      "id": "H13",
+      "tier": "small",
+      "correct": true,
+      "total_tokens": 558
+    },
+    {
+      "variant": "always_small",
+      "seed": 13,
+      "size": 0,
+      "rep": 0,
+      "id": "H14",
+      "tier": "small",
+      "correct": true,
+      "total_tokens": 549
+    },
+    {
+      "variant": "always_small",
+      "seed": 14,
+      "size": 0,
+      "rep": 0,
+      "id": "H15",
+      "tier": "small",
+      "correct": true,
+      "total_tokens": 549
+    },
+    {
+      "variant": "always_small",
+      "seed": 15,
+      "size": 0,
+      "rep": 0,
+      "id": "H16",
+      "tier": "small",
+      "correct": true,
+      "total_tokens": 553
+    },
+    {
+      "variant": "always_small",
+      "seed": 16,
+      "size": 0,
+      "rep": 0,
+      "id": "H17",
+      "tier": "small",
+      "correct": true,
+      "total_tokens": 557
+    },
+    {
+      "variant": "always_small",
+      "seed": 17,
+      "size": 0,
+      "rep": 0,
+      "id": "H18",
+      "tier": "small",
+      "correct": true,
+      "total_tokens": 558
+    },
+    {
+      "variant": "always_small",
+      "seed": 18,
+      "size": 0,
+      "rep": 0,
+      "id": "H19",
+      "tier": "small",
+      "correct": true,
+      "total_tokens": 986
+    },
+    {
+      "variant": "always_small",
+      "seed": 19,
+      "size": 0,
+      "rep": 0,
+      "id": "H20",
+      "tier": "small",
+      "correct": false,
+      "total_tokens": 996
+    },
+    {
+      "variant": "always_small",
+      "seed": 20,
+      "size": 0,
+      "rep": 0,
+      "id": "H21",
+      "tier": "small",
+      "correct": true,
+      "total_tokens": 1047
+    },
+    {
+      "variant": "always_small",
+      "seed": 21,
+      "size": 0,
+      "rep": 0,
+      "id": "H22",
+      "tier": "small",
+      "correct": false,
+      "total_tokens": 948
+    },
+    {
+      "variant": "always_small",
+      "seed": 22,
+      "size": 0,
+      "rep": 0,
+      "id": "H23",
+      "tier": "small",
+      "correct": true,
+      "total_tokens": 941
+    },
+    {
+      "variant": "always_small",
+      "seed": 23,
+      "size": 0,
+      "rep": 0,
+      "id": "H24",
+      "tier": "small",
+      "correct": true,
+      "total_tokens": 726
+    },
+    {
+      "variant": "always_small",
+      "seed": 24,
+      "size": 0,
+      "rep": 0,
+      "id": "H25",
+      "tier": "small",
+      "correct": true,
+      "total_tokens": 735
+    },
+    {
+      "variant": "always_small",
+      "seed": 25,
+      "size": 0,
+      "rep": 0,
+      "id": "H26",
+      "tier": "small",
+      "correct": false,
+      "total_tokens": 673
+    },
+    {
+      "variant": "always_small",
+      "seed": 26,
+      "size": 0,
+      "rep": 0,
+      "id": "H27",
+      "tier": "small",
+      "correct": true,
+      "total_tokens": 742
+    },
+    {
+      "variant": "always_small",
+      "seed": 27,
+      "size": 0,
+      "rep": 0,
+      "id": "H28",
+      "tier": "small",
+      "correct": true,
+      "total_tokens": 803
+    },
+    {
+      "variant": "always_small",
+      "seed": 28,
+      "size": 0,
+      "rep": 0,
+      "id": "H29",
+      "tier": "small",
+      "correct": true,
+      "total_tokens": 1154
+    },
+    {
+      "variant": "always_small",
+      "seed": 29,
+      "size": 0,
+      "rep": 0,
+      "id": "H30",
+      "tier": "small",
+      "correct": true,
+      "total_tokens": 1159
+    },
+    {
+      "variant": "always_small",
+      "seed": 30,
+      "size": 0,
+      "rep": 0,
+      "id": "H31",
+      "tier": "small",
+      "correct": true,
+      "total_tokens": 1283
+    },
+    {
+      "variant": "always_small",
+      "seed": 31,
+      "size": 0,
+      "rep": 0,
+      "id": "H32",
+      "tier": "small",
+      "correct": true,
+      "total_tokens": 1292
+    },
+    {
+      "variant": "always_small",
+      "seed": 32,
+      "size": 0,
+      "rep": 0,
+      "id": "H33",
+      "tier": "small",
+      "correct": true,
+      "total_tokens": 941
+    },
+    {
+      "variant": "always_small",
+      "seed": 33,
+      "size": 0,
+      "rep": 0,
+      "id": "H34",
+      "tier": "small",
+      "correct": true,
+      "total_tokens": 911
+    },
+    {
+      "variant": "always_small",
+      "seed": 34,
+      "size": 0,
+      "rep": 0,
+      "id": "H35",
+      "tier": "small",
+      "correct": true,
+      "total_tokens": 919
+    },
+    {
+      "variant": "always_small",
+      "seed": 35,
+      "size": 0,
+      "rep": 0,
+      "id": "H36",
+      "tier": "small",
+      "correct": true,
+      "total_tokens": 921
+    },
+    {
+      "variant": "always_large",
+      "seed": 0,
+      "size": 0,
+      "rep": 0,
+      "id": "H01",
+      "tier": "large",
+      "correct": true,
+      "total_tokens": 579
+    },
+    {
+      "variant": "always_large",
+      "seed": 1,
+      "size": 0,
+      "rep": 0,
+      "id": "H02",
+      "tier": "large",
+      "correct": true,
+      "total_tokens": 573
+    },
+    {
+      "variant": "always_large",
+      "seed": 2,
+      "size": 0,
+      "rep": 0,
+      "id": "H03",
+      "tier": "large",
+      "correct": true,
+      "total_tokens": 573
+    },
+    {
+      "variant": "always_large",
+      "seed": 3,
+      "size": 0,
+      "rep": 0,
+      "id": "H04",
+      "tier": "large",
+      "correct": true,
+      "total_tokens": 567
+    },
+    {
+      "variant": "always_large",
+      "seed": 4,
+      "size": 0,
+      "rep": 0,
+      "id": "H05",
+      "tier": "large",
+      "correct": true,
+      "total_tokens": 571
+    },
+    {
+      "variant": "always_large",
+      "seed": 5,
+      "size": 0,
+      "rep": 0,
+      "id": "H06",
+      "tier": "large",
+      "correct": false,
+      "total_tokens": 578
+    },
+    {
+      "variant": "always_large",
+      "seed": 6,
+      "size": 0,
+      "rep": 0,
+      "id": "H07",
+      "tier": "large",
+      "correct": true,
+      "total_tokens": 575
+    },
+    {
+      "variant": "always_large",
+      "seed": 7,
+      "size": 0,
+      "rep": 0,
+      "id": "H08",
+      "tier": "large",
+      "correct": true,
+      "total_tokens": 571
+    },
+    {
+      "variant": "always_large",
+      "seed": 8,
+      "size": 0,
+      "rep": 0,
+      "id": "H09",
+      "tier": "large",
+      "correct": true,
+      "total_tokens": 552
+    },
+    {
+      "variant": "always_large",
+      "seed": 9,
+      "size": 0,
+      "rep": 0,
+      "id": "H10",
+      "tier": "large",
+      "correct": true,
+      "total_tokens": 546
+    },
+    {
+      "variant": "always_large",
+      "seed": 10,
+      "size": 0,
+      "rep": 0,
+      "id": "H11",
+      "tier": "large",
+      "correct": true,
+      "total_tokens": 545
+    },
+    {
+      "variant": "always_large",
+      "seed": 11,
+      "size": 0,
+      "rep": 0,
+      "id": "H12",
+      "tier": "large",
+      "correct": true,
+      "total_tokens": 558
+    },
+    {
+      "variant": "always_large",
+      "seed": 12,
+      "size": 0,
+      "rep": 0,
+      "id": "H13",
+      "tier": "large",
+      "correct": true,
+      "total_tokens": 555
+    },
+    {
+      "variant": "always_large",
+      "seed": 13,
+      "size": 0,
+      "rep": 0,
+      "id": "H14",
+      "tier": "large",
+      "correct": true,
+      "total_tokens": 549
+    },
+    {
+      "variant": "always_large",
+      "seed": 14,
+      "size": 0,
+      "rep": 0,
+      "id": "H15",
+      "tier": "large",
+      "correct": true,
+      "total_tokens": 549
+    },
+    {
+      "variant": "always_large",
+      "seed": 15,
+      "size": 0,
+      "rep": 0,
+      "id": "H16",
+      "tier": "large",
+      "correct": true,
+      "total_tokens": 552
+    },
+    {
+      "variant": "always_large",
+      "seed": 16,
+      "size": 0,
+      "rep": 0,
+      "id": "H17",
+      "tier": "large",
+      "correct": true,
+      "total_tokens": 557
+    },
+    {
+      "variant": "always_large",
+      "seed": 17,
+      "size": 0,
+      "rep": 0,
+      "id": "H18",
+      "tier": "large",
+      "correct": true,
+      "total_tokens": 558
+    },
+    {
+      "variant": "always_large",
+      "seed": 18,
+      "size": 0,
+      "rep": 0,
+      "id": "H19",
+      "tier": "large",
+      "correct": true,
+      "total_tokens": 979
+    },
+    {
+      "variant": "always_large",
+      "seed": 19,
+      "size": 0,
+      "rep": 0,
+      "id": "H20",
+      "tier": "large",
+      "correct": false,
+      "total_tokens": 987
+    },
+    {
+      "variant": "always_large",
+      "seed": 20,
+      "size": 0,
+      "rep": 0,
+      "id": "H21",
+      "tier": "large",
+      "correct": true,
+      "total_tokens": 943
+    },
+    {
+      "variant": "always_large",
+      "seed": 21,
+      "size": 0,
+      "rep": 0,
+      "id": "H22",
+      "tier": "large",
+      "correct": true,
+      "total_tokens": 944
+    },
+    {
+      "variant": "always_large",
+      "seed": 22,
+      "size": 0,
+      "rep": 0,
+      "id": "H23",
+      "tier": "large",
+      "correct": true,
+      "total_tokens": 940
+    },
+    {
+      "variant": "always_large",
+      "seed": 23,
+      "size": 0,
+      "rep": 0,
+      "id": "H24",
+      "tier": "large",
+      "correct": true,
+      "total_tokens": 712
+    },
+    {
+      "variant": "always_large",
+      "seed": 24,
+      "size": 0,
+      "rep": 0,
+      "id": "H25",
+      "tier": "large",
+      "correct": true,
+      "total_tokens": 656
+    },
+    {
+      "variant": "always_large",
+      "seed": 25,
+      "size": 0,
+      "rep": 0,
+      "id": "H26",
+      "tier": "large",
+      "correct": true,
+      "total_tokens": 637
+    },
+    {
+      "variant": "always_large",
+      "seed": 26,
+      "size": 0,
+      "rep": 0,
+      "id": "H27",
+      "tier": "large",
+      "correct": true,
+      "total_tokens": 796
+    },
+    {
+      "variant": "always_large",
+      "seed": 27,
+      "size": 0,
+      "rep": 0,
+      "id": "H28",
+      "tier": "large",
+      "correct": true,
+      "total_tokens": 755
+    },
+    {
+      "variant": "always_large",
+      "seed": 28,
+      "size": 0,
+      "rep": 0,
+      "id": "H29",
+      "tier": "large",
+      "correct": true,
+      "total_tokens": 1142
+    },
+    {
+      "variant": "always_large",
+      "seed": 29,
+      "size": 0,
+      "rep": 0,
+      "id": "H30",
+      "tier": "large",
+      "correct": true,
+      "total_tokens": 1166
+    },
+    {
+      "variant": "always_large",
+      "seed": 30,
+      "size": 0,
+      "rep": 0,
+      "id": "H31",
+      "tier": "large",
+      "correct": true,
+      "total_tokens": 1303
+    },
+    {
+      "variant": "always_large",
+      "seed": 31,
+      "size": 0,
+      "rep": 0,
+      "id": "H32",
+      "tier": "large",
+      "correct": true,
+      "total_tokens": 1247
+    },
+    {
+      "variant": "always_large",
+      "seed": 32,
+      "size": 0,
+      "rep": 0,
+      "id": "H33",
+      "tier": "large",
+      "correct": true,
+      "total_tokens": 915
+    },
+    {
+      "variant": "always_large",
+      "seed": 33,
+      "size": 0,
+      "rep": 0,
+      "id": "H34",
+      "tier": "large",
+      "correct": true,
+      "total_tokens": 897
+    },
+    {
+      "variant": "always_large",
+      "seed": 34,
+      "size": 0,
+      "rep": 0,
+      "id": "H35",
+      "tier": "large",
+      "correct": true,
+      "total_tokens": 889
+    },
+    {
+      "variant": "always_large",
+      "seed": 35,
+      "size": 0,
+      "rep": 0,
+      "id": "H36",
+      "tier": "large",
+      "correct": true,
+      "total_tokens": 894
+    },
+    {
+      "variant": "oracle_label",
+      "seed": 0,
+      "size": 0,
+      "rep": 0,
+      "id": "H01",
+      "tier": "small",
+      "correct": true,
+      "total_tokens": 581
+    },
+    {
+      "variant": "oracle_label",
+      "seed": 1,
+      "size": 0,
+      "rep": 0,
+      "id": "H02",
+      "tier": "small",
+      "correct": true,
+      "total_tokens": 568
+    },
+    {
+      "variant": "oracle_label",
+      "seed": 2,
+      "size": 0,
+      "rep": 0,
+      "id": "H03",
+      "tier": "small",
+      "correct": true,
+      "total_tokens": 568
+    },
+    {
+      "variant": "oracle_label",
+      "seed": 3,
+      "size": 0,
+      "rep": 0,
+      "id": "H04",
+      "tier": "small",
+      "correct": true,
+      "total_tokens": 570
+    },
+    {
+      "variant": "oracle_label",
+      "seed": 4,
+      "size": 0,
+      "rep": 0,
+      "id": "H05",
+      "tier": "small",
+      "correct": true,
+      "total_tokens": 566
+    },
+    {
+      "variant": "oracle_label",
+      "seed": 5,
+      "size": 0,
+      "rep": 0,
+      "id": "H06",
+      "tier": "small",
+      "correct": false,
+      "total_tokens": 575
+    },
+    {
+      "variant": "oracle_label",
+      "seed": 6,
+      "size": 0,
+      "rep": 0,
+      "id": "H07",
+      "tier": "small",
+      "correct": true,
+      "total_tokens": 579
+    },
+    {
+      "variant": "oracle_label",
+      "seed": 7,
+      "size": 0,
+      "rep": 0,
+      "id": "H08",
+      "tier": "small",
+      "correct": true,
+      "total_tokens": 598
+    },
+    {
+      "variant": "oracle_label",
+      "seed": 8,
+      "size": 0,
+      "rep": 0,
+      "id": "H09",
+      "tier": "small",
+      "correct": true,
+      "total_tokens": 563
+    },
+    {
+      "variant": "oracle_label",
+      "seed": 9,
+      "size": 0,
+      "rep": 0,
+      "id": "H10",
+      "tier": "small",
+      "correct": true,
+      "total_tokens": 548
+    },
+    {
+      "variant": "oracle_label",
+      "seed": 10,
+      "size": 0,
+      "rep": 0,
+      "id": "H11",
+      "tier": "small",
+      "correct": true,
+      "total_tokens": 575
+    },
+    {
+      "variant": "oracle_label",
+      "seed": 11,
+      "size": 0,
+      "rep": 0,
+      "id": "H12",
+      "tier": "small",
+      "correct": true,
+      "total_tokens": 560
+    },
+    {
+      "variant": "oracle_label",
+      "seed": 12,
+      "size": 0,
+      "rep": 0,
+      "id": "H13",
+      "tier": "small",
+      "correct": true,
+      "total_tokens": 558
+    },
+    {
+      "variant": "oracle_label",
+      "seed": 13,
+      "size": 0,
+      "rep": 0,
+      "id": "H14",
+      "tier": "small",
+      "correct": true,
+      "total_tokens": 549
+    },
+    {
+      "variant": "oracle_label",
+      "seed": 14,
+      "size": 0,
+      "rep": 0,
+      "id": "H15",
+      "tier": "small",
+      "correct": true,
+      "total_tokens": 549
+    },
+    {
+      "variant": "oracle_label",
+      "seed": 15,
+      "size": 0,
+      "rep": 0,
+      "id": "H16",
+      "tier": "small",
+      "correct": true,
+      "total_tokens": 553
+    },
+    {
+      "variant": "oracle_label",
+      "seed": 16,
+      "size": 0,
+      "rep": 0,
+      "id": "H17",
+      "tier": "small",
+      "correct": true,
+      "total_tokens": 557
+    },
+    {
+      "variant": "oracle_label",
+      "seed": 17,
+      "size": 0,
+      "rep": 0,
+      "id": "H18",
+      "tier": "small",
+      "correct": true,
+      "total_tokens": 558
+    },
+    {
+      "variant": "oracle_label",
+      "seed": 18,
+      "size": 0,
+      "rep": 0,
+      "id": "H19",
+      "tier": "large",
+      "correct": true,
+      "total_tokens": 979
+    },
+    {
+      "variant": "oracle_label",
+      "seed": 19,
+      "size": 0,
+      "rep": 0,
+      "id": "H20",
+      "tier": "large",
+      "correct": false,
+      "total_tokens": 987
+    },
+    {
+      "variant": "oracle_label",
+      "seed": 20,
+      "size": 0,
+      "rep": 0,
+      "id": "H21",
+      "tier": "large",
+      "correct": true,
+      "total_tokens": 943
+    },
+    {
+      "variant": "oracle_label",
+      "seed": 21,
+      "size": 0,
+      "rep": 0,
+      "id": "H22",
+      "tier": "large",
+      "correct": true,
+      "total_tokens": 944
+    },
+    {
+      "variant": "oracle_label",
+      "seed": 22,
+      "size": 0,
+      "rep": 0,
+      "id": "H23",
+      "tier": "large",
+      "correct": true,
+      "total_tokens": 940
+    },
+    {
+      "variant": "oracle_label",
+      "seed": 23,
+      "size": 0,
+      "rep": 0,
+      "id": "H24",
+      "tier": "large",
+      "correct": true,
+      "total_tokens": 712
+    },
+    {
+      "variant": "oracle_label",
+      "seed": 24,
+      "size": 0,
+      "rep": 0,
+      "id": "H25",
+      "tier": "large",
+      "correct": true,
+      "total_tokens": 656
+    },
+    {
+      "variant": "oracle_label",
+      "seed": 25,
+      "size": 0,
+      "rep": 0,
+      "id": "H26",
+      "tier": "large",
+      "correct": true,
+      "total_tokens": 637
+    },
+    {
+      "variant": "oracle_label",
+      "seed": 26,
+      "size": 0,
+      "rep": 0,
+      "id": "H27",
+      "tier": "large",
+      "correct": true,
+      "total_tokens": 796
+    },
+    {
+      "variant": "oracle_label",
+      "seed": 27,
+      "size": 0,
+      "rep": 0,
+      "id": "H28",
+      "tier": "large",
+      "correct": true,
+      "total_tokens": 755
+    },
+    {
+      "variant": "oracle_label",
+      "seed": 28,
+      "size": 0,
+      "rep": 0,
+      "id": "H29",
+      "tier": "large",
+      "correct": true,
+      "total_tokens": 1142
+    },
+    {
+      "variant": "oracle_label",
+      "seed": 29,
+      "size": 0,
+      "rep": 0,
+      "id": "H30",
+      "tier": "large",
+      "correct": true,
+      "total_tokens": 1166
+    },
+    {
+      "variant": "oracle_label",
+      "seed": 30,
+      "size": 0,
+      "rep": 0,
+      "id": "H31",
+      "tier": "large",
+      "correct": true,
+      "total_tokens": 1303
+    },
+    {
+      "variant": "oracle_label",
+      "seed": 31,
+      "size": 0,
+      "rep": 0,
+      "id": "H32",
+      "tier": "large",
+      "correct": true,
+      "total_tokens": 1247
+    },
+    {
+      "variant": "oracle_label",
+      "seed": 32,
+      "size": 0,
+      "rep": 0,
+      "id": "H33",
+      "tier": "large",
+      "correct": true,
+      "total_tokens": 915
+    },
+    {
+      "variant": "oracle_label",
+      "seed": 33,
+      "size": 0,
+      "rep": 0,
+      "id": "H34",
+      "tier": "large",
+      "correct": true,
+      "total_tokens": 897
+    },
+    {
+      "variant": "oracle_label",
+      "seed": 34,
+      "size": 0,
+      "rep": 0,
+      "id": "H35",
+      "tier": "large",
+      "correct": true,
+      "total_tokens": 889
+    },
+    {
+      "variant": "oracle_label",
+      "seed": 35,
+      "size": 0,
+      "rep": 0,
+      "id": "H36",
+      "tier": "large",
+      "correct": true,
+      "total_tokens": 894
+    },
+    {
+      "variant": "routed_rule",
+      "seed": 0,
+      "size": 0,
+      "rep": 0,
+      "id": "H01",
+      "tier": "small",
+      "correct": true,
+      "total_tokens": 581
+    },
+    {
+      "variant": "routed_rule",
+      "seed": 1,
+      "size": 0,
+      "rep": 0,
+      "id": "H02",
+      "tier": "small",
+      "correct": true,
+      "total_tokens": 568
+    },
+    {
+      "variant": "routed_rule",
+      "seed": 2,
+      "size": 0,
+      "rep": 0,
+      "id": "H03",
+      "tier": "small",
+      "correct": true,
+      "total_tokens": 568
+    },
+    {
+      "variant": "routed_rule",
+      "seed": 3,
+      "size": 0,
+      "rep": 0,
+      "id": "H04",
+      "tier": "small",
+      "correct": true,
+      "total_tokens": 570
+    },
+    {
+      "variant": "routed_rule",
+      "seed": 4,
+      "size": 0,
+      "rep": 0,
+      "id": "H05",
+      "tier": "small",
+      "correct": true,
+      "total_tokens": 566
+    },
+    {
+      "variant": "routed_rule",
+      "seed": 5,
+      "size": 0,
+      "rep": 0,
+      "id": "H06",
+      "tier": "small",
+      "correct": false,
+      "total_tokens": 575
+    },
+    {
+      "variant": "routed_rule",
+      "seed": 6,
+      "size": 0,
+      "rep": 0,
+      "id": "H07",
+      "tier": "small",
+      "correct": true,
+      "total_tokens": 579
+    },
+    {
+      "variant": "routed_rule",
+      "seed": 7,
+      "size": 0,
+      "rep": 0,
+      "id": "H08",
+      "tier": "small",
+      "correct": true,
+      "total_tokens": 598
+    },
+    {
+      "variant": "routed_rule",
+      "seed": 8,
+      "size": 0,
+      "rep": 0,
+      "id": "H09",
+      "tier": "small",
+      "correct": true,
+      "total_tokens": 563
+    },
+    {
+      "variant": "routed_rule",
+      "seed": 9,
+      "size": 0,
+      "rep": 0,
+      "id": "H10",
+      "tier": "small",
+      "correct": true,
+      "total_tokens": 548
+    },
+    {
+      "variant": "routed_rule",
+      "seed": 10,
+      "size": 0,
+      "rep": 0,
+      "id": "H11",
+      "tier": "small",
+      "correct": true,
+      "total_tokens": 575
+    },
+    {
+      "variant": "routed_rule",
+      "seed": 11,
+      "size": 0,
+      "rep": 0,
+      "id": "H12",
+      "tier": "small",
+      "correct": true,
+      "total_tokens": 560
+    },
+    {
+      "variant": "routed_rule",
+      "seed": 12,
+      "size": 0,
+      "rep": 0,
+      "id": "H13",
+      "tier": "small",
+      "correct": true,
+      "total_tokens": 558
+    },
+    {
+      "variant": "routed_rule",
+      "seed": 13,
+      "size": 0,
+      "rep": 0,
+      "id": "H14",
+      "tier": "small",
+      "correct": true,
+      "total_tokens": 549
+    },
+    {
+      "variant": "routed_rule",
+      "seed": 14,
+      "size": 0,
+      "rep": 0,
+      "id": "H15",
+      "tier": "small",
+      "correct": true,
+      "total_tokens": 549
+    },
+    {
+      "variant": "routed_rule",
+      "seed": 15,
+      "size": 0,
+      "rep": 0,
+      "id": "H16",
+      "tier": "small",
+      "correct": true,
+      "total_tokens": 553
+    },
+    {
+      "variant": "routed_rule",
+      "seed": 16,
+      "size": 0,
+      "rep": 0,
+      "id": "H17",
+      "tier": "small",
+      "correct": true,
+      "total_tokens": 557
+    },
+    {
+      "variant": "routed_rule",
+      "seed": 17,
+      "size": 0,
+      "rep": 0,
+      "id": "H18",
+      "tier": "small",
+      "correct": true,
+      "total_tokens": 558
+    },
+    {
+      "variant": "routed_rule",
+      "seed": 18,
+      "size": 0,
+      "rep": 0,
+      "id": "H19",
+      "tier": "large",
+      "correct": true,
+      "total_tokens": 979
+    },
+    {
+      "variant": "routed_rule",
+      "seed": 19,
+      "size": 0,
+      "rep": 0,
+      "id": "H20",
+      "tier": "large",
+      "correct": false,
+      "total_tokens": 987
+    },
+    {
+      "variant": "routed_rule",
+      "seed": 20,
+      "size": 0,
+      "rep": 0,
+      "id": "H21",
+      "tier": "small",
+      "correct": true,
+      "total_tokens": 1047
+    },
+    {
+      "variant": "routed_rule",
+      "seed": 21,
+      "size": 0,
+      "rep": 0,
+      "id": "H22",
+      "tier": "small",
+      "correct": false,
+      "total_tokens": 948
+    },
+    {
+      "variant": "routed_rule",
+      "seed": 22,
+      "size": 0,
+      "rep": 0,
+      "id": "H23",
+      "tier": "small",
+      "correct": true,
+      "total_tokens": 941
+    },
+    {
+      "variant": "routed_rule",
+      "seed": 23,
+      "size": 0,
+      "rep": 0,
+      "id": "H24",
+      "tier": "large",
+      "correct": true,
+      "total_tokens": 712
+    },
+    {
+      "variant": "routed_rule",
+      "seed": 24,
+      "size": 0,
+      "rep": 0,
+      "id": "H25",
+      "tier": "large",
+      "correct": true,
+      "total_tokens": 656
+    },
+    {
+      "variant": "routed_rule",
+      "seed": 25,
+      "size": 0,
+      "rep": 0,
+      "id": "H26",
+      "tier": "small",
+      "correct": false,
+      "total_tokens": 673
+    },
+    {
+      "variant": "routed_rule",
+      "seed": 26,
+      "size": 0,
+      "rep": 0,
+      "id": "H27",
+      "tier": "large",
+      "correct": true,
+      "total_tokens": 796
+    },
+    {
+      "variant": "routed_rule",
+      "seed": 27,
+      "size": 0,
+      "rep": 0,
+      "id": "H28",
+      "tier": "large",
+      "correct": true,
+      "total_tokens": 755
+    },
+    {
+      "variant": "routed_rule",
+      "seed": 28,
+      "size": 0,
+      "rep": 0,
+      "id": "H29",
+      "tier": "small",
+      "correct": true,
+      "total_tokens": 1154
+    },
+    {
+      "variant": "routed_rule",
+      "seed": 29,
+      "size": 0,
+      "rep": 0,
+      "id": "H30",
+      "tier": "small",
+      "correct": true,
+      "total_tokens": 1159
+    },
+    {
+      "variant": "routed_rule",
+      "seed": 30,
+      "size": 0,
+      "rep": 0,
+      "id": "H31",
+      "tier": "large",
+      "correct": true,
+      "total_tokens": 1303
+    },
+    {
+      "variant": "routed_rule",
+      "seed": 31,
+      "size": 0,
+      "rep": 0,
+      "id": "H32",
+      "tier": "small",
+      "correct": true,
+      "total_tokens": 1292
+    },
+    {
+      "variant": "routed_rule",
+      "seed": 32,
+      "size": 0,
+      "rep": 0,
+      "id": "H33",
+      "tier": "small",
+      "correct": true,
+      "total_tokens": 941
+    },
+    {
+      "variant": "routed_rule",
+      "seed": 33,
+      "size": 0,
+      "rep": 0,
+      "id": "H34",
+      "tier": "small",
+      "correct": true,
+      "total_tokens": 911
+    },
+    {
+      "variant": "routed_rule",
+      "seed": 34,
+      "size": 0,
+      "rep": 0,
+      "id": "H35",
+      "tier": "small",
+      "correct": true,
+      "total_tokens": 919
+    },
+    {
+      "variant": "routed_rule",
+      "seed": 35,
+      "size": 0,
+      "rep": 0,
+      "id": "H36",
+      "tier": "large",
+      "correct": true,
+      "total_tokens": 894
+    },
+    {
+      "variant": "routed_llm",
+      "seed": 0,
+      "size": 0,
+      "rep": 0,
+      "id": "H01",
+      "tier": "large",
+      "correct": true,
+      "total_tokens": 579
+    },
+    {
+      "variant": "routed_llm",
+      "seed": 1,
+      "size": 0,
+      "rep": 0,
+      "id": "H02",
+      "tier": "large",
+      "correct": true,
+      "total_tokens": 573
+    },
+    {
+      "variant": "routed_llm",
+      "seed": 2,
+      "size": 0,
+      "rep": 0,
+      "id": "H03",
+      "tier": "large",
+      "correct": true,
+      "total_tokens": 573
+    },
+    {
+      "variant": "routed_llm",
+      "seed": 3,
+      "size": 0,
+      "rep": 0,
+      "id": "H04",
+      "tier": "large",
+      "correct": true,
+      "total_tokens": 567
+    },
+    {
+      "variant": "routed_llm",
+      "seed": 4,
+      "size": 0,
+      "rep": 0,
+      "id": "H05",
+      "tier": "large",
+      "correct": true,
+      "total_tokens": 571
+    },
+    {
+      "variant": "routed_llm",
+      "seed": 5,
+      "size": 0,
+      "rep": 0,
+      "id": "H06",
+      "tier": "large",
+      "correct": false,
+      "total_tokens": 578
+    },
+    {
+      "variant": "routed_llm",
+      "seed": 6,
+      "size": 0,
+      "rep": 0,
+      "id": "H07",
+      "tier": "large",
+      "correct": true,
+      "total_tokens": 575
+    },
+    {
+      "variant": "routed_llm",
+      "seed": 7,
+      "size": 0,
+      "rep": 0,
+      "id": "H08",
+      "tier": "small",
+      "correct": true,
+      "total_tokens": 598
+    },
+    {
+      "variant": "routed_llm",
+      "seed": 8,
+      "size": 0,
+      "rep": 0,
+      "id": "H09",
+      "tier": "large",
+      "correct": true,
+      "total_tokens": 552
+    },
+    {
+      "variant": "routed_llm",
+      "seed": 9,
+      "size": 0,
+      "rep": 0,
+      "id": "H10",
+      "tier": "large",
+      "correct": true,
+      "total_tokens": 546
+    },
+    {
+      "variant": "routed_llm",
+      "seed": 10,
+      "size": 0,
+      "rep": 0,
+      "id": "H11",
+      "tier": "large",
+      "correct": true,
+      "total_tokens": 545
+    },
+    {
+      "variant": "routed_llm",
+      "seed": 11,
+      "size": 0,
+      "rep": 0,
+      "id": "H12",
+      "tier": "large",
+      "correct": true,
+      "total_tokens": 558
+    },
+    {
+      "variant": "routed_llm",
+      "seed": 12,
+      "size": 0,
+      "rep": 0,
+      "id": "H13",
+      "tier": "large",
+      "correct": true,
+      "total_tokens": 555
+    },
+    {
+      "variant": "routed_llm",
+      "seed": 13,
+      "size": 0,
+      "rep": 0,
+      "id": "H14",
+      "tier": "large",
+      "correct": true,
+      "total_tokens": 549
+    },
+    {
+      "variant": "routed_llm",
+      "seed": 14,
+      "size": 0,
+      "rep": 0,
+      "id": "H15",
+      "tier": "large",
+      "correct": true,
+      "total_tokens": 549
+    },
+    {
+      "variant": "routed_llm",
+      "seed": 15,
+      "size": 0,
+      "rep": 0,
+      "id": "H16",
+      "tier": "large",
+      "correct": true,
+      "total_tokens": 552
+    },
+    {
+      "variant": "routed_llm",
+      "seed": 16,
+      "size": 0,
+      "rep": 0,
+      "id": "H17",
+      "tier": "large",
+      "correct": true,
+      "total_tokens": 557
+    },
+    {
+      "variant": "routed_llm",
+      "seed": 17,
+      "size": 0,
+      "rep": 0,
+      "id": "H18",
+      "tier": "large",
+      "correct": true,
+      "total_tokens": 558
+    },
+    {
+      "variant": "routed_llm",
+      "seed": 18,
+      "size": 0,
+      "rep": 0,
+      "id": "H19",
+      "tier": "large",
+      "correct": true,
+      "total_tokens": 979
+    },
+    {
+      "variant": "routed_llm",
+      "seed": 19,
+      "size": 0,
+      "rep": 0,
+      "id": "H20",
+      "tier": "large",
+      "correct": false,
+      "total_tokens": 987
+    },
+    {
+      "variant": "routed_llm",
+      "seed": 20,
+      "size": 0,
+      "rep": 0,
+      "id": "H21",
+      "tier": "large",
+      "correct": true,
+      "total_tokens": 943
+    },
+    {
+      "variant": "routed_llm",
+      "seed": 21,
+      "size": 0,
+      "rep": 0,
+      "id": "H22",
+      "tier": "large",
+      "correct": true,
+      "total_tokens": 944
+    },
+    {
+      "variant": "routed_llm",
+      "seed": 22,
+      "size": 0,
+      "rep": 0,
+      "id": "H23",
+      "tier": "large",
+      "correct": true,
+      "total_tokens": 940
+    },
+    {
+      "variant": "routed_llm",
+      "seed": 23,
+      "size": 0,
+      "rep": 0,
+      "id": "H24",
+      "tier": "large",
+      "correct": true,
+      "total_tokens": 712
+    },
+    {
+      "variant": "routed_llm",
+      "seed": 24,
+      "size": 0,
+      "rep": 0,
+      "id": "H25",
+      "tier": "large",
+      "correct": true,
+      "total_tokens": 656
+    },
+    {
+      "variant": "routed_llm",
+      "seed": 25,
+      "size": 0,
+      "rep": 0,
+      "id": "H26",
+      "tier": "large",
+      "correct": true,
+      "total_tokens": 637
+    },
+    {
+      "variant": "routed_llm",
+      "seed": 26,
+      "size": 0,
+      "rep": 0,
+      "id": "H27",
+      "tier": "large",
+      "correct": true,
+      "total_tokens": 796
+    },
+    {
+      "variant": "routed_llm",
+      "seed": 27,
+      "size": 0,
+      "rep": 0,
+      "id": "H28",
+      "tier": "large",
+      "correct": true,
+      "total_tokens": 755
+    },
+    {
+      "variant": "routed_llm",
+      "seed": 28,
+      "size": 0,
+      "rep": 0,
+      "id": "H29",
+      "tier": "large",
+      "correct": true,
+      "total_tokens": 1142
+    },
+    {
+      "variant": "routed_llm",
+      "seed": 29,
+      "size": 0,
+      "rep": 0,
+      "id": "H30",
+      "tier": "large",
+      "correct": true,
+      "total_tokens": 1166
+    },
+    {
+      "variant": "routed_llm",
+      "seed": 30,
+      "size": 0,
+      "rep": 0,
+      "id": "H31",
+      "tier": "large",
+      "correct": true,
+      "total_tokens": 1303
+    },
+    {
+      "variant": "routed_llm",
+      "seed": 31,
+      "size": 0,
+      "rep": 0,
+      "id": "H32",
+      "tier": "large",
+      "correct": true,
+      "total_tokens": 1247
+    },
+    {
+      "variant": "routed_llm",
+      "seed": 32,
+      "size": 0,
+      "rep": 0,
+      "id": "H33",
+      "tier": "large",
+      "correct": true,
+      "total_tokens": 915
+    },
+    {
+      "variant": "routed_llm",
+      "seed": 33,
+      "size": 0,
+      "rep": 0,
+      "id": "H34",
+      "tier": "large",
+      "correct": true,
+      "total_tokens": 897
+    },
+    {
+      "variant": "routed_llm",
+      "seed": 34,
+      "size": 0,
+      "rep": 0,
+      "id": "H35",
+      "tier": "large",
+      "correct": true,
+      "total_tokens": 889
+    },
+    {
+      "variant": "routed_llm",
+      "seed": 35,
+      "size": 0,
+      "rep": 0,
+      "id": "H36",
+      "tier": "large",
+      "correct": true,
+      "total_tokens": 894
+    },
+    {
+      "variant": "routed_length_rule",
+      "seed": 0,
+      "size": 0,
+      "rep": 0,
+      "id": "H01",
+      "tier": "large",
+      "correct": true,
+      "total_tokens": 579
+    },
+    {
+      "variant": "routed_length_rule",
+      "seed": 1,
+      "size": 0,
+      "rep": 0,
+      "id": "H02",
+      "tier": "small",
+      "correct": true,
+      "total_tokens": 568
+    },
+    {
+      "variant": "routed_length_rule",
+      "seed": 2,
+      "size": 0,
+      "rep": 0,
+      "id": "H03",
+      "tier": "small",
+      "correct": true,
+      "total_tokens": 568
+    },
+    {
+      "variant": "routed_length_rule",
+      "seed": 3,
+      "size": 0,
+      "rep": 0,
+      "id": "H04",
+      "tier": "large",
+      "correct": true,
+      "total_tokens": 567
+    },
+    {
+      "variant": "routed_length_rule",
+      "seed": 4,
+      "size": 0,
+      "rep": 0,
+      "id": "H05",
+      "tier": "small",
+      "correct": true,
+      "total_tokens": 566
+    },
+    {
+      "variant": "routed_length_rule",
+      "seed": 5,
+      "size": 0,
+      "rep": 0,
+      "id": "H06",
+      "tier": "large",
+      "correct": false,
+      "total_tokens": 578
+    },
+    {
+      "variant": "routed_length_rule",
+      "seed": 6,
+      "size": 0,
+      "rep": 0,
+      "id": "H07",
+      "tier": "large",
+      "correct": true,
+      "total_tokens": 575
+    },
+    {
+      "variant": "routed_length_rule",
+      "seed": 7,
+      "size": 0,
+      "rep": 0,
+      "id": "H08",
+      "tier": "small",
+      "correct": true,
+      "total_tokens": 598
+    },
+    {
+      "variant": "routed_length_rule",
+      "seed": 8,
+      "size": 0,
+      "rep": 0,
+      "id": "H09",
+      "tier": "small",
+      "correct": true,
+      "total_tokens": 563
+    },
+    {
+      "variant": "routed_length_rule",
+      "seed": 9,
+      "size": 0,
+      "rep": 0,
+      "id": "H10",
+      "tier": "small",
+      "correct": true,
+      "total_tokens": 548
+    },
+    {
+      "variant": "routed_length_rule",
+      "seed": 10,
+      "size": 0,
+      "rep": 0,
+      "id": "H11",
+      "tier": "small",
+      "correct": true,
+      "total_tokens": 575
+    },
+    {
+      "variant": "routed_length_rule",
+      "seed": 11,
+      "size": 0,
+      "rep": 0,
+      "id": "H12",
+      "tier": "small",
+      "correct": true,
+      "total_tokens": 560
+    },
+    {
+      "variant": "routed_length_rule",
+      "seed": 12,
+      "size": 0,
+      "rep": 0,
+      "id": "H13",
+      "tier": "small",
+      "correct": true,
+      "total_tokens": 558
+    },
+    {
+      "variant": "routed_length_rule",
+      "seed": 13,
+      "size": 0,
+      "rep": 0,
+      "id": "H14",
+      "tier": "small",
+      "correct": true,
+      "total_tokens": 549
+    },
+    {
+      "variant": "routed_length_rule",
+      "seed": 14,
+      "size": 0,
+      "rep": 0,
+      "id": "H15",
+      "tier": "small",
+      "correct": true,
+      "total_tokens": 549
+    },
+    {
+      "variant": "routed_length_rule",
+      "seed": 15,
+      "size": 0,
+      "rep": 0,
+      "id": "H16",
+      "tier": "small",
+      "correct": true,
+      "total_tokens": 553
+    },
+    {
+      "variant": "routed_length_rule",
+      "seed": 16,
+      "size": 0,
+      "rep": 0,
+      "id": "H17",
+      "tier": "large",
+      "correct": true,
+      "total_tokens": 557
+    },
+    {
+      "variant": "routed_length_rule",
+      "seed": 17,
+      "size": 0,
+      "rep": 0,
+      "id": "H18",
+      "tier": "small",
+      "correct": true,
+      "total_tokens": 558
+    },
+    {
+      "variant": "routed_length_rule",
+      "seed": 18,
+      "size": 0,
+      "rep": 0,
+      "id": "H19",
+      "tier": "large",
+      "correct": true,
+      "total_tokens": 979
+    },
+    {
+      "variant": "routed_length_rule",
+      "seed": 19,
+      "size": 0,
+      "rep": 0,
+      "id": "H20",
+      "tier": "large",
+      "correct": false,
+      "total_tokens": 987
+    },
+    {
+      "variant": "routed_length_rule",
+      "seed": 20,
+      "size": 0,
+      "rep": 0,
+      "id": "H21",
+      "tier": "large",
+      "correct": true,
+      "total_tokens": 943
+    },
+    {
+      "variant": "routed_length_rule",
+      "seed": 21,
+      "size": 0,
+      "rep": 0,
+      "id": "H22",
+      "tier": "large",
+      "correct": true,
+      "total_tokens": 944
+    },
+    {
+      "variant": "routed_length_rule",
+      "seed": 22,
+      "size": 0,
+      "rep": 0,
+      "id": "H23",
+      "tier": "large",
+      "correct": true,
+      "total_tokens": 940
+    },
+    {
+      "variant": "routed_length_rule",
+      "seed": 23,
+      "size": 0,
+      "rep": 0,
+      "id": "H24",
+      "tier": "large",
+      "correct": true,
+      "total_tokens": 712
+    },
+    {
+      "variant": "routed_length_rule",
+      "seed": 24,
+      "size": 0,
+      "rep": 0,
+      "id": "H25",
+      "tier": "large",
+      "correct": true,
+      "total_tokens": 656
+    },
+    {
+      "variant": "routed_length_rule",
+      "seed": 25,
+      "size": 0,
+      "rep": 0,
+      "id": "H26",
+      "tier": "large",
+      "correct": true,
+      "total_tokens": 637
+    },
+    {
+      "variant": "routed_length_rule",
+      "seed": 26,
+      "size": 0,
+      "rep": 0,
+      "id": "H27",
+      "tier": "large",
+      "correct": true,
+      "total_tokens": 796
+    },
+    {
+      "variant": "routed_length_rule",
+      "seed": 27,
+      "size": 0,
+      "rep": 0,
+      "id": "H28",
+      "tier": "large",
+      "correct": true,
+      "total_tokens": 755
+    },
+    {
+      "variant": "routed_length_rule",
+      "seed": 28,
+      "size": 0,
+      "rep": 0,
+      "id": "H29",
+      "tier": "large",
+      "correct": true,
+      "total_tokens": 1142
+    },
+    {
+      "variant": "routed_length_rule",
+      "seed": 29,
+      "size": 0,
+      "rep": 0,
+      "id": "H30",
+      "tier": "large",
+      "correct": true,
+      "total_tokens": 1166
+    },
+    {
+      "variant": "routed_length_rule",
+      "seed": 30,
+      "size": 0,
+      "rep": 0,
+      "id": "H31",
+      "tier": "large",
+      "correct": true,
+      "total_tokens": 1303
+    },
+    {
+      "variant": "routed_length_rule",
+      "seed": 31,
+      "size": 0,
+      "rep": 0,
+      "id": "H32",
+      "tier": "large",
+      "correct": true,
+      "total_tokens": 1247
+    },
+    {
+      "variant": "routed_length_rule",
+      "seed": 32,
+      "size": 0,
+      "rep": 0,
+      "id": "H33",
+      "tier": "large",
+      "correct": true,
+      "total_tokens": 915
+    },
+    {
+      "variant": "routed_length_rule",
+      "seed": 33,
+      "size": 0,
+      "rep": 0,
+      "id": "H34",
+      "tier": "large",
+      "correct": true,
+      "total_tokens": 897
+    },
+    {
+      "variant": "routed_length_rule",
+      "seed": 34,
+      "size": 0,
+      "rep": 0,
+      "id": "H35",
+      "tier": "large",
+      "correct": true,
+      "total_tokens": 889
+    },
+    {
+      "variant": "routed_length_rule",
+      "seed": 35,
+      "size": 0,
+      "rep": 0,
+      "id": "H36",
+      "tier": "large",
+      "correct": true,
+      "total_tokens": 894
+    }
+  ],
+  "policy_summary": {
+    "policies": {
+      "always_small": {
+        "success": {
+          "successes": 32,
+          "n": 36,
+          "rate": 0.8889,
+          "ci95": [
+            0.7469,
+            0.9559
+          ]
+        },
+        "answer_tokens": {
+          "n": 36,
+          "median": 635.5,
+          "p25": 565.25,
+          "p75": 941.0,
+          "min": 548.0,
+          "max": 1292.0,
+          "mean": 759.7778
+        },
+        "sent_to_large": 0
+      },
+      "always_large": {
+        "success": {
+          "successes": 34,
+          "n": 36,
+          "rate": 0.9444,
+          "ci95": [
+            0.8186,
+            0.9846
+          ]
+        },
+        "answer_tokens": {
+          "n": 36,
+          "median": 608.0,
+          "p25": 558.0,
+          "p75": 921.25,
+          "min": 545.0,
+          "max": 1303.0,
+          "mean": 747.5
+        },
+        "sent_to_large": 36
+      },
+      "oracle_label": {
+        "success": {
+          "successes": 34,
+          "n": 36,
+          "rate": 0.9444,
+          "ci95": [
+            0.8186,
+            0.9846
+          ]
+        },
+        "answer_tokens": {
+          "n": 36,
+          "median": 617.5,
+          "p25": 565.25,
+          "p75": 921.25,
+          "min": 548.0,
+          "max": 1303.0,
+          "mean": 749.3611
+        },
+        "sent_to_large": 18
+      },
+      "routed_rule": {
+        "success": {
+          "successes": 32,
+          "n": 36,
+          "rate": 0.8889,
+          "ci95": [
+            0.7469,
+            0.9559
+          ]
+        },
+        "answer_tokens": {
+          "n": 36,
+          "median": 627.0,
+          "p25": 565.25,
+          "p75": 941.0,
+          "min": 548.0,
+          "max": 1303.0,
+          "mean": 756.7222
+        },
+        "sent_to_large": 8
+      },
+      "routed_llm": {
+        "success": {
+          "successes": 34,
+          "n": 36,
+          "rate": 0.9444,
+          "ci95": [
+            0.8186,
+            0.9846
+          ]
+        },
+        "answer_tokens": {
+          "n": 36,
+          "median": 617.5,
+          "p25": 558.0,
+          "p75": 921.25,
+          "min": 545.0,
+          "max": 1303.0,
+          "mean": 748.25
+        },
+        "sent_to_large": 35
+      },
+      "routed_length_rule": {
+        "success": {
+          "successes": 34,
+          "n": 36,
+          "rate": 0.9444,
+          "ci95": [
+            0.8186,
+            0.9846
+          ]
+        },
+        "answer_tokens": {
+          "n": 36,
+          "median": 617.5,
+          "p25": 565.25,
+          "p75": 921.25,
+          "min": 548.0,
+          "max": 1303.0,
+          "mean": 749.1944
+        },
+        "sent_to_large": 23
+      }
+    },
+    "routing_call_tokens_llm_router": "not reported",
+    "note": "answer tokens only; routing-call tokens of the LLM router are in routing_call_tokens_llm_router; tokens of two models are not prices"
+  },
+  "policy_paired": {
+    "always_small->always_large": {
+      "pairs": 36,
+      "success_table": {
+        "both": 32,
+        "only_always_small": 0,
+        "only_always_large": 2,
+        "neither": 2
+      },
+      "success_diff_mean": 0.0556,
+      "success_diff_ci95": [
+        0.0,
+        0.1389
+      ],
+      "token_ratio_median": 0.9947,
+      "token_ratio_ci95": [
+        0.9846,
+        0.9982
+      ],
+      "verdict": "no detectable change in correctness; fewer tokens"
+    },
+    "always_large->routed_rule": {
+      "pairs": 36,
+      "success_table": {
+        "both": 32,
+        "only_always_large": 2,
+        "only_routed_rule": 0,
+        "neither": 2
+      },
+      "success_diff_mean": -0.0556,
+      "success_diff_ci95": [
+        -0.1389,
+        0.0
+      ],
+      "token_ratio_median": 1.0014,
+      "token_ratio_ci95": [
+        1.0,
+        1.0053
+      ],
+      "verdict": "no detectable change in correctness; no detectable change in tokens"
+    },
+    "always_large->routed_llm": {
+      "pairs": 36,
+      "success_table": {
+        "both": 34,
+        "only_always_large": 0,
+        "only_routed_llm": 0,
+        "neither": 2
+      },
+      "success_diff_mean": 0.0,
+      "success_diff_ci95": [
+        0.0,
+        0.0
+      ],
+      "token_ratio_median": 1.0,
+      "token_ratio_ci95": [
+        1.0,
+        1.0
+      ],
+      "verdict": "no detectable change in correctness; no detectable change in tokens"
+    },
+    "always_small->routed_rule": {
+      "pairs": 36,
+      "success_table": {
+        "both": 32,
+        "only_always_small": 0,
+        "only_routed_rule": 0,
+        "neither": 4
+      },
+      "success_diff_mean": 0.0,
+      "success_diff_ci95": [
+        0.0,
+        0.0
+      ],
+      "token_ratio_median": 1.0,
+      "token_ratio_ci95": [
+        1.0,
+        1.0
+      ],
+      "verdict": "no detectable change in correctness; no detectable change in tokens"
+    },
+    "always_small->routed_llm": {
+      "pairs": 36,
+      "success_table": {
+        "both": 32,
+        "only_always_small": 0,
+        "only_routed_llm": 2,
+        "neither": 2
+      },
+      "success_diff_mean": 0.0556,
+      "success_diff_ci95": [
+        0.0,
+        0.1389
+      ],
+      "token_ratio_median": 0.9953,
+      "token_ratio_ci95": [
+        0.9878,
+        0.9991
+      ],
+      "verdict": "no detectable change in correctness; fewer tokens"
+    },
+    "always_large->routed_length_rule": {
+      "pairs": 36,
+      "success_table": {
+        "both": 34,
+        "only_always_large": 0,
+        "only_routed_length_rule": 0,
+        "neither": 2
+      },
+      "success_diff_mean": 0.0,
+      "success_diff_ci95": [
+        0.0,
+        0.0
+      ],
+      "token_ratio_median": 1.0,
+      "token_ratio_ci95": [
+        1.0,
+        1.0
+      ],
+      "verdict": "no detectable change in correctness; no detectable change in tokens"
+    }
+  }
+}

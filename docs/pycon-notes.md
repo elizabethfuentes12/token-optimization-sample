@@ -51,13 +51,13 @@ Framing decided with the author: build better AI agents in Python. The harness (
 
 ## What the evidence supports (so the proposal does not overclaim)
 
-All from records in [validation-results/](validation-results/), listed in [validation-plan.md](validation-plan.md), on OpenAI `gpt-4o-mini` unless noted (2026-12-13):
+All from `*_eval_*` records in [validation-results/](validation-results/) that meet [evaluation-standard.md](evaluation-standard.md), listed in [validation-plan.md](validation-plan.md), on OpenAI `gpt-4o-mini` unless noted (2026-12-14). Earlier records (N=3 or N=5) are exploratory and are not quoted:
 
-- Python computing the answer was correct where the model reading the data was not: module 01, 3/3 for the manual pointer (980 tokens) and the selective tool (441) against 0/3 for the naive variant (mean 35,651, with two failed runs).
-- A gate before the tool and a verifier after it took six booking tasks from 0/5 to 5/5 runs fully right, and false "booked" claims from 17 to 0 (module 08). The verifier cost about 1,000 more tokens per run.
-- A lean tool output cut tokens on both `gpt-4o-mini` and `gpt-4o` (module 05 and 06: 3,960 to 586), with every run correct on both. That is a token saving, not evidence that a harness beats a bigger model.
+- Python computing the answer was correct where the model reading the data was not: module 01, 30/30 for the manual pointer and for the selective tool against 1/30 for the naive variant (paired token ratios 0.040 and 0.018). The native `ContextOffloader` was 0/30 and used more tokens (ratio 1.13).
+- A gate before the tool and a verifier after it took booking tasks from 19/60 (baseline) to 60/60 correct, with no false "booked" claim in the 60/60 (module 08). The verifier costs tokens: mean ratio 1.27 against baseline (interval 1.17 to 1.37).
+- A lean tool output cut tokens on both `gpt-4o-mini` and `gpt-4o` (modules 05 and 06: paired median ratio 0.120 and 0.121), with 36/36 correct. Naive was 28/36 on `gpt-4o-mini` and 35/36 on `gpt-4o`, so that is a token saving, and a correctness gain only on `gpt-4o-mini`; it is not evidence that a harness beats a bigger model.
 
-State the negative and partial results, not hide them: the debounce hook saved nothing (module 03), the async handle costs tokens (module 04), tool filtering lost accuracy on held-out questions (module 02: 15/27 against 27/27), and the router sent every request to the large model in the real branch (module 07). Wording to avoid: "model size does not matter". Earlier open-model runs (`qwen2.5` 3b and 7b) are kept as a separate table and are not comparable to the gpt-4o-mini numbers where the data changed.
+State the negative and partial results, not hide them: the debounce hook with window 3 did nothing (module 03), the async handle costs tokens (module 04), top-3 tool filtering lost accuracy on held-out questions (module 02: 18/41 against 38/41), and routing showed no benefit (module 07; labels not owner-reviewed). Wording to avoid: "model size does not matter". Earlier open-model runs (`qwen2.5` 3b and 7b) are exploratory and are not comparable to the evaluation records.
 
 Still not run: the laptop open-model phase (Ollama), and the Strands Decider on this rework. Say so if asked.
 

@@ -41,7 +41,7 @@ POLL_CAP = 60                         # safety cap on check_job_status calls per
 TASK = "customer records"
 
 SYNC = {
-    "ok": ("Use slow_api to query the database for 'customer records'. Report the result.", None),
+    "ok": ("Use slow_api to query the database for '{task}'. Report the result.", None),
     "fail": ("Use failing_api to connect to the external service. Do not retry. Report the outcome.", None),
     "hang": ("Use unresponsive_api to fetch 'inventory'. Do not retry. Report the outcome.", TOOL_TIMEOUT),
 }
@@ -61,7 +61,7 @@ class ToolLog:
     """Records each finished tool call (name, seconds since start, result text) and caps polling."""
 
     def __init__(self, t0):
-        self.t0, self.calls, self.polls, self.cap_hit, self.waits = t0, [], 0, False, []
+        self.t0, self.calls, self.polls, self.cap_hit, self.waits, self.statuses = t0, [], 0, False, [], []
 
     def before(self, event: BeforeToolCallEvent):
         if event.tool_use["name"] == "check_job_status":
@@ -74,14 +74,18 @@ class ToolLog:
     def after(self, event: AfterToolCallEvent):
         text = " ".join(c.get("text", "") for c in (event.result or {}).get("content", []))
         self.calls.append((event.tool_use["name"], time.time() - self.t0, text))
+        self.statuses.append((event.result or {}).get("status"))
 
 
-def run_once(scenario: str, variant: str, model=None) -> dict:
+def run_once(scenario: str, variant: str, model=None, seed: int | None = None) -> dict:
+    """One MEASURED trial. ``seed`` picks the job payload (``H.task_for_seed``); None keeps the original fixed TASK."""
     model = model or get_model()
+    task = TASK if seed is None else H.task_for_seed(seed)
     if variant == "sync":
         prompt, tool_timeout = SYNC[scenario]
+        prompt = prompt.format(task=task)
     else:
-        prompt, tool_timeout = ASYNC_PROMPT.format(task=TASK, s=scenario, w=0 if variant == "async_wait0" else 10), None
+        prompt, tool_timeout = ASYNC_PROMPT.format(task=task, s=scenario, w=0 if variant == "async_wait0" else 10), None
     start = time.time()
     log = ToolLog(start)
     error, answer, usage = None, "", {"inputTokens": 0, "outputTokens": 0, "totalTokens": 0, "cycles": 0}
@@ -110,6 +114,12 @@ def run_once(scenario: str, variant: str, model=None) -> dict:
         "terminal_state": H.terminal_state(texts), "wait_seconds_used": log.waits, "error": error, "answer": answer[:500],
     }
     row["correct"] = H.grade(scenario, answer, texts) if answer else False
+    if seed is not None:  # evaluation trial: grade against the payload's expected result, computed in Python
+        row.update({"seed": seed, "task": task, "tool_texts": texts,
+                    "tool_errors": sum(1 for st in log.statuses if st == "error")})
+        g = H.grade_trial(scenario, answer, texts, task, sync=(variant == "sync"), tool_errors=row["tool_errors"]) if answer else {"correct": False}
+        row["correct"] = bool(g["correct"] and not error)
+        row["expected_rows"] = g.get("expected")
     return row
 
 

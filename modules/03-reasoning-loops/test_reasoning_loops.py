@@ -64,6 +64,13 @@ def _make(key: str, model):
         hook = LimitToolCounts(LIMITS)
         return Agent(model=model, system_prompt="You are a travel agent. Find the best deal for the user.",
                      tools=[T.search_flights, T.check_hotel_price], hooks=[hook], callback_handler=None), hook, MULTI_QUERY
+    if key == "limit_budget":  # hard cap on the same budget task as "ambiguous" (used by eval_reasoning_loops.py)
+        hook = LimitToolCounts(LIMITS)
+        return Agent(model=model, system_prompt=PERSISTENT_PROMPT, tools=[T.search_flights, T.check_hotel_price],
+                     hooks=[hook], callback_handler=None), hook, BUDGET_QUERY
+    if key == "clear_search":  # same task, same prompt, same prices; only the tool results carry a terminal state
+        return Agent(model=model, system_prompt=PERSISTENT_PROMPT, tools=[T.search_flights_clear, T.check_hotel_price_clear],
+                     callback_handler=None), None, BUDGET_QUERY
     raise KeyError(key)
 
 

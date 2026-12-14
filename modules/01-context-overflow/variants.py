@@ -20,13 +20,24 @@ from strands import Agent, tool
 from strands.agent.conversation_manager import SlidingWindowConversationManager
 
 from token_lab import get_model, usage_from_result
-from token_lab.m01_helpers import DEFAULT_SEED, answer_correct, generate_log_events, ground_truth
+from token_lab.m01_helpers import (APP, active_seed, DEFAULT_SEED, EVENTS_PER_HOUR, generate_log_events, grade_answer,
+                                    set_active_seed, trial_truth)
 
-APP, HOURS = "api-gateway", 2
-QUERY = (
-    f"Fetch {HOURS} hours of logs for '{APP}' and analyze the error patterns. "
-    "How many ERROR events occurred in total, and which single service had the most ERROR events?"
-)
+DEFAULT_SIZE = 200  # events (2 hours); the evaluation uses sizes 100, 200 and 600
+
+
+def hours_for(size: int) -> int:
+    return size // EVENTS_PER_HOUR
+
+
+def query_for(size: int) -> str:
+    return (
+        f"Fetch {hours_for(size)} hours of logs for '{APP}' and analyze the error patterns. "
+        "How many ERROR events occurred in total, and which single service had the most ERROR events?"
+    )
+
+
+QUERY = query_for(DEFAULT_SIZE)
 VARIANTS = ["naive", "pointer", "native", "selective"]
 LABELS = {
     "naive": "naive (full JSON in context)",
@@ -36,14 +47,14 @@ LABELS = {
 }
 
 
-def truth() -> dict:
-    return ground_truth(generate_log_events(APP, HOURS, True, seed=DEFAULT_SEED))
+def truth(seed: int = DEFAULT_SEED, size: int = DEFAULT_SIZE) -> dict:
+    return trial_truth(seed, size, APP)
 
 
 @tool
 def naive_fetch_logs(app_name: str, hours: int = 2) -> str:
     """Fetch application logs. Returns the full raw JSON, no pointer."""
-    return json.dumps(generate_log_events(app_name, hours, True, seed=DEFAULT_SEED))
+    return json.dumps(generate_log_events(app_name, hours, True, seed=active_seed()))
 
 
 def build_agent(variant: str) -> Agent:
@@ -79,29 +90,36 @@ def tool_names(agent: Agent) -> list[str]:
     return [b["toolUse"]["name"] for m in agent.messages for b in m.get("content", []) if isinstance(b, dict) and "toolUse" in b]
 
 
-def run_variant(variant: str) -> dict:
-    """One fresh agent, one query. Returns MEASURED usage (server-reported) plus the correctness check."""
-    t = truth()
+def run_variant(variant: str, seed: int = DEFAULT_SEED, size: int = DEFAULT_SIZE) -> dict:
+    """One fresh agent, one query on the trial (seed, size). Returns MEASURED usage plus the graded answer."""
+    set_active_seed(seed)
+    t = truth(seed, size)
     agent = build_agent(variant)
     start = time.time()
     error = None
     try:
-        response = agent(QUERY)
+        response = agent(query_for(size))
     except Exception as exc:  # a run that crashes is a data point (wrong answer), not a reason to stop the benchmark
         response, error = None, f"{type(exc).__name__}: {str(exc)[:160]}"
     elapsed = time.time() - start
     # On an exception there is no result object, but the agent still holds the usage of the calls that were made.
     usage = usage_from_result(response or SimpleNamespace(metrics=agent.event_loop_metrics))
     answer = str(response) if response is not None else ""
+    g = grade_answer(answer, t)
     return {
         "variant": variant,
+        "seed": seed,
+        "size": size,
         "inputTokens": usage["inputTokens"],
         "outputTokens": usage["outputTokens"],
         "totalTokens": usage["totalTokens"],
+        "total_tokens": usage["totalTokens"],
         "cycles": usage["cycles"],
         "tool_calls": tool_names(agent),
         "seconds": round(elapsed, 1),
-        "correct": answer_correct(answer, t),
+        "correct": g["correct"],
+        "grade": g,
+        "truth": {"total_errors": t["total_errors"], "top_services": t["top_services"]},
         "answer": answer.strip(),
         "error": error,
     }

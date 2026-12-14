@@ -1,0 +1,7468 @@
+{
+  "scenario": "module02_tool-selection_eval",
+  "environment": {
+    "date_utc": "2026-12-14T00:37:40Z",
+    "provider": "openai",
+    "model": "gpt-4o-mini",
+    "endpoint": "default",
+    "server_version": "unknown",
+    "temperature": 0.0,
+    "runs": 1,
+    "python": "3.11.7",
+    "os": "Darwin arm64",
+    "strands_agents": "1.69.0",
+    "mcp": "1.30.0",
+    "reps": 1,
+    "reps_note": "temperature 0 repeats identical inputs; trials are questions",
+    "variants": [
+      "all",
+      "hook3",
+      "hook5",
+      "hook3fb",
+      "decision"
+    ],
+    "min_score": 0.35,
+    "embedder_for_hook": "hashing-ngrams (offline)",
+    "questions": {
+      "tuned": 10,
+      "held_out": 41
+    },
+    "questions_sha256": "5a9687886e86615762ff32a003401acc05eb64f20b561cf179950a5a94b2f397",
+    "tool_call_cap": 5,
+    "scoring": "correct = the FIRST tool called is one of the expected tools; 'no tool called' is not correct"
+  },
+  "offline_recall": {
+    "embedder": "hashing-ngrams (offline)",
+    "min_score": 0.35,
+    "tuned": {
+      "recall_at_1": [
+        7,
+        10
+      ],
+      "recall_at_3": [
+        10,
+        10
+      ],
+      "recall_at_5": [
+        10,
+        10
+      ],
+      "fallback_rate_top3": [
+        4,
+        10
+      ],
+      "recall_top3_with_fallback": [
+        10,
+        10
+      ]
+    },
+    "held_out": {
+      "recall_at_1": [
+        15,
+        41
+      ],
+      "recall_at_3": [
+        18,
+        41
+      ],
+      "recall_at_5": [
+        21,
+        41
+      ],
+      "fallback_rate_top3": [
+        26,
+        41
+      ],
+      "recall_top3_with_fallback": [
+        38,
+        41
+      ]
+    }
+  },
+  "questions": {
+    "tuned": [
+      {
+        "question": "Is flight AV204 delayed or on time today?",
+        "expected": [
+          "get_flight_status"
+        ],
+        "origin": "tuned"
+      },
+      {
+        "question": "How much is 200 USD in euros?",
+        "expected": [
+          "convert_currency"
+        ],
+        "origin": "tuned"
+      },
+      {
+        "question": "Do I need a visa to enter Japan with a Peruvian passport?",
+        "expected": [
+          "get_visa_requirements"
+        ],
+        "origin": "tuned"
+      },
+      {
+        "question": "Cancel my hotel reservation, the booking id is H-4471",
+        "expected": [
+          "cancel_booking"
+        ],
+        "origin": "tuned"
+      },
+      {
+        "question": "What do hotels in Lisbon cost per night, compare them",
+        "expected": [
+          "compare_hotel_prices"
+        ],
+        "origin": "tuned"
+      },
+      {
+        "question": "Which vaccines do I need before traveling to Kenya?",
+        "expected": [
+          "get_vaccination_requirements"
+        ],
+        "origin": "tuned"
+      },
+      {
+        "question": "What is the local time in Tokyo right now?",
+        "expected": [
+          "get_timezone"
+        ],
+        "origin": "tuned"
+      },
+      {
+        "question": "How many bags can I check on this airline?",
+        "expected": [
+          "get_baggage_allowance"
+        ],
+        "origin": "tuned"
+      },
+      {
+        "question": "What is the emergency number in Italy?",
+        "expected": [
+          "get_emergency_numbers"
+        ],
+        "origin": "tuned"
+      },
+      {
+        "question": "Recommend somewhere to eat in Mexico City",
+        "expected": [
+          "get_restaurant_recommendations"
+        ],
+        "origin": "tuned"
+      }
+    ],
+    "held_out": [
+      {
+        "question": "Is there a rental car I can pick up in Denver for the weekend?",
+        "expected": [
+          "search_car_rentals"
+        ],
+        "origin": "held_out_v1"
+      },
+      {
+        "question": "How many yen is 50 pounds?",
+        "expected": [
+          "convert_currency"
+        ],
+        "origin": "held_out_v1"
+      },
+      {
+        "question": "What shots do I need for a trip to Brazil?",
+        "expected": [
+          "get_vaccination_requirements"
+        ],
+        "origin": "held_out_v1"
+      },
+      {
+        "question": "What is the phone number of Hotel Aurora in Porto?",
+        "expected": [
+          "get_hotel_contact"
+        ],
+        "origin": "held_out_v1"
+      },
+      {
+        "question": "Does my hotel allow dogs?",
+        "expected": [
+          "get_hotel_policies"
+        ],
+        "origin": "held_out_v1"
+      },
+      {
+        "question": "What is the USD to CAD rate right now?",
+        "expected": [
+          "get_exchange_rate"
+        ],
+        "origin": "held_out_v1"
+      },
+      {
+        "question": "How many seats are left on flight LA800?",
+        "expected": [
+          "check_flight_availability"
+        ],
+        "origin": "held_out_v1"
+      },
+      {
+        "question": "What type of plane flies flight IB6500 and how long does it take?",
+        "expected": [
+          "get_flight_details"
+        ],
+        "origin": "held_out_v1"
+      },
+      {
+        "question": "Should I tip the waiter in Germany?",
+        "expected": [
+          "get_tipping_customs"
+        ],
+        "origin": "held_out_v1"
+      },
+      {
+        "question": "Are there any places to stay in Barcelona that guests rate 4.5 or better?",
+        "expected": [
+          "search_hotels_by_rating"
+        ],
+        "origin": "held_out_new"
+      },
+      {
+        "question": "I can spend at most 90 euros a night, where can I sleep in Prague?",
+        "expected": [
+          "search_hotels_by_budget"
+        ],
+        "origin": "held_out_new"
+      },
+      {
+        "question": "What do guests say about the Hotel Miramar?",
+        "expected": [
+          "get_hotel_reviews"
+        ],
+        "origin": "held_out_new"
+      },
+      {
+        "question": "Does the Grand Plaza still have a room on March 3rd?",
+        "expected": [
+          "check_hotel_availability"
+        ],
+        "origin": "held_out_new"
+      },
+      {
+        "question": "I need to move my reservation H-2210 two days later",
+        "expected": [
+          "modify_booking"
+        ],
+        "origin": "held_out_new"
+      },
+      {
+        "question": "Find me a plane from Lima to Madrid next Friday",
+        "expected": [
+          "search_flights"
+        ],
+        "origin": "held_out_new"
+      },
+      {
+        "question": "Which is the cheapest airline for Bogota to Miami?",
+        "expected": [
+          "get_flight_prices"
+        ],
+        "origin": "held_out_new"
+      },
+      {
+        "question": "Please buy a ticket for Maria Lopez on flight IB6500 tomorrow",
+        "expected": [
+          "book_flight"
+        ],
+        "origin": "held_out_new"
+      },
+      {
+        "question": "I can't travel anymore, drop my ticket for booking AB12CD",
+        "expected": [
+          "cancel_flight"
+        ],
+        "origin": "held_out_new"
+      },
+      {
+        "question": "Reserve a compact car in Rome from June 5 to June 9",
+        "expected": [
+          "book_car_rental"
+        ],
+        "origin": "held_out_new"
+      },
+      {
+        "question": "How do I get around Berlin without a car, is there a metro?",
+        "expected": [
+          "get_public_transport"
+        ],
+        "origin": "held_out_new"
+      },
+      {
+        "question": "About how much would a cab from the airport to downtown Chicago cost?",
+        "expected": [
+          "estimate_taxi_fare"
+        ],
+        "origin": "held_out_new"
+      },
+      {
+        "question": "Is it safe to visit Egypt right now according to the government?",
+        "expected": [
+          "get_travel_advisory"
+        ],
+        "origin": "held_out_new"
+      },
+      {
+        "question": "What should I see in Kyoto in two days?",
+        "expected": [
+          "get_points_of_interest"
+        ],
+        "origin": "held_out_new"
+      },
+      {
+        "question": "How do I say 'where is the bathroom' in Italian?",
+        "expected": [
+          "translate_phrase"
+        ],
+        "origin": "held_out_new"
+      },
+      {
+        "question": "Add up flights 800, hotel 600 and food 300 and tell me what the whole trip should cost",
+        "expected": [
+          "estimate_trip_budget"
+        ],
+        "origin": "held_out_new"
+      },
+      {
+        "question": "Will my passport be enough to get into Thailand or do I need paperwork first?",
+        "expected": [
+          "get_visa_requirements"
+        ],
+        "origin": "held_out_new"
+      },
+      {
+        "question": "Who do I call if something goes wrong in Spain?",
+        "expected": [
+          "get_emergency_numbers"
+        ],
+        "origin": "held_out_new"
+      },
+      {
+        "question": "Is my flight AA100 on schedule?",
+        "expected": [
+          "get_flight_status"
+        ],
+        "origin": "held_out_new"
+      },
+      {
+        "question": "Can I bring a stroller and two suitcases on LATAM without paying extra?",
+        "expected": [
+          "get_baggage_allowance"
+        ],
+        "origin": "held_out_new"
+      },
+      {
+        "question": "What time can I check in at Hotel Aurora and what happens if I cancel?",
+        "expected": [
+          "get_hotel_policies"
+        ],
+        "origin": "held_out_new"
+      },
+      {
+        "question": "Is 25 percent too much to leave as a gratuity in Canada?",
+        "expected": [
+          "get_tipping_customs"
+        ],
+        "origin": "held_out_new"
+      },
+      {
+        "question": "What is the euro worth in Japanese yen at the moment?",
+        "expected": [
+          "get_exchange_rate"
+        ],
+        "origin": "held_out_new"
+      },
+      {
+        "question": "What aircraft is used on the Madrid to Lima route?",
+        "expected": [
+          "get_flight_details"
+        ],
+        "origin": "held_out_new"
+      },
+      {
+        "question": "Convert 300 dollars to pesos and tell me the current time in Mexico City",
+        "expected": [
+          "convert_currency",
+          "get_timezone"
+        ],
+        "origin": "held_out_new"
+      },
+      {
+        "question": "Do I need a visa for Brazil and which vaccines are required?",
+        "expected": [
+          "get_visa_requirements",
+          "get_vaccination_requirements"
+        ],
+        "origin": "held_out_new"
+      },
+      {
+        "question": "Find hotels in Rome under 120 euros and rent a car there",
+        "expected": [
+          "search_hotels_by_budget",
+          "search_car_rentals"
+        ],
+        "origin": "held_out_new"
+      },
+      {
+        "question": "Check if flight UA90 is delayed and tell me how many seats remain on it",
+        "expected": [
+          "get_flight_status",
+          "check_flight_availability"
+        ],
+        "origin": "held_out_new"
+      },
+      {
+        "question": "Cancel my reservation H-9001 and also cancel the flight ticket AB12CD",
+        "expected": [
+          "cancel_booking",
+          "cancel_flight"
+        ],
+        "origin": "held_out_new"
+      },
+      {
+        "question": "Where can I get the best price for a hotel in Paris?",
+        "expected": [
+          "compare_hotel_prices",
+          "search_hotels_by_budget"
+        ],
+        "origin": "held_out_new"
+      },
+      {
+        "question": "I'm worried about going to Kenya",
+        "expected": [
+          "get_travel_advisory",
+          "get_vaccination_requirements"
+        ],
+        "origin": "held_out_new"
+      },
+      {
+        "question": "Is Lisbon a good place for dinner and what is open late?",
+        "expected": [
+          "get_restaurant_recommendations",
+          "get_points_of_interest"
+        ],
+        "origin": "held_out_new"
+      }
+    ]
+  },
+  "rows": [
+    {
+      "variant": "all",
+      "set": "tuned",
+      "question": "Is flight AV204 delayed or on time today?",
+      "expected": [
+        "get_flight_status"
+      ],
+      "origin": "tuned",
+      "tool_called": "get_flight_status",
+      "all_tools_called": [
+        "get_flight_status"
+      ],
+      "correct": true,
+      "offered": 33,
+      "expected_was_offered": true,
+      "inputTokens": 2383,
+      "outputTokens": 50,
+      "totalTokens": 2433,
+      "total_tokens": 2433,
+      "cycles": 2,
+      "seconds": 2.3,
+      "tool_call_cap_fired": 0,
+      "error": null,
+      "rep": 1
+    },
+    {
+      "variant": "all",
+      "set": "tuned",
+      "question": "How much is 200 USD in euros?",
+      "expected": [
+        "convert_currency"
+      ],
+      "origin": "tuned",
+      "tool_called": "convert_currency",
+      "all_tools_called": [
+        "convert_currency"
+      ],
+      "correct": true,
+      "offered": 33,
+      "expected_was_offered": true,
+      "inputTokens": 2379,
+      "outputTokens": 68,
+      "totalTokens": 2447,
+      "total_tokens": 2447,
+      "cycles": 2,
+      "seconds": 1.7,
+      "tool_call_cap_fired": 0,
+      "error": null,
+      "rep": 1
+    },
+    {
+      "variant": "all",
+      "set": "tuned",
+      "question": "Do I need a visa to enter Japan with a Peruvian passport?",
+      "expected": [
+        "get_visa_requirements"
+      ],
+      "origin": "tuned",
+      "tool_called": "get_visa_requirements",
+      "all_tools_called": [
+        "get_visa_requirements"
+      ],
+      "correct": true,
+      "offered": 33,
+      "expected_was_offered": true,
+      "inputTokens": 2402,
+      "outputTokens": 70,
+      "totalTokens": 2472,
+      "total_tokens": 2472,
+      "cycles": 2,
+      "seconds": 2.3,
+      "tool_call_cap_fired": 0,
+      "error": null,
+      "rep": 1
+    },
+    {
+      "variant": "all",
+      "set": "tuned",
+      "question": "Cancel my hotel reservation, the booking id is H-4471",
+      "expected": [
+        "cancel_booking"
+      ],
+      "origin": "tuned",
+      "tool_called": "cancel_booking",
+      "all_tools_called": [
+        "cancel_booking"
+      ],
+      "correct": true,
+      "offered": 33,
+      "expected_was_offered": true,
+      "inputTokens": 2387,
+      "outputTokens": 46,
+      "totalTokens": 2433,
+      "total_tokens": 2433,
+      "cycles": 2,
+      "seconds": 1.8,
+      "tool_call_cap_fired": 0,
+      "error": null,
+      "rep": 1
+    },
+    {
+      "variant": "all",
+      "set": "tuned",
+      "question": "What do hotels in Lisbon cost per night, compare them",
+      "expected": [
+        "compare_hotel_prices"
+      ],
+      "origin": "tuned",
+      "tool_called": "compare_hotel_prices",
+      "all_tools_called": [
+        "compare_hotel_prices"
+      ],
+      "correct": true,
+      "offered": 33,
+      "expected_was_offered": true,
+      "inputTokens": 2385,
+      "outputTokens": 109,
+      "totalTokens": 2494,
+      "total_tokens": 2494,
+      "cycles": 2,
+      "seconds": 2.3,
+      "tool_call_cap_fired": 0,
+      "error": null,
+      "rep": 1
+    },
+    {
+      "variant": "all",
+      "set": "tuned",
+      "question": "Which vaccines do I need before traveling to Kenya?",
+      "expected": [
+        "get_vaccination_requirements"
+      ],
+      "origin": "tuned",
+      "tool_called": "get_vaccination_requirements",
+      "all_tools_called": [
+        "get_vaccination_requirements"
+      ],
+      "correct": true,
+      "offered": 33,
+      "expected_was_offered": true,
+      "inputTokens": 2389,
+      "outputTokens": 181,
+      "totalTokens": 2570,
+      "total_tokens": 2570,
+      "cycles": 2,
+      "seconds": 3.0,
+      "tool_call_cap_fired": 0,
+      "error": null,
+      "rep": 1
+    },
+    {
+      "variant": "all",
+      "set": "tuned",
+      "question": "What is the local time in Tokyo right now?",
+      "expected": [
+        "get_timezone"
+      ],
+      "origin": "tuned",
+      "tool_called": "get_timezone",
+      "all_tools_called": [
+        "get_timezone"
+      ],
+      "correct": true,
+      "offered": 33,
+      "expected_was_offered": true,
+      "inputTokens": 2375,
+      "outputTokens": 68,
+      "totalTokens": 2443,
+      "total_tokens": 2443,
+      "cycles": 2,
+      "seconds": 1.9,
+      "tool_call_cap_fired": 0,
+      "error": null,
+      "rep": 1
+    },
+    {
+      "variant": "all",
+      "set": "tuned",
+      "question": "How many bags can I check on this airline?",
+      "expected": [
+        "get_baggage_allowance"
+      ],
+      "origin": "tuned",
+      "tool_called": "no tool called",
+      "all_tools_called": [],
+      "correct": false,
+      "offered": 33,
+      "expected_was_offered": true,
+      "inputTokens": 1167,
+      "outputTokens": 30,
+      "totalTokens": 1197,
+      "total_tokens": 1197,
+      "cycles": 1,
+      "seconds": 0.9,
+      "tool_call_cap_fired": 0,
+      "error": null,
+      "rep": 1
+    },
+    {
+      "variant": "all",
+      "set": "tuned",
+      "question": "What is the emergency number in Italy?",
+      "expected": [
+        "get_emergency_numbers"
+      ],
+      "origin": "tuned",
+      "tool_called": "get_emergency_numbers",
+      "all_tools_called": [
+        "get_emergency_numbers"
+      ],
+      "correct": true,
+      "offered": 33,
+      "expected_was_offered": true,
+      "inputTokens": 2377,
+      "outputTokens": 41,
+      "totalTokens": 2418,
+      "total_tokens": 2418,
+      "cycles": 2,
+      "seconds": 1.5,
+      "tool_call_cap_fired": 0,
+      "error": null,
+      "rep": 1
+    },
+    {
+      "variant": "all",
+      "set": "tuned",
+      "question": "Recommend somewhere to eat in Mexico City",
+      "expected": [
+        "get_restaurant_recommendations"
+      ],
+      "origin": "tuned",
+      "tool_called": "get_restaurant_recommendations",
+      "all_tools_called": [
+        "get_restaurant_recommendations"
+      ],
+      "correct": true,
+      "offered": 33,
+      "expected_was_offered": true,
+      "inputTokens": 2383,
+      "outputTokens": 215,
+      "totalTokens": 2598,
+      "total_tokens": 2598,
+      "cycles": 2,
+      "seconds": 3.2,
+      "tool_call_cap_fired": 0,
+      "error": null,
+      "rep": 1
+    },
+    {
+      "variant": "all",
+      "set": "held_out",
+      "question": "Is there a rental car I can pick up in Denver for the weekend?",
+      "expected": [
+        "search_car_rentals"
+      ],
+      "origin": "held_out_v1",
+      "tool_called": "search_car_rentals",
+      "all_tools_called": [
+        "search_car_rentals"
+      ],
+      "correct": true,
+      "offered": 33,
+      "expected_was_offered": true,
+      "inputTokens": 2394,
+      "outputTokens": 98,
+      "totalTokens": 2492,
+      "total_tokens": 2492,
+      "cycles": 2,
+      "seconds": 2.3,
+      "tool_call_cap_fired": 0,
+      "error": null,
+      "rep": 1
+    },
+    {
+      "variant": "all",
+      "set": "held_out",
+      "question": "How many yen is 50 pounds?",
+      "expected": [
+        "convert_currency"
+      ],
+      "origin": "held_out_v1",
+      "tool_called": "convert_currency",
+      "all_tools_called": [
+        "convert_currency"
+      ],
+      "correct": true,
+      "offered": 33,
+      "expected_was_offered": true,
+      "inputTokens": 2379,
+      "outputTokens": 68,
+      "totalTokens": 2447,
+      "total_tokens": 2447,
+      "cycles": 2,
+      "seconds": 1.9,
+      "tool_call_cap_fired": 0,
+      "error": null,
+      "rep": 1
+    },
+    {
+      "variant": "all",
+      "set": "held_out",
+      "question": "What shots do I need for a trip to Brazil?",
+      "expected": [
+        "get_vaccination_requirements"
+      ],
+      "origin": "held_out_v1",
+      "tool_called": "get_vaccination_requirements",
+      "all_tools_called": [
+        "get_vaccination_requirements"
+      ],
+      "correct": true,
+      "offered": 33,
+      "expected_was_offered": true,
+      "inputTokens": 2389,
+      "outputTokens": 259,
+      "totalTokens": 2648,
+      "total_tokens": 2648,
+      "cycles": 2,
+      "seconds": 3.6,
+      "tool_call_cap_fired": 0,
+      "error": null,
+      "rep": 1
+    },
+    {
+      "variant": "all",
+      "set": "held_out",
+      "question": "What is the phone number of Hotel Aurora in Porto?",
+      "expected": [
+        "get_hotel_contact"
+      ],
+      "origin": "held_out_v1",
+      "tool_called": "get_hotel_contact",
+      "all_tools_called": [
+        "get_hotel_contact"
+      ],
+      "correct": true,
+      "offered": 33,
+      "expected_was_offered": true,
+      "inputTokens": 2389,
+      "outputTokens": 56,
+      "totalTokens": 2445,
+      "total_tokens": 2445,
+      "cycles": 2,
+      "seconds": 2.0,
+      "tool_call_cap_fired": 0,
+      "error": null,
+      "rep": 1
+    },
+    {
+      "variant": "all",
+      "set": "held_out",
+      "question": "Does my hotel allow dogs?",
+      "expected": [
+        "get_hotel_policies"
+      ],
+      "origin": "held_out_v1",
+      "tool_called": "get_hotel_policies",
+      "all_tools_called": [
+        "get_hotel_policies"
+      ],
+      "correct": true,
+      "offered": 33,
+      "expected_was_offered": true,
+      "inputTokens": 2375,
+      "outputTokens": 48,
+      "totalTokens": 2423,
+      "total_tokens": 2423,
+      "cycles": 2,
+      "seconds": 1.5,
+      "tool_call_cap_fired": 0,
+      "error": null,
+      "rep": 1
+    },
+    {
+      "variant": "all",
+      "set": "held_out",
+      "question": "What is the USD to CAD rate right now?",
+      "expected": [
+        "get_exchange_rate"
+      ],
+      "origin": "held_out_v1",
+      "tool_called": "get_exchange_rate",
+      "all_tools_called": [
+        "get_exchange_rate"
+      ],
+      "correct": true,
+      "offered": 33,
+      "expected_was_offered": true,
+      "inputTokens": 2382,
+      "outputTokens": 56,
+      "totalTokens": 2438,
+      "total_tokens": 2438,
+      "cycles": 2,
+      "seconds": 2.1,
+      "tool_call_cap_fired": 0,
+      "error": null,
+      "rep": 1
+    },
+    {
+      "variant": "all",
+      "set": "held_out",
+      "question": "How many seats are left on flight LA800?",
+      "expected": [
+        "check_flight_availability"
+      ],
+      "origin": "held_out_v1",
+      "tool_called": "check_flight_availability",
+      "all_tools_called": [
+        "check_flight_availability"
+      ],
+      "correct": true,
+      "offered": 33,
+      "expected_was_offered": true,
+      "inputTokens": 2386,
+      "outputTokens": 49,
+      "totalTokens": 2435,
+      "total_tokens": 2435,
+      "cycles": 2,
+      "seconds": 1.4,
+      "tool_call_cap_fired": 0,
+      "error": null,
+      "rep": 1
+    },
+    {
+      "variant": "all",
+      "set": "held_out",
+      "question": "What type of plane flies flight IB6500 and how long does it take?",
+      "expected": [
+        "get_flight_details"
+      ],
+      "origin": "held_out_v1",
+      "tool_called": "get_flight_details",
+      "all_tools_called": [
+        "get_flight_details",
+        "get_flight_status"
+      ],
+      "correct": true,
+      "offered": 33,
+      "expected_was_offered": true,
+      "inputTokens": 2457,
+      "outputTokens": 122,
+      "totalTokens": 2579,
+      "total_tokens": 2579,
+      "cycles": 2,
+      "seconds": 2.2,
+      "tool_call_cap_fired": 0,
+      "error": null,
+      "rep": 1
+    },
+    {
+      "variant": "all",
+      "set": "held_out",
+      "question": "Should I tip the waiter in Germany?",
+      "expected": [
+        "get_tipping_customs"
+      ],
+      "origin": "held_out_v1",
+      "tool_called": "get_tipping_customs",
+      "all_tools_called": [
+        "get_tipping_customs"
+      ],
+      "correct": true,
+      "offered": 33,
+      "expected_was_offered": true,
+      "inputTokens": 2380,
+      "outputTokens": 76,
+      "totalTokens": 2456,
+      "total_tokens": 2456,
+      "cycles": 2,
+      "seconds": 1.8,
+      "tool_call_cap_fired": 0,
+      "error": null,
+      "rep": 1
+    },
+    {
+      "variant": "all",
+      "set": "held_out",
+      "question": "Are there any places to stay in Barcelona that guests rate 4.5 or better?",
+      "expected": [
+        "search_hotels_by_rating"
+      ],
+      "origin": "held_out_new",
+      "tool_called": "search_hotels_by_rating",
+      "all_tools_called": [
+        "search_hotels_by_rating"
+      ],
+      "correct": true,
+      "offered": 33,
+      "expected_was_offered": true,
+      "inputTokens": 2400,
+      "outputTokens": 248,
+      "totalTokens": 2648,
+      "total_tokens": 2648,
+      "cycles": 2,
+      "seconds": 3.3,
+      "tool_call_cap_fired": 0,
+      "error": null,
+      "rep": 1
+    },
+    {
+      "variant": "all",
+      "set": "held_out",
+      "question": "I can spend at most 90 euros a night, where can I sleep in Prague?",
+      "expected": [
+        "search_hotels_by_budget"
+      ],
+      "origin": "held_out_new",
+      "tool_called": "search_hotels_by_budget",
+      "all_tools_called": [
+        "search_hotels_by_budget"
+      ],
+      "correct": true,
+      "offered": 33,
+      "expected_was_offered": true,
+      "inputTokens": 2410,
+      "outputTokens": 172,
+      "totalTokens": 2582,
+      "total_tokens": 2582,
+      "cycles": 2,
+      "seconds": 2.7,
+      "tool_call_cap_fired": 0,
+      "error": null,
+      "rep": 1
+    },
+    {
+      "variant": "all",
+      "set": "held_out",
+      "question": "What do guests say about the Hotel Miramar?",
+      "expected": [
+        "get_hotel_reviews"
+      ],
+      "origin": "held_out_new",
+      "tool_called": "get_hotel_reviews",
+      "all_tools_called": [
+        "get_hotel_reviews"
+      ],
+      "correct": true,
+      "offered": 33,
+      "expected_was_offered": true,
+      "inputTokens": 2385,
+      "outputTokens": 83,
+      "totalTokens": 2468,
+      "total_tokens": 2468,
+      "cycles": 2,
+      "seconds": 2.0,
+      "tool_call_cap_fired": 0,
+      "error": null,
+      "rep": 1
+    },
+    {
+      "variant": "all",
+      "set": "held_out",
+      "question": "Does the Grand Plaza still have a room on March 3rd?",
+      "expected": [
+        "check_hotel_availability"
+      ],
+      "origin": "held_out_new",
+      "tool_called": "check_hotel_availability",
+      "all_tools_called": [
+        "check_hotel_availability"
+      ],
+      "correct": true,
+      "offered": 33,
+      "expected_was_offered": true,
+      "inputTokens": 2404,
+      "outputTokens": 63,
+      "totalTokens": 2467,
+      "total_tokens": 2467,
+      "cycles": 2,
+      "seconds": 1.6,
+      "tool_call_cap_fired": 0,
+      "error": null,
+      "rep": 1
+    },
+    {
+      "variant": "all",
+      "set": "held_out",
+      "question": "I need to move my reservation H-2210 two days later",
+      "expected": [
+        "modify_booking"
+      ],
+      "origin": "held_out_new",
+      "tool_called": "modify_booking",
+      "all_tools_called": [
+        "modify_booking"
+      ],
+      "correct": true,
+      "offered": 33,
+      "expected_was_offered": true,
+      "inputTokens": 2401,
+      "outputTokens": 53,
+      "totalTokens": 2454,
+      "total_tokens": 2454,
+      "cycles": 2,
+      "seconds": 1.8,
+      "tool_call_cap_fired": 0,
+      "error": null,
+      "rep": 1
+    },
+    {
+      "variant": "all",
+      "set": "held_out",
+      "question": "Find me a plane from Lima to Madrid next Friday",
+      "expected": [
+        "search_flights"
+      ],
+      "origin": "held_out_new",
+      "tool_called": "search_flights",
+      "all_tools_called": [
+        "search_flights"
+      ],
+      "correct": true,
+      "offered": 33,
+      "expected_was_offered": true,
+      "inputTokens": 2388,
+      "outputTokens": 61,
+      "totalTokens": 2449,
+      "total_tokens": 2449,
+      "cycles": 2,
+      "seconds": 2.1,
+      "tool_call_cap_fired": 0,
+      "error": null,
+      "rep": 1
+    },
+    {
+      "variant": "all",
+      "set": "held_out",
+      "question": "Which is the cheapest airline for Bogota to Miami?",
+      "expected": [
+        "get_flight_prices"
+      ],
+      "origin": "held_out_new",
+      "tool_called": "get_flight_prices",
+      "all_tools_called": [
+        "get_flight_prices"
+      ],
+      "correct": true,
+      "offered": 33,
+      "expected_was_offered": true,
+      "inputTokens": 2389,
+      "outputTokens": 84,
+      "totalTokens": 2473,
+      "total_tokens": 2473,
+      "cycles": 2,
+      "seconds": 2.3,
+      "tool_call_cap_fired": 0,
+      "error": null,
+      "rep": 1
+    },
+    {
+      "variant": "all",
+      "set": "held_out",
+      "question": "Please buy a ticket for Maria Lopez on flight IB6500 tomorrow",
+      "expected": [
+        "book_flight"
+      ],
+      "origin": "held_out_new",
+      "tool_called": "book_flight",
+      "all_tools_called": [
+        "book_flight"
+      ],
+      "correct": true,
+      "offered": 33,
+      "expected_was_offered": true,
+      "inputTokens": 2400,
+      "outputTokens": 55,
+      "totalTokens": 2455,
+      "total_tokens": 2455,
+      "cycles": 2,
+      "seconds": 1.8,
+      "tool_call_cap_fired": 0,
+      "error": null,
+      "rep": 1
+    },
+    {
+      "variant": "all",
+      "set": "held_out",
+      "question": "I can't travel anymore, drop my ticket for booking AB12CD",
+      "expected": [
+        "cancel_flight"
+      ],
+      "origin": "held_out_new",
+      "tool_called": "cancel_flight",
+      "all_tools_called": [
+        "cancel_flight"
+      ],
+      "correct": true,
+      "offered": 33,
+      "expected_was_offered": true,
+      "inputTokens": 2388,
+      "outputTokens": 48,
+      "totalTokens": 2436,
+      "total_tokens": 2436,
+      "cycles": 2,
+      "seconds": 1.6,
+      "tool_call_cap_fired": 0,
+      "error": null,
+      "rep": 1
+    },
+    {
+      "variant": "all",
+      "set": "held_out",
+      "question": "Reserve a compact car in Rome from June 5 to June 9",
+      "expected": [
+        "book_car_rental"
+      ],
+      "origin": "held_out_new",
+      "tool_called": "search_car_rentals",
+      "all_tools_called": [
+        "search_car_rentals"
+      ],
+      "correct": false,
+      "offered": 33,
+      "expected_was_offered": true,
+      "inputTokens": 2414,
+      "outputTokens": 225,
+      "totalTokens": 2639,
+      "total_tokens": 2639,
+      "cycles": 2,
+      "seconds": 3.1,
+      "tool_call_cap_fired": 0,
+      "error": null,
+      "rep": 1
+    },
+    {
+      "variant": "all",
+      "set": "held_out",
+      "question": "How do I get around Berlin without a car, is there a metro?",
+      "expected": [
+        "get_public_transport"
+      ],
+      "origin": "held_out_new",
+      "tool_called": "get_public_transport",
+      "all_tools_called": [
+        "get_public_transport"
+      ],
+      "correct": true,
+      "offered": 33,
+      "expected_was_offered": true,
+      "inputTokens": 2388,
+      "outputTokens": 232,
+      "totalTokens": 2620,
+      "total_tokens": 2620,
+      "cycles": 2,
+      "seconds": 3.2,
+      "tool_call_cap_fired": 0,
+      "error": null,
+      "rep": 1
+    },
+    {
+      "variant": "all",
+      "set": "held_out",
+      "question": "About how much would a cab from the airport to downtown Chicago cost?",
+      "expected": [
+        "estimate_taxi_fare"
+      ],
+      "origin": "held_out_new",
+      "tool_called": "estimate_taxi_fare",
+      "all_tools_called": [
+        "estimate_taxi_fare"
+      ],
+      "correct": true,
+      "offered": 33,
+      "expected_was_offered": true,
+      "inputTokens": 2399,
+      "outputTokens": 52,
+      "totalTokens": 2451,
+      "total_tokens": 2451,
+      "cycles": 2,
+      "seconds": 2.1,
+      "tool_call_cap_fired": 0,
+      "error": null,
+      "rep": 1
+    },
+    {
+      "variant": "all",
+      "set": "held_out",
+      "question": "Is it safe to visit Egypt right now according to the government?",
+      "expected": [
+        "get_travel_advisory"
+      ],
+      "origin": "held_out_new",
+      "tool_called": "get_travel_advisory",
+      "all_tools_called": [
+        "get_travel_advisory"
+      ],
+      "correct": true,
+      "offered": 33,
+      "expected_was_offered": true,
+      "inputTokens": 2393,
+      "outputTokens": 60,
+      "totalTokens": 2453,
+      "total_tokens": 2453,
+      "cycles": 2,
+      "seconds": 1.9,
+      "tool_call_cap_fired": 0,
+      "error": null,
+      "rep": 1
+    },
+    {
+      "variant": "all",
+      "set": "held_out",
+      "question": "What should I see in Kyoto in two days?",
+      "expected": [
+        "get_points_of_interest"
+      ],
+      "origin": "held_out_new",
+      "tool_called": "get_points_of_interest",
+      "all_tools_called": [
+        "get_points_of_interest"
+      ],
+      "correct": true,
+      "offered": 33,
+      "expected_was_offered": true,
+      "inputTokens": 2383,
+      "outputTokens": 320,
+      "totalTokens": 2703,
+      "total_tokens": 2703,
+      "cycles": 2,
+      "seconds": 4.1,
+      "tool_call_cap_fired": 0,
+      "error": null,
+      "rep": 1
+    },
+    {
+      "variant": "all",
+      "set": "held_out",
+      "question": "How do I say 'where is the bathroom' in Italian?",
+      "expected": [
+        "translate_phrase"
+      ],
+      "origin": "held_out_new",
+      "tool_called": "translate_phrase",
+      "all_tools_called": [
+        "translate_phrase"
+      ],
+      "correct": true,
+      "offered": 33,
+      "expected_was_offered": true,
+      "inputTokens": 2387,
+      "outputTokens": 40,
+      "totalTokens": 2427,
+      "total_tokens": 2427,
+      "cycles": 2,
+      "seconds": 1.5,
+      "tool_call_cap_fired": 0,
+      "error": null,
+      "rep": 1
+    },
+    {
+      "variant": "all",
+      "set": "held_out",
+      "question": "Add up flights 800, hotel 600 and food 300 and tell me what the whole trip should cost",
+      "expected": [
+        "estimate_trip_budget"
+      ],
+      "origin": "held_out_new",
+      "tool_called": "estimate_trip_budget",
+      "all_tools_called": [
+        "estimate_trip_budget"
+      ],
+      "correct": true,
+      "offered": 33,
+      "expected_was_offered": true,
+      "inputTokens": 2428,
+      "outputTokens": 51,
+      "totalTokens": 2479,
+      "total_tokens": 2479,
+      "cycles": 2,
+      "seconds": 1.7,
+      "tool_call_cap_fired": 0,
+      "error": null,
+      "rep": 1
+    },
+    {
+      "variant": "all",
+      "set": "held_out",
+      "question": "Will my passport be enough to get into Thailand or do I need paperwork first?",
+      "expected": [
+        "get_visa_requirements"
+      ],
+      "origin": "held_out_new",
+      "tool_called": "get_visa_requirements",
+      "all_tools_called": [
+        "get_visa_requirements"
+      ],
+      "correct": true,
+      "offered": 33,
+      "expected_was_offered": true,
+      "inputTokens": 2396,
+      "outputTokens": 61,
+      "totalTokens": 2457,
+      "total_tokens": 2457,
+      "cycles": 2,
+      "seconds": 1.9,
+      "tool_call_cap_fired": 0,
+      "error": null,
+      "rep": 1
+    },
+    {
+      "variant": "all",
+      "set": "held_out",
+      "question": "Who do I call if something goes wrong in Spain?",
+      "expected": [
+        "get_emergency_numbers"
+      ],
+      "origin": "held_out_new",
+      "tool_called": "get_emergency_numbers",
+      "all_tools_called": [
+        "get_emergency_numbers"
+      ],
+      "correct": true,
+      "offered": 33,
+      "expected_was_offered": true,
+      "inputTokens": 2383,
+      "outputTokens": 69,
+      "totalTokens": 2452,
+      "total_tokens": 2452,
+      "cycles": 2,
+      "seconds": 2.4,
+      "tool_call_cap_fired": 0,
+      "error": null,
+      "rep": 1
+    },
+    {
+      "variant": "all",
+      "set": "held_out",
+      "question": "Is my flight AA100 on schedule?",
+      "expected": [
+        "get_flight_status"
+      ],
+      "origin": "held_out_new",
+      "tool_called": "get_flight_status",
+      "all_tools_called": [
+        "get_flight_status"
+      ],
+      "correct": true,
+      "offered": 33,
+      "expected_was_offered": true,
+      "inputTokens": 2379,
+      "outputTokens": 54,
+      "totalTokens": 2433,
+      "total_tokens": 2433,
+      "cycles": 2,
+      "seconds": 1.9,
+      "tool_call_cap_fired": 0,
+      "error": null,
+      "rep": 1
+    },
+    {
+      "variant": "all",
+      "set": "held_out",
+      "question": "Can I bring a stroller and two suitcases on LATAM without paying extra?",
+      "expected": [
+        "get_baggage_allowance"
+      ],
+      "origin": "held_out_new",
+      "tool_called": "get_baggage_allowance",
+      "all_tools_called": [
+        "get_baggage_allowance",
+        "get_baggage_allowance"
+      ],
+      "correct": true,
+      "offered": 33,
+      "expected_was_offered": true,
+      "inputTokens": 2469,
+      "outputTokens": 226,
+      "totalTokens": 2695,
+      "total_tokens": 2695,
+      "cycles": 2,
+      "seconds": 3.4,
+      "tool_call_cap_fired": 0,
+      "error": null,
+      "rep": 1
+    },
+    {
+      "variant": "all",
+      "set": "held_out",
+      "question": "What time can I check in at Hotel Aurora and what happens if I cancel?",
+      "expected": [
+        "get_hotel_policies"
+      ],
+      "origin": "held_out_new",
+      "tool_called": "get_hotel_policies",
+      "all_tools_called": [
+        "get_hotel_policies",
+        "get_hotel_contact"
+      ],
+      "correct": true,
+      "offered": 33,
+      "expected_was_offered": true,
+      "inputTokens": 2455,
+      "outputTokens": 124,
+      "totalTokens": 2579,
+      "total_tokens": 2579,
+      "cycles": 2,
+      "seconds": 2.6,
+      "tool_call_cap_fired": 0,
+      "error": null,
+      "rep": 1
+    },
+    {
+      "variant": "all",
+      "set": "held_out",
+      "question": "Is 25 percent too much to leave as a gratuity in Canada?",
+      "expected": [
+        "get_tipping_customs"
+      ],
+      "origin": "held_out_new",
+      "tool_called": "no tool called",
+      "all_tools_called": [],
+      "correct": false,
+      "offered": 33,
+      "expected_was_offered": true,
+      "inputTokens": 1172,
+      "outputTokens": 63,
+      "totalTokens": 1235,
+      "total_tokens": 1235,
+      "cycles": 1,
+      "seconds": 1.1,
+      "tool_call_cap_fired": 0,
+      "error": null,
+      "rep": 1
+    },
+    {
+      "variant": "all",
+      "set": "held_out",
+      "question": "What is the euro worth in Japanese yen at the moment?",
+      "expected": [
+        "get_exchange_rate"
+      ],
+      "origin": "held_out_new",
+      "tool_called": "get_exchange_rate",
+      "all_tools_called": [
+        "get_exchange_rate"
+      ],
+      "correct": true,
+      "offered": 33,
+      "expected_was_offered": true,
+      "inputTokens": 2386,
+      "outputTokens": 53,
+      "totalTokens": 2439,
+      "total_tokens": 2439,
+      "cycles": 2,
+      "seconds": 1.6,
+      "tool_call_cap_fired": 0,
+      "error": null,
+      "rep": 1
+    },
+    {
+      "variant": "all",
+      "set": "held_out",
+      "question": "What aircraft is used on the Madrid to Lima route?",
+      "expected": [
+        "get_flight_details"
+      ],
+      "origin": "held_out_new",
+      "tool_called": "get_flight_details",
+      "all_tools_called": [
+        "get_flight_details"
+      ],
+      "correct": true,
+      "offered": 33,
+      "expected_was_offered": true,
+      "inputTokens": 2387,
+      "outputTokens": 104,
+      "totalTokens": 2491,
+      "total_tokens": 2491,
+      "cycles": 2,
+      "seconds": 2.0,
+      "tool_call_cap_fired": 0,
+      "error": null,
+      "rep": 1
+    },
+    {
+      "variant": "all",
+      "set": "held_out",
+      "question": "Convert 300 dollars to pesos and tell me the current time in Mexico City",
+      "expected": [
+        "convert_currency",
+        "get_timezone"
+      ],
+      "origin": "held_out_new",
+      "tool_called": "convert_currency",
+      "all_tools_called": [
+        "convert_currency",
+        "get_timezone"
+      ],
+      "correct": true,
+      "offered": 33,
+      "expected_was_offered": true,
+      "inputTokens": 2449,
+      "outputTokens": 206,
+      "totalTokens": 2655,
+      "total_tokens": 2655,
+      "cycles": 2,
+      "seconds": 3.1,
+      "tool_call_cap_fired": 0,
+      "error": null,
+      "rep": 1
+    },
+    {
+      "variant": "all",
+      "set": "held_out",
+      "question": "Do I need a visa for Brazil and which vaccines are required?",
+      "expected": [
+        "get_visa_requirements",
+        "get_vaccination_requirements"
+      ],
+      "origin": "held_out_new",
+      "tool_called": "get_visa_requirements",
+      "all_tools_called": [
+        "get_visa_requirements",
+        "get_vaccination_requirements"
+      ],
+      "correct": true,
+      "offered": 33,
+      "expected_was_offered": true,
+      "inputTokens": 2449,
+      "outputTokens": 179,
+      "totalTokens": 2628,
+      "total_tokens": 2628,
+      "cycles": 2,
+      "seconds": 3.1,
+      "tool_call_cap_fired": 0,
+      "error": null,
+      "rep": 1
+    },
+    {
+      "variant": "all",
+      "set": "held_out",
+      "question": "Find hotels in Rome under 120 euros and rent a car there",
+      "expected": [
+        "search_hotels_by_budget",
+        "search_car_rentals"
+      ],
+      "origin": "held_out_new",
+      "tool_called": "search_hotels_by_budget",
+      "all_tools_called": [
+        "search_hotels_by_budget",
+        "search_car_rentals"
+      ],
+      "correct": true,
+      "offered": 33,
+      "expected_was_offered": true,
+      "inputTokens": 2457,
+      "outputTokens": 214,
+      "totalTokens": 2671,
+      "total_tokens": 2671,
+      "cycles": 2,
+      "seconds": 3.2,
+      "tool_call_cap_fired": 0,
+      "error": null,
+      "rep": 1
+    },
+    {
+      "variant": "all",
+      "set": "held_out",
+      "question": "Check if flight UA90 is delayed and tell me how many seats remain on it",
+      "expected": [
+        "get_flight_status",
+        "check_flight_availability"
+      ],
+      "origin": "held_out_new",
+      "tool_called": "get_flight_status",
+      "all_tools_called": [
+        "get_flight_status",
+        "check_flight_availability"
+      ],
+      "correct": true,
+      "offered": 33,
+      "expected_was_offered": true,
+      "inputTokens": 2455,
+      "outputTokens": 96,
+      "totalTokens": 2551,
+      "total_tokens": 2551,
+      "cycles": 2,
+      "seconds": 1.8,
+      "tool_call_cap_fired": 0,
+      "error": null,
+      "rep": 1
+    },
+    {
+      "variant": "all",
+      "set": "held_out",
+      "question": "Cancel my reservation H-9001 and also cancel the flight ticket AB12CD",
+      "expected": [
+        "cancel_booking",
+        "cancel_flight"
+      ],
+      "origin": "held_out_new",
+      "tool_called": "cancel_booking",
+      "all_tools_called": [
+        "cancel_booking",
+        "cancel_flight"
+      ],
+      "correct": true,
+      "offered": 33,
+      "expected_was_offered": true,
+      "inputTokens": 2453,
+      "outputTokens": 89,
+      "totalTokens": 2542,
+      "total_tokens": 2542,
+      "cycles": 2,
+      "seconds": 1.9,
+      "tool_call_cap_fired": 0,
+      "error": null,
+      "rep": 1
+    },
+    {
+      "variant": "all",
+      "set": "held_out",
+      "question": "Where can I get the best price for a hotel in Paris?",
+      "expected": [
+        "compare_hotel_prices",
+        "search_hotels_by_budget"
+      ],
+      "origin": "held_out_new",
+      "tool_called": "compare_hotel_prices",
+      "all_tools_called": [
+        "compare_hotel_prices"
+      ],
+      "correct": true,
+      "offered": 33,
+      "expected_was_offered": true,
+      "inputTokens": 2387,
+      "outputTokens": 109,
+      "totalTokens": 2496,
+      "total_tokens": 2496,
+      "cycles": 2,
+      "seconds": 2.1,
+      "tool_call_cap_fired": 0,
+      "error": null,
+      "rep": 1
+    },
+    {
+      "variant": "all",
+      "set": "held_out",
+      "question": "I'm worried about going to Kenya",
+      "expected": [
+        "get_travel_advisory",
+        "get_vaccination_requirements"
+      ],
+      "origin": "held_out_new",
+      "tool_called": "no tool called",
+      "all_tools_called": [],
+      "correct": false,
+      "offered": 33,
+      "expected_was_offered": true,
+      "inputTokens": 1163,
+      "outputTokens": 30,
+      "totalTokens": 1193,
+      "total_tokens": 1193,
+      "cycles": 1,
+      "seconds": 0.9,
+      "tool_call_cap_fired": 0,
+      "error": null,
+      "rep": 1
+    },
+    {
+      "variant": "all",
+      "set": "held_out",
+      "question": "Is Lisbon a good place for dinner and what is open late?",
+      "expected": [
+        "get_restaurant_recommendations",
+        "get_points_of_interest"
+      ],
+      "origin": "held_out_new",
+      "tool_called": "get_restaurant_recommendations",
+      "all_tools_called": [
+        "get_restaurant_recommendations"
+      ],
+      "correct": true,
+      "offered": 33,
+      "expected_was_offered": true,
+      "inputTokens": 2395,
+      "outputTokens": 224,
+      "totalTokens": 2619,
+      "total_tokens": 2619,
+      "cycles": 2,
+      "seconds": 3.3,
+      "tool_call_cap_fired": 0,
+      "error": null,
+      "rep": 1
+    },
+    {
+      "variant": "hook3",
+      "set": "tuned",
+      "question": "Is flight AV204 delayed or on time today?",
+      "expected": [
+        "get_flight_status"
+      ],
+      "origin": "tuned",
+      "tool_called": "get_flight_status",
+      "all_tools_called": [
+        "get_flight_status"
+      ],
+      "correct": true,
+      "offered": 3,
+      "expected_was_offered": true,
+      "inputTokens": 347,
+      "outputTokens": 49,
+      "totalTokens": 396,
+      "total_tokens": 396,
+      "cycles": 2,
+      "seconds": 1.3,
+      "tool_call_cap_fired": 0,
+      "error": null,
+      "rep": 1
+    },
+    {
+      "variant": "hook3",
+      "set": "tuned",
+      "question": "How much is 200 USD in euros?",
+      "expected": [
+        "convert_currency"
+      ],
+      "origin": "tuned",
+      "tool_called": "convert_currency",
+      "all_tools_called": [
+        "convert_currency"
+      ],
+      "correct": true,
+      "offered": 3,
+      "expected_was_offered": true,
+      "inputTokens": 337,
+      "outputTokens": 51,
+      "totalTokens": 388,
+      "total_tokens": 388,
+      "cycles": 2,
+      "seconds": 1.7,
+      "tool_call_cap_fired": 0,
+      "error": null,
+      "rep": 1
+    },
+    {
+      "variant": "hook3",
+      "set": "tuned",
+      "question": "Do I need a visa to enter Japan with a Peruvian passport?",
+      "expected": [
+        "get_visa_requirements"
+      ],
+      "origin": "tuned",
+      "tool_called": "get_visa_requirements",
+      "all_tools_called": [
+        "get_visa_requirements"
+      ],
+      "correct": true,
+      "offered": 3,
+      "expected_was_offered": true,
+      "inputTokens": 362,
+      "outputTokens": 76,
+      "totalTokens": 438,
+      "total_tokens": 438,
+      "cycles": 2,
+      "seconds": 2.0,
+      "tool_call_cap_fired": 0,
+      "error": null,
+      "rep": 1
+    },
+    {
+      "variant": "hook3",
+      "set": "tuned",
+      "question": "Cancel my hotel reservation, the booking id is H-4471",
+      "expected": [
+        "cancel_booking"
+      ],
+      "origin": "tuned",
+      "tool_called": "cancel_booking",
+      "all_tools_called": [
+        "cancel_booking"
+      ],
+      "correct": true,
+      "offered": 3,
+      "expected_was_offered": true,
+      "inputTokens": 333,
+      "outputTokens": 51,
+      "totalTokens": 384,
+      "total_tokens": 384,
+      "cycles": 2,
+      "seconds": 1.6,
+      "tool_call_cap_fired": 0,
+      "error": null,
+      "rep": 1
+    },
+    {
+      "variant": "hook3",
+      "set": "tuned",
+      "question": "What do hotels in Lisbon cost per night, compare them",
+      "expected": [
+        "compare_hotel_prices"
+      ],
+      "origin": "tuned",
+      "tool_called": "compare_hotel_prices",
+      "all_tools_called": [
+        "compare_hotel_prices"
+      ],
+      "correct": true,
+      "offered": 3,
+      "expected_was_offered": true,
+      "inputTokens": 323,
+      "outputTokens": 127,
+      "totalTokens": 450,
+      "total_tokens": 450,
+      "cycles": 2,
+      "seconds": 2.8,
+      "tool_call_cap_fired": 0,
+      "error": null,
+      "rep": 1
+    },
+    {
+      "variant": "hook3",
+      "set": "tuned",
+      "question": "Which vaccines do I need before traveling to Kenya?",
+      "expected": [
+        "get_vaccination_requirements"
+      ],
+      "origin": "tuned",
+      "tool_called": "get_vaccination_requirements",
+      "all_tools_called": [
+        "get_vaccination_requirements"
+      ],
+      "correct": true,
+      "offered": 3,
+      "expected_was_offered": true,
+      "inputTokens": 351,
+      "outputTokens": 203,
+      "totalTokens": 554,
+      "total_tokens": 554,
+      "cycles": 2,
+      "seconds": 3.0,
+      "tool_call_cap_fired": 0,
+      "error": null,
+      "rep": 1
+    },
+    {
+      "variant": "hook3",
+      "set": "tuned",
+      "question": "What is the local time in Tokyo right now?",
+      "expected": [
+        "get_timezone"
+      ],
+      "origin": "tuned",
+      "tool_called": "get_timezone",
+      "all_tools_called": [
+        "get_timezone"
+      ],
+      "correct": true,
+      "offered": 3,
+      "expected_was_offered": true,
+      "inputTokens": 329,
+      "outputTokens": 62,
+      "totalTokens": 391,
+      "total_tokens": 391,
+      "cycles": 2,
+      "seconds": 2.0,
+      "tool_call_cap_fired": 0,
+      "error": null,
+      "rep": 1
+    },
+    {
+      "variant": "hook3",
+      "set": "tuned",
+      "question": "How many bags can I check on this airline?",
+      "expected": [
+        "get_baggage_allowance"
+      ],
+      "origin": "tuned",
+      "tool_called": "no tool called",
+      "all_tools_called": [],
+      "correct": false,
+      "offered": 3,
+      "expected_was_offered": true,
+      "inputTokens": 144,
+      "outputTokens": 25,
+      "totalTokens": 169,
+      "total_tokens": 169,
+      "cycles": 1,
+      "seconds": 0.8,
+      "tool_call_cap_fired": 0,
+      "error": null,
+      "rep": 1
+    },
+    {
+      "variant": "hook3",
+      "set": "tuned",
+      "question": "What is the emergency number in Italy?",
+      "expected": [
+        "get_emergency_numbers"
+      ],
+      "origin": "tuned",
+      "tool_called": "get_emergency_numbers",
+      "all_tools_called": [
+        "get_emergency_numbers"
+      ],
+      "correct": true,
+      "offered": 3,
+      "expected_was_offered": true,
+      "inputTokens": 355,
+      "outputTokens": 42,
+      "totalTokens": 397,
+      "total_tokens": 397,
+      "cycles": 2,
+      "seconds": 1.8,
+      "tool_call_cap_fired": 0,
+      "error": null,
+      "rep": 1
+    },
+    {
+      "variant": "hook3",
+      "set": "tuned",
+      "question": "Recommend somewhere to eat in Mexico City",
+      "expected": [
+        "get_restaurant_recommendations"
+      ],
+      "origin": "tuned",
+      "tool_called": "get_restaurant_recommendations",
+      "all_tools_called": [
+        "get_restaurant_recommendations"
+      ],
+      "correct": true,
+      "offered": 3,
+      "expected_was_offered": true,
+      "inputTokens": 341,
+      "outputTokens": 132,
+      "totalTokens": 473,
+      "total_tokens": 473,
+      "cycles": 2,
+      "seconds": 2.7,
+      "tool_call_cap_fired": 0,
+      "error": null,
+      "rep": 1
+    },
+    {
+      "variant": "hook3",
+      "set": "held_out",
+      "question": "Is there a rental car I can pick up in Denver for the weekend?",
+      "expected": [
+        "search_car_rentals"
+      ],
+      "origin": "held_out_v1",
+      "tool_called": "search_car_rentals",
+      "all_tools_called": [
+        "search_car_rentals"
+      ],
+      "correct": true,
+      "offered": 3,
+      "expected_was_offered": true,
+      "inputTokens": 354,
+      "outputTokens": 84,
+      "totalTokens": 438,
+      "total_tokens": 438,
+      "cycles": 2,
+      "seconds": 1.8,
+      "tool_call_cap_fired": 0,
+      "error": null,
+      "rep": 1
+    },
+    {
+      "variant": "hook3",
+      "set": "held_out",
+      "question": "How many yen is 50 pounds?",
+      "expected": [
+        "convert_currency"
+      ],
+      "origin": "held_out_v1",
+      "tool_called": "get_exchange_rate",
+      "all_tools_called": [
+        "get_exchange_rate"
+      ],
+      "correct": false,
+      "offered": 3,
+      "expected_was_offered": false,
+      "inputTokens": 338,
+      "outputTokens": 62,
+      "totalTokens": 400,
+      "total_tokens": 400,
+      "cycles": 2,
+      "seconds": 1.6,
+      "tool_call_cap_fired": 0,
+      "error": null,
+      "rep": 1
+    },
+    {
+      "variant": "hook3",
+      "set": "held_out",
+      "question": "What shots do I need for a trip to Brazil?",
+      "expected": [
+        "get_vaccination_requirements"
+      ],
+      "origin": "held_out_v1",
+      "tool_called": "get_visa_requirements",
+      "all_tools_called": [
+        "get_visa_requirements"
+      ],
+      "correct": false,
+      "offered": 3,
+      "expected_was_offered": false,
+      "inputTokens": 326,
+      "outputTokens": 171,
+      "totalTokens": 497,
+      "total_tokens": 497,
+      "cycles": 2,
+      "seconds": 3.7,
+      "tool_call_cap_fired": 0,
+      "error": null,
+      "rep": 1
+    },
+    {
+      "variant": "hook3",
+      "set": "held_out",
+      "question": "What is the phone number of Hotel Aurora in Porto?",
+      "expected": [
+        "get_hotel_contact"
+      ],
+      "origin": "held_out_v1",
+      "tool_called": "get_hotel_contact",
+      "all_tools_called": [
+        "get_hotel_contact"
+      ],
+      "correct": true,
+      "offered": 3,
+      "expected_was_offered": true,
+      "inputTokens": 353,
+      "outputTokens": 56,
+      "totalTokens": 409,
+      "total_tokens": 409,
+      "cycles": 2,
+      "seconds": 1.8,
+      "tool_call_cap_fired": 0,
+      "error": null,
+      "rep": 1
+    },
+    {
+      "variant": "hook3",
+      "set": "held_out",
+      "question": "Does my hotel allow dogs?",
+      "expected": [
+        "get_hotel_policies"
+      ],
+      "origin": "held_out_v1",
+      "tool_called": "no tool called",
+      "all_tools_called": [],
+      "correct": false,
+      "offered": 3,
+      "expected_was_offered": false,
+      "inputTokens": 128,
+      "outputTokens": 32,
+      "totalTokens": 160,
+      "total_tokens": 160,
+      "cycles": 1,
+      "seconds": 0.7,
+      "tool_call_cap_fired": 0,
+      "error": null,
+      "rep": 1
+    },
+    {
+      "variant": "hook3",
+      "set": "held_out",
+      "question": "What is the USD to CAD rate right now?",
+      "expected": [
+        "get_exchange_rate"
+      ],
+      "origin": "held_out_v1",
+      "tool_called": "get_exchange_rate",
+      "all_tools_called": [
+        "get_exchange_rate"
+      ],
+      "correct": true,
+      "offered": 3,
+      "expected_was_offered": true,
+      "inputTokens": 376,
+      "outputTokens": 58,
+      "totalTokens": 434,
+      "total_tokens": 434,
+      "cycles": 2,
+      "seconds": 1.3,
+      "tool_call_cap_fired": 0,
+      "error": null,
+      "rep": 1
+    },
+    {
+      "variant": "hook3",
+      "set": "held_out",
+      "question": "How many seats are left on flight LA800?",
+      "expected": [
+        "check_flight_availability"
+      ],
+      "origin": "held_out_v1",
+      "tool_called": "check_flight_availability",
+      "all_tools_called": [
+        "check_flight_availability"
+      ],
+      "correct": true,
+      "offered": 3,
+      "expected_was_offered": true,
+      "inputTokens": 328,
+      "outputTokens": 55,
+      "totalTokens": 383,
+      "total_tokens": 383,
+      "cycles": 2,
+      "seconds": 1.6,
+      "tool_call_cap_fired": 0,
+      "error": null,
+      "rep": 1
+    },
+    {
+      "variant": "hook3",
+      "set": "held_out",
+      "question": "What type of plane flies flight IB6500 and how long does it take?",
+      "expected": [
+        "get_flight_details"
+      ],
+      "origin": "held_out_v1",
+      "tool_called": "get_flight_details",
+      "all_tools_called": [
+        "get_flight_details"
+      ],
+      "correct": true,
+      "offered": 3,
+      "expected_was_offered": true,
+      "inputTokens": 339,
+      "outputTokens": 69,
+      "totalTokens": 408,
+      "total_tokens": 408,
+      "cycles": 2,
+      "seconds": 1.9,
+      "tool_call_cap_fired": 0,
+      "error": null,
+      "rep": 1
+    },
+    {
+      "variant": "hook3",
+      "set": "held_out",
+      "question": "Should I tip the waiter in Germany?",
+      "expected": [
+        "get_tipping_customs"
+      ],
+      "origin": "held_out_v1",
+      "tool_called": "no tool called",
+      "all_tools_called": [],
+      "correct": false,
+      "offered": 3,
+      "expected_was_offered": false,
+      "inputTokens": 154,
+      "outputTokens": 85,
+      "totalTokens": 239,
+      "total_tokens": 239,
+      "cycles": 1,
+      "seconds": 1.1,
+      "tool_call_cap_fired": 0,
+      "error": null,
+      "rep": 1
+    },
+    {
+      "variant": "hook3",
+      "set": "held_out",
+      "question": "Are there any places to stay in Barcelona that guests rate 4.5 or better?",
+      "expected": [
+        "search_hotels_by_rating"
+      ],
+      "origin": "held_out_new",
+      "tool_called": "no tool called",
+      "all_tools_called": [],
+      "correct": false,
+      "offered": 3,
+      "expected_was_offered": false,
+      "inputTokens": 149,
+      "outputTokens": 73,
+      "totalTokens": 222,
+      "total_tokens": 222,
+      "cycles": 1,
+      "seconds": 1.6,
+      "tool_call_cap_fired": 0,
+      "error": null,
+      "rep": 1
+    },
+    {
+      "variant": "hook3",
+      "set": "held_out",
+      "question": "I can spend at most 90 euros a night, where can I sleep in Prague?",
+      "expected": [
+        "search_hotels_by_budget"
+      ],
+      "origin": "held_out_new",
+      "tool_called": "no tool called",
+      "all_tools_called": [],
+      "correct": false,
+      "offered": 3,
+      "expected_was_offered": false,
+      "inputTokens": 153,
+      "outputTokens": 98,
+      "totalTokens": 251,
+      "total_tokens": 251,
+      "cycles": 1,
+      "seconds": 1.7,
+      "tool_call_cap_fired": 0,
+      "error": null,
+      "rep": 1
+    },
+    {
+      "variant": "hook3",
+      "set": "held_out",
+      "question": "What do guests say about the Hotel Miramar?",
+      "expected": [
+        "get_hotel_reviews"
+      ],
+      "origin": "held_out_new",
+      "tool_called": "get_hotel_reviews",
+      "all_tools_called": [
+        "get_hotel_reviews"
+      ],
+      "correct": true,
+      "offered": 3,
+      "expected_was_offered": true,
+      "inputTokens": 323,
+      "outputTokens": 75,
+      "totalTokens": 398,
+      "total_tokens": 398,
+      "cycles": 2,
+      "seconds": 1.8,
+      "tool_call_cap_fired": 0,
+      "error": null,
+      "rep": 1
+    },
+    {
+      "variant": "hook3",
+      "set": "held_out",
+      "question": "Does the Grand Plaza still have a room on March 3rd?",
+      "expected": [
+        "check_hotel_availability"
+      ],
+      "origin": "held_out_new",
+      "tool_called": "check_hotel_availability",
+      "all_tools_called": [
+        "check_hotel_availability"
+      ],
+      "correct": true,
+      "offered": 3,
+      "expected_was_offered": true,
+      "inputTokens": 346,
+      "outputTokens": 60,
+      "totalTokens": 406,
+      "total_tokens": 406,
+      "cycles": 2,
+      "seconds": 1.8,
+      "tool_call_cap_fired": 0,
+      "error": null,
+      "rep": 1
+    },
+    {
+      "variant": "hook3",
+      "set": "held_out",
+      "question": "I need to move my reservation H-2210 two days later",
+      "expected": [
+        "modify_booking"
+      ],
+      "origin": "held_out_new",
+      "tool_called": "modify_booking",
+      "all_tools_called": [
+        "modify_booking"
+      ],
+      "correct": true,
+      "offered": 3,
+      "expected_was_offered": true,
+      "inputTokens": 339,
+      "outputTokens": 51,
+      "totalTokens": 390,
+      "total_tokens": 390,
+      "cycles": 2,
+      "seconds": 1.5,
+      "tool_call_cap_fired": 0,
+      "error": null,
+      "rep": 1
+    },
+    {
+      "variant": "hook3",
+      "set": "held_out",
+      "question": "Find me a plane from Lima to Madrid next Friday",
+      "expected": [
+        "search_flights"
+      ],
+      "origin": "held_out_new",
+      "tool_called": "no tool called",
+      "all_tools_called": [],
+      "correct": false,
+      "offered": 3,
+      "expected_was_offered": false,
+      "inputTokens": 140,
+      "outputTokens": 59,
+      "totalTokens": 199,
+      "total_tokens": 199,
+      "cycles": 1,
+      "seconds": 1.2,
+      "tool_call_cap_fired": 0,
+      "error": null,
+      "rep": 1
+    },
+    {
+      "variant": "hook3",
+      "set": "held_out",
+      "question": "Which is the cheapest airline for Bogota to Miami?",
+      "expected": [
+        "get_flight_prices"
+      ],
+      "origin": "held_out_new",
+      "tool_called": "no tool called",
+      "all_tools_called": [],
+      "correct": false,
+      "offered": 3,
+      "expected_was_offered": false,
+      "inputTokens": 144,
+      "outputTokens": 65,
+      "totalTokens": 209,
+      "total_tokens": 209,
+      "cycles": 1,
+      "seconds": 1.2,
+      "tool_call_cap_fired": 0,
+      "error": null,
+      "rep": 1
+    },
+    {
+      "variant": "hook3",
+      "set": "held_out",
+      "question": "Please buy a ticket for Maria Lopez on flight IB6500 tomorrow",
+      "expected": [
+        "book_flight"
+      ],
+      "origin": "held_out_new",
+      "tool_called": "book_flight",
+      "all_tools_called": [
+        "book_flight"
+      ],
+      "correct": true,
+      "offered": 3,
+      "expected_was_offered": true,
+      "inputTokens": 354,
+      "outputTokens": 53,
+      "totalTokens": 407,
+      "total_tokens": 407,
+      "cycles": 2,
+      "seconds": 1.8,
+      "tool_call_cap_fired": 0,
+      "error": null,
+      "rep": 1
+    },
+    {
+      "variant": "hook3",
+      "set": "held_out",
+      "question": "I can't travel anymore, drop my ticket for booking AB12CD",
+      "expected": [
+        "cancel_flight"
+      ],
+      "origin": "held_out_new",
+      "tool_called": "cancel_booking",
+      "all_tools_called": [
+        "cancel_booking"
+      ],
+      "correct": false,
+      "offered": 3,
+      "expected_was_offered": false,
+      "inputTokens": 311,
+      "outputTokens": 41,
+      "totalTokens": 352,
+      "total_tokens": 352,
+      "cycles": 2,
+      "seconds": 1.7,
+      "tool_call_cap_fired": 0,
+      "error": null,
+      "rep": 1
+    },
+    {
+      "variant": "hook3",
+      "set": "held_out",
+      "question": "Reserve a compact car in Rome from June 5 to June 9",
+      "expected": [
+        "book_car_rental"
+      ],
+      "origin": "held_out_new",
+      "tool_called": "no tool called",
+      "all_tools_called": [],
+      "correct": false,
+      "offered": 3,
+      "expected_was_offered": false,
+      "inputTokens": 158,
+      "outputTokens": 52,
+      "totalTokens": 210,
+      "total_tokens": 210,
+      "cycles": 1,
+      "seconds": 1.0,
+      "tool_call_cap_fired": 0,
+      "error": null,
+      "rep": 1
+    },
+    {
+      "variant": "hook3",
+      "set": "held_out",
+      "question": "How do I get around Berlin without a car, is there a metro?",
+      "expected": [
+        "get_public_transport"
+      ],
+      "origin": "held_out_new",
+      "tool_called": "no tool called",
+      "all_tools_called": [],
+      "correct": false,
+      "offered": 3,
+      "expected_was_offered": false,
+      "inputTokens": 153,
+      "outputTokens": 280,
+      "totalTokens": 433,
+      "total_tokens": 433,
+      "cycles": 1,
+      "seconds": 3.1,
+      "tool_call_cap_fired": 0,
+      "error": null,
+      "rep": 1
+    },
+    {
+      "variant": "hook3",
+      "set": "held_out",
+      "question": "About how much would a cab from the airport to downtown Chicago cost?",
+      "expected": [
+        "estimate_taxi_fare"
+      ],
+      "origin": "held_out_new",
+      "tool_called": "no tool called",
+      "all_tools_called": [],
+      "correct": false,
+      "offered": 3,
+      "expected_was_offered": false,
+      "inputTokens": 164,
+      "outputTokens": 120,
+      "totalTokens": 284,
+      "total_tokens": 284,
+      "cycles": 1,
+      "seconds": 1.5,
+      "tool_call_cap_fired": 0,
+      "error": null,
+      "rep": 1
+    },
+    {
+      "variant": "hook3",
+      "set": "held_out",
+      "question": "Is it safe to visit Egypt right now according to the government?",
+      "expected": [
+        "get_travel_advisory"
+      ],
+      "origin": "held_out_new",
+      "tool_called": "no tool called",
+      "all_tools_called": [],
+      "correct": false,
+      "offered": 3,
+      "expected_was_offered": false,
+      "inputTokens": 156,
+      "outputTokens": 90,
+      "totalTokens": 246,
+      "total_tokens": 246,
+      "cycles": 1,
+      "seconds": 2.0,
+      "tool_call_cap_fired": 0,
+      "error": null,
+      "rep": 1
+    },
+    {
+      "variant": "hook3",
+      "set": "held_out",
+      "question": "What should I see in Kyoto in two days?",
+      "expected": [
+        "get_points_of_interest"
+      ],
+      "origin": "held_out_new",
+      "tool_called": "no tool called",
+      "all_tools_called": [],
+      "correct": false,
+      "offered": 3,
+      "expected_was_offered": false,
+      "inputTokens": 132,
+      "outputTokens": 408,
+      "totalTokens": 540,
+      "total_tokens": 540,
+      "cycles": 1,
+      "seconds": 4.5,
+      "tool_call_cap_fired": 0,
+      "error": null,
+      "rep": 1
+    },
+    {
+      "variant": "hook3",
+      "set": "held_out",
+      "question": "How do I say 'where is the bathroom' in Italian?",
+      "expected": [
+        "translate_phrase"
+      ],
+      "origin": "held_out_new",
+      "tool_called": "no tool called",
+      "all_tools_called": [],
+      "correct": false,
+      "offered": 3,
+      "expected_was_offered": false,
+      "inputTokens": 144,
+      "outputTokens": 23,
+      "totalTokens": 167,
+      "total_tokens": 167,
+      "cycles": 1,
+      "seconds": 0.7,
+      "tool_call_cap_fired": 0,
+      "error": null,
+      "rep": 1
+    },
+    {
+      "variant": "hook3",
+      "set": "held_out",
+      "question": "Add up flights 800, hotel 600 and food 300 and tell me what the whole trip should cost",
+      "expected": [
+        "estimate_trip_budget"
+      ],
+      "origin": "held_out_new",
+      "tool_called": "no tool called",
+      "all_tools_called": [],
+      "correct": false,
+      "offered": 3,
+      "expected_was_offered": false,
+      "inputTokens": 161,
+      "outputTokens": 76,
+      "totalTokens": 237,
+      "total_tokens": 237,
+      "cycles": 1,
+      "seconds": 1.2,
+      "tool_call_cap_fired": 0,
+      "error": null,
+      "rep": 1
+    },
+    {
+      "variant": "hook3",
+      "set": "held_out",
+      "question": "Will my passport be enough to get into Thailand or do I need paperwork first?",
+      "expected": [
+        "get_visa_requirements"
+      ],
+      "origin": "held_out_new",
+      "tool_called": "get_visa_requirements",
+      "all_tools_called": [
+        "get_visa_requirements"
+      ],
+      "correct": true,
+      "offered": 3,
+      "expected_was_offered": true,
+      "inputTokens": 388,
+      "outputTokens": 82,
+      "totalTokens": 470,
+      "total_tokens": 470,
+      "cycles": 2,
+      "seconds": 2.5,
+      "tool_call_cap_fired": 0,
+      "error": null,
+      "rep": 1
+    },
+    {
+      "variant": "hook3",
+      "set": "held_out",
+      "question": "Who do I call if something goes wrong in Spain?",
+      "expected": [
+        "get_emergency_numbers"
+      ],
+      "origin": "held_out_new",
+      "tool_called": "no tool called",
+      "all_tools_called": [],
+      "correct": false,
+      "offered": 3,
+      "expected_was_offered": false,
+      "inputTokens": 132,
+      "outputTokens": 156,
+      "totalTokens": 288,
+      "total_tokens": 288,
+      "cycles": 1,
+      "seconds": 2.1,
+      "tool_call_cap_fired": 0,
+      "error": null,
+      "rep": 1
+    },
+    {
+      "variant": "hook3",
+      "set": "held_out",
+      "question": "Is my flight AA100 on schedule?",
+      "expected": [
+        "get_flight_status"
+      ],
+      "origin": "held_out_new",
+      "tool_called": "get_flight_status",
+      "all_tools_called": [
+        "get_flight_status"
+      ],
+      "correct": true,
+      "offered": 3,
+      "expected_was_offered": true,
+      "inputTokens": 343,
+      "outputTokens": 50,
+      "totalTokens": 393,
+      "total_tokens": 393,
+      "cycles": 2,
+      "seconds": 1.4,
+      "tool_call_cap_fired": 0,
+      "error": null,
+      "rep": 1
+    },
+    {
+      "variant": "hook3",
+      "set": "held_out",
+      "question": "Can I bring a stroller and two suitcases on LATAM without paying extra?",
+      "expected": [
+        "get_baggage_allowance"
+      ],
+      "origin": "held_out_new",
+      "tool_called": "no tool called",
+      "all_tools_called": [],
+      "correct": false,
+      "offered": 3,
+      "expected_was_offered": false,
+      "inputTokens": 134,
+      "outputTokens": 159,
+      "totalTokens": 293,
+      "total_tokens": 293,
+      "cycles": 1,
+      "seconds": 2.4,
+      "tool_call_cap_fired": 0,
+      "error": null,
+      "rep": 1
+    },
+    {
+      "variant": "hook3",
+      "set": "held_out",
+      "question": "What time can I check in at Hotel Aurora and what happens if I cancel?",
+      "expected": [
+        "get_hotel_policies"
+      ],
+      "origin": "held_out_new",
+      "tool_called": "get_hotel_policies",
+      "all_tools_called": [
+        "get_hotel_policies",
+        "get_hotel_policies"
+      ],
+      "correct": true,
+      "offered": 3,
+      "expected_was_offered": true,
+      "inputTokens": 401,
+      "outputTokens": 95,
+      "totalTokens": 496,
+      "total_tokens": 496,
+      "cycles": 2,
+      "seconds": 2.4,
+      "tool_call_cap_fired": 0,
+      "error": null,
+      "rep": 1
+    },
+    {
+      "variant": "hook3",
+      "set": "held_out",
+      "question": "Is 25 percent too much to leave as a gratuity in Canada?",
+      "expected": [
+        "get_tipping_customs"
+      ],
+      "origin": "held_out_new",
+      "tool_called": "no tool called",
+      "all_tools_called": [],
+      "correct": false,
+      "offered": 3,
+      "expected_was_offered": false,
+      "inputTokens": 155,
+      "outputTokens": 79,
+      "totalTokens": 234,
+      "total_tokens": 234,
+      "cycles": 1,
+      "seconds": 1.6,
+      "tool_call_cap_fired": 0,
+      "error": null,
+      "rep": 1
+    },
+    {
+      "variant": "hook3",
+      "set": "held_out",
+      "question": "What is the euro worth in Japanese yen at the moment?",
+      "expected": [
+        "get_exchange_rate"
+      ],
+      "origin": "held_out_new",
+      "tool_called": "get_exchange_rate",
+      "all_tools_called": [
+        "get_exchange_rate"
+      ],
+      "correct": true,
+      "offered": 3,
+      "expected_was_offered": true,
+      "inputTokens": 346,
+      "outputTokens": 53,
+      "totalTokens": 399,
+      "total_tokens": 399,
+      "cycles": 2,
+      "seconds": 1.4,
+      "tool_call_cap_fired": 0,
+      "error": null,
+      "rep": 1
+    },
+    {
+      "variant": "hook3",
+      "set": "held_out",
+      "question": "What aircraft is used on the Madrid to Lima route?",
+      "expected": [
+        "get_flight_details"
+      ],
+      "origin": "held_out_new",
+      "tool_called": "get_flight_details",
+      "all_tools_called": [
+        "get_flight_details"
+      ],
+      "correct": true,
+      "offered": 3,
+      "expected_was_offered": true,
+      "inputTokens": 365,
+      "outputTokens": 89,
+      "totalTokens": 454,
+      "total_tokens": 454,
+      "cycles": 2,
+      "seconds": 2.1,
+      "tool_call_cap_fired": 0,
+      "error": null,
+      "rep": 1
+    },
+    {
+      "variant": "hook3",
+      "set": "held_out",
+      "question": "Convert 300 dollars to pesos and tell me the current time in Mexico City",
+      "expected": [
+        "convert_currency",
+        "get_timezone"
+      ],
+      "origin": "held_out_new",
+      "tool_called": "convert_currency",
+      "all_tools_called": [
+        "convert_currency",
+        "get_timezone"
+      ],
+      "correct": true,
+      "offered": 3,
+      "expected_was_offered": true,
+      "inputTokens": 407,
+      "outputTokens": 81,
+      "totalTokens": 488,
+      "total_tokens": 488,
+      "cycles": 2,
+      "seconds": 1.7,
+      "tool_call_cap_fired": 0,
+      "error": null,
+      "rep": 1
+    },
+    {
+      "variant": "hook3",
+      "set": "held_out",
+      "question": "Do I need a visa for Brazil and which vaccines are required?",
+      "expected": [
+        "get_visa_requirements",
+        "get_vaccination_requirements"
+      ],
+      "origin": "held_out_new",
+      "tool_called": "get_visa_requirements",
+      "all_tools_called": [
+        "get_visa_requirements",
+        "get_vaccination_requirements"
+      ],
+      "correct": true,
+      "offered": 3,
+      "expected_was_offered": true,
+      "inputTokens": 431,
+      "outputTokens": 174,
+      "totalTokens": 605,
+      "total_tokens": 605,
+      "cycles": 2,
+      "seconds": 3.2,
+      "tool_call_cap_fired": 0,
+      "error": null,
+      "rep": 1
+    },
+    {
+      "variant": "hook3",
+      "set": "held_out",
+      "question": "Find hotels in Rome under 120 euros and rent a car there",
+      "expected": [
+        "search_hotels_by_budget",
+        "search_car_rentals"
+      ],
+      "origin": "held_out_new",
+      "tool_called": "compare_hotel_prices",
+      "all_tools_called": [
+        "compare_hotel_prices",
+        "get_hotel_contact"
+      ],
+      "correct": false,
+      "offered": 3,
+      "expected_was_offered": false,
+      "inputTokens": 389,
+      "outputTokens": 342,
+      "totalTokens": 731,
+      "total_tokens": 731,
+      "cycles": 2,
+      "seconds": 4.2,
+      "tool_call_cap_fired": 0,
+      "error": null,
+      "rep": 1
+    },
+    {
+      "variant": "hook3",
+      "set": "held_out",
+      "question": "Check if flight UA90 is delayed and tell me how many seats remain on it",
+      "expected": [
+        "get_flight_status",
+        "check_flight_availability"
+      ],
+      "origin": "held_out_new",
+      "tool_called": "get_flight_status",
+      "all_tools_called": [
+        "get_flight_status",
+        "check_flight_availability"
+      ],
+      "correct": true,
+      "offered": 3,
+      "expected_was_offered": true,
+      "inputTokens": 419,
+      "outputTokens": 114,
+      "totalTokens": 533,
+      "total_tokens": 533,
+      "cycles": 2,
+      "seconds": 2.1,
+      "tool_call_cap_fired": 0,
+      "error": null,
+      "rep": 1
+    },
+    {
+      "variant": "hook3",
+      "set": "held_out",
+      "question": "Cancel my reservation H-9001 and also cancel the flight ticket AB12CD",
+      "expected": [
+        "cancel_booking",
+        "cancel_flight"
+      ],
+      "origin": "held_out_new",
+      "tool_called": "cancel_booking",
+      "all_tools_called": [
+        "cancel_booking",
+        "cancel_flight"
+      ],
+      "correct": true,
+      "offered": 3,
+      "expected_was_offered": true,
+      "inputTokens": 391,
+      "outputTokens": 89,
+      "totalTokens": 480,
+      "total_tokens": 480,
+      "cycles": 2,
+      "seconds": 2.5,
+      "tool_call_cap_fired": 0,
+      "error": null,
+      "rep": 1
+    },
+    {
+      "variant": "hook3",
+      "set": "held_out",
+      "question": "Where can I get the best price for a hotel in Paris?",
+      "expected": [
+        "compare_hotel_prices",
+        "search_hotels_by_budget"
+      ],
+      "origin": "held_out_new",
+      "tool_called": "no tool called",
+      "all_tools_called": [],
+      "correct": false,
+      "offered": 3,
+      "expected_was_offered": false,
+      "inputTokens": 141,
+      "outputTokens": 229,
+      "totalTokens": 370,
+      "total_tokens": 370,
+      "cycles": 1,
+      "seconds": 3.9,
+      "tool_call_cap_fired": 0,
+      "error": null,
+      "rep": 1
+    },
+    {
+      "variant": "hook3",
+      "set": "held_out",
+      "question": "I'm worried about going to Kenya",
+      "expected": [
+        "get_travel_advisory",
+        "get_vaccination_requirements"
+      ],
+      "origin": "held_out_new",
+      "tool_called": "no tool called",
+      "all_tools_called": [],
+      "correct": false,
+      "offered": 3,
+      "expected_was_offered": false,
+      "inputTokens": 136,
+      "outputTokens": 37,
+      "totalTokens": 173,
+      "total_tokens": 173,
+      "cycles": 1,
+      "seconds": 1.1,
+      "tool_call_cap_fired": 0,
+      "error": null,
+      "rep": 1
+    },
+    {
+      "variant": "hook3",
+      "set": "held_out",
+      "question": "Is Lisbon a good place for dinner and what is open late?",
+      "expected": [
+        "get_restaurant_recommendations",
+        "get_points_of_interest"
+      ],
+      "origin": "held_out_new",
+      "tool_called": "no tool called",
+      "all_tools_called": [],
+      "correct": false,
+      "offered": 3,
+      "expected_was_offered": false,
+      "inputTokens": 152,
+      "outputTokens": 238,
+      "totalTokens": 390,
+      "total_tokens": 390,
+      "cycles": 1,
+      "seconds": 3.9,
+      "tool_call_cap_fired": 0,
+      "error": null,
+      "rep": 1
+    },
+    {
+      "variant": "hook5",
+      "set": "tuned",
+      "question": "Is flight AV204 delayed or on time today?",
+      "expected": [
+        "get_flight_status"
+      ],
+      "origin": "tuned",
+      "tool_called": "get_flight_status",
+      "all_tools_called": [
+        "get_flight_status"
+      ],
+      "correct": true,
+      "offered": 5,
+      "expected_was_offered": true,
+      "inputTokens": 465,
+      "outputTokens": 49,
+      "totalTokens": 514,
+      "total_tokens": 514,
+      "cycles": 2,
+      "seconds": 1.6,
+      "tool_call_cap_fired": 0,
+      "error": null,
+      "rep": 1
+    },
+    {
+      "variant": "hook5",
+      "set": "tuned",
+      "question": "How much is 200 USD in euros?",
+      "expected": [
+        "convert_currency"
+      ],
+      "origin": "tuned",
+      "tool_called": "convert_currency",
+      "all_tools_called": [
+        "convert_currency"
+      ],
+      "correct": true,
+      "offered": 5,
+      "expected_was_offered": true,
+      "inputTokens": 469,
+      "outputTokens": 62,
+      "totalTokens": 531,
+      "total_tokens": 531,
+      "cycles": 2,
+      "seconds": 1.9,
+      "tool_call_cap_fired": 0,
+      "error": null,
+      "rep": 1
+    },
+    {
+      "variant": "hook5",
+      "set": "tuned",
+      "question": "Do I need a visa to enter Japan with a Peruvian passport?",
+      "expected": [
+        "get_visa_requirements"
+      ],
+      "origin": "tuned",
+      "tool_called": "get_visa_requirements",
+      "all_tools_called": [
+        "get_visa_requirements"
+      ],
+      "correct": true,
+      "offered": 5,
+      "expected_was_offered": true,
+      "inputTokens": 488,
+      "outputTokens": 75,
+      "totalTokens": 563,
+      "total_tokens": 563,
+      "cycles": 2,
+      "seconds": 1.5,
+      "tool_call_cap_fired": 0,
+      "error": null,
+      "rep": 1
+    },
+    {
+      "variant": "hook5",
+      "set": "tuned",
+      "question": "Cancel my hotel reservation, the booking id is H-4471",
+      "expected": [
+        "cancel_booking"
+      ],
+      "origin": "tuned",
+      "tool_called": "cancel_booking",
+      "all_tools_called": [
+        "cancel_booking"
+      ],
+      "correct": true,
+      "offered": 5,
+      "expected_was_offered": true,
+      "inputTokens": 457,
+      "outputTokens": 51,
+      "totalTokens": 508,
+      "total_tokens": 508,
+      "cycles": 2,
+      "seconds": 1.7,
+      "tool_call_cap_fired": 0,
+      "error": null,
+      "rep": 1
+    },
+    {
+      "variant": "hook5",
+      "set": "tuned",
+      "question": "What do hotels in Lisbon cost per night, compare them",
+      "expected": [
+        "compare_hotel_prices"
+      ],
+      "origin": "tuned",
+      "tool_called": "compare_hotel_prices",
+      "all_tools_called": [
+        "compare_hotel_prices"
+      ],
+      "correct": true,
+      "offered": 5,
+      "expected_was_offered": true,
+      "inputTokens": 461,
+      "outputTokens": 91,
+      "totalTokens": 552,
+      "total_tokens": 552,
+      "cycles": 2,
+      "seconds": 1.9,
+      "tool_call_cap_fired": 0,
+      "error": null,
+      "rep": 1
+    },
+    {
+      "variant": "hook5",
+      "set": "tuned",
+      "question": "Which vaccines do I need before traveling to Kenya?",
+      "expected": [
+        "get_vaccination_requirements"
+      ],
+      "origin": "tuned",
+      "tool_called": "get_vaccination_requirements",
+      "all_tools_called": [
+        "get_vaccination_requirements"
+      ],
+      "correct": true,
+      "offered": 5,
+      "expected_was_offered": true,
+      "inputTokens": 497,
+      "outputTokens": 175,
+      "totalTokens": 672,
+      "total_tokens": 672,
+      "cycles": 2,
+      "seconds": 2.4,
+      "tool_call_cap_fired": 0,
+      "error": null,
+      "rep": 1
+    },
+    {
+      "variant": "hook5",
+      "set": "tuned",
+      "question": "What is the local time in Tokyo right now?",
+      "expected": [
+        "get_timezone"
+      ],
+      "origin": "tuned",
+      "tool_called": "get_timezone",
+      "all_tools_called": [
+        "get_timezone"
+      ],
+      "correct": true,
+      "offered": 5,
+      "expected_was_offered": true,
+      "inputTokens": 481,
+      "outputTokens": 62,
+      "totalTokens": 543,
+      "total_tokens": 543,
+      "cycles": 2,
+      "seconds": 1.7,
+      "tool_call_cap_fired": 0,
+      "error": null,
+      "rep": 1
+    },
+    {
+      "variant": "hook5",
+      "set": "tuned",
+      "question": "How many bags can I check on this airline?",
+      "expected": [
+        "get_baggage_allowance"
+      ],
+      "origin": "tuned",
+      "tool_called": "no tool called",
+      "all_tools_called": [],
+      "correct": false,
+      "offered": 5,
+      "expected_was_offered": true,
+      "inputTokens": 222,
+      "outputTokens": 18,
+      "totalTokens": 240,
+      "total_tokens": 240,
+      "cycles": 1,
+      "seconds": 0.7,
+      "tool_call_cap_fired": 0,
+      "error": null,
+      "rep": 1
+    },
+    {
+      "variant": "hook5",
+      "set": "tuned",
+      "question": "What is the emergency number in Italy?",
+      "expected": [
+        "get_emergency_numbers"
+      ],
+      "origin": "tuned",
+      "tool_called": "get_emergency_numbers",
+      "all_tools_called": [
+        "get_emergency_numbers"
+      ],
+      "correct": true,
+      "offered": 5,
+      "expected_was_offered": true,
+      "inputTokens": 487,
+      "outputTokens": 42,
+      "totalTokens": 529,
+      "total_tokens": 529,
+      "cycles": 2,
+      "seconds": 1.6,
+      "tool_call_cap_fired": 0,
+      "error": null,
+      "rep": 1
+    },
+    {
+      "variant": "hook5",
+      "set": "tuned",
+      "question": "Recommend somewhere to eat in Mexico City",
+      "expected": [
+        "get_restaurant_recommendations"
+      ],
+      "origin": "tuned",
+      "tool_called": "get_restaurant_recommendations",
+      "all_tools_called": [
+        "get_restaurant_recommendations"
+      ],
+      "correct": true,
+      "offered": 5,
+      "expected_was_offered": true,
+      "inputTokens": 483,
+      "outputTokens": 137,
+      "totalTokens": 620,
+      "total_tokens": 620,
+      "cycles": 2,
+      "seconds": 2.8,
+      "tool_call_cap_fired": 0,
+      "error": null,
+      "rep": 1
+    },
+    {
+      "variant": "hook5",
+      "set": "held_out",
+      "question": "Is there a rental car I can pick up in Denver for the weekend?",
+      "expected": [
+        "search_car_rentals"
+      ],
+      "origin": "held_out_v1",
+      "tool_called": "search_car_rentals",
+      "all_tools_called": [
+        "search_car_rentals"
+      ],
+      "correct": true,
+      "offered": 5,
+      "expected_was_offered": true,
+      "inputTokens": 522,
+      "outputTokens": 96,
+      "totalTokens": 618,
+      "total_tokens": 618,
+      "cycles": 2,
+      "seconds": 1.8,
+      "tool_call_cap_fired": 0,
+      "error": null,
+      "rep": 1
+    },
+    {
+      "variant": "hook5",
+      "set": "held_out",
+      "question": "How many yen is 50 pounds?",
+      "expected": [
+        "convert_currency"
+      ],
+      "origin": "held_out_v1",
+      "tool_called": "get_exchange_rate",
+      "all_tools_called": [
+        "get_exchange_rate"
+      ],
+      "correct": false,
+      "offered": 5,
+      "expected_was_offered": false,
+      "inputTokens": 486,
+      "outputTokens": 70,
+      "totalTokens": 556,
+      "total_tokens": 556,
+      "cycles": 2,
+      "seconds": 1.7,
+      "tool_call_cap_fired": 0,
+      "error": null,
+      "rep": 1
+    },
+    {
+      "variant": "hook5",
+      "set": "held_out",
+      "question": "What shots do I need for a trip to Brazil?",
+      "expected": [
+        "get_vaccination_requirements"
+      ],
+      "origin": "held_out_v1",
+      "tool_called": "get_visa_requirements",
+      "all_tools_called": [
+        "get_visa_requirements"
+      ],
+      "correct": false,
+      "offered": 5,
+      "expected_was_offered": false,
+      "inputTokens": 470,
+      "outputTokens": 168,
+      "totalTokens": 638,
+      "total_tokens": 638,
+      "cycles": 2,
+      "seconds": 2.6,
+      "tool_call_cap_fired": 0,
+      "error": null,
+      "rep": 1
+    },
+    {
+      "variant": "hook5",
+      "set": "held_out",
+      "question": "What is the phone number of Hotel Aurora in Porto?",
+      "expected": [
+        "get_hotel_contact"
+      ],
+      "origin": "held_out_v1",
+      "tool_called": "get_hotel_contact",
+      "all_tools_called": [
+        "get_hotel_contact"
+      ],
+      "correct": true,
+      "offered": 5,
+      "expected_was_offered": true,
+      "inputTokens": 489,
+      "outputTokens": 56,
+      "totalTokens": 545,
+      "total_tokens": 545,
+      "cycles": 2,
+      "seconds": 1.7,
+      "tool_call_cap_fired": 0,
+      "error": null,
+      "rep": 1
+    },
+    {
+      "variant": "hook5",
+      "set": "held_out",
+      "question": "Does my hotel allow dogs?",
+      "expected": [
+        "get_hotel_policies"
+      ],
+      "origin": "held_out_v1",
+      "tool_called": "no tool called",
+      "all_tools_called": [],
+      "correct": false,
+      "offered": 5,
+      "expected_was_offered": false,
+      "inputTokens": 197,
+      "outputTokens": 32,
+      "totalTokens": 229,
+      "total_tokens": 229,
+      "cycles": 1,
+      "seconds": 0.8,
+      "tool_call_cap_fired": 0,
+      "error": null,
+      "rep": 1
+    },
+    {
+      "variant": "hook5",
+      "set": "held_out",
+      "question": "What is the USD to CAD rate right now?",
+      "expected": [
+        "get_exchange_rate"
+      ],
+      "origin": "held_out_v1",
+      "tool_called": "get_exchange_rate",
+      "all_tools_called": [
+        "get_exchange_rate"
+      ],
+      "correct": true,
+      "offered": 5,
+      "expected_was_offered": true,
+      "inputTokens": 514,
+      "outputTokens": 58,
+      "totalTokens": 572,
+      "total_tokens": 572,
+      "cycles": 2,
+      "seconds": 1.4,
+      "tool_call_cap_fired": 0,
+      "error": null,
+      "rep": 1
+    },
+    {
+      "variant": "hook5",
+      "set": "held_out",
+      "question": "How many seats are left on flight LA800?",
+      "expected": [
+        "check_flight_availability"
+      ],
+      "origin": "held_out_v1",
+      "tool_called": "check_flight_availability",
+      "all_tools_called": [
+        "check_flight_availability"
+      ],
+      "correct": true,
+      "offered": 5,
+      "expected_was_offered": true,
+      "inputTokens": 470,
+      "outputTokens": 51,
+      "totalTokens": 521,
+      "total_tokens": 521,
+      "cycles": 2,
+      "seconds": 1.5,
+      "tool_call_cap_fired": 0,
+      "error": null,
+      "rep": 1
+    },
+    {
+      "variant": "hook5",
+      "set": "held_out",
+      "question": "What type of plane flies flight IB6500 and how long does it take?",
+      "expected": [
+        "get_flight_details"
+      ],
+      "origin": "held_out_v1",
+      "tool_called": "get_flight_details",
+      "all_tools_called": [
+        "get_flight_details"
+      ],
+      "correct": true,
+      "offered": 5,
+      "expected_was_offered": true,
+      "inputTokens": 485,
+      "outputTokens": 48,
+      "totalTokens": 533,
+      "total_tokens": 533,
+      "cycles": 2,
+      "seconds": 1.6,
+      "tool_call_cap_fired": 0,
+      "error": null,
+      "rep": 1
+    },
+    {
+      "variant": "hook5",
+      "set": "held_out",
+      "question": "Should I tip the waiter in Germany?",
+      "expected": [
+        "get_tipping_customs"
+      ],
+      "origin": "held_out_v1",
+      "tool_called": "no tool called",
+      "all_tools_called": [],
+      "correct": false,
+      "offered": 5,
+      "expected_was_offered": false,
+      "inputTokens": 227,
+      "outputTokens": 86,
+      "totalTokens": 313,
+      "total_tokens": 313,
+      "cycles": 1,
+      "seconds": 1.2,
+      "tool_call_cap_fired": 0,
+      "error": null,
+      "rep": 1
+    },
+    {
+      "variant": "hook5",
+      "set": "held_out",
+      "question": "Are there any places to stay in Barcelona that guests rate 4.5 or better?",
+      "expected": [
+        "search_hotels_by_rating"
+      ],
+      "origin": "held_out_new",
+      "tool_called": "check_hotel_availability",
+      "all_tools_called": [
+        "check_hotel_availability"
+      ],
+      "correct": false,
+      "offered": 5,
+      "expected_was_offered": false,
+      "inputTokens": 530,
+      "outputTokens": 59,
+      "totalTokens": 589,
+      "total_tokens": 589,
+      "cycles": 2,
+      "seconds": 1.6,
+      "tool_call_cap_fired": 0,
+      "error": null,
+      "rep": 1
+    },
+    {
+      "variant": "hook5",
+      "set": "held_out",
+      "question": "I can spend at most 90 euros a night, where can I sleep in Prague?",
+      "expected": [
+        "search_hotels_by_budget"
+      ],
+      "origin": "held_out_new",
+      "tool_called": "no tool called",
+      "all_tools_called": [],
+      "correct": false,
+      "offered": 5,
+      "expected_was_offered": false,
+      "inputTokens": 240,
+      "outputTokens": 88,
+      "totalTokens": 328,
+      "total_tokens": 328,
+      "cycles": 1,
+      "seconds": 1.1,
+      "tool_call_cap_fired": 0,
+      "error": null,
+      "rep": 1
+    },
+    {
+      "variant": "hook5",
+      "set": "held_out",
+      "question": "What do guests say about the Hotel Miramar?",
+      "expected": [
+        "get_hotel_reviews"
+      ],
+      "origin": "held_out_new",
+      "tool_called": "get_hotel_reviews",
+      "all_tools_called": [
+        "get_hotel_reviews"
+      ],
+      "correct": true,
+      "offered": 5,
+      "expected_was_offered": true,
+      "inputTokens": 455,
+      "outputTokens": 56,
+      "totalTokens": 511,
+      "total_tokens": 511,
+      "cycles": 2,
+      "seconds": 2.1,
+      "tool_call_cap_fired": 0,
+      "error": null,
+      "rep": 1
+    },
+    {
+      "variant": "hook5",
+      "set": "held_out",
+      "question": "Does the Grand Plaza still have a room on March 3rd?",
+      "expected": [
+        "check_hotel_availability"
+      ],
+      "origin": "held_out_new",
+      "tool_called": "check_hotel_availability",
+      "all_tools_called": [
+        "check_hotel_availability"
+      ],
+      "correct": true,
+      "offered": 5,
+      "expected_was_offered": true,
+      "inputTokens": 510,
+      "outputTokens": 62,
+      "totalTokens": 572,
+      "total_tokens": 572,
+      "cycles": 2,
+      "seconds": 1.6,
+      "tool_call_cap_fired": 0,
+      "error": null,
+      "rep": 1
+    },
+    {
+      "variant": "hook5",
+      "set": "held_out",
+      "question": "I need to move my reservation H-2210 two days later",
+      "expected": [
+        "modify_booking"
+      ],
+      "origin": "held_out_new",
+      "tool_called": "modify_booking",
+      "all_tools_called": [
+        "modify_booking"
+      ],
+      "correct": true,
+      "offered": 5,
+      "expected_was_offered": true,
+      "inputTokens": 499,
+      "outputTokens": 51,
+      "totalTokens": 550,
+      "total_tokens": 550,
+      "cycles": 2,
+      "seconds": 1.5,
+      "tool_call_cap_fired": 0,
+      "error": null,
+      "rep": 1
+    },
+    {
+      "variant": "hook5",
+      "set": "held_out",
+      "question": "Find me a plane from Lima to Madrid next Friday",
+      "expected": [
+        "search_flights"
+      ],
+      "origin": "held_out_new",
+      "tool_called": "no tool called",
+      "all_tools_called": [],
+      "correct": false,
+      "offered": 5,
+      "expected_was_offered": false,
+      "inputTokens": 219,
+      "outputTokens": 68,
+      "totalTokens": 287,
+      "total_tokens": 287,
+      "cycles": 1,
+      "seconds": 1.4,
+      "tool_call_cap_fired": 0,
+      "error": null,
+      "rep": 1
+    },
+    {
+      "variant": "hook5",
+      "set": "held_out",
+      "question": "Which is the cheapest airline for Bogota to Miami?",
+      "expected": [
+        "get_flight_prices"
+      ],
+      "origin": "held_out_new",
+      "tool_called": "no tool called",
+      "all_tools_called": [],
+      "correct": false,
+      "offered": 5,
+      "expected_was_offered": false,
+      "inputTokens": 216,
+      "outputTokens": 68,
+      "totalTokens": 284,
+      "total_tokens": 284,
+      "cycles": 1,
+      "seconds": 1.3,
+      "tool_call_cap_fired": 0,
+      "error": null,
+      "rep": 1
+    },
+    {
+      "variant": "hook5",
+      "set": "held_out",
+      "question": "Please buy a ticket for Maria Lopez on flight IB6500 tomorrow",
+      "expected": [
+        "book_flight"
+      ],
+      "origin": "held_out_new",
+      "tool_called": "book_flight",
+      "all_tools_called": [
+        "book_flight"
+      ],
+      "correct": true,
+      "offered": 5,
+      "expected_was_offered": true,
+      "inputTokens": 488,
+      "outputTokens": 55,
+      "totalTokens": 543,
+      "total_tokens": 543,
+      "cycles": 2,
+      "seconds": 1.5,
+      "tool_call_cap_fired": 0,
+      "error": null,
+      "rep": 1
+    },
+    {
+      "variant": "hook5",
+      "set": "held_out",
+      "question": "I can't travel anymore, drop my ticket for booking AB12CD",
+      "expected": [
+        "cancel_flight"
+      ],
+      "origin": "held_out_new",
+      "tool_called": "cancel_flight",
+      "all_tools_called": [
+        "cancel_flight"
+      ],
+      "correct": true,
+      "offered": 5,
+      "expected_was_offered": true,
+      "inputTokens": 448,
+      "outputTokens": 48,
+      "totalTokens": 496,
+      "total_tokens": 496,
+      "cycles": 2,
+      "seconds": 1.4,
+      "tool_call_cap_fired": 0,
+      "error": null,
+      "rep": 1
+    },
+    {
+      "variant": "hook5",
+      "set": "held_out",
+      "question": "Reserve a compact car in Rome from June 5 to June 9",
+      "expected": [
+        "book_car_rental"
+      ],
+      "origin": "held_out_new",
+      "tool_called": "no tool called",
+      "all_tools_called": [],
+      "correct": false,
+      "offered": 5,
+      "expected_was_offered": false,
+      "inputTokens": 231,
+      "outputTokens": 46,
+      "totalTokens": 277,
+      "total_tokens": 277,
+      "cycles": 1,
+      "seconds": 0.9,
+      "tool_call_cap_fired": 0,
+      "error": null,
+      "rep": 1
+    },
+    {
+      "variant": "hook5",
+      "set": "held_out",
+      "question": "How do I get around Berlin without a car, is there a metro?",
+      "expected": [
+        "get_public_transport"
+      ],
+      "origin": "held_out_new",
+      "tool_called": "no tool called",
+      "all_tools_called": [],
+      "correct": false,
+      "offered": 5,
+      "expected_was_offered": false,
+      "inputTokens": 225,
+      "outputTokens": 279,
+      "totalTokens": 504,
+      "total_tokens": 504,
+      "cycles": 1,
+      "seconds": 2.5,
+      "tool_call_cap_fired": 0,
+      "error": null,
+      "rep": 1
+    },
+    {
+      "variant": "hook5",
+      "set": "held_out",
+      "question": "About how much would a cab from the airport to downtown Chicago cost?",
+      "expected": [
+        "estimate_taxi_fare"
+      ],
+      "origin": "held_out_new",
+      "tool_called": "no tool called",
+      "all_tools_called": [],
+      "correct": false,
+      "offered": 5,
+      "expected_was_offered": false,
+      "inputTokens": 237,
+      "outputTokens": 73,
+      "totalTokens": 310,
+      "total_tokens": 310,
+      "cycles": 1,
+      "seconds": 1.0,
+      "tool_call_cap_fired": 0,
+      "error": null,
+      "rep": 1
+    },
+    {
+      "variant": "hook5",
+      "set": "held_out",
+      "question": "Is it safe to visit Egypt right now according to the government?",
+      "expected": [
+        "get_travel_advisory"
+      ],
+      "origin": "held_out_new",
+      "tool_called": "get_travel_advisory",
+      "all_tools_called": [
+        "get_travel_advisory"
+      ],
+      "correct": true,
+      "offered": 5,
+      "expected_was_offered": true,
+      "inputTokens": 505,
+      "outputTokens": 61,
+      "totalTokens": 566,
+      "total_tokens": 566,
+      "cycles": 2,
+      "seconds": 2.1,
+      "tool_call_cap_fired": 0,
+      "error": null,
+      "rep": 1
+    },
+    {
+      "variant": "hook5",
+      "set": "held_out",
+      "question": "What should I see in Kyoto in two days?",
+      "expected": [
+        "get_points_of_interest"
+      ],
+      "origin": "held_out_new",
+      "tool_called": "no tool called",
+      "all_tools_called": [],
+      "correct": false,
+      "offered": 5,
+      "expected_was_offered": false,
+      "inputTokens": 214,
+      "outputTokens": 448,
+      "totalTokens": 662,
+      "total_tokens": 662,
+      "cycles": 1,
+      "seconds": 4.6,
+      "tool_call_cap_fired": 0,
+      "error": null,
+      "rep": 1
+    },
+    {
+      "variant": "hook5",
+      "set": "held_out",
+      "question": "How do I say 'where is the bathroom' in Italian?",
+      "expected": [
+        "translate_phrase"
+      ],
+      "origin": "held_out_new",
+      "tool_called": "no tool called",
+      "all_tools_called": [],
+      "correct": false,
+      "offered": 5,
+      "expected_was_offered": false,
+      "inputTokens": 219,
+      "outputTokens": 23,
+      "totalTokens": 242,
+      "total_tokens": 242,
+      "cycles": 1,
+      "seconds": 0.8,
+      "tool_call_cap_fired": 0,
+      "error": null,
+      "rep": 1
+    },
+    {
+      "variant": "hook5",
+      "set": "held_out",
+      "question": "Add up flights 800, hotel 600 and food 300 and tell me what the whole trip should cost",
+      "expected": [
+        "estimate_trip_budget"
+      ],
+      "origin": "held_out_new",
+      "tool_called": "no tool called",
+      "all_tools_called": [],
+      "correct": false,
+      "offered": 5,
+      "expected_was_offered": false,
+      "inputTokens": 235,
+      "outputTokens": 68,
+      "totalTokens": 303,
+      "total_tokens": 303,
+      "cycles": 1,
+      "seconds": 1.4,
+      "tool_call_cap_fired": 0,
+      "error": null,
+      "rep": 1
+    },
+    {
+      "variant": "hook5",
+      "set": "held_out",
+      "question": "Will my passport be enough to get into Thailand or do I need paperwork first?",
+      "expected": [
+        "get_visa_requirements"
+      ],
+      "origin": "held_out_new",
+      "tool_called": "get_visa_requirements",
+      "all_tools_called": [
+        "get_visa_requirements"
+      ],
+      "correct": true,
+      "offered": 5,
+      "expected_was_offered": true,
+      "inputTokens": 524,
+      "outputTokens": 68,
+      "totalTokens": 592,
+      "total_tokens": 592,
+      "cycles": 2,
+      "seconds": 1.9,
+      "tool_call_cap_fired": 0,
+      "error": null,
+      "rep": 1
+    },
+    {
+      "variant": "hook5",
+      "set": "held_out",
+      "question": "Who do I call if something goes wrong in Spain?",
+      "expected": [
+        "get_emergency_numbers"
+      ],
+      "origin": "held_out_new",
+      "tool_called": "no tool called",
+      "all_tools_called": [],
+      "correct": false,
+      "offered": 5,
+      "expected_was_offered": false,
+      "inputTokens": 214,
+      "outputTokens": 116,
+      "totalTokens": 330,
+      "total_tokens": 330,
+      "cycles": 1,
+      "seconds": 1.6,
+      "tool_call_cap_fired": 0,
+      "error": null,
+      "rep": 1
+    },
+    {
+      "variant": "hook5",
+      "set": "held_out",
+      "question": "Is my flight AA100 on schedule?",
+      "expected": [
+        "get_flight_status"
+      ],
+      "origin": "held_out_new",
+      "tool_called": "get_flight_status",
+      "all_tools_called": [
+        "get_flight_status"
+      ],
+      "correct": true,
+      "offered": 5,
+      "expected_was_offered": true,
+      "inputTokens": 467,
+      "outputTokens": 50,
+      "totalTokens": 517,
+      "total_tokens": 517,
+      "cycles": 2,
+      "seconds": 1.6,
+      "tool_call_cap_fired": 0,
+      "error": null,
+      "rep": 1
+    },
+    {
+      "variant": "hook5",
+      "set": "held_out",
+      "question": "Can I bring a stroller and two suitcases on LATAM without paying extra?",
+      "expected": [
+        "get_baggage_allowance"
+      ],
+      "origin": "held_out_new",
+      "tool_called": "get_visa_requirements",
+      "all_tools_called": [
+        "get_visa_requirements"
+      ],
+      "correct": false,
+      "offered": 5,
+      "expected_was_offered": false,
+      "inputTokens": 514,
+      "outputTokens": 86,
+      "totalTokens": 600,
+      "total_tokens": 600,
+      "cycles": 2,
+      "seconds": 1.7,
+      "tool_call_cap_fired": 0,
+      "error": null,
+      "rep": 1
+    },
+    {
+      "variant": "hook5",
+      "set": "held_out",
+      "question": "What time can I check in at Hotel Aurora and what happens if I cancel?",
+      "expected": [
+        "get_hotel_policies"
+      ],
+      "origin": "held_out_new",
+      "tool_called": "get_hotel_policies",
+      "all_tools_called": [
+        "get_hotel_policies",
+        "check_hotel_availability"
+      ],
+      "correct": true,
+      "offered": 5,
+      "expected_was_offered": true,
+      "inputTokens": 539,
+      "outputTokens": 137,
+      "totalTokens": 676,
+      "total_tokens": 676,
+      "cycles": 2,
+      "seconds": 2.2,
+      "tool_call_cap_fired": 0,
+      "error": null,
+      "rep": 1
+    },
+    {
+      "variant": "hook5",
+      "set": "held_out",
+      "question": "Is 25 percent too much to leave as a gratuity in Canada?",
+      "expected": [
+        "get_tipping_customs"
+      ],
+      "origin": "held_out_new",
+      "tool_called": "no tool called",
+      "all_tools_called": [],
+      "correct": false,
+      "offered": 5,
+      "expected_was_offered": false,
+      "inputTokens": 227,
+      "outputTokens": 83,
+      "totalTokens": 310,
+      "total_tokens": 310,
+      "cycles": 1,
+      "seconds": 1.7,
+      "tool_call_cap_fired": 0,
+      "error": null,
+      "rep": 1
+    },
+    {
+      "variant": "hook5",
+      "set": "held_out",
+      "question": "What is the euro worth in Japanese yen at the moment?",
+      "expected": [
+        "get_exchange_rate"
+      ],
+      "origin": "held_out_new",
+      "tool_called": "get_exchange_rate",
+      "all_tools_called": [
+        "get_exchange_rate"
+      ],
+      "correct": true,
+      "offered": 5,
+      "expected_was_offered": true,
+      "inputTokens": 496,
+      "outputTokens": 52,
+      "totalTokens": 548,
+      "total_tokens": 548,
+      "cycles": 2,
+      "seconds": 2.0,
+      "tool_call_cap_fired": 0,
+      "error": null,
+      "rep": 1
+    },
+    {
+      "variant": "hook5",
+      "set": "held_out",
+      "question": "What aircraft is used on the Madrid to Lima route?",
+      "expected": [
+        "get_flight_details"
+      ],
+      "origin": "held_out_new",
+      "tool_called": "get_flight_details",
+      "all_tools_called": [
+        "get_flight_details"
+      ],
+      "correct": true,
+      "offered": 5,
+      "expected_was_offered": true,
+      "inputTokens": 527,
+      "outputTokens": 75,
+      "totalTokens": 602,
+      "total_tokens": 602,
+      "cycles": 2,
+      "seconds": 1.7,
+      "tool_call_cap_fired": 0,
+      "error": null,
+      "rep": 1
+    },
+    {
+      "variant": "hook5",
+      "set": "held_out",
+      "question": "Convert 300 dollars to pesos and tell me the current time in Mexico City",
+      "expected": [
+        "convert_currency",
+        "get_timezone"
+      ],
+      "origin": "held_out_new",
+      "tool_called": "convert_currency",
+      "all_tools_called": [
+        "convert_currency",
+        "get_timezone"
+      ],
+      "correct": true,
+      "offered": 5,
+      "expected_was_offered": true,
+      "inputTokens": 535,
+      "outputTokens": 81,
+      "totalTokens": 616,
+      "total_tokens": 616,
+      "cycles": 2,
+      "seconds": 2.0,
+      "tool_call_cap_fired": 0,
+      "error": null,
+      "rep": 1
+    },
+    {
+      "variant": "hook5",
+      "set": "held_out",
+      "question": "Do I need a visa for Brazil and which vaccines are required?",
+      "expected": [
+        "get_visa_requirements",
+        "get_vaccination_requirements"
+      ],
+      "origin": "held_out_new",
+      "tool_called": "get_visa_requirements",
+      "all_tools_called": [
+        "get_visa_requirements",
+        "get_vaccination_requirements"
+      ],
+      "correct": true,
+      "offered": 5,
+      "expected_was_offered": true,
+      "inputTokens": 561,
+      "outputTokens": 174,
+      "totalTokens": 735,
+      "total_tokens": 735,
+      "cycles": 2,
+      "seconds": 2.8,
+      "tool_call_cap_fired": 0,
+      "error": null,
+      "rep": 1
+    },
+    {
+      "variant": "hook5",
+      "set": "held_out",
+      "question": "Find hotels in Rome under 120 euros and rent a car there",
+      "expected": [
+        "search_hotels_by_budget",
+        "search_car_rentals"
+      ],
+      "origin": "held_out_new",
+      "tool_called": "compare_hotel_prices",
+      "all_tools_called": [
+        "compare_hotel_prices",
+        "book_car_rental"
+      ],
+      "correct": false,
+      "offered": 5,
+      "expected_was_offered": false,
+      "inputTokens": 773,
+      "outputTokens": 155,
+      "totalTokens": 928,
+      "total_tokens": 928,
+      "cycles": 3,
+      "seconds": 2.5,
+      "tool_call_cap_fired": 0,
+      "error": null,
+      "rep": 1
+    },
+    {
+      "variant": "hook5",
+      "set": "held_out",
+      "question": "Check if flight UA90 is delayed and tell me how many seats remain on it",
+      "expected": [
+        "get_flight_status",
+        "check_flight_availability"
+      ],
+      "origin": "held_out_new",
+      "tool_called": "get_flight_status",
+      "all_tools_called": [
+        "get_flight_status",
+        "check_flight_availability"
+      ],
+      "correct": true,
+      "offered": 5,
+      "expected_was_offered": true,
+      "inputTokens": 549,
+      "outputTokens": 102,
+      "totalTokens": 651,
+      "total_tokens": 651,
+      "cycles": 2,
+      "seconds": 2.3,
+      "tool_call_cap_fired": 0,
+      "error": null,
+      "rep": 1
+    },
+    {
+      "variant": "hook5",
+      "set": "held_out",
+      "question": "Cancel my reservation H-9001 and also cancel the flight ticket AB12CD",
+      "expected": [
+        "cancel_booking",
+        "cancel_flight"
+      ],
+      "origin": "held_out_new",
+      "tool_called": "cancel_booking",
+      "all_tools_called": [
+        "cancel_booking",
+        "cancel_flight"
+      ],
+      "correct": true,
+      "offered": 5,
+      "expected_was_offered": true,
+      "inputTokens": 529,
+      "outputTokens": 89,
+      "totalTokens": 618,
+      "total_tokens": 618,
+      "cycles": 2,
+      "seconds": 1.9,
+      "tool_call_cap_fired": 0,
+      "error": null,
+      "rep": 1
+    },
+    {
+      "variant": "hook5",
+      "set": "held_out",
+      "question": "Where can I get the best price for a hotel in Paris?",
+      "expected": [
+        "compare_hotel_prices",
+        "search_hotels_by_budget"
+      ],
+      "origin": "held_out_new",
+      "tool_called": "compare_hotel_prices",
+      "all_tools_called": [
+        "compare_hotel_prices"
+      ],
+      "correct": true,
+      "offered": 5,
+      "expected_was_offered": true,
+      "inputTokens": 463,
+      "outputTokens": 90,
+      "totalTokens": 553,
+      "total_tokens": 553,
+      "cycles": 2,
+      "seconds": 1.7,
+      "tool_call_cap_fired": 0,
+      "error": null,
+      "rep": 1
+    },
+    {
+      "variant": "hook5",
+      "set": "held_out",
+      "question": "I'm worried about going to Kenya",
+      "expected": [
+        "get_travel_advisory",
+        "get_vaccination_requirements"
+      ],
+      "origin": "held_out_new",
+      "tool_called": "no tool called",
+      "all_tools_called": [],
+      "correct": false,
+      "offered": 5,
+      "expected_was_offered": false,
+      "inputTokens": 203,
+      "outputTokens": 37,
+      "totalTokens": 240,
+      "total_tokens": 240,
+      "cycles": 1,
+      "seconds": 0.9,
+      "tool_call_cap_fired": 0,
+      "error": null,
+      "rep": 1
+    },
+    {
+      "variant": "hook5",
+      "set": "held_out",
+      "question": "Is Lisbon a good place for dinner and what is open late?",
+      "expected": [
+        "get_restaurant_recommendations",
+        "get_points_of_interest"
+      ],
+      "origin": "held_out_new",
+      "tool_called": "no tool called",
+      "all_tools_called": [],
+      "correct": false,
+      "offered": 5,
+      "expected_was_offered": false,
+      "inputTokens": 219,
+      "outputTokens": 246,
+      "totalTokens": 465,
+      "total_tokens": 465,
+      "cycles": 1,
+      "seconds": 2.9,
+      "tool_call_cap_fired": 0,
+      "error": null,
+      "rep": 1
+    },
+    {
+      "variant": "hook3fb",
+      "set": "tuned",
+      "question": "Is flight AV204 delayed or on time today?",
+      "expected": [
+        "get_flight_status"
+      ],
+      "origin": "tuned",
+      "tool_called": "get_flight_status",
+      "all_tools_called": [
+        "get_flight_status"
+      ],
+      "correct": true,
+      "offered": 3,
+      "expected_was_offered": true,
+      "inputTokens": 347,
+      "outputTokens": 49,
+      "totalTokens": 396,
+      "total_tokens": 396,
+      "cycles": 2,
+      "seconds": 1.2,
+      "tool_call_cap_fired": 0,
+      "error": null,
+      "rep": 1,
+      "fell_back": false
+    },
+    {
+      "variant": "hook3fb",
+      "set": "tuned",
+      "question": "How much is 200 USD in euros?",
+      "expected": [
+        "convert_currency"
+      ],
+      "origin": "tuned",
+      "tool_called": "convert_currency",
+      "all_tools_called": [
+        "convert_currency"
+      ],
+      "correct": true,
+      "offered": 33,
+      "expected_was_offered": true,
+      "inputTokens": 2379,
+      "outputTokens": 47,
+      "totalTokens": 2426,
+      "total_tokens": 2426,
+      "cycles": 2,
+      "seconds": 1.5,
+      "tool_call_cap_fired": 0,
+      "error": null,
+      "rep": 1,
+      "fell_back": true
+    },
+    {
+      "variant": "hook3fb",
+      "set": "tuned",
+      "question": "Do I need a visa to enter Japan with a Peruvian passport?",
+      "expected": [
+        "get_visa_requirements"
+      ],
+      "origin": "tuned",
+      "tool_called": "get_visa_requirements",
+      "all_tools_called": [
+        "get_visa_requirements"
+      ],
+      "correct": true,
+      "offered": 3,
+      "expected_was_offered": true,
+      "inputTokens": 362,
+      "outputTokens": 78,
+      "totalTokens": 440,
+      "total_tokens": 440,
+      "cycles": 2,
+      "seconds": 2.2,
+      "tool_call_cap_fired": 0,
+      "error": null,
+      "rep": 1,
+      "fell_back": false
+    },
+    {
+      "variant": "hook3fb",
+      "set": "tuned",
+      "question": "Cancel my hotel reservation, the booking id is H-4471",
+      "expected": [
+        "cancel_booking"
+      ],
+      "origin": "tuned",
+      "tool_called": "cancel_booking",
+      "all_tools_called": [
+        "cancel_booking"
+      ],
+      "correct": true,
+      "offered": 3,
+      "expected_was_offered": true,
+      "inputTokens": 335,
+      "outputTokens": 52,
+      "totalTokens": 387,
+      "total_tokens": 387,
+      "cycles": 2,
+      "seconds": 1.7,
+      "tool_call_cap_fired": 0,
+      "error": null,
+      "rep": 1,
+      "fell_back": false
+    },
+    {
+      "variant": "hook3fb",
+      "set": "tuned",
+      "question": "What do hotels in Lisbon cost per night, compare them",
+      "expected": [
+        "compare_hotel_prices"
+      ],
+      "origin": "tuned",
+      "tool_called": "compare_hotel_prices",
+      "all_tools_called": [
+        "compare_hotel_prices"
+      ],
+      "correct": true,
+      "offered": 3,
+      "expected_was_offered": true,
+      "inputTokens": 323,
+      "outputTokens": 121,
+      "totalTokens": 444,
+      "total_tokens": 444,
+      "cycles": 2,
+      "seconds": 3.2,
+      "tool_call_cap_fired": 0,
+      "error": null,
+      "rep": 1,
+      "fell_back": false
+    },
+    {
+      "variant": "hook3fb",
+      "set": "tuned",
+      "question": "Which vaccines do I need before traveling to Kenya?",
+      "expected": [
+        "get_vaccination_requirements"
+      ],
+      "origin": "tuned",
+      "tool_called": "get_vaccination_requirements",
+      "all_tools_called": [
+        "get_vaccination_requirements"
+      ],
+      "correct": true,
+      "offered": 33,
+      "expected_was_offered": true,
+      "inputTokens": 2389,
+      "outputTokens": 184,
+      "totalTokens": 2573,
+      "total_tokens": 2573,
+      "cycles": 2,
+      "seconds": 2.7,
+      "tool_call_cap_fired": 0,
+      "error": null,
+      "rep": 1,
+      "fell_back": true
+    },
+    {
+      "variant": "hook3fb",
+      "set": "tuned",
+      "question": "What is the local time in Tokyo right now?",
+      "expected": [
+        "get_timezone"
+      ],
+      "origin": "tuned",
+      "tool_called": "get_timezone",
+      "all_tools_called": [
+        "get_timezone"
+      ],
+      "correct": true,
+      "offered": 33,
+      "expected_was_offered": true,
+      "inputTokens": 2375,
+      "outputTokens": 60,
+      "totalTokens": 2435,
+      "total_tokens": 2435,
+      "cycles": 2,
+      "seconds": 1.6,
+      "tool_call_cap_fired": 0,
+      "error": null,
+      "rep": 1,
+      "fell_back": true
+    },
+    {
+      "variant": "hook3fb",
+      "set": "tuned",
+      "question": "How many bags can I check on this airline?",
+      "expected": [
+        "get_baggage_allowance"
+      ],
+      "origin": "tuned",
+      "tool_called": "no tool called",
+      "all_tools_called": [],
+      "correct": false,
+      "offered": 33,
+      "expected_was_offered": true,
+      "inputTokens": 1167,
+      "outputTokens": 15,
+      "totalTokens": 1182,
+      "total_tokens": 1182,
+      "cycles": 1,
+      "seconds": 0.8,
+      "tool_call_cap_fired": 0,
+      "error": null,
+      "rep": 1,
+      "fell_back": true
+    },
+    {
+      "variant": "hook3fb",
+      "set": "tuned",
+      "question": "What is the emergency number in Italy?",
+      "expected": [
+        "get_emergency_numbers"
+      ],
+      "origin": "tuned",
+      "tool_called": "get_emergency_numbers",
+      "all_tools_called": [
+        "get_emergency_numbers"
+      ],
+      "correct": true,
+      "offered": 3,
+      "expected_was_offered": true,
+      "inputTokens": 355,
+      "outputTokens": 42,
+      "totalTokens": 397,
+      "total_tokens": 397,
+      "cycles": 2,
+      "seconds": 1.5,
+      "tool_call_cap_fired": 0,
+      "error": null,
+      "rep": 1,
+      "fell_back": false
+    },
+    {
+      "variant": "hook3fb",
+      "set": "tuned",
+      "question": "Recommend somewhere to eat in Mexico City",
+      "expected": [
+        "get_restaurant_recommendations"
+      ],
+      "origin": "tuned",
+      "tool_called": "get_restaurant_recommendations",
+      "all_tools_called": [
+        "get_restaurant_recommendations"
+      ],
+      "correct": true,
+      "offered": 3,
+      "expected_was_offered": true,
+      "inputTokens": 341,
+      "outputTokens": 133,
+      "totalTokens": 474,
+      "total_tokens": 474,
+      "cycles": 2,
+      "seconds": 3.0,
+      "tool_call_cap_fired": 0,
+      "error": null,
+      "rep": 1,
+      "fell_back": false
+    },
+    {
+      "variant": "hook3fb",
+      "set": "held_out",
+      "question": "Is there a rental car I can pick up in Denver for the weekend?",
+      "expected": [
+        "search_car_rentals"
+      ],
+      "origin": "held_out_v1",
+      "tool_called": "search_car_rentals",
+      "all_tools_called": [
+        "search_car_rentals"
+      ],
+      "correct": true,
+      "offered": 3,
+      "expected_was_offered": true,
+      "inputTokens": 354,
+      "outputTokens": 77,
+      "totalTokens": 431,
+      "total_tokens": 431,
+      "cycles": 2,
+      "seconds": 1.7,
+      "tool_call_cap_fired": 0,
+      "error": null,
+      "rep": 1,
+      "fell_back": false
+    },
+    {
+      "variant": "hook3fb",
+      "set": "held_out",
+      "question": "How many yen is 50 pounds?",
+      "expected": [
+        "convert_currency"
+      ],
+      "origin": "held_out_v1",
+      "tool_called": "convert_currency",
+      "all_tools_called": [
+        "convert_currency"
+      ],
+      "correct": true,
+      "offered": 33,
+      "expected_was_offered": true,
+      "inputTokens": 2379,
+      "outputTokens": 59,
+      "totalTokens": 2438,
+      "total_tokens": 2438,
+      "cycles": 2,
+      "seconds": 1.7,
+      "tool_call_cap_fired": 0,
+      "error": null,
+      "rep": 1,
+      "fell_back": true
+    },
+    {
+      "variant": "hook3fb",
+      "set": "held_out",
+      "question": "What shots do I need for a trip to Brazil?",
+      "expected": [
+        "get_vaccination_requirements"
+      ],
+      "origin": "held_out_v1",
+      "tool_called": "get_vaccination_requirements",
+      "all_tools_called": [
+        "get_vaccination_requirements"
+      ],
+      "correct": true,
+      "offered": 33,
+      "expected_was_offered": true,
+      "inputTokens": 2389,
+      "outputTokens": 274,
+      "totalTokens": 2663,
+      "total_tokens": 2663,
+      "cycles": 2,
+      "seconds": 4.2,
+      "tool_call_cap_fired": 0,
+      "error": null,
+      "rep": 1,
+      "fell_back": true
+    },
+    {
+      "variant": "hook3fb",
+      "set": "held_out",
+      "question": "What is the phone number of Hotel Aurora in Porto?",
+      "expected": [
+        "get_hotel_contact"
+      ],
+      "origin": "held_out_v1",
+      "tool_called": "get_hotel_contact",
+      "all_tools_called": [
+        "get_hotel_contact"
+      ],
+      "correct": true,
+      "offered": 3,
+      "expected_was_offered": true,
+      "inputTokens": 353,
+      "outputTokens": 56,
+      "totalTokens": 409,
+      "total_tokens": 409,
+      "cycles": 2,
+      "seconds": 1.5,
+      "tool_call_cap_fired": 0,
+      "error": null,
+      "rep": 1,
+      "fell_back": false
+    },
+    {
+      "variant": "hook3fb",
+      "set": "held_out",
+      "question": "Does my hotel allow dogs?",
+      "expected": [
+        "get_hotel_policies"
+      ],
+      "origin": "held_out_v1",
+      "tool_called": "no tool called",
+      "all_tools_called": [],
+      "correct": false,
+      "offered": 33,
+      "expected_was_offered": true,
+      "inputTokens": 1163,
+      "outputTokens": 15,
+      "totalTokens": 1178,
+      "total_tokens": 1178,
+      "cycles": 1,
+      "seconds": 0.6,
+      "tool_call_cap_fired": 0,
+      "error": null,
+      "rep": 1,
+      "fell_back": true
+    },
+    {
+      "variant": "hook3fb",
+      "set": "held_out",
+      "question": "What is the USD to CAD rate right now?",
+      "expected": [
+        "get_exchange_rate"
+      ],
+      "origin": "held_out_v1",
+      "tool_called": "get_exchange_rate",
+      "all_tools_called": [
+        "get_exchange_rate"
+      ],
+      "correct": true,
+      "offered": 33,
+      "expected_was_offered": true,
+      "inputTokens": 2382,
+      "outputTokens": 52,
+      "totalTokens": 2434,
+      "total_tokens": 2434,
+      "cycles": 2,
+      "seconds": 1.3,
+      "tool_call_cap_fired": 0,
+      "error": null,
+      "rep": 1,
+      "fell_back": true
+    },
+    {
+      "variant": "hook3fb",
+      "set": "held_out",
+      "question": "How many seats are left on flight LA800?",
+      "expected": [
+        "check_flight_availability"
+      ],
+      "origin": "held_out_v1",
+      "tool_called": "check_flight_availability",
+      "all_tools_called": [
+        "check_flight_availability"
+      ],
+      "correct": true,
+      "offered": 3,
+      "expected_was_offered": true,
+      "inputTokens": 328,
+      "outputTokens": 51,
+      "totalTokens": 379,
+      "total_tokens": 379,
+      "cycles": 2,
+      "seconds": 1.6,
+      "tool_call_cap_fired": 0,
+      "error": null,
+      "rep": 1,
+      "fell_back": false
+    },
+    {
+      "variant": "hook3fb",
+      "set": "held_out",
+      "question": "What type of plane flies flight IB6500 and how long does it take?",
+      "expected": [
+        "get_flight_details"
+      ],
+      "origin": "held_out_v1",
+      "tool_called": "get_flight_details",
+      "all_tools_called": [
+        "get_flight_details"
+      ],
+      "correct": true,
+      "offered": 3,
+      "expected_was_offered": true,
+      "inputTokens": 339,
+      "outputTokens": 61,
+      "totalTokens": 400,
+      "total_tokens": 400,
+      "cycles": 2,
+      "seconds": 1.3,
+      "tool_call_cap_fired": 0,
+      "error": null,
+      "rep": 1,
+      "fell_back": false
+    },
+    {
+      "variant": "hook3fb",
+      "set": "held_out",
+      "question": "Should I tip the waiter in Germany?",
+      "expected": [
+        "get_tipping_customs"
+      ],
+      "origin": "held_out_v1",
+      "tool_called": "get_tipping_customs",
+      "all_tools_called": [
+        "get_tipping_customs"
+      ],
+      "correct": true,
+      "offered": 33,
+      "expected_was_offered": true,
+      "inputTokens": 2380,
+      "outputTokens": 83,
+      "totalTokens": 2463,
+      "total_tokens": 2463,
+      "cycles": 2,
+      "seconds": 1.7,
+      "tool_call_cap_fired": 0,
+      "error": null,
+      "rep": 1,
+      "fell_back": true
+    },
+    {
+      "variant": "hook3fb",
+      "set": "held_out",
+      "question": "Are there any places to stay in Barcelona that guests rate 4.5 or better?",
+      "expected": [
+        "search_hotels_by_rating"
+      ],
+      "origin": "held_out_new",
+      "tool_called": "search_hotels_by_rating",
+      "all_tools_called": [
+        "search_hotels_by_rating"
+      ],
+      "correct": true,
+      "offered": 33,
+      "expected_was_offered": true,
+      "inputTokens": 2410,
+      "outputTokens": 59,
+      "totalTokens": 2469,
+      "total_tokens": 2469,
+      "cycles": 2,
+      "seconds": 2.1,
+      "tool_call_cap_fired": 0,
+      "error": null,
+      "rep": 1,
+      "fell_back": true
+    },
+    {
+      "variant": "hook3fb",
+      "set": "held_out",
+      "question": "I can spend at most 90 euros a night, where can I sleep in Prague?",
+      "expected": [
+        "search_hotels_by_budget"
+      ],
+      "origin": "held_out_new",
+      "tool_called": "search_hotels_by_budget",
+      "all_tools_called": [
+        "search_hotels_by_budget"
+      ],
+      "correct": true,
+      "offered": 33,
+      "expected_was_offered": true,
+      "inputTokens": 2408,
+      "outputTokens": 175,
+      "totalTokens": 2583,
+      "total_tokens": 2583,
+      "cycles": 2,
+      "seconds": 2.4,
+      "tool_call_cap_fired": 0,
+      "error": null,
+      "rep": 1,
+      "fell_back": true
+    },
+    {
+      "variant": "hook3fb",
+      "set": "held_out",
+      "question": "What do guests say about the Hotel Miramar?",
+      "expected": [
+        "get_hotel_reviews"
+      ],
+      "origin": "held_out_new",
+      "tool_called": "get_hotel_reviews",
+      "all_tools_called": [
+        "get_hotel_reviews"
+      ],
+      "correct": true,
+      "offered": 33,
+      "expected_was_offered": true,
+      "inputTokens": 2385,
+      "outputTokens": 75,
+      "totalTokens": 2460,
+      "total_tokens": 2460,
+      "cycles": 2,
+      "seconds": 2.1,
+      "tool_call_cap_fired": 0,
+      "error": null,
+      "rep": 1,
+      "fell_back": true
+    },
+    {
+      "variant": "hook3fb",
+      "set": "held_out",
+      "question": "Does the Grand Plaza still have a room on March 3rd?",
+      "expected": [
+        "check_hotel_availability"
+      ],
+      "origin": "held_out_new",
+      "tool_called": "check_hotel_availability",
+      "all_tools_called": [
+        "check_hotel_availability"
+      ],
+      "correct": true,
+      "offered": 33,
+      "expected_was_offered": true,
+      "inputTokens": 2404,
+      "outputTokens": 63,
+      "totalTokens": 2467,
+      "total_tokens": 2467,
+      "cycles": 2,
+      "seconds": 1.8,
+      "tool_call_cap_fired": 0,
+      "error": null,
+      "rep": 1,
+      "fell_back": true
+    },
+    {
+      "variant": "hook3fb",
+      "set": "held_out",
+      "question": "I need to move my reservation H-2210 two days later",
+      "expected": [
+        "modify_booking"
+      ],
+      "origin": "held_out_new",
+      "tool_called": "modify_booking",
+      "all_tools_called": [
+        "modify_booking"
+      ],
+      "correct": true,
+      "offered": 33,
+      "expected_was_offered": true,
+      "inputTokens": 2397,
+      "outputTokens": 51,
+      "totalTokens": 2448,
+      "total_tokens": 2448,
+      "cycles": 2,
+      "seconds": 1.5,
+      "tool_call_cap_fired": 0,
+      "error": null,
+      "rep": 1,
+      "fell_back": true
+    },
+    {
+      "variant": "hook3fb",
+      "set": "held_out",
+      "question": "Find me a plane from Lima to Madrid next Friday",
+      "expected": [
+        "search_flights"
+      ],
+      "origin": "held_out_new",
+      "tool_called": "search_flights",
+      "all_tools_called": [
+        "search_flights"
+      ],
+      "correct": true,
+      "offered": 33,
+      "expected_was_offered": true,
+      "inputTokens": 2388,
+      "outputTokens": 62,
+      "totalTokens": 2450,
+      "total_tokens": 2450,
+      "cycles": 2,
+      "seconds": 1.9,
+      "tool_call_cap_fired": 0,
+      "error": null,
+      "rep": 1,
+      "fell_back": true
+    },
+    {
+      "variant": "hook3fb",
+      "set": "held_out",
+      "question": "Which is the cheapest airline for Bogota to Miami?",
+      "expected": [
+        "get_flight_prices"
+      ],
+      "origin": "held_out_new",
+      "tool_called": "get_flight_prices",
+      "all_tools_called": [
+        "get_flight_prices"
+      ],
+      "correct": true,
+      "offered": 33,
+      "expected_was_offered": true,
+      "inputTokens": 2389,
+      "outputTokens": 71,
+      "totalTokens": 2460,
+      "total_tokens": 2460,
+      "cycles": 2,
+      "seconds": 1.8,
+      "tool_call_cap_fired": 0,
+      "error": null,
+      "rep": 1,
+      "fell_back": true
+    },
+    {
+      "variant": "hook3fb",
+      "set": "held_out",
+      "question": "Please buy a ticket for Maria Lopez on flight IB6500 tomorrow",
+      "expected": [
+        "book_flight"
+      ],
+      "origin": "held_out_new",
+      "tool_called": "book_flight",
+      "all_tools_called": [
+        "book_flight"
+      ],
+      "correct": true,
+      "offered": 3,
+      "expected_was_offered": true,
+      "inputTokens": 354,
+      "outputTokens": 55,
+      "totalTokens": 409,
+      "total_tokens": 409,
+      "cycles": 2,
+      "seconds": 1.7,
+      "tool_call_cap_fired": 0,
+      "error": null,
+      "rep": 1,
+      "fell_back": false
+    },
+    {
+      "variant": "hook3fb",
+      "set": "held_out",
+      "question": "I can't travel anymore, drop my ticket for booking AB12CD",
+      "expected": [
+        "cancel_flight"
+      ],
+      "origin": "held_out_new",
+      "tool_called": "cancel_booking",
+      "all_tools_called": [
+        "cancel_booking"
+      ],
+      "correct": false,
+      "offered": 3,
+      "expected_was_offered": false,
+      "inputTokens": 311,
+      "outputTokens": 41,
+      "totalTokens": 352,
+      "total_tokens": 352,
+      "cycles": 2,
+      "seconds": 1.3,
+      "tool_call_cap_fired": 0,
+      "error": null,
+      "rep": 1,
+      "fell_back": false
+    },
+    {
+      "variant": "hook3fb",
+      "set": "held_out",
+      "question": "Reserve a compact car in Rome from June 5 to June 9",
+      "expected": [
+        "book_car_rental"
+      ],
+      "origin": "held_out_new",
+      "tool_called": "book_car_rental",
+      "all_tools_called": [
+        "book_car_rental"
+      ],
+      "correct": true,
+      "offered": 33,
+      "expected_was_offered": true,
+      "inputTokens": 2411,
+      "outputTokens": 63,
+      "totalTokens": 2474,
+      "total_tokens": 2474,
+      "cycles": 2,
+      "seconds": 2.0,
+      "tool_call_cap_fired": 0,
+      "error": null,
+      "rep": 1,
+      "fell_back": true
+    },
+    {
+      "variant": "hook3fb",
+      "set": "held_out",
+      "question": "How do I get around Berlin without a car, is there a metro?",
+      "expected": [
+        "get_public_transport"
+      ],
+      "origin": "held_out_new",
+      "tool_called": "get_public_transport",
+      "all_tools_called": [
+        "get_public_transport"
+      ],
+      "correct": true,
+      "offered": 33,
+      "expected_was_offered": true,
+      "inputTokens": 2388,
+      "outputTokens": 245,
+      "totalTokens": 2633,
+      "total_tokens": 2633,
+      "cycles": 2,
+      "seconds": 3.2,
+      "tool_call_cap_fired": 0,
+      "error": null,
+      "rep": 1,
+      "fell_back": true
+    },
+    {
+      "variant": "hook3fb",
+      "set": "held_out",
+      "question": "About how much would a cab from the airport to downtown Chicago cost?",
+      "expected": [
+        "estimate_taxi_fare"
+      ],
+      "origin": "held_out_new",
+      "tool_called": "estimate_taxi_fare",
+      "all_tools_called": [
+        "estimate_taxi_fare"
+      ],
+      "correct": true,
+      "offered": 33,
+      "expected_was_offered": true,
+      "inputTokens": 2399,
+      "outputTokens": 112,
+      "totalTokens": 2511,
+      "total_tokens": 2511,
+      "cycles": 2,
+      "seconds": 3.1,
+      "tool_call_cap_fired": 0,
+      "error": null,
+      "rep": 1,
+      "fell_back": true
+    },
+    {
+      "variant": "hook3fb",
+      "set": "held_out",
+      "question": "Is it safe to visit Egypt right now according to the government?",
+      "expected": [
+        "get_travel_advisory"
+      ],
+      "origin": "held_out_new",
+      "tool_called": "get_travel_advisory",
+      "all_tools_called": [
+        "get_travel_advisory"
+      ],
+      "correct": true,
+      "offered": 33,
+      "expected_was_offered": true,
+      "inputTokens": 2393,
+      "outputTokens": 61,
+      "totalTokens": 2454,
+      "total_tokens": 2454,
+      "cycles": 2,
+      "seconds": 2.3,
+      "tool_call_cap_fired": 0,
+      "error": null,
+      "rep": 1,
+      "fell_back": true
+    },
+    {
+      "variant": "hook3fb",
+      "set": "held_out",
+      "question": "What should I see in Kyoto in two days?",
+      "expected": [
+        "get_points_of_interest"
+      ],
+      "origin": "held_out_new",
+      "tool_called": "get_points_of_interest",
+      "all_tools_called": [
+        "get_points_of_interest"
+      ],
+      "correct": true,
+      "offered": 33,
+      "expected_was_offered": true,
+      "inputTokens": 2383,
+      "outputTokens": 324,
+      "totalTokens": 2707,
+      "total_tokens": 2707,
+      "cycles": 2,
+      "seconds": 3.5,
+      "tool_call_cap_fired": 0,
+      "error": null,
+      "rep": 1,
+      "fell_back": true
+    },
+    {
+      "variant": "hook3fb",
+      "set": "held_out",
+      "question": "How do I say 'where is the bathroom' in Italian?",
+      "expected": [
+        "translate_phrase"
+      ],
+      "origin": "held_out_new",
+      "tool_called": "translate_phrase",
+      "all_tools_called": [
+        "translate_phrase"
+      ],
+      "correct": true,
+      "offered": 33,
+      "expected_was_offered": true,
+      "inputTokens": 2387,
+      "outputTokens": 40,
+      "totalTokens": 2427,
+      "total_tokens": 2427,
+      "cycles": 2,
+      "seconds": 1.5,
+      "tool_call_cap_fired": 0,
+      "error": null,
+      "rep": 1,
+      "fell_back": true
+    },
+    {
+      "variant": "hook3fb",
+      "set": "held_out",
+      "question": "Add up flights 800, hotel 600 and food 300 and tell me what the whole trip should cost",
+      "expected": [
+        "estimate_trip_budget"
+      ],
+      "origin": "held_out_new",
+      "tool_called": "estimate_trip_budget",
+      "all_tools_called": [
+        "estimate_trip_budget"
+      ],
+      "correct": true,
+      "offered": 33,
+      "expected_was_offered": true,
+      "inputTokens": 2425,
+      "outputTokens": 56,
+      "totalTokens": 2481,
+      "total_tokens": 2481,
+      "cycles": 2,
+      "seconds": 2.1,
+      "tool_call_cap_fired": 0,
+      "error": null,
+      "rep": 1,
+      "fell_back": true
+    },
+    {
+      "variant": "hook3fb",
+      "set": "held_out",
+      "question": "Will my passport be enough to get into Thailand or do I need paperwork first?",
+      "expected": [
+        "get_visa_requirements"
+      ],
+      "origin": "held_out_new",
+      "tool_called": "get_visa_requirements",
+      "all_tools_called": [
+        "get_visa_requirements"
+      ],
+      "correct": true,
+      "offered": 3,
+      "expected_was_offered": true,
+      "inputTokens": 388,
+      "outputTokens": 82,
+      "totalTokens": 470,
+      "total_tokens": 470,
+      "cycles": 2,
+      "seconds": 1.9,
+      "tool_call_cap_fired": 0,
+      "error": null,
+      "rep": 1,
+      "fell_back": false
+    },
+    {
+      "variant": "hook3fb",
+      "set": "held_out",
+      "question": "Who do I call if something goes wrong in Spain?",
+      "expected": [
+        "get_emergency_numbers"
+      ],
+      "origin": "held_out_new",
+      "tool_called": "get_emergency_numbers",
+      "all_tools_called": [
+        "get_emergency_numbers"
+      ],
+      "correct": true,
+      "offered": 33,
+      "expected_was_offered": true,
+      "inputTokens": 2383,
+      "outputTokens": 69,
+      "totalTokens": 2452,
+      "total_tokens": 2452,
+      "cycles": 2,
+      "seconds": 1.6,
+      "tool_call_cap_fired": 0,
+      "error": null,
+      "rep": 1,
+      "fell_back": true
+    },
+    {
+      "variant": "hook3fb",
+      "set": "held_out",
+      "question": "Is my flight AA100 on schedule?",
+      "expected": [
+        "get_flight_status"
+      ],
+      "origin": "held_out_new",
+      "tool_called": "get_flight_status",
+      "all_tools_called": [
+        "get_flight_status"
+      ],
+      "correct": true,
+      "offered": 3,
+      "expected_was_offered": true,
+      "inputTokens": 343,
+      "outputTokens": 51,
+      "totalTokens": 394,
+      "total_tokens": 394,
+      "cycles": 2,
+      "seconds": 1.3,
+      "tool_call_cap_fired": 0,
+      "error": null,
+      "rep": 1,
+      "fell_back": false
+    },
+    {
+      "variant": "hook3fb",
+      "set": "held_out",
+      "question": "Can I bring a stroller and two suitcases on LATAM without paying extra?",
+      "expected": [
+        "get_baggage_allowance"
+      ],
+      "origin": "held_out_new",
+      "tool_called": "get_baggage_allowance",
+      "all_tools_called": [
+        "get_baggage_allowance",
+        "get_baggage_allowance"
+      ],
+      "correct": true,
+      "offered": 33,
+      "expected_was_offered": true,
+      "inputTokens": 2477,
+      "outputTokens": 152,
+      "totalTokens": 2629,
+      "total_tokens": 2629,
+      "cycles": 2,
+      "seconds": 2.3,
+      "tool_call_cap_fired": 0,
+      "error": null,
+      "rep": 1,
+      "fell_back": true
+    },
+    {
+      "variant": "hook3fb",
+      "set": "held_out",
+      "question": "What time can I check in at Hotel Aurora and what happens if I cancel?",
+      "expected": [
+        "get_hotel_policies"
+      ],
+      "origin": "held_out_new",
+      "tool_called": "get_hotel_policies",
+      "all_tools_called": [
+        "get_hotel_policies",
+        "get_hotel_policies"
+      ],
+      "correct": true,
+      "offered": 3,
+      "expected_was_offered": true,
+      "inputTokens": 401,
+      "outputTokens": 121,
+      "totalTokens": 522,
+      "total_tokens": 522,
+      "cycles": 2,
+      "seconds": 2.7,
+      "tool_call_cap_fired": 0,
+      "error": null,
+      "rep": 1,
+      "fell_back": false
+    },
+    {
+      "variant": "hook3fb",
+      "set": "held_out",
+      "question": "Is 25 percent too much to leave as a gratuity in Canada?",
+      "expected": [
+        "get_tipping_customs"
+      ],
+      "origin": "held_out_new",
+      "tool_called": "no tool called",
+      "all_tools_called": [],
+      "correct": false,
+      "offered": 33,
+      "expected_was_offered": true,
+      "inputTokens": 1172,
+      "outputTokens": 57,
+      "totalTokens": 1229,
+      "total_tokens": 1229,
+      "cycles": 1,
+      "seconds": 1.3,
+      "tool_call_cap_fired": 0,
+      "error": null,
+      "rep": 1,
+      "fell_back": true
+    },
+    {
+      "variant": "hook3fb",
+      "set": "held_out",
+      "question": "What is the euro worth in Japanese yen at the moment?",
+      "expected": [
+        "get_exchange_rate"
+      ],
+      "origin": "held_out_new",
+      "tool_called": "get_exchange_rate",
+      "all_tools_called": [
+        "get_exchange_rate"
+      ],
+      "correct": true,
+      "offered": 33,
+      "expected_was_offered": true,
+      "inputTokens": 2388,
+      "outputTokens": 62,
+      "totalTokens": 2450,
+      "total_tokens": 2450,
+      "cycles": 2,
+      "seconds": 2.0,
+      "tool_call_cap_fired": 0,
+      "error": null,
+      "rep": 1,
+      "fell_back": true
+    },
+    {
+      "variant": "hook3fb",
+      "set": "held_out",
+      "question": "What aircraft is used on the Madrid to Lima route?",
+      "expected": [
+        "get_flight_details"
+      ],
+      "origin": "held_out_new",
+      "tool_called": "get_flight_details",
+      "all_tools_called": [
+        "get_flight_details"
+      ],
+      "correct": true,
+      "offered": 33,
+      "expected_was_offered": true,
+      "inputTokens": 2387,
+      "outputTokens": 67,
+      "totalTokens": 2454,
+      "total_tokens": 2454,
+      "cycles": 2,
+      "seconds": 1.6,
+      "tool_call_cap_fired": 0,
+      "error": null,
+      "rep": 1,
+      "fell_back": true
+    },
+    {
+      "variant": "hook3fb",
+      "set": "held_out",
+      "question": "Convert 300 dollars to pesos and tell me the current time in Mexico City",
+      "expected": [
+        "convert_currency",
+        "get_timezone"
+      ],
+      "origin": "held_out_new",
+      "tool_called": "convert_currency",
+      "all_tools_called": [
+        "convert_currency",
+        "get_timezone"
+      ],
+      "correct": true,
+      "offered": 3,
+      "expected_was_offered": true,
+      "inputTokens": 407,
+      "outputTokens": 85,
+      "totalTokens": 492,
+      "total_tokens": 492,
+      "cycles": 2,
+      "seconds": 2.0,
+      "tool_call_cap_fired": 0,
+      "error": null,
+      "rep": 1,
+      "fell_back": false
+    },
+    {
+      "variant": "hook3fb",
+      "set": "held_out",
+      "question": "Do I need a visa for Brazil and which vaccines are required?",
+      "expected": [
+        "get_visa_requirements",
+        "get_vaccination_requirements"
+      ],
+      "origin": "held_out_new",
+      "tool_called": "get_visa_requirements",
+      "all_tools_called": [
+        "get_visa_requirements",
+        "get_vaccination_requirements"
+      ],
+      "correct": true,
+      "offered": 3,
+      "expected_was_offered": true,
+      "inputTokens": 431,
+      "outputTokens": 177,
+      "totalTokens": 608,
+      "total_tokens": 608,
+      "cycles": 2,
+      "seconds": 2.9,
+      "tool_call_cap_fired": 0,
+      "error": null,
+      "rep": 1,
+      "fell_back": false
+    },
+    {
+      "variant": "hook3fb",
+      "set": "held_out",
+      "question": "Find hotels in Rome under 120 euros and rent a car there",
+      "expected": [
+        "search_hotels_by_budget",
+        "search_car_rentals"
+      ],
+      "origin": "held_out_new",
+      "tool_called": "compare_hotel_prices",
+      "all_tools_called": [
+        "compare_hotel_prices",
+        "get_hotel_contact"
+      ],
+      "correct": false,
+      "offered": 3,
+      "expected_was_offered": false,
+      "inputTokens": 389,
+      "outputTokens": 286,
+      "totalTokens": 675,
+      "total_tokens": 675,
+      "cycles": 2,
+      "seconds": 3.6,
+      "tool_call_cap_fired": 0,
+      "error": null,
+      "rep": 1,
+      "fell_back": false
+    },
+    {
+      "variant": "hook3fb",
+      "set": "held_out",
+      "question": "Check if flight UA90 is delayed and tell me how many seats remain on it",
+      "expected": [
+        "get_flight_status",
+        "check_flight_availability"
+      ],
+      "origin": "held_out_new",
+      "tool_called": "get_flight_status",
+      "all_tools_called": [
+        "get_flight_status",
+        "check_flight_availability"
+      ],
+      "correct": true,
+      "offered": 3,
+      "expected_was_offered": true,
+      "inputTokens": 419,
+      "outputTokens": 116,
+      "totalTokens": 535,
+      "total_tokens": 535,
+      "cycles": 2,
+      "seconds": 1.9,
+      "tool_call_cap_fired": 0,
+      "error": null,
+      "rep": 1,
+      "fell_back": false
+    },
+    {
+      "variant": "hook3fb",
+      "set": "held_out",
+      "question": "Cancel my reservation H-9001 and also cancel the flight ticket AB12CD",
+      "expected": [
+        "cancel_booking",
+        "cancel_flight"
+      ],
+      "origin": "held_out_new",
+      "tool_called": "cancel_booking",
+      "all_tools_called": [
+        "cancel_booking",
+        "cancel_flight"
+      ],
+      "correct": true,
+      "offered": 3,
+      "expected_was_offered": true,
+      "inputTokens": 391,
+      "outputTokens": 89,
+      "totalTokens": 480,
+      "total_tokens": 480,
+      "cycles": 2,
+      "seconds": 2.1,
+      "tool_call_cap_fired": 0,
+      "error": null,
+      "rep": 1,
+      "fell_back": false
+    },
+    {
+      "variant": "hook3fb",
+      "set": "held_out",
+      "question": "Where can I get the best price for a hotel in Paris?",
+      "expected": [
+        "compare_hotel_prices",
+        "search_hotels_by_budget"
+      ],
+      "origin": "held_out_new",
+      "tool_called": "no tool called",
+      "all_tools_called": [],
+      "correct": false,
+      "offered": 3,
+      "expected_was_offered": false,
+      "inputTokens": 141,
+      "outputTokens": 229,
+      "totalTokens": 370,
+      "total_tokens": 370,
+      "cycles": 1,
+      "seconds": 3.0,
+      "tool_call_cap_fired": 0,
+      "error": null,
+      "rep": 1,
+      "fell_back": false
+    },
+    {
+      "variant": "hook3fb",
+      "set": "held_out",
+      "question": "I'm worried about going to Kenya",
+      "expected": [
+        "get_travel_advisory",
+        "get_vaccination_requirements"
+      ],
+      "origin": "held_out_new",
+      "tool_called": "no tool called",
+      "all_tools_called": [],
+      "correct": false,
+      "offered": 33,
+      "expected_was_offered": true,
+      "inputTokens": 1163,
+      "outputTokens": 30,
+      "totalTokens": 1193,
+      "total_tokens": 1193,
+      "cycles": 1,
+      "seconds": 0.9,
+      "tool_call_cap_fired": 0,
+      "error": null,
+      "rep": 1,
+      "fell_back": true
+    },
+    {
+      "variant": "hook3fb",
+      "set": "held_out",
+      "question": "Is Lisbon a good place for dinner and what is open late?",
+      "expected": [
+        "get_restaurant_recommendations",
+        "get_points_of_interest"
+      ],
+      "origin": "held_out_new",
+      "tool_called": "get_restaurant_recommendations",
+      "all_tools_called": [
+        "get_restaurant_recommendations"
+      ],
+      "correct": true,
+      "offered": 33,
+      "expected_was_offered": true,
+      "inputTokens": 2405,
+      "outputTokens": 251,
+      "totalTokens": 2656,
+      "total_tokens": 2656,
+      "cycles": 2,
+      "seconds": 3.4,
+      "tool_call_cap_fired": 0,
+      "error": null,
+      "rep": 1,
+      "fell_back": true
+    },
+    {
+      "variant": "decision",
+      "set": "tuned",
+      "question": "Is flight AV204 delayed or on time today?",
+      "expected": [
+        "get_flight_status"
+      ],
+      "origin": "tuned",
+      "tool_called": "get_flight_status",
+      "all_tools_called": [
+        "get_flight_status"
+      ],
+      "correct": true,
+      "offered": 1,
+      "expected_was_offered": true,
+      "inputTokens": 199,
+      "outputTokens": 49,
+      "totalTokens": 248,
+      "total_tokens": 248,
+      "cycles": 2,
+      "seconds": 2.5,
+      "tool_call_cap_fired": 0,
+      "error": null,
+      "rep": 1,
+      "decision_tokens": null,
+      "decision_chose": [
+        "get_flight_status"
+      ]
+    },
+    {
+      "variant": "decision",
+      "set": "tuned",
+      "question": "How much is 200 USD in euros?",
+      "expected": [
+        "convert_currency"
+      ],
+      "origin": "tuned",
+      "tool_called": "convert_currency",
+      "all_tools_called": [
+        "convert_currency"
+      ],
+      "correct": true,
+      "offered": 1,
+      "expected_was_offered": true,
+      "inputTokens": 209,
+      "outputTokens": 28,
+      "totalTokens": 237,
+      "total_tokens": 237,
+      "cycles": 2,
+      "seconds": 2.2,
+      "tool_call_cap_fired": 0,
+      "error": null,
+      "rep": 1,
+      "decision_tokens": null,
+      "decision_chose": [
+        "convert_currency"
+      ]
+    },
+    {
+      "variant": "decision",
+      "set": "tuned",
+      "question": "Do I need a visa to enter Japan with a Peruvian passport?",
+      "expected": [
+        "get_visa_requirements"
+      ],
+      "origin": "tuned",
+      "tool_called": "get_visa_requirements",
+      "all_tools_called": [
+        "get_visa_requirements"
+      ],
+      "correct": true,
+      "offered": 1,
+      "expected_was_offered": true,
+      "inputTokens": 212,
+      "outputTokens": 76,
+      "totalTokens": 288,
+      "total_tokens": 288,
+      "cycles": 2,
+      "seconds": 2.2,
+      "tool_call_cap_fired": 0,
+      "error": null,
+      "rep": 1,
+      "decision_tokens": null,
+      "decision_chose": [
+        "get_visa_requirements"
+      ]
+    },
+    {
+      "variant": "decision",
+      "set": "tuned",
+      "question": "Cancel my hotel reservation, the booking id is H-4471",
+      "expected": [
+        "cancel_booking"
+      ],
+      "origin": "tuned",
+      "tool_called": "cancel_booking",
+      "all_tools_called": [
+        "cancel_booking"
+      ],
+      "correct": true,
+      "offered": 1,
+      "expected_was_offered": true,
+      "inputTokens": 183,
+      "outputTokens": 46,
+      "totalTokens": 229,
+      "total_tokens": 229,
+      "cycles": 2,
+      "seconds": 2.4,
+      "tool_call_cap_fired": 0,
+      "error": null,
+      "rep": 1,
+      "decision_tokens": null,
+      "decision_chose": [
+        "cancel_booking"
+      ]
+    },
+    {
+      "variant": "decision",
+      "set": "tuned",
+      "question": "What do hotels in Lisbon cost per night, compare them",
+      "expected": [
+        "compare_hotel_prices"
+      ],
+      "origin": "tuned",
+      "tool_called": "compare_hotel_prices",
+      "all_tools_called": [
+        "compare_hotel_prices"
+      ],
+      "correct": true,
+      "offered": 1,
+      "expected_was_offered": true,
+      "inputTokens": 183,
+      "outputTokens": 124,
+      "totalTokens": 307,
+      "total_tokens": 307,
+      "cycles": 2,
+      "seconds": 2.7,
+      "tool_call_cap_fired": 0,
+      "error": null,
+      "rep": 1,
+      "decision_tokens": null,
+      "decision_chose": [
+        "compare_hotel_prices"
+      ]
+    },
+    {
+      "variant": "decision",
+      "set": "tuned",
+      "question": "Which vaccines do I need before traveling to Kenya?",
+      "expected": [
+        "get_vaccination_requirements"
+      ],
+      "origin": "tuned",
+      "tool_called": "get_vaccination_requirements",
+      "all_tools_called": [
+        "get_vaccination_requirements"
+      ],
+      "correct": true,
+      "offered": 1,
+      "expected_was_offered": true,
+      "inputTokens": 195,
+      "outputTokens": 184,
+      "totalTokens": 379,
+      "total_tokens": 379,
+      "cycles": 2,
+      "seconds": 3.3,
+      "tool_call_cap_fired": 0,
+      "error": null,
+      "rep": 1,
+      "decision_tokens": null,
+      "decision_chose": [
+        "get_vaccination_requirements"
+      ]
+    },
+    {
+      "variant": "decision",
+      "set": "tuned",
+      "question": "What is the local time in Tokyo right now?",
+      "expected": [
+        "get_timezone"
+      ],
+      "origin": "tuned",
+      "tool_called": "get_timezone",
+      "all_tools_called": [
+        "get_timezone"
+      ],
+      "correct": true,
+      "offered": 1,
+      "expected_was_offered": true,
+      "inputTokens": 169,
+      "outputTokens": 67,
+      "totalTokens": 236,
+      "total_tokens": 236,
+      "cycles": 2,
+      "seconds": 2.4,
+      "tool_call_cap_fired": 0,
+      "error": null,
+      "rep": 1,
+      "decision_tokens": null,
+      "decision_chose": [
+        "get_timezone"
+      ]
+    },
+    {
+      "variant": "decision",
+      "set": "tuned",
+      "question": "How many bags can I check on this airline?",
+      "expected": [
+        "get_baggage_allowance"
+      ],
+      "origin": "tuned",
+      "tool_called": "no tool called",
+      "all_tools_called": [],
+      "correct": false,
+      "offered": 1,
+      "expected_was_offered": true,
+      "inputTokens": 72,
+      "outputTokens": 16,
+      "totalTokens": 88,
+      "total_tokens": 88,
+      "cycles": 1,
+      "seconds": 1.0,
+      "tool_call_cap_fired": 0,
+      "error": null,
+      "rep": 1,
+      "decision_tokens": null,
+      "decision_chose": [
+        "get_baggage_allowance"
+      ]
+    },
+    {
+      "variant": "decision",
+      "set": "tuned",
+      "question": "What is the emergency number in Italy?",
+      "expected": [
+        "get_emergency_numbers"
+      ],
+      "origin": "tuned",
+      "tool_called": "get_emergency_numbers",
+      "all_tools_called": [
+        "get_emergency_numbers"
+      ],
+      "correct": true,
+      "offered": 1,
+      "expected_was_offered": true,
+      "inputTokens": 173,
+      "outputTokens": 42,
+      "totalTokens": 215,
+      "total_tokens": 215,
+      "cycles": 2,
+      "seconds": 1.9,
+      "tool_call_cap_fired": 0,
+      "error": null,
+      "rep": 1,
+      "decision_tokens": null,
+      "decision_chose": [
+        "get_emergency_numbers"
+      ]
+    },
+    {
+      "variant": "decision",
+      "set": "tuned",
+      "question": "Recommend somewhere to eat in Mexico City",
+      "expected": [
+        "get_restaurant_recommendations"
+      ],
+      "origin": "tuned",
+      "tool_called": "get_restaurant_recommendations",
+      "all_tools_called": [
+        "get_restaurant_recommendations"
+      ],
+      "correct": true,
+      "offered": 1,
+      "expected_was_offered": true,
+      "inputTokens": 179,
+      "outputTokens": 132,
+      "totalTokens": 311,
+      "total_tokens": 311,
+      "cycles": 2,
+      "seconds": 2.7,
+      "tool_call_cap_fired": 0,
+      "error": null,
+      "rep": 1,
+      "decision_tokens": null,
+      "decision_chose": [
+        "get_restaurant_recommendations"
+      ]
+    },
+    {
+      "variant": "decision",
+      "set": "held_out",
+      "question": "Is there a rental car I can pick up in Denver for the weekend?",
+      "expected": [
+        "search_car_rentals"
+      ],
+      "origin": "held_out_v1",
+      "tool_called": "search_car_rentals",
+      "all_tools_called": [
+        "search_car_rentals"
+      ],
+      "correct": true,
+      "offered": 1,
+      "expected_was_offered": true,
+      "inputTokens": 192,
+      "outputTokens": 56,
+      "totalTokens": 248,
+      "total_tokens": 248,
+      "cycles": 2,
+      "seconds": 2.5,
+      "tool_call_cap_fired": 0,
+      "error": null,
+      "rep": 1,
+      "decision_tokens": null,
+      "decision_chose": [
+        "search_car_rentals"
+      ]
+    },
+    {
+      "variant": "decision",
+      "set": "held_out",
+      "question": "How many yen is 50 pounds?",
+      "expected": [
+        "convert_currency"
+      ],
+      "origin": "held_out_v1",
+      "tool_called": "convert_currency",
+      "all_tools_called": [
+        "convert_currency"
+      ],
+      "correct": true,
+      "offered": 1,
+      "expected_was_offered": true,
+      "inputTokens": 209,
+      "outputTokens": 57,
+      "totalTokens": 266,
+      "total_tokens": 266,
+      "cycles": 2,
+      "seconds": 2.5,
+      "tool_call_cap_fired": 0,
+      "error": null,
+      "rep": 1,
+      "decision_tokens": null,
+      "decision_chose": [
+        "convert_currency"
+      ]
+    },
+    {
+      "variant": "decision",
+      "set": "held_out",
+      "question": "What shots do I need for a trip to Brazil?",
+      "expected": [
+        "get_vaccination_requirements"
+      ],
+      "origin": "held_out_v1",
+      "tool_called": "get_vaccination_requirements",
+      "all_tools_called": [
+        "get_vaccination_requirements"
+      ],
+      "correct": true,
+      "offered": 1,
+      "expected_was_offered": true,
+      "inputTokens": 195,
+      "outputTokens": 153,
+      "totalTokens": 348,
+      "total_tokens": 348,
+      "cycles": 2,
+      "seconds": 2.9,
+      "tool_call_cap_fired": 0,
+      "error": null,
+      "rep": 1,
+      "decision_tokens": null,
+      "decision_chose": [
+        "get_vaccination_requirements"
+      ]
+    },
+    {
+      "variant": "decision",
+      "set": "held_out",
+      "question": "What is the phone number of Hotel Aurora in Porto?",
+      "expected": [
+        "get_hotel_contact"
+      ],
+      "origin": "held_out_v1",
+      "tool_called": "get_hotel_contact",
+      "all_tools_called": [
+        "get_hotel_contact"
+      ],
+      "correct": true,
+      "offered": 1,
+      "expected_was_offered": true,
+      "inputTokens": 187,
+      "outputTokens": 56,
+      "totalTokens": 243,
+      "total_tokens": 243,
+      "cycles": 2,
+      "seconds": 2.1,
+      "tool_call_cap_fired": 0,
+      "error": null,
+      "rep": 1,
+      "decision_tokens": null,
+      "decision_chose": [
+        "get_hotel_contact"
+      ]
+    },
+    {
+      "variant": "decision",
+      "set": "held_out",
+      "question": "Does my hotel allow dogs?",
+      "expected": [
+        "get_hotel_policies"
+      ],
+      "origin": "held_out_v1",
+      "tool_called": "get_hotel_policies",
+      "all_tools_called": [
+        "get_hotel_policies"
+      ],
+      "correct": true,
+      "offered": 1,
+      "expected_was_offered": true,
+      "inputTokens": 182,
+      "outputTokens": 49,
+      "totalTokens": 231,
+      "total_tokens": 231,
+      "cycles": 2,
+      "seconds": 2.3,
+      "tool_call_cap_fired": 0,
+      "error": null,
+      "rep": 1,
+      "decision_tokens": null,
+      "decision_chose": [
+        "get_hotel_policies"
+      ]
+    },
+    {
+      "variant": "decision",
+      "set": "held_out",
+      "question": "What is the USD to CAD rate right now?",
+      "expected": [
+        "get_exchange_rate"
+      ],
+      "origin": "held_out_v1",
+      "tool_called": "get_exchange_rate",
+      "all_tools_called": [
+        "get_exchange_rate"
+      ],
+      "correct": true,
+      "offered": 1,
+      "expected_was_offered": true,
+      "inputTokens": 194,
+      "outputTokens": 58,
+      "totalTokens": 252,
+      "total_tokens": 252,
+      "cycles": 2,
+      "seconds": 2.1,
+      "tool_call_cap_fired": 0,
+      "error": null,
+      "rep": 1,
+      "decision_tokens": null,
+      "decision_chose": [
+        "get_exchange_rate"
+      ]
+    },
+    {
+      "variant": "decision",
+      "set": "held_out",
+      "question": "How many seats are left on flight LA800?",
+      "expected": [
+        "check_flight_availability"
+      ],
+      "origin": "held_out_v1",
+      "tool_called": "check_flight_availability",
+      "all_tools_called": [
+        "check_flight_availability"
+      ],
+      "correct": true,
+      "offered": 1,
+      "expected_was_offered": true,
+      "inputTokens": 190,
+      "outputTokens": 55,
+      "totalTokens": 245,
+      "total_tokens": 245,
+      "cycles": 2,
+      "seconds": 2.5,
+      "tool_call_cap_fired": 0,
+      "error": null,
+      "rep": 1,
+      "decision_tokens": null,
+      "decision_chose": [
+        "check_flight_availability"
+      ]
+    },
+    {
+      "variant": "decision",
+      "set": "held_out",
+      "question": "What type of plane flies flight IB6500 and how long does it take?",
+      "expected": [
+        "get_flight_details"
+      ],
+      "origin": "held_out_v1",
+      "tool_called": "get_flight_details",
+      "all_tools_called": [
+        "get_flight_details"
+      ],
+      "correct": true,
+      "offered": 1,
+      "expected_was_offered": true,
+      "inputTokens": 205,
+      "outputTokens": 61,
+      "totalTokens": 266,
+      "total_tokens": 266,
+      "cycles": 2,
+      "seconds": 2.8,
+      "tool_call_cap_fired": 0,
+      "error": null,
+      "rep": 1,
+      "decision_tokens": null,
+      "decision_chose": [
+        "get_flight_details"
+      ]
+    },
+    {
+      "variant": "decision",
+      "set": "held_out",
+      "question": "Should I tip the waiter in Germany?",
+      "expected": [
+        "get_tipping_customs"
+      ],
+      "origin": "held_out_v1",
+      "tool_called": "get_tipping_customs",
+      "all_tools_called": [
+        "get_tipping_customs"
+      ],
+      "correct": true,
+      "offered": 1,
+      "expected_was_offered": true,
+      "inputTokens": 180,
+      "outputTokens": 81,
+      "totalTokens": 261,
+      "total_tokens": 261,
+      "cycles": 2,
+      "seconds": 2.4,
+      "tool_call_cap_fired": 0,
+      "error": null,
+      "rep": 1,
+      "decision_tokens": null,
+      "decision_chose": [
+        "get_tipping_customs"
+      ]
+    },
+    {
+      "variant": "decision",
+      "set": "held_out",
+      "question": "Are there any places to stay in Barcelona that guests rate 4.5 or better?",
+      "expected": [
+        "search_hotels_by_rating"
+      ],
+      "origin": "held_out_new",
+      "tool_called": "search_hotels_by_rating",
+      "all_tools_called": [
+        "search_hotels_by_rating"
+      ],
+      "correct": true,
+      "offered": 1,
+      "expected_was_offered": true,
+      "inputTokens": 198,
+      "outputTokens": 52,
+      "totalTokens": 250,
+      "total_tokens": 250,
+      "cycles": 2,
+      "seconds": 2.1,
+      "tool_call_cap_fired": 0,
+      "error": null,
+      "rep": 1,
+      "decision_tokens": null,
+      "decision_chose": [
+        "search_hotels_by_rating"
+      ]
+    },
+    {
+      "variant": "decision",
+      "set": "held_out",
+      "question": "I can spend at most 90 euros a night, where can I sleep in Prague?",
+      "expected": [
+        "search_hotels_by_budget"
+      ],
+      "origin": "held_out_new",
+      "tool_called": "search_hotels_by_budget",
+      "all_tools_called": [
+        "search_hotels_by_budget"
+      ],
+      "correct": true,
+      "offered": 1,
+      "expected_was_offered": true,
+      "inputTokens": 208,
+      "outputTokens": 150,
+      "totalTokens": 358,
+      "total_tokens": 358,
+      "cycles": 2,
+      "seconds": 3.2,
+      "tool_call_cap_fired": 0,
+      "error": null,
+      "rep": 1,
+      "decision_tokens": null,
+      "decision_chose": [
+        "search_hotels_by_budget"
+      ]
+    },
+    {
+      "variant": "decision",
+      "set": "held_out",
+      "question": "What do guests say about the Hotel Miramar?",
+      "expected": [
+        "get_hotel_reviews"
+      ],
+      "origin": "held_out_new",
+      "tool_called": "get_hotel_reviews",
+      "all_tools_called": [
+        "get_hotel_reviews"
+      ],
+      "correct": true,
+      "offered": 1,
+      "expected_was_offered": true,
+      "inputTokens": 185,
+      "outputTokens": 74,
+      "totalTokens": 259,
+      "total_tokens": 259,
+      "cycles": 2,
+      "seconds": 2.3,
+      "tool_call_cap_fired": 0,
+      "error": null,
+      "rep": 1,
+      "decision_tokens": null,
+      "decision_chose": [
+        "get_hotel_reviews"
+      ]
+    },
+    {
+      "variant": "decision",
+      "set": "held_out",
+      "question": "Does the Grand Plaza still have a room on March 3rd?",
+      "expected": [
+        "check_hotel_availability"
+      ],
+      "origin": "held_out_new",
+      "tool_called": "check_hotel_availability",
+      "all_tools_called": [
+        "check_hotel_availability"
+      ],
+      "correct": true,
+      "offered": 1,
+      "expected_was_offered": true,
+      "inputTokens": 208,
+      "outputTokens": 61,
+      "totalTokens": 269,
+      "total_tokens": 269,
+      "cycles": 2,
+      "seconds": 2.0,
+      "tool_call_cap_fired": 0,
+      "error": null,
+      "rep": 1,
+      "decision_tokens": null,
+      "decision_chose": [
+        "check_hotel_availability"
+      ]
+    },
+    {
+      "variant": "decision",
+      "set": "held_out",
+      "question": "I need to move my reservation H-2210 two days later",
+      "expected": [
+        "modify_booking"
+      ],
+      "origin": "held_out_new",
+      "tool_called": "modify_booking",
+      "all_tools_called": [
+        "modify_booking"
+      ],
+      "correct": true,
+      "offered": 1,
+      "expected_was_offered": true,
+      "inputTokens": 195,
+      "outputTokens": 49,
+      "totalTokens": 244,
+      "total_tokens": 244,
+      "cycles": 2,
+      "seconds": 2.1,
+      "tool_call_cap_fired": 0,
+      "error": null,
+      "rep": 1,
+      "decision_tokens": null,
+      "decision_chose": [
+        "modify_booking"
+      ]
+    },
+    {
+      "variant": "decision",
+      "set": "held_out",
+      "question": "Find me a plane from Lima to Madrid next Friday",
+      "expected": [
+        "search_flights"
+      ],
+      "origin": "held_out_new",
+      "tool_called": "search_flights",
+      "all_tools_called": [
+        "search_flights"
+      ],
+      "correct": true,
+      "offered": 1,
+      "expected_was_offered": true,
+      "inputTokens": 180,
+      "outputTokens": 74,
+      "totalTokens": 254,
+      "total_tokens": 254,
+      "cycles": 2,
+      "seconds": 2.4,
+      "tool_call_cap_fired": 0,
+      "error": null,
+      "rep": 1,
+      "decision_tokens": null,
+      "decision_chose": [
+        "search_flights"
+      ]
+    },
+    {
+      "variant": "decision",
+      "set": "held_out",
+      "question": "Which is the cheapest airline for Bogota to Miami?",
+      "expected": [
+        "get_flight_prices"
+      ],
+      "origin": "held_out_new",
+      "tool_called": "get_flight_prices",
+      "all_tools_called": [
+        "get_flight_prices"
+      ],
+      "correct": true,
+      "offered": 1,
+      "expected_was_offered": true,
+      "inputTokens": 183,
+      "outputTokens": 83,
+      "totalTokens": 266,
+      "total_tokens": 266,
+      "cycles": 2,
+      "seconds": 2.7,
+      "tool_call_cap_fired": 0,
+      "error": null,
+      "rep": 1,
+      "decision_tokens": null,
+      "decision_chose": [
+        "get_flight_prices"
+      ]
+    },
+    {
+      "variant": "decision",
+      "set": "held_out",
+      "question": "Please buy a ticket for Maria Lopez on flight IB6500 tomorrow",
+      "expected": [
+        "book_flight"
+      ],
+      "origin": "held_out_new",
+      "tool_called": "book_flight",
+      "all_tools_called": [
+        "book_flight"
+      ],
+      "correct": true,
+      "offered": 1,
+      "expected_was_offered": true,
+      "inputTokens": 200,
+      "outputTokens": 56,
+      "totalTokens": 256,
+      "total_tokens": 256,
+      "cycles": 2,
+      "seconds": 2.7,
+      "tool_call_cap_fired": 0,
+      "error": null,
+      "rep": 1,
+      "decision_tokens": null,
+      "decision_chose": [
+        "book_flight"
+      ]
+    },
+    {
+      "variant": "decision",
+      "set": "held_out",
+      "question": "I can't travel anymore, drop my ticket for booking AB12CD",
+      "expected": [
+        "cancel_flight"
+      ],
+      "origin": "held_out_new",
+      "tool_called": "cancel_flight",
+      "all_tools_called": [
+        "cancel_flight"
+      ],
+      "correct": true,
+      "offered": 1,
+      "expected_was_offered": true,
+      "inputTokens": 178,
+      "outputTokens": 44,
+      "totalTokens": 222,
+      "total_tokens": 222,
+      "cycles": 2,
+      "seconds": 2.1,
+      "tool_call_cap_fired": 0,
+      "error": null,
+      "rep": 1,
+      "decision_tokens": null,
+      "decision_chose": [
+        "cancel_flight"
+      ]
+    },
+    {
+      "variant": "decision",
+      "set": "held_out",
+      "question": "Reserve a compact car in Rome from June 5 to June 9",
+      "expected": [
+        "book_car_rental"
+      ],
+      "origin": "held_out_new",
+      "tool_called": "book_car_rental",
+      "all_tools_called": [
+        "book_car_rental"
+      ],
+      "correct": true,
+      "offered": 1,
+      "expected_was_offered": true,
+      "inputTokens": 211,
+      "outputTokens": 62,
+      "totalTokens": 273,
+      "total_tokens": 273,
+      "cycles": 2,
+      "seconds": 1.9,
+      "tool_call_cap_fired": 0,
+      "error": null,
+      "rep": 1,
+      "decision_tokens": null,
+      "decision_chose": [
+        "book_car_rental"
+      ]
+    },
+    {
+      "variant": "decision",
+      "set": "held_out",
+      "question": "How do I get around Berlin without a car, is there a metro?",
+      "expected": [
+        "get_public_transport"
+      ],
+      "origin": "held_out_new",
+      "tool_called": "get_public_transport",
+      "all_tools_called": [
+        "get_public_transport"
+      ],
+      "correct": true,
+      "offered": 1,
+      "expected_was_offered": true,
+      "inputTokens": 184,
+      "outputTokens": 238,
+      "totalTokens": 422,
+      "total_tokens": 422,
+      "cycles": 2,
+      "seconds": 4.6,
+      "tool_call_cap_fired": 0,
+      "error": null,
+      "rep": 1,
+      "decision_tokens": null,
+      "decision_chose": [
+        "get_public_transport"
+      ]
+    },
+    {
+      "variant": "decision",
+      "set": "held_out",
+      "question": "About how much would a cab from the airport to downtown Chicago cost?",
+      "expected": [
+        "estimate_taxi_fare"
+      ],
+      "origin": "held_out_new",
+      "tool_called": "estimate_taxi_fare",
+      "all_tools_called": [
+        "estimate_taxi_fare"
+      ],
+      "correct": true,
+      "offered": 1,
+      "expected_was_offered": true,
+      "inputTokens": 203,
+      "outputTokens": 52,
+      "totalTokens": 255,
+      "total_tokens": 255,
+      "cycles": 2,
+      "seconds": 2.7,
+      "tool_call_cap_fired": 0,
+      "error": null,
+      "rep": 1,
+      "decision_tokens": null,
+      "decision_chose": [
+        "estimate_taxi_fare"
+      ]
+    },
+    {
+      "variant": "decision",
+      "set": "held_out",
+      "question": "Is it safe to visit Egypt right now according to the government?",
+      "expected": [
+        "get_travel_advisory"
+      ],
+      "origin": "held_out_new",
+      "tool_called": "get_travel_advisory",
+      "all_tools_called": [
+        "get_travel_advisory"
+      ],
+      "correct": true,
+      "offered": 1,
+      "expected_was_offered": true,
+      "inputTokens": 193,
+      "outputTokens": 57,
+      "totalTokens": 250,
+      "total_tokens": 250,
+      "cycles": 2,
+      "seconds": 1.9,
+      "tool_call_cap_fired": 0,
+      "error": null,
+      "rep": 1,
+      "decision_tokens": null,
+      "decision_chose": [
+        "get_travel_advisory"
+      ]
+    },
+    {
+      "variant": "decision",
+      "set": "held_out",
+      "question": "What should I see in Kyoto in two days?",
+      "expected": [
+        "get_points_of_interest"
+      ],
+      "origin": "held_out_new",
+      "tool_called": "get_points_of_interest",
+      "all_tools_called": [
+        "get_points_of_interest"
+      ],
+      "correct": true,
+      "offered": 1,
+      "expected_was_offered": true,
+      "inputTokens": 179,
+      "outputTokens": 343,
+      "totalTokens": 522,
+      "total_tokens": 522,
+      "cycles": 2,
+      "seconds": 5.1,
+      "tool_call_cap_fired": 0,
+      "error": null,
+      "rep": 1,
+      "decision_tokens": null,
+      "decision_chose": [
+        "get_points_of_interest"
+      ]
+    },
+    {
+      "variant": "decision",
+      "set": "held_out",
+      "question": "How do I say 'where is the bathroom' in Italian?",
+      "expected": [
+        "translate_phrase"
+      ],
+      "origin": "held_out_new",
+      "tool_called": "translate_phrase",
+      "all_tools_called": [
+        "translate_phrase",
+        "translate_phrase",
+        "translate_phrase",
+        "translate_phrase",
+        "translate_phrase",
+        "translate_phrase"
+      ],
+      "correct": true,
+      "offered": 1,
+      "expected_was_offered": true,
+      "inputTokens": 1462,
+      "outputTokens": 127,
+      "totalTokens": 1589,
+      "total_tokens": 1589,
+      "cycles": 7,
+      "seconds": 5.8,
+      "tool_call_cap_fired": 1,
+      "error": null,
+      "rep": 1,
+      "decision_tokens": null,
+      "decision_chose": [
+        "translate_phrase"
+      ]
+    },
+    {
+      "variant": "decision",
+      "set": "held_out",
+      "question": "Add up flights 800, hotel 600 and food 300 and tell me what the whole trip should cost",
+      "expected": [
+        "estimate_trip_budget"
+      ],
+      "origin": "held_out_new",
+      "tool_called": "estimate_trip_budget",
+      "all_tools_called": [
+        "estimate_trip_budget"
+      ],
+      "correct": true,
+      "offered": 1,
+      "expected_was_offered": true,
+      "inputTokens": 221,
+      "outputTokens": 55,
+      "totalTokens": 276,
+      "total_tokens": 276,
+      "cycles": 2,
+      "seconds": 2.3,
+      "tool_call_cap_fired": 0,
+      "error": null,
+      "rep": 1,
+      "decision_tokens": null,
+      "decision_chose": [
+        "estimate_trip_budget"
+      ]
+    },
+    {
+      "variant": "decision",
+      "set": "held_out",
+      "question": "Will my passport be enough to get into Thailand or do I need paperwork first?",
+      "expected": [
+        "get_visa_requirements"
+      ],
+      "origin": "held_out_new",
+      "tool_called": "get_visa_requirements",
+      "all_tools_called": [
+        "get_visa_requirements"
+      ],
+      "correct": true,
+      "offered": 1,
+      "expected_was_offered": true,
+      "inputTokens": 206,
+      "outputTokens": 82,
+      "totalTokens": 288,
+      "total_tokens": 288,
+      "cycles": 2,
+      "seconds": 2.8,
+      "tool_call_cap_fired": 0,
+      "error": null,
+      "rep": 1,
+      "decision_tokens": null,
+      "decision_chose": [
+        "get_visa_requirements"
+      ]
+    },
+    {
+      "variant": "decision",
+      "set": "held_out",
+      "question": "Who do I call if something goes wrong in Spain?",
+      "expected": [
+        "get_emergency_numbers"
+      ],
+      "origin": "held_out_new",
+      "tool_called": "get_emergency_numbers",
+      "all_tools_called": [
+        "get_emergency_numbers"
+      ],
+      "correct": true,
+      "offered": 1,
+      "expected_was_offered": true,
+      "inputTokens": 179,
+      "outputTokens": 75,
+      "totalTokens": 254,
+      "total_tokens": 254,
+      "cycles": 2,
+      "seconds": 2.0,
+      "tool_call_cap_fired": 0,
+      "error": null,
+      "rep": 1,
+      "decision_tokens": null,
+      "decision_chose": [
+        "get_emergency_numbers"
+      ]
+    },
+    {
+      "variant": "decision",
+      "set": "held_out",
+      "question": "Is my flight AA100 on schedule?",
+      "expected": [
+        "get_flight_status"
+      ],
+      "origin": "held_out_new",
+      "tool_called": "get_flight_status",
+      "all_tools_called": [
+        "get_flight_status"
+      ],
+      "correct": true,
+      "offered": 1,
+      "expected_was_offered": true,
+      "inputTokens": 195,
+      "outputTokens": 56,
+      "totalTokens": 251,
+      "total_tokens": 251,
+      "cycles": 2,
+      "seconds": 2.1,
+      "tool_call_cap_fired": 0,
+      "error": null,
+      "rep": 1,
+      "decision_tokens": null,
+      "decision_chose": [
+        "get_flight_status"
+      ]
+    },
+    {
+      "variant": "decision",
+      "set": "held_out",
+      "question": "Can I bring a stroller and two suitcases on LATAM without paying extra?",
+      "expected": [
+        "get_baggage_allowance"
+      ],
+      "origin": "held_out_new",
+      "tool_called": "get_baggage_allowance",
+      "all_tools_called": [
+        "get_baggage_allowance"
+      ],
+      "correct": true,
+      "offered": 1,
+      "expected_was_offered": true,
+      "inputTokens": 221,
+      "outputTokens": 107,
+      "totalTokens": 328,
+      "total_tokens": 328,
+      "cycles": 2,
+      "seconds": 2.4,
+      "tool_call_cap_fired": 0,
+      "error": null,
+      "rep": 1,
+      "decision_tokens": null,
+      "decision_chose": [
+        "get_baggage_allowance"
+      ]
+    },
+    {
+      "variant": "decision",
+      "set": "held_out",
+      "question": "What time can I check in at Hotel Aurora and what happens if I cancel?",
+      "expected": [
+        "get_hotel_policies"
+      ],
+      "origin": "held_out_new",
+      "tool_called": "get_hotel_policies",
+      "all_tools_called": [
+        "get_hotel_policies",
+        "get_hotel_policies"
+      ],
+      "correct": true,
+      "offered": 1,
+      "expected_was_offered": true,
+      "inputTokens": 271,
+      "outputTokens": 95,
+      "totalTokens": 366,
+      "total_tokens": 366,
+      "cycles": 2,
+      "seconds": 2.5,
+      "tool_call_cap_fired": 0,
+      "error": null,
+      "rep": 1,
+      "decision_tokens": null,
+      "decision_chose": [
+        "get_hotel_policies"
+      ]
+    },
+    {
+      "variant": "decision",
+      "set": "held_out",
+      "question": "Is 25 percent too much to leave as a gratuity in Canada?",
+      "expected": [
+        "get_tipping_customs"
+      ],
+      "origin": "held_out_new",
+      "tool_called": "get_tipping_customs",
+      "all_tools_called": [
+        "get_tipping_customs"
+      ],
+      "correct": true,
+      "offered": 1,
+      "expected_was_offered": true,
+      "inputTokens": 194,
+      "outputTokens": 73,
+      "totalTokens": 267,
+      "total_tokens": 267,
+      "cycles": 2,
+      "seconds": 2.2,
+      "tool_call_cap_fired": 0,
+      "error": null,
+      "rep": 1,
+      "decision_tokens": null,
+      "decision_chose": [
+        "get_tipping_customs"
+      ]
+    },
+    {
+      "variant": "decision",
+      "set": "held_out",
+      "question": "What is the euro worth in Japanese yen at the moment?",
+      "expected": [
+        "get_exchange_rate"
+      ],
+      "origin": "held_out_new",
+      "tool_called": "get_exchange_rate",
+      "all_tools_called": [
+        "get_exchange_rate"
+      ],
+      "correct": true,
+      "offered": 1,
+      "expected_was_offered": true,
+      "inputTokens": 198,
+      "outputTokens": 52,
+      "totalTokens": 250,
+      "total_tokens": 250,
+      "cycles": 2,
+      "seconds": 1.9,
+      "tool_call_cap_fired": 0,
+      "error": null,
+      "rep": 1,
+      "decision_tokens": null,
+      "decision_chose": [
+        "get_exchange_rate"
+      ]
+    },
+    {
+      "variant": "decision",
+      "set": "held_out",
+      "question": "What aircraft is used on the Madrid to Lima route?",
+      "expected": [
+        "get_flight_details"
+      ],
+      "origin": "held_out_new",
+      "tool_called": "get_flight_details",
+      "all_tools_called": [
+        "get_flight_details"
+      ],
+      "correct": true,
+      "offered": 1,
+      "expected_was_offered": true,
+      "inputTokens": 195,
+      "outputTokens": 87,
+      "totalTokens": 282,
+      "total_tokens": 282,
+      "cycles": 2,
+      "seconds": 2.5,
+      "tool_call_cap_fired": 0,
+      "error": null,
+      "rep": 1,
+      "decision_tokens": null,
+      "decision_chose": [
+        "get_flight_details"
+      ]
+    },
+    {
+      "variant": "decision",
+      "set": "held_out",
+      "question": "Convert 300 dollars to pesos and tell me the current time in Mexico City",
+      "expected": [
+        "convert_currency",
+        "get_timezone"
+      ],
+      "origin": "held_out_new",
+      "tool_called": "convert_currency",
+      "all_tools_called": [
+        "convert_currency",
+        "convert_currency"
+      ],
+      "correct": true,
+      "offered": 1,
+      "expected_was_offered": true,
+      "inputTokens": 285,
+      "outputTokens": 228,
+      "totalTokens": 513,
+      "total_tokens": 513,
+      "cycles": 2,
+      "seconds": 4.0,
+      "tool_call_cap_fired": 0,
+      "error": null,
+      "rep": 1,
+      "decision_tokens": null,
+      "decision_chose": [
+        "convert_currency"
+      ]
+    },
+    {
+      "variant": "decision",
+      "set": "held_out",
+      "question": "Do I need a visa for Brazil and which vaccines are required?",
+      "expected": [
+        "get_visa_requirements",
+        "get_vaccination_requirements"
+      ],
+      "origin": "held_out_new",
+      "tool_called": "get_visa_requirements",
+      "all_tools_called": [
+        "get_visa_requirements",
+        "get_visa_requirements"
+      ],
+      "correct": true,
+      "offered": 1,
+      "expected_was_offered": true,
+      "inputTokens": 265,
+      "outputTokens": 150,
+      "totalTokens": 415,
+      "total_tokens": 415,
+      "cycles": 2,
+      "seconds": 2.9,
+      "tool_call_cap_fired": 0,
+      "error": null,
+      "rep": 1,
+      "decision_tokens": null,
+      "decision_chose": [
+        "get_visa_requirements"
+      ]
+    },
+    {
+      "variant": "decision",
+      "set": "held_out",
+      "question": "Find hotels in Rome under 120 euros and rent a car there",
+      "expected": [
+        "search_hotels_by_budget",
+        "search_car_rentals"
+      ],
+      "origin": "held_out_new",
+      "tool_called": "search_hotels_by_budget",
+      "all_tools_called": [
+        "search_hotels_by_budget",
+        "search_hotels_by_budget"
+      ],
+      "correct": true,
+      "offered": 1,
+      "expected_was_offered": true,
+      "inputTokens": 261,
+      "outputTokens": 212,
+      "totalTokens": 473,
+      "total_tokens": 473,
+      "cycles": 2,
+      "seconds": 3.4,
+      "tool_call_cap_fired": 0,
+      "error": null,
+      "rep": 1,
+      "decision_tokens": null,
+      "decision_chose": [
+        "search_hotels_by_budget"
+      ]
+    },
+    {
+      "variant": "decision",
+      "set": "held_out",
+      "question": "Check if flight UA90 is delayed and tell me how many seats remain on it",
+      "expected": [
+        "get_flight_status",
+        "check_flight_availability"
+      ],
+      "origin": "held_out_new",
+      "tool_called": "get_flight_status",
+      "all_tools_called": [
+        "get_flight_status",
+        "get_flight_status"
+      ],
+      "correct": true,
+      "offered": 1,
+      "expected_was_offered": true,
+      "inputTokens": 269,
+      "outputTokens": 114,
+      "totalTokens": 383,
+      "total_tokens": 383,
+      "cycles": 2,
+      "seconds": 2.3,
+      "tool_call_cap_fired": 0,
+      "error": null,
+      "rep": 1,
+      "decision_tokens": null,
+      "decision_chose": [
+        "get_flight_status"
+      ]
+    },
+    {
+      "variant": "decision",
+      "set": "held_out",
+      "question": "Cancel my reservation H-9001 and also cancel the flight ticket AB12CD",
+      "expected": [
+        "cancel_booking",
+        "cancel_flight"
+      ],
+      "origin": "held_out_new",
+      "tool_called": "cancel_booking",
+      "all_tools_called": [
+        "cancel_booking",
+        "cancel_booking"
+      ],
+      "correct": true,
+      "offered": 1,
+      "expected_was_offered": true,
+      "inputTokens": 247,
+      "outputTokens": 89,
+      "totalTokens": 336,
+      "total_tokens": 336,
+      "cycles": 2,
+      "seconds": 4.1,
+      "tool_call_cap_fired": 0,
+      "error": null,
+      "rep": 1,
+      "decision_tokens": null,
+      "decision_chose": [
+        "cancel_booking"
+      ]
+    },
+    {
+      "variant": "decision",
+      "set": "held_out",
+      "question": "Where can I get the best price for a hotel in Paris?",
+      "expected": [
+        "compare_hotel_prices",
+        "search_hotels_by_budget"
+      ],
+      "origin": "held_out_new",
+      "tool_called": "compare_hotel_prices",
+      "all_tools_called": [
+        "compare_hotel_prices"
+      ],
+      "correct": true,
+      "offered": 1,
+      "expected_was_offered": true,
+      "inputTokens": 185,
+      "outputTokens": 92,
+      "totalTokens": 277,
+      "total_tokens": 277,
+      "cycles": 2,
+      "seconds": 2.5,
+      "tool_call_cap_fired": 0,
+      "error": null,
+      "rep": 1,
+      "decision_tokens": null,
+      "decision_chose": [
+        "compare_hotel_prices"
+      ]
+    },
+    {
+      "variant": "decision",
+      "set": "held_out",
+      "question": "I'm worried about going to Kenya",
+      "expected": [
+        "get_travel_advisory",
+        "get_vaccination_requirements"
+      ],
+      "origin": "held_out_new",
+      "tool_called": "get_travel_advisory",
+      "all_tools_called": [
+        "get_travel_advisory"
+      ],
+      "correct": true,
+      "offered": 1,
+      "expected_was_offered": true,
+      "inputTokens": 181,
+      "outputTokens": 189,
+      "totalTokens": 370,
+      "total_tokens": 370,
+      "cycles": 2,
+      "seconds": 3.1,
+      "tool_call_cap_fired": 0,
+      "error": null,
+      "rep": 1,
+      "decision_tokens": null,
+      "decision_chose": [
+        "get_travel_advisory"
+      ]
+    },
+    {
+      "variant": "decision",
+      "set": "held_out",
+      "question": "Is Lisbon a good place for dinner and what is open late?",
+      "expected": [
+        "get_restaurant_recommendations",
+        "get_points_of_interest"
+      ],
+      "origin": "held_out_new",
+      "tool_called": "get_restaurant_recommendations",
+      "all_tools_called": [
+        "get_restaurant_recommendations"
+      ],
+      "correct": true,
+      "offered": 1,
+      "expected_was_offered": true,
+      "inputTokens": 197,
+      "outputTokens": 218,
+      "totalTokens": 415,
+      "total_tokens": 415,
+      "cycles": 2,
+      "seconds": 3.5,
+      "tool_call_cap_fired": 0,
+      "error": null,
+      "rep": 1,
+      "decision_tokens": null,
+      "decision_chose": [
+        "get_restaurant_recommendations"
+      ]
+    }
+  ],
+  "summary": {
+    "held_out": {
+      "by_variant": {
+        "all": {
+          "success": {
+            "successes": 38,
+            "n": 41,
+            "rate": 0.9268,
+            "ci95": [
+              0.8057,
+              0.9748
+            ]
+          },
+          "tokens": {
+            "n": 41,
+            "median": 2468.0,
+            "p25": 2447.0,
+            "p75": 2582.0,
+            "min": 1193.0,
+            "max": 2703.0,
+            "mean": 2456.1707
+          },
+          "errors": 0,
+          "no_tool_called": 2,
+          "tokens_note": "agent call, MEASURED"
+        },
+        "hook3": {
+          "success": {
+            "successes": 18,
+            "n": 41,
+            "rate": 0.439,
+            "ci95": [
+              0.2989,
+              0.5896
+            ]
+          },
+          "tokens": {
+            "n": 41,
+            "median": 393.0,
+            "p25": 246.0,
+            "p75": 438.0,
+            "min": 160.0,
+            "max": 731.0,
+            "mean": 368.6829
+          },
+          "errors": 0,
+          "no_tool_called": 19,
+          "tokens_note": "agent call, MEASURED"
+        },
+        "hook5": {
+          "success": {
+            "successes": 21,
+            "n": 41,
+            "rate": 0.5122,
+            "ci95": [
+              0.3648,
+              0.6575
+            ]
+          },
+          "tokens": {
+            "n": 41,
+            "median": 545.0,
+            "p25": 328.0,
+            "p75": 600.0,
+            "min": 229.0,
+            "max": 928.0,
+            "mean": 500.7317
+          },
+          "errors": 0,
+          "no_tool_called": 15,
+          "tokens_note": "agent call, MEASURED"
+        },
+        "hook3fb": {
+          "success": {
+            "successes": 35,
+            "n": 41,
+            "rate": 0.8537,
+            "ci95": [
+              0.7156,
+              0.9312
+            ]
+          },
+          "tokens": {
+            "n": 41,
+            "median": 2438.0,
+            "p25": 492.0,
+            "p75": 2467.0,
+            "min": 352.0,
+            "max": 2707.0,
+            "mean": 1663.1463
+          },
+          "errors": 0,
+          "no_tool_called": 4,
+          "tokens_note": "agent call, MEASURED"
+        },
+        "decision": {
+          "success": {
+            "successes": 41,
+            "n": 41,
+            "rate": 1.0,
+            "ci95": [
+              0.9143,
+              1.0
+            ]
+          },
+          "tokens": {
+            "n": 41,
+            "median": 267.0,
+            "p25": 252.0,
+            "p75": 358.0,
+            "min": 222.0,
+            "max": 1589.0,
+            "mean": 336.4146
+          },
+          "errors": 0,
+          "no_tool_called": 0,
+          "tokens_note": "agent call only; the decision call reports no usage on OpenAI"
+        }
+      },
+      "comparisons": {
+        "all->hook3": {
+          "pairs": 41,
+          "success_table": {
+            "both": 18,
+            "only_all": 20,
+            "only_hook3": 0,
+            "neither": 3
+          },
+          "success_diff_mean": -0.4878,
+          "success_diff_ci95": [
+            -0.6341,
+            -0.3415
+          ],
+          "token_ratio_median": 0.1613,
+          "token_ratio_ci95": [
+            0.145,
+            0.1658
+          ],
+          "verdict": "less correct (interval below 0); fewer tokens"
+        },
+        "all->hook5": {
+          "pairs": 41,
+          "success_table": {
+            "both": 21,
+            "only_all": 17,
+            "only_hook5": 0,
+            "neither": 3
+          },
+          "success_diff_mean": -0.4146,
+          "success_diff_ci95": [
+            -0.561,
+            -0.2683
+          ],
+          "token_ratio_median": 0.2224,
+          "token_ratio_ci95": [
+            0.2067,
+            0.2307
+          ],
+          "verdict": "less correct (interval below 0); fewer tokens"
+        },
+        "all->hook3fb": {
+          "pairs": 41,
+          "success_table": {
+            "both": 34,
+            "only_all": 4,
+            "only_hook3fb": 1,
+            "neither": 2
+          },
+          "success_diff_mean": -0.0732,
+          "success_diff_ci95": [
+            -0.1707,
+            0.0244
+          ],
+          "token_ratio_median": 0.9947,
+          "token_ratio_ci95": [
+            0.2527,
+            1.0
+          ],
+          "verdict": "no detectable change in correctness; no detectable change in tokens"
+        },
+        "all->decision": {
+          "pairs": 41,
+          "success_table": {
+            "both": 38,
+            "only_all": 0,
+            "only_decision": 3,
+            "neither": 0
+          },
+          "success_diff_mean": 0.0732,
+          "success_diff_ci95": [
+            0.0,
+            0.1707
+          ],
+          "verdict": "no detectable change in correctness"
+        }
+      }
+    },
+    "tuned": {
+      "by_variant": {
+        "all": {
+          "success": {
+            "successes": 9,
+            "n": 10,
+            "rate": 0.9,
+            "ci95": [
+              0.5958,
+              0.9821
+            ]
+          },
+          "tokens": {
+            "n": 10,
+            "median": 2445.0,
+            "p25": 2433.0,
+            "p75": 2488.5,
+            "min": 1197.0,
+            "max": 2598.0,
+            "mean": 2350.5
+          },
+          "errors": 0,
+          "no_tool_called": 1,
+          "tokens_note": "agent call, MEASURED"
+        },
+        "hook3": {
+          "success": {
+            "successes": 9,
+            "n": 10,
+            "rate": 0.9,
+            "ci95": [
+              0.5958,
+              0.9821
+            ]
+          },
+          "tokens": {
+            "n": 10,
+            "median": 396.5,
+            "p25": 388.75,
+            "p75": 447.0,
+            "min": 169.0,
+            "max": 554.0,
+            "mean": 404.0
+          },
+          "errors": 0,
+          "no_tool_called": 1,
+          "tokens_note": "agent call, MEASURED"
+        },
+        "hook5": {
+          "success": {
+            "successes": 9,
+            "n": 10,
+            "rate": 0.9,
+            "ci95": [
+              0.5958,
+              0.9821
+            ]
+          },
+          "tokens": {
+            "n": 10,
+            "median": 537.0,
+            "p25": 517.75,
+            "p75": 560.25,
+            "min": 240.0,
+            "max": 672.0,
+            "mean": 527.2
+          },
+          "errors": 0,
+          "no_tool_called": 1,
+          "tokens_note": "agent call, MEASURED"
+        },
+        "hook3fb": {
+          "success": {
+            "successes": 9,
+            "n": 10,
+            "rate": 0.9,
+            "ci95": [
+              0.5958,
+              0.9821
+            ]
+          },
+          "tokens": {
+            "n": 10,
+            "median": 459.0,
+            "p25": 407.75,
+            "p75": 2115.0,
+            "min": 387.0,
+            "max": 2573.0,
+            "mean": 1115.4
+          },
+          "errors": 0,
+          "no_tool_called": 1,
+          "tokens_note": "agent call, MEASURED"
+        },
+        "decision": {
+          "success": {
+            "successes": 9,
+            "n": 10,
+            "rate": 0.9,
+            "ci95": [
+              0.5958,
+              0.9821
+            ]
+          },
+          "tokens": {
+            "n": 10,
+            "median": 242.5,
+            "p25": 230.75,
+            "p75": 302.25,
+            "min": 88.0,
+            "max": 379.0,
+            "mean": 253.8
+          },
+          "errors": 0,
+          "no_tool_called": 1,
+          "tokens_note": "agent call only; the decision call reports no usage on OpenAI"
+        }
+      },
+      "comparisons": {
+        "all->hook3": {
+          "pairs": 10,
+          "success_table": {
+            "both": 9,
+            "only_all": 0,
+            "only_hook3": 0,
+            "neither": 1
+          },
+          "success_diff_mean": 0.0,
+          "success_diff_ci95": [
+            0.0,
+            0.0
+          ],
+          "token_ratio_median": 0.1635,
+          "token_ratio_ci95": [
+            0.1586,
+            0.1812
+          ],
+          "verdict": "no detectable change in correctness; fewer tokens"
+        },
+        "all->hook5": {
+          "pairs": 10,
+          "success_table": {
+            "both": 9,
+            "only_all": 0,
+            "only_hook5": 0,
+            "neither": 1
+          },
+          "success_diff_mean": 0.0,
+          "success_diff_ci95": [
+            0.0,
+            0.0
+          ],
+          "token_ratio_median": 0.2201,
+          "token_ratio_ci95": [
+            0.2113,
+            0.2305
+          ],
+          "verdict": "no detectable change in correctness; fewer tokens"
+        },
+        "all->hook3fb": {
+          "pairs": 10,
+          "success_table": {
+            "both": 9,
+            "only_all": 0,
+            "only_hook3fb": 0,
+            "neither": 1
+          },
+          "success_diff_mean": 0.0,
+          "success_diff_ci95": [
+            0.0,
+            0.0
+          ],
+          "token_ratio_median": 0.1802,
+          "token_ratio_ci95": [
+            0.1642,
+            0.9921
+          ],
+          "verdict": "no detectable change in correctness; fewer tokens"
+        },
+        "all->decision": {
+          "pairs": 10,
+          "success_table": {
+            "both": 9,
+            "only_all": 0,
+            "only_decision": 0,
+            "neither": 1
+          },
+          "success_diff_mean": 0.0,
+          "success_diff_ci95": [
+            0.0,
+            0.0
+          ],
+          "verdict": "no detectable change in correctness"
+        }
+      }
+    }
+  },
+  "complete": true
+}

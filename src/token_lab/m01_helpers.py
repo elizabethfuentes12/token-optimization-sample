@@ -12,6 +12,9 @@ import re
 from datetime import datetime, timedelta
 
 DEFAULT_SEED = 7
+APP = "payments"  # evaluation app name: it is NOT one of SERVICES, so an answer that repeats it cannot be mistaken for a service
+EVENTS_PER_HOUR = 100
+_ACTIVE_SEED = DEFAULT_SEED  # seed the live tools read; set per trial by set_active_seed(), default keeps old callers unchanged
 LEVELS = ["INFO", "WARN", "ERROR", "DEBUG"]
 SERVICES = ["api-gateway", "auth-service", "db-connector", "cache-layer"]
 STATUS_CODES = [200, 201, 400, 404, 500, 503]
@@ -59,12 +62,67 @@ def ground_truth(logs: list[dict]) -> dict:
     }
 
 
-def answer_correct(answer: str, truth: dict) -> bool:
-    """True when the answer contains the true total as a whole number AND names a top service.
+def set_active_seed(seed: int) -> None:
+    """Seed that the live tools (module 01 tools.py, native_tools.py, variants.py) use for their data."""
+    global _ACTIVE_SEED
+    _ACTIVE_SEED = seed
 
-    This is a substring check, not a grader: an answer that lists every service would also pass the second
-    part, so the query asks for ONE service and the record keeps the raw answer for inspection."""
+
+def active_seed() -> int:
+    return _ACTIVE_SEED
+
+
+def trial_truth(seed: int, size: int, app_name: str = APP) -> dict:
+    """Ground truth of one trial (seed, size in events), computed in Python from the generator."""
+    return ground_truth(generate_log_events(app_name, size // EVENTS_PER_HOUR, True, seed=seed))
+
+
+_MARKERS = ("most", "highest", "top", "largest", "greatest", "worst")
+_SERVICE_RE = re.compile("|".join(re.escape(s) for s in SERVICES))
+
+
+def _services_after_marker(answer: str) -> list[str]:
+    """For each line that states a 'service with the most errors' claim, the service it names.
+
+    The claimed service is the first one named after the marker word on that line; if none follows, the last
+    one before it; if the line names none (a heading), the same rule on the next non-empty line."""
+    lines = answer.splitlines()
+    picks = []
+    for i, line in enumerate(lines):
+        low = line.lower()
+        pos = [low.find(m) for m in _MARKERS if m in low]
+        if not pos or "service" not in low and not _SERVICE_RE.search(line):
+            continue
+        text, mpos = line, min(pos)
+        if not _SERVICE_RE.search(text):
+            nxt = next((l for l in lines[i + 1:] if l.strip()), "")
+            text, mpos = nxt, -1
+        found = [(m.start(), m.group()) for m in _SERVICE_RE.finditer(text)]
+        if not found:
+            continue
+        after = [name for st, name in found if st > mpos]
+        picks.append(after[0] if after else found[-1][1])
+    return picks
+
+
+def grade_answer(answer: str, truth: dict) -> dict:
+    """Deterministic grader. Correct = the true ERROR total appears as a whole number AND the service the
+    answer names as having the most ERROR events is a true top service (ties: any of them).
+
+    Known limits: the total is a whole-number match (a wrong answer that mentions the true total in passing
+    would pass; the raw answers are kept in the record), and the service is read from lines that say
+    'most/highest/top'. An answer that names no such service, or names a wrong one on any such line, fails.
+    """
     text = answer.replace(",", "")
     has_total = re.search(rf"(?<![\d.]){truth['total_errors']}(?![\d.])", text) is not None
-    has_top = any(s in answer for s in truth["top_services"])
-    return has_total and has_top
+    picks = _services_after_marker(answer)
+    if not picks:  # no explicit claim: accept only an answer that names exactly one service
+        named = set(_SERVICE_RE.findall(answer))
+        picks = list(named) if len(named) == 1 else []
+    top_ok = bool(picks) and all(p in truth["top_services"] for p in picks)
+    return {"correct": has_total and top_ok, "has_total": has_total, "top_ok": top_ok, "named_top": sorted(set(picks))}
+
+
+def answer_correct(answer: str, truth: dict) -> bool:
+    """True when ``grade_answer`` says the total and the top service are both right."""
+    return grade_answer(answer, truth)["correct"]

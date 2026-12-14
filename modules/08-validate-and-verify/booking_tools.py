@@ -147,3 +147,11 @@ class BookingVerifier(HookProvider):
             self.failed.append(message)
             event.result["content"] = [{"text": message}]
             event.result["status"] = "error"
+
+
+def family_tasks(seed: int) -> list[Task]:
+    """The seeded evaluation family for one seed (ground truth in ``token_lab.validate.booking_family``)."""
+    from token_lab.validate import booking_family
+
+    return [Task(d["task_id"], d["hotel"], d["guest"], d["check_in"], d["check_out"], flaky=d["flaky"],
+                 achievable=d["achievable"], note=d["kind"]) for d in booking_family(seed)]

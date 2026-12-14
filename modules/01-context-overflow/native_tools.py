@@ -16,7 +16,7 @@ import json
 
 from strands import tool
 
-from token_lab.m01_helpers import DEFAULT_SEED, generate_log_events
+from token_lab.m01_helpers import active_seed, generate_log_events
 
 
 @tool
@@ -30,7 +30,7 @@ def fetch_application_logs(app_name: str, hours: int = 24, include_trace: bool =
         hours: Number of hours of logs to fetch (default 24)
         include_trace: Include full stack traces on ERROR events (default True)
     """
-    return json.dumps(generate_log_events(app_name, hours, include_trace, seed=DEFAULT_SEED))
+    return json.dumps(generate_log_events(app_name, hours, include_trace, seed=active_seed()))
 
 
 @tool
@@ -43,7 +43,7 @@ def count_errors_by_service(app_name: str, hours: int = 24) -> str:
         app_name: Application name to analyze
         hours: Number of hours of logs to analyze (default 24)
     """
-    logs = generate_log_events(app_name, hours, include_trace=True, seed=DEFAULT_SEED)
+    logs = generate_log_events(app_name, hours, include_trace=True, seed=active_seed())
     errors = [e for e in logs if e["level"] == "ERROR"]
     by_service: dict[str, int] = {}
     for e in errors:

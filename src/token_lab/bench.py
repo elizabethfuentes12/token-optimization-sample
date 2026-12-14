@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import json
 import platform
+import subprocess
 import statistics
 import urllib.error
 import urllib.request
@@ -40,6 +41,17 @@ def server_version(base_url: str | None, timeout: float = 3.0) -> str | None:
     return None
 
 
+def git_state() -> dict:
+    """Commit SHA and whether the working tree had uncommitted changes when the record was made."""
+    def run(*args):
+        try:
+            return subprocess.run(["git", *args], capture_output=True, text=True, timeout=5).stdout.strip()
+        except (OSError, subprocess.SubprocessError):
+            return ""
+    sha = run("rev-parse", "HEAD")
+    return {"git_sha": sha or "unknown", "git_dirty": bool(run("status", "--porcelain")) if sha else None}
+
+
 def environment_info(cfg: dict, runs: int) -> dict:
     """``cfg`` is the dict from ``token_lab.resolve_config()``. The API key is never copied."""
     base = cfg.get("base_url")
@@ -55,6 +67,8 @@ def environment_info(cfg: dict, runs: int) -> dict:
         "os": f"{platform.system()} {platform.machine()}",
         "strands_agents": _pkg_version("strands-agents"),
         "mcp": _pkg_version("mcp"),
+        "openai": _pkg_version("openai"),
+        **git_state(),
     }
 
 
@@ -90,13 +104,26 @@ def to_markdown(record: dict) -> str:
     return "\n".join(lines)
 
 
+def round_floats(obj, digits: int = 4):
+    """Round every float in a record. Long float tails look like account ids to secret scanners and
+    add no information: token counts are integers, rates and ratios need four decimals at most."""
+    if isinstance(obj, float):
+        return round(obj, digits)
+    if isinstance(obj, dict):
+        return {k: round_floats(v, digits) for k, v in obj.items()}
+    if isinstance(obj, (list, tuple)):
+        return [round_floats(v, digits) for v in obj]
+    return obj
+
+
 def write_record(record: dict, directory: str | Path) -> Path:
     d = Path(directory)
     d.mkdir(parents=True, exist_ok=True)
     stamp = record["environment"]["date_utc"].replace(":", "").replace("-", "")
     safe_model = "".join(c if c.isalnum() or c in "._-" else "_" for c in record["environment"]["model"])
-    path = d / f"{record['scenario']}_{safe_model}_{stamp}.json"
-    path.write_text(json.dumps(record, indent=2) + "\n")
+    tag = f"_{record['file_tag']}" if record.get("file_tag") else ""  # optional, e.g. "eval" -> ..._<model>_eval_<ts>.json
+    path = d / f"{record['scenario']}_{safe_model}{tag}_{stamp}.json"
+    path.write_text(json.dumps(round_floats(record), indent=2) + "\n")
     return path
 
 
@@ -107,8 +134,10 @@ class IncrementalRecord:
     finished benchmark.
     """
 
-    def __init__(self, scenario: str, environment: dict, directory: str | Path):
+    def __init__(self, scenario: str, environment: dict, directory: str | Path, file_tag: str | None = None):
         self.record = {"scenario": scenario, "environment": environment, "rows": [], "summary": {}, "complete": False}
+        if file_tag:
+            self.record["file_tag"] = file_tag
         self.directory = directory
         self.path = self._write()
 
