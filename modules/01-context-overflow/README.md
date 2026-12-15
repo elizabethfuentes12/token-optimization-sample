@@ -127,7 +127,7 @@ How to read it:
 
 Token budget of this record (MEASURED): 1,259,757 tokens (naive 1,188,795; pointer 48,651; selective 22,311) for 150 runs.
 
-Token budget of the evaluation above (MEASURED): 2,302,761 tokens (naive 1,083,496; `ContextOffloader` 1,177,358; manual pointer 28,757; selective 13,150), plus about 150,000 for the cost probe run first. A rerun costs about the same; `--naive-sizes 100,200` or `--seeds 5` shrink it, but fewer than 30 trials per variant is exploratory.
+Token budget of the evaluation above (MEASURED): 2,302,761 tokens (naive 1,083,496; `ContextOffloader` 1,177,358; manual pointer 28,757; selective 13,150), plus about 150,000 for the cost probe run first. A rerun now also runs `context_manager` (cost not measured yet); `--variants naive,pointer,native,selective` reproduces this record. `--naive-sizes 100,200` or `--seeds 5` shrink it, but fewer than 30 trials per variant is exploratory.
 
 ### Does the GA `context_manager` do better than `ContextOffloader`?
 

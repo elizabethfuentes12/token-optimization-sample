@@ -118,12 +118,11 @@ def test_context_manager_variant_truncates_fetch_and_keeps_it_retrievable(monkey
     """MECHANISM test with a scripted model (not a real LLM): the oversized fetch result is cut to a preview
     with a reference, and retrieve_context reads the archived original back. Says nothing about correctness."""
     pytest.importorskip("strands")
-    sys.path[:0] = [str(ROOT / "tests"), str(ROOT / "modules" / "01-context-overflow")]
-    try:
-        import variants as V
-        from scripted_model import ScriptedModel
-    finally:
-        del sys.path[:2]
+    # build_agent imports native_tools lazily, so the path must stay set for the whole test.
+    monkeypatch.syspath_prepend(str(ROOT / "modules" / "01-context-overflow"))
+    monkeypatch.syspath_prepend(str(ROOT / "tests"))
+    import variants as V
+    from scripted_model import ScriptedModel
     script = [("fetch_application_logs", {"app_name": APP, "hours": 2}),
               ("retrieve_context", {"reference": "t1", "pattern": "db-connector"}), "done"]
     monkeypatch.setattr(V, "get_model", lambda: ScriptedModel(script))
@@ -135,4 +134,4 @@ def test_context_manager_variant_truncates_fetch_and_keeps_it_retrievable(monkey
                for m in agent.messages for b in m["content"] if "toolResult" in b]
     raw = json.dumps(generate_log_events(APP, 2, True, seed=7))
     assert len(results[0]) < len(raw) // 20 and "[ref: t1]" in results[0]
-    assert "match" in results[1] and "db-connector" in results[1]
+    assert results[1].startswith("[1 match") and '"service": "db-connector"' in results[1]
