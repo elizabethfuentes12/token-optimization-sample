@@ -1,9 +1,12 @@
-"""The four variants of module 01, one agent each, all on the SAME seeded data and the SAME query.
+"""The five variants of module 01, one agent each, all on the SAME seeded data and the SAME query.
 
-  naive      the tool returns the full JSON; the model reads 200 events and counts them itself
-  pointer    manual Memory Pointer Pattern (tools.py): data in agent.state, Python counts by pointer
-  native     Strands ContextOffloader plugin (native_tools.py): ordinary fetch tool, plugin offloads the result
-  selective  one tool that returns only the error counts (native_tools.py): Python counts
+  naive            the tool returns the full JSON; the model reads 200 events and counts them itself
+  pointer          manual Memory Pointer Pattern (tools.py): data in agent.state, Python counts by pointer
+  native           Strands ContextOffloader plugin (native_tools.py): ordinary fetch tool, plugin offloads the result.
+                   Deprecated in Strands (removed in v2.0.0); kept so the current record can be reproduced
+  context_manager  its GA replacement: context_manager with Offload.truncate + archive + retrieve_context,
+                   same thresholds as native (800-token block, 200-token preview)
+  selective        one tool that returns only the error counts (native_tools.py): Python counts
 
 For `pointer` and `selective` the count comes from Python, not from the model reading events.
 Every variant is scored against ground truth computed from the same generator.
@@ -17,7 +20,6 @@ from types import SimpleNamespace
 os.environ.setdefault("OTEL_SDK_DISABLED", "true")
 
 from strands import Agent, tool
-from strands.agent.conversation_manager import SlidingWindowConversationManager
 
 from token_lab import get_model, usage_from_result
 from token_lab.m01_helpers import (APP, active_seed, DEFAULT_SEED, EVENTS_PER_HOUR, generate_log_events, grade_answer,
@@ -38,11 +40,12 @@ def query_for(size: int) -> str:
 
 
 QUERY = query_for(DEFAULT_SIZE)
-VARIANTS = ["naive", "pointer", "native", "selective"]
+VARIANTS = ["naive", "pointer", "native", "context_manager", "selective"]
 LABELS = {
     "naive": "naive (full JSON in context)",
     "pointer": "manual pointer (agent.state)",
     "native": "native ContextOffloader",
+    "context_manager": "context_manager Offload.truncate",
     "selective": "selective tool (Python counts)",
 }
 
@@ -63,11 +66,8 @@ def build_agent(variant: str) -> Agent:
         return Agent(model=model, tools=[naive_fetch_logs])
     if variant == "pointer":
         from tools import analyze_error_patterns, fetch_application_logs
-        return Agent(
-            model=model,
-            conversation_manager=SlidingWindowConversationManager(window_size=40),
-            tools=[fetch_application_logs, analyze_error_patterns],
-        )
+        # The 1.69 default is SlidingWindowConversationManager(window_size=40), what the records used.
+        return Agent(model=model, tools=[fetch_application_logs, analyze_error_patterns])
     if variant == "native":
         from strands.storage import LocalFileStorage
         from strands.vended_plugins.context_offloader import ContextOffloader
@@ -79,6 +79,19 @@ def build_agent(variant: str) -> Agent:
             model=model,
             tools=[native_tools.fetch_application_logs],
             plugins=[ContextOffloader(storage=storage, max_result_tokens=800, preview_tokens=200)],
+        )
+    if variant == "context_manager":
+        from strands.context_manager import ContextManager, Offload
+        from strands.storage import LocalFileStorage
+
+        import native_tools
+        import tempfile
+        storage = LocalFileStorage(base_dir=tempfile.mkdtemp(prefix="m01-archive-"))
+        strategy = Offload.truncate("tool_results", {"preview_tokens": 200}).when(block_threshold=800)
+        return Agent(
+            model=model,
+            tools=[native_tools.fetch_application_logs],
+            context_manager=ContextManager(strategies=[strategy], archive={"storage": storage}),
         )
     if variant == "selective":
         import native_tools

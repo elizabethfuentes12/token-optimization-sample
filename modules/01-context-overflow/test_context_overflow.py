@@ -1,10 +1,10 @@
-"""Live evaluation, module 01: naive vs manual pointer vs native ContextOffloader vs selective tool.
+"""Live evaluation, module 01: naive vs manual pointer vs native ContextOffloader vs context_manager vs selective tool.
 
 Standard: docs/evaluation-standard.md. A trial is (seed, size, rep). Every variant runs on EVERY trial
 (paired design). The correct answer is computed in Python from the seeded generator and graded by
 token_lab.m01_helpers.grade_answer. Tokens are MEASURED (server-reported, input + output, all cycles).
 
-    python test_context_overflow.py                          # 10 seeds x sizes 100,200,600 x 1 rep x 4 variants
+    python test_context_overflow.py                          # 10 seeds x sizes 100,200,600 x 1 rep x 5 variants
     python test_context_overflow.py --seeds 1 --sizes 600 --variants naive --no-save   # cost probe
     python test_context_overflow.py --naive-sizes 100,200    # smaller sizes for naive only (budget)
 
@@ -38,11 +38,13 @@ from token_lab.stats import paired, summarize, verdict
 
 RESULTS = pathlib.Path(__file__).resolve().parents[2] / "docs" / "validation-results"
 DEFAULT_SIZES = "100,200,600"
-COMPARISONS = [("naive", "pointer"), ("naive", "selective"), ("naive", "native"), ("pointer", "selective")]
+COMPARISONS = [("naive", "pointer"), ("naive", "selective"), ("naive", "native"), ("pointer", "selective"),
+               ("naive", "context_manager"), ("native", "context_manager")]
 LABELS = {
     "naive": "naive (full JSON in context)",
     "pointer": "manual pointer (agent.state)",
     "native": "native ContextOffloader",
+    "context_manager": "context_manager Offload.truncate",
     "selective": "selective tool (Python counts)",
 }
 
@@ -185,7 +187,7 @@ def run_eval(names, seeds, sizes, reps=1, naive_sizes=None, save=True, token_bud
                     spent += row["totalTokens"]
                     if rec:
                         rec.add(row)
-                    print(f"  seed={seed:<3}size={size:<4}rep={rep} {name:<10} {row['totalTokens']:>8,} tok  "
+                    print(f"  seed={seed:<3}size={size:<4}rep={rep} {name:<15} {row['totalTokens']:>8,} tok  "
                           f"correct={row['correct']!s:<5} err={bool(row['error'])}  cum={spent:,}", flush=True)
     return rows, (rec.finish() if rec else None)
 

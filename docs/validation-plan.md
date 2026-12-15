@@ -53,6 +53,7 @@ Measured tokens per record: [results.md](results.md#token-budget-of-the-records)
 | Independent review of the module 07 labels (24 tuned, 48 held-out) and of the module 02 questions (10 tuned, 41 held-out) | They were written for this tutorial. 9 of the 41 module 02 held-out questions had been run once before |
 | Module 08 rules-in-the-prompt wording on other models | `gpt-4o-mini` refused every valid booking with one wording. Other wordings and models are untested |
 | Module 02 with a real embedder (`EMBED_PROVIDER=openai`) on the held-out set | The hook result is for the hashing embedder only |
+| Module 01 `context_manager` variant (GA replacement for the deprecated `ContextOffloader`) | Code and a mechanism test exist; no live record yet. Needs one run of `test_context_overflow.py` with all 5 variants, then `scripts/restat.py` and `scripts/make_results.py` |
 | A second vendor or model family | One vendor (OpenAI) so far. Temperature 0 except one module 06 record and the two determinism records (0.7) |
 | Modules 01 to 04 and 08 on a model other than `gpt-4o-mini` | Loop length and polling behavior depend on the model |
 | Module 07 H20 grader defect | The request does not ask for offer ids but the grader requires them (same defect as H06). Both models gave the right prices and total. Counted correct, always large would be 36/36 and always small 33/36, and no verdict changes |

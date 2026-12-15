@@ -3,8 +3,8 @@
   tools.py (manual pattern)   each tool calls agent.state.set()/get() by hand and passes a pointer around.
   native_tools.py (here)      ordinary functions. They know nothing about pointers or agent.state.
                               - fetch_application_logs: returns the full data. With Strands' ContextOffloader
-                                plugin attached, an oversized result is stored by the plugin and the model sees
-                                a preview plus a reference.
+                                plugin (deprecated) or its replacement, context_manager with Offload.truncate,
+                                an oversized result is stored and the model sees a preview plus a reference.
                               - count_errors_by_service: SELECTIVE tool. Python counts, the model receives a
                                 summary of a few lines. The data never needs to enter the context at all.
 

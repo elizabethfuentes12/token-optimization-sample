@@ -1,7 +1,7 @@
 """Module 01 helpers: ONE seeded log generator, ground truth, and an answer checker. Standard library only.
 
-Every variant of module 01 (naive, manual pointer, native ContextOffloader, selective tool) and the offline
-demo call ``generate_log_events`` with the same arguments, so they all see byte-identical data. The ground
+Every variant of module 01 (naive, manual pointer, native ContextOffloader, context_manager, selective tool) and
+the offline demo call ``generate_log_events`` with the same arguments, so they all see byte-identical data. The ground
 truth is computed from that data in Python, so "correct" never depends on a model.
 """
 

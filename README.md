@@ -44,6 +44,8 @@ flowchart LR
 
 The harness moves counting, comparison and outcome checks into code. It saves tokens when the code also shrinks what the model reads, and it costs tokens when it adds checks or polling. Every comparison, with McNemar p, the seed-level sign test and record links, is in [docs/results.md](docs/results.md), which is generated from the records.
 
+`ContextOffloader` is deprecated in Strands and removed in v2.0.0. Module 01 now also has a `context_manager` variant, its GA replacement (`Offload.truncate` plus an archive and `retrieve_context`). It has no evaluation record yet, so it has no row above (TODO: one live run of module 01).
+
 ## How do I run it?
 
 You need Python 3.10 or newer.
