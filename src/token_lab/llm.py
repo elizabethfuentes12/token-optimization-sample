@@ -65,7 +65,7 @@ def resolve_config(env: dict[str, str] | None = None) -> dict:
     if provider == "bedrock":
         return {
             "provider": "bedrock",
-            "model": env.get("LLM_MODEL", "us.anthropic.claude-sonnet-4-5-20250929-v1:0"),
+            "model": env.get("LLM_MODEL", "global.anthropic.claude-sonnet-4-6"),
             "temperature": float(env.get("LLM_TEMPERATURE", "0")),
         }
     if provider not in PROVIDER_DEFAULTS:
