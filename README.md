@@ -1,6 +1,6 @@
 # Build a Token-Efficient, Reliable AI Agent Harness in Python
 
-[![Python](https://img.shields.io/badge/Python-3.12+-green.svg)](https://python.org) [![License: MIT-0](https://img.shields.io/badge/License-MIT--0-blue.svg)](LICENSE) [![Model](https://img.shields.io/badge/Model-OpenAI%20default%20%7C%20any%20OpenAI--compatible%20server-412991.svg)](docs/open-models.md)
+[![Python](https://img.shields.io/badge/Python-3.10+-green.svg)](https://python.org) [![License: MIT-0](https://img.shields.io/badge/License-MIT--0-blue.svg)](LICENSE) [![Model](https://img.shields.io/badge/Model-OpenAI%20default%20%7C%20any%20OpenAI--compatible%20server-412991.svg)](docs/open-models.md)
 
 A harness is the code around the model: pointers, tool filters, hooks, validators and typed decisions. This repository is the companion code for a hands-on tutorial that builds ten small harness pieces in Python and measures each one, correctness first and tokens second. Every module has an offline part that needs no key and a live part that was measured on OpenAI `gpt-4o-mini`. Every claim comes from a saved evaluation record, including the results where the harness cost tokens or changed nothing.
 
@@ -48,7 +48,7 @@ The harness moves counting, comparison and outcome checks into code. It saves to
 
 ## How do I run it?
 
-You need Python 3.12 or newer.
+You need Python 3.10 or newer.
 
 ```bash
 git clone https://github.com/elizabethfuentes12/token-optimization-sample.git
