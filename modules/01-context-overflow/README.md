@@ -30,6 +30,9 @@ flowchart LR
     subgraph native["native: ContextOffloader"]
         o1["Model"] --> o2["Result above max_result_tokens=800 goes to LocalFileStorage, 200-token preview stays"] --> o3["Model still counts the events itself"]
     end
+    subgraph cm["context_manager: Offload.truncate"]
+        c1["Model"] --> c2["Result above block_threshold is archived, a preview stays"] --> c3["retrieve_context reads the archive"] --> c4["Model counts the events itself"]
+    end
 ```
 
 ## Run it
@@ -37,10 +40,10 @@ flowchart LR
 | Step | Command | Needs a model? |
 |------|---------|----------------|
 | A. Estimate savings, compute the ground truth | `python offline_demo.py` (standard library + `token_lab` only, no strands) | No |
-| B. Evaluation: 4 variants on 10 seeds x 3 sizes (30 trials per variant), saves a JSON record | `python test_context_overflow.py` (flags: `--seeds` 10, `--sizes` 100,200,600, `--reps` 1, `--variants`, `--naive-sizes`, `--token-budget`, `--no-save`). Budget below | Yes |
+| B. Evaluation: 5 variants on 10 seeds x 3 sizes (30 trials per variant), saves a JSON record | `python test_context_overflow.py` (flags: `--seeds` 10, `--sizes` 100,200,600, `--reps` 1, `--variants`, `--naive-sizes`, `--token-budget`, `--no-save`). Budget below | Yes |
 | B. Same, as a notebook | `test_context_overflow.ipynb` | Yes |
 | B2. Determinism: 3 variants x 10 seeds x 5 repetitions at temperature 0.7, saves a JSON record | `LLM_TEMPERATURE=0.7 python run_determinism.py` (`--recompute <record>` re-derives the summary from the raw rows without a model). Budget below | Yes |
-| C. ContextOffloader details (no management, plugin, `context_manager="auto"`, read back by key) | `python test_native_pointer.py` | Yes |
+| C. Native details (no management, `ContextOffloader`, `context_manager` with `Offload.truncate`, `context_manager="auto"`, read back by key) | `python test_native_pointer.py` | Yes |
 | D. Multi-agent version (Swarm, shared `invocation_state`) | `test_multiagent_context_overflow.ipynb` or `python swarm_demo.py` | Yes |
 
 Live scripts and notebooks must be run from inside this folder. Open and local models: [docs/open-models.md](../../docs/open-models.md). Note for Ollama: its default context is 4096 tokens, and the naive variant sends about 24,000 tokens, so start the server with `OLLAMA_CONTEXT_LENGTH=32768` or the prompt is truncated silently.
@@ -50,7 +53,7 @@ Live scripts and notebooks must be run from inside this folder. Open and local m
 | File | What it is |
 |---|---|
 | `src/token_lab/m01_helpers.py` | ONE seeded generator (`random.Random`, fixed clock), `ground_truth()`, `trial_truth(seed, size)`, `grade_answer()` / `answer_correct()`. Standard library only. Every variant and the offline demo use it, so all variants see byte-identical data |
-| `variants.py` | The four agents and `run_variant()`: naive, manual pointer, native ContextOffloader, selective tool |
+| `variants.py` | The five agents and `run_variant()`: naive, manual pointer, native ContextOffloader, `context_manager` (its GA replacement), selective tool |
 | `tools.py` | Manual pattern tools (`agent.state`): `fetch_application_logs`, `analyze_error_patterns`, `detect_latency_anomalies`, `recall_logs_by_id`, `list_memory_pointers`, `generate_incident_report`, plus the Swarm tools |
 | `native_tools.py` | Ordinary `fetch_application_logs` (no pointer logic) and the selective `count_errors_by_service` |
 | `test_context_overflow.py` | The evaluation: every variant on every trial (seed, size, rep), tables with Wilson intervals, paired comparisons, the record, `load_record()` for the notebook |
@@ -124,7 +127,25 @@ How to read it:
 
 Token budget of this record (MEASURED): 1,259,757 tokens (naive 1,188,795; pointer 48,651; selective 22,311) for 150 runs.
 
-Token budget of the evaluation above (MEASURED): 2,302,761 tokens (naive 1,083,496; `ContextOffloader` 1,177,358; manual pointer 28,757; selective 13,150), plus about 150,000 for the cost probe run first. A rerun costs about the same; `--naive-sizes 100,200` or `--seeds 5` shrink it, but fewer than 30 trials per variant is exploratory.
+Token budget of the evaluation above (MEASURED): 2,302,761 tokens (naive 1,083,496; `ContextOffloader` 1,177,358; manual pointer 28,757; selective 13,150), plus about 150,000 for the cost probe run first. A rerun now also runs `context_manager` (cost not measured yet); `--variants naive,pointer,native,selective` reproduces this record. `--naive-sizes 100,200` or `--seeds 5` shrink it, but fewer than 30 trials per variant is exploratory.
+
+### Does the GA `context_manager` do better than `ContextOffloader`?
+
+**Not measured yet (TODO).** Strands deprecated `ContextOffloader` and conversation managers, and removes them in v2.0.0. The replacement is `context_manager`, GA since strands-agents 1.67.0 ([context management docs](https://strandsagents.com/docs/user-guide/sdk/context-management/?trk=87c4c426-cddf-4799-a299-273337552ad8&sc_channel=el)). The `context_manager` variant in `variants.py` is the documented migration with the same thresholds as the native variant:
+
+```python
+from strands.context_manager import ContextManager, Offload
+from strands.storage import LocalFileStorage
+
+strategy = Offload.truncate("tool_results", {"preview_tokens": 200}).when(block_threshold=800)
+agent = Agent(
+    model=get_model(),
+    tools=[native_tools.fetch_application_logs],
+    context_manager=ContextManager(strategies=[strategy], archive={"storage": LocalFileStorage(base_dir=...)}),
+)
+```
+
+The archive keeps the full tool result and the agent gets a `retrieve_context` tool to read it back. A mechanism test with a scripted model (`tests/test_m01_eval.py`) checks that the 70 KB result becomes a short preview with a reference and that `retrieve_context` finds text in the archived original. It says nothing about correctness or tokens on a real model. The numbers come from a new record: run `python test_context_overflow.py` (all 5 variants on the same 30 trials), then `python ../../scripts/restat.py ../../docs/validation-results/<new record>.json` and `python ../../scripts/make_results.py`. Until that record exists, no claim is made for this variant.
 
 ## Swarm (multi-agent)
 

@@ -5,6 +5,8 @@ import json
 import pathlib
 import sys
 
+import pytest
+
 from token_lab.m01_helpers import (APP, EVENTS_PER_HOUR, SERVICES, active_seed, generate_log_events, grade_answer,
                                     ground_truth, set_active_seed, trial_truth)
 from token_lab.stats import paired
@@ -109,3 +111,27 @@ def test_build_summary_pairs_variants_on_same_trials():
     assert s["comparisons_by_size"]["100"]["naive->pointer"]["verdict"].startswith("more correct")
     c = paired(rows, "a", "b")
     assert c["success_table"]["only_b"] == 10 and c["token_ratio_median"] == 0.1
+
+
+@pytest.mark.filterwarnings("ignore:context_window_limit is not set")
+def test_context_manager_variant_truncates_fetch_and_keeps_it_retrievable(monkeypatch):
+    """MECHANISM test with a scripted model (not a real LLM): the oversized fetch result is cut to a preview
+    with a reference, and retrieve_context reads the archived original back. Says nothing about correctness."""
+    pytest.importorskip("strands")
+    # build_agent imports native_tools lazily, so the path must stay set for the whole test.
+    monkeypatch.syspath_prepend(str(ROOT / "modules" / "01-context-overflow"))
+    monkeypatch.syspath_prepend(str(ROOT / "tests"))
+    import variants as V
+    from scripted_model import ScriptedModel
+    script = [("fetch_application_logs", {"app_name": APP, "hours": 2}),
+              ("retrieve_context", {"reference": "t1", "pattern": "db-connector"}), "done"]
+    monkeypatch.setattr(V, "get_model", lambda: ScriptedModel(script))
+    set_active_seed(7)
+    agent = V.build_agent("context_manager")
+    assert set(agent.tool_names) == {"fetch_application_logs", "retrieve_context"}
+    agent("count the errors")
+    results = ["".join(c.get("text", "") for c in b["toolResult"]["content"])
+               for m in agent.messages for b in m["content"] if "toolResult" in b]
+    raw = json.dumps(generate_log_events(APP, 2, True, seed=7))
+    assert len(results[0]) < len(raw) // 20 and "[ref: t1]" in results[0]
+    assert results[1].startswith("[1 match") and '"service": "db-connector"' in results[1]
