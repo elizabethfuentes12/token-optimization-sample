@@ -23,7 +23,7 @@ from token_lab.validate import HOTELS, MAX_NIGHTS, claims_booked, rules_prompt, 
 
 def _record():
     path = sorted(glob.glob(str(ROOT / "docs" / "validation-results" / "module08_validate-and-verify_gpt-4o-mini_eval_*.json")))[-1]
-    return json.load(open(path))
+    return json.loads(Path(path).read_text())
 
 
 def test_rules_prompt_states_every_rule_the_gate_enforces():

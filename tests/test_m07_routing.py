@@ -126,10 +126,10 @@ def test_fixed_record_regrades_to_the_documented_single_change():
     import glob
     import json
     path = sorted(glob.glob(str(ROOT / "docs" / "validation-results" / "module07_routing_gpt-4o-mini_eval2_*.json")))[-1]
-    rec = json.load(open(path))
+    rec = json.loads(pathlib.Path(path).read_text())
     assert rec["notes"]["grader_changes"] == [{"id": "H32", "variant": "small", "from": True, "to": False}]
     for r in rec["rows"]:
         assert heldout.grade(H[r["id"]], r["answer"]) == r["correct"], r["id"]
     for r in rec["rows_h06_fixed"]:
         assert heldout.grade(H["H06"], r["answer"]) == r["correct"]
-    assert "superseded_by" in json.load(open(ROOT / "docs" / "validation-results" / rec["supersedes"]))
+    assert "superseded_by" in json.loads((ROOT / "docs" / "validation-results" / rec["supersedes"]).read_text())

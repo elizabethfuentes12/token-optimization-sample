@@ -23,7 +23,7 @@ _mt.loader.exec_module(make_table)
 
 
 def _record():
-    return json.load(open(sorted(glob.glob(str(ROOT / "docs" / "validation-results" / "module09_graph-instead-of-guessing_gpt-4o-mini_eval_*.json")))[-1]))
+    return json.loads(Path(sorted(glob.glob(str(ROOT / "docs" / "validation-results" / "module09_graph-instead-of-guessing_gpt-4o-mini_eval_*.json")))[-1]).read_text())
 
 
 def _grade(seed, kind, answer):

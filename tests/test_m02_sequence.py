@@ -63,7 +63,7 @@ def _latest(pattern):
 
 
 def test_latest_record_rows_match_the_helpers_and_carry_the_noise_floor():
-    rec = json.load(open(_latest("module02_tool-selection_gpt-4o-mini_eval_*.json")))
+    rec = json.loads(Path(_latest("module02_tool-selection_gpt-4o-mini_eval_*.json")).read_text())
     assert rec["complete"] and rec["environment"]["repeats_of_all_33_held_out"] >= 2
     for r in rec["rows"]:
         g = grade_sequence(r["all_tools_called"], r["expected"])
