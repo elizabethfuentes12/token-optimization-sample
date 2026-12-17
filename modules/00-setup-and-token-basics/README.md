@@ -4,7 +4,7 @@
 
 ## Prerequisites (audience: some experience)
 
-Python 3.12+, virtual environments, and having used an LLM API. Skim the notebook Part A on your own if you already know tokenization.
+Python 3.10+, virtual environments, and having used an LLM API. Skim the notebook Part A on your own if you already know tokenization.
 
 ## You will learn
 
