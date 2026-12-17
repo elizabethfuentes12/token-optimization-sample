@@ -171,7 +171,7 @@ Bedrock uses `boto3` (the AWS SDK), so **no extra package is required**: it ship
 from strands.models import BedrockModel
 
 MODEL = BedrockModel(
-    model_id="global.anthropic.claude-sonnet-4-6",
+    model_id="us.anthropic.claude-sonnet-4-20250514-v1:0",
     region_name="us-east-1",
 )
 ```
