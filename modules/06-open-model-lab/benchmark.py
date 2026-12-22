@@ -2,7 +2,7 @@
 
     # another model (local open model or another OpenAI model id):
     LLM_PROVIDER=ollama LLM_MODEL=qwen2.5:3b python benchmark.py --runs 5
-    LLM_MODEL=gpt-4o python benchmark.py --runs 3
+    LLM_MODEL=gpt-6.2-sol python benchmark.py --runs 3
     # same model, sampling on, so the runs can differ (this is not the determinism measurement, see module 05 run_determinism.py):
     python benchmark.py --runs 5 --temperature 0.7
 

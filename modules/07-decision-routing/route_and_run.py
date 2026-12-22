@@ -1,6 +1,6 @@
 """Route to a real branch: small request -> cheap model, large request -> big model, with MEASURED tokens and a checked answer.
 
-    LLM_PROVIDER=openai python route_and_run.py --small gpt-4o-mini --large gpt-4o --runs 3 --save ../../docs/validation-results
+    LLM_PROVIDER=openai python route_and_run.py --small gpt-6-luna --large gpt-6.2-sol --runs 3 --save ../../docs/validation-results
 
 Six requests with answers that code can check (the flight data of module 05): 3 labeled small, 3 labeled large.
 Every request is run on both models, N times. The router (``LLMRouter``, one closed question) decides which model
@@ -81,8 +81,8 @@ def run_request(model_id: str, text: str):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--small", default="gpt-4o-mini")
-    ap.add_argument("--large", default="gpt-4o")
+    ap.add_argument("--small", default="gpt-6-luna")
+    ap.add_argument("--large", default="gpt-6.2-sol")
     ap.add_argument("--runs", type=int, default=3)
     ap.add_argument("--save", help="directory for the JSON record")
     a = ap.parse_args()

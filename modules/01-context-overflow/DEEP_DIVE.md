@@ -266,7 +266,7 @@ Success with proactive management
 from strands.agent.conversation_manager import SlidingWindowConversationManager
 
 agent = Agent(
-    model=OpenAIModel(model_id="gpt-4o-mini"),
+    model=OpenAIModel(model_id="gpt-6-luna"),
     conversation_manager=SlidingWindowConversationManager(
         window_size=40,  # Keep last 40 messages
         per_turn=True    # Apply every model call

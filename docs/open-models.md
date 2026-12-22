@@ -1,6 +1,6 @@
 # Using open models instead of OpenAI
 
-Every module calls `token_lab.get_model()`. The provider comes from `.env`, so no code changes are needed. OpenAI (`gpt-4o-mini`) is the default and the only provider measured with the current modules, because it needs only an API key. **A model on your own laptop is free, works without a network and keeps before/after comparisons on one machine.** The open-model default in code is `qwen2.5:3b` on Ollama. It ran on earlier versions of the modules and has not been measured with the current ones.
+Every module calls `token_lab.get_model()`. The provider comes from `.env`, so no code changes are needed. OpenAI (`gpt-6-luna`) is the default; the saved records were measured on `gpt-4o-mini`, because it needs only an API key. **A model on your own laptop is free, works without a network and keeps before/after comparisons on one machine.** The open-model default in code is `qwen2.5:3b` on Ollama. It ran on earlier versions of the modules and has not been measured with the current ones.
 
 ## Quick table
 

@@ -112,11 +112,13 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--source", required=True)
     ap.add_argument("--save", default=str(HERE.parent.parent / "docs" / "validation-results"))
-    ap.add_argument("--small", default="gpt-4o-mini")
-    ap.add_argument("--large", default="gpt-4o")
+    ap.add_argument("--small", default=None, help="default: the source record's small model")
+    ap.add_argument("--large", default=None, help="default: the source record's large model")
     a = ap.parse_args()
     load_env()
     src = json.load(open(a.source))
+    a.small = a.small or src["environment"]["small_model"]
+    a.large = a.large or src["environment"]["large_model"]
     items = heldout_items()
     H = {x["id"]: x for x in items}
     checkable = [it for it in items if it["checkable"]]
