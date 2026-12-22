@@ -1,5 +1,7 @@
 # Module 06: Second model and run-to-run variation
 
+> Note: OpenAI retires `gpt-4o` and `gpt-4.1` on 2027-01-14. The commands below use the replacements (`gpt-6-luna`, `gpt-6.2-sol`); the records and tables below were measured on `gpt-4o-mini` / `gpt-4o` and are kept as history.
+
 **Time: 20 minutes** (3 min setup check, 12 min runs, 5 min reading the tables)
 
 ## Prerequisites (audience: some experience)
@@ -20,7 +22,7 @@ A claim like "lean is cheaper" counts only when the interval of the summed-token
 ```mermaid
 flowchart LR
     R05["Module 05 trials: 12 seeds x 3 queries"] --> A["gpt-4o-mini, temperature 0 (module 05 record)"]
-    R05 --> B["gpt-4o, LLM_MODEL=gpt-4o"]
+    R05 --> B["gpt-6.2-sol, LLM_MODEL=gpt-6.2-sol"]
     R05 --> C["gpt-4o-mini, --temperature 0.7"]
     A --> CMP["Same paired verdicts?"]
     B --> CMP
@@ -35,7 +37,7 @@ cd modules/06-open-model-lab
 python ../05-observability-and-cost/run_eval.py --scenario module06_second-model --temperature 0.7   # sampling on, 36 paired trials (1 run each)
 python benchmark.py --runs 5 --temperature 0.7 --variants naive,lean,cheapest   # one route, exploratory
 LLM_MODEL=gpt-6.2-sol python ../05-observability-and-cost/run_eval.py --scenario module06_second-model   # second model, 36 paired trials
-LLM_MODEL=gpt-4o python benchmark.py --runs 3 --variants naive,lean,cheapest    # one route, exploratory
+LLM_MODEL=gpt-6.2-sol python benchmark.py --runs 3 --variants naive,lean,cheapest    # one route, exploratory
 # open model:  LLM_PROVIDER=ollama LLM_MODEL=qwen2.5:3b python benchmark.py --runs 5
 ```
 

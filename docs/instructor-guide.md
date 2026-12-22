@@ -62,7 +62,7 @@ Cut if slow: show module 07 from the saved record only, and drop module 04 to a 
 
 | Min | Activity | What attendees build |
 |--:|----------|----------------------|
-| 15 | [Module 06](../modules/06-open-model-lab/): a second model (`LLM_MODEL=gpt-4o`) and `--temperature 0.7` on the module 05 trials, then `solutions/06_spread_report.py` on a record | A record for their own model and the per-variant summary of it. Determinism (5 repetitions per seed) comes from the module 05 record, not from module 06 |
+| 15 | [Module 06](../modules/06-open-model-lab/): a second model (`LLM_MODEL=gpt-6.2-sol`) and `--temperature 0.7` on the module 05 trials, then `solutions/06_spread_report.py` on a record | A record for their own model and the per-variant summary of it. Determinism (5 repetitions per seed) comes from the module 05 record, not from module 06 |
 | 15 | Apply one technique (pointer, selective tool, tool filter, gate, verifier) to their own agent or to a module scenario | One before and after number, MEASURED, with a correctness check |
 
 Cut if slow: skip the second model and read the saved `gpt-4o` record. Add if fast: the stretch exercise of module 06 (a new variant in `local_tools.VARIANTS`).
@@ -101,7 +101,7 @@ The full evaluations are for you, before the event, not for the room. Rerun them
 | 04 | `modules/04-mcp-async/eval_mcp_async.py --seeds 301-312 --reps 1` (156 trials) | 1,811,615 | 3,249.9 s sequential (about 54 minutes), stored in the record; sequential on purpose, timing is a metric |
 | 05 | `modules/05-observability-and-cost/run_eval.py --seeds 12` (108 trials) | 208,842 | not timed |
 | 05 | `LLM_TEMPERATURE=0.7 python run_determinism.py` (3 variants x 12 seeds x 5 repetitions, 180 runs) | 346,898 | not timed |
-| 06 | the same `run_eval.py` with `--scenario module06_second-model` and `LLM_MODEL=gpt-4o`, or with `--temperature 0.7` (108 trials each) | 208,860 and 208,910 | not timed |
+| 06 | the same `run_eval.py` with `--scenario module06_second-model` and `LLM_MODEL=gpt-6.2-sol`, or with `--temperature 0.7` (108 trials each) | 208,860 and 208,910 | not timed |
 | 07 | `modules/07-decision-routing/run_heldout.py`, then `reanalyze_heldout.py` (72 agent runs plus 2 re-run answers, 48 held-out requests per router) | 55,459 answer tokens in the record (54,262 from the first run, the rest from the re-analysis); the LLM router's routing calls are not reported | not timed |
 | 08 | `modules/08-validate-and-verify/run_eval.py --seeds 15` (450 task runs) | 240,910 | about 20 minutes (module README) |
 | 09 | `modules/09-graph-instead-of-guessing/run_eval.py --seeds 12` (288 trials: 12 seeds x 6 questions x 4 variants; needs `relate-db`) | 566,152 | about 14 minutes sequential (file timestamps; the record stores no wall time) |
@@ -128,7 +128,7 @@ These results are negative, partial or costly. Teach them as results from the ev
 
 1. Standard library only, no install beyond `pip install -e .`: `check_setup.py`, the `token_lab` helpers, `modules/01-context-overflow/offline_demo.py`, `modules/03-reasoning-loops/offline_demo.py` and the module 07 rule router.
 2. **Module 04's offline demo needs `requirements.txt`** (its local MCP server imports `mcp`, which comes with `strands-agents`; the live part uses Strands), so it needs `pip install -r requirements.txt` like the notebooks. Ask attendees to install before the session, and keep a wheelhouse on a USB stick (`pip download -r requirements.txt -d wheels`, then `pip install --no-index --find-links wheels -r requirements.txt`; not tested here, build it per operating system) for those who did not.
-3. Keys: the tested live path is OpenAI `gpt-4o-mini`, which needs a key per person. Plan for attendees without a key to read the saved records and run the offline parts, and for you to run the live cells. Do not share one key across a room: it is billed to its owner and can be rate limited.
+3. Keys: the tested live path is OpenAI `gpt-6-luna`, which needs a key per person. Plan for attendees without a key to read the saved records and run the offline parts, and for you to run the live cells. Do not share one key across a room: it is billed to its owner and can be rate limited.
 4. Open models (Ollama, `qwen2.5:3b`, 1.9 GB) are supported in code but have not been measured on a laptop with the current modules. Do not promise them in the room.
 5. The Strands Decider E2B (10.3 GB) is optional for module 07 and never needed in the room: the rule router and the LLM router cover the module, and the saved decider record is in [validation-plan.md](validation-plan.md).
 6. tiktoken downloads its vocabulary on first use; if offline, `count_tokens` falls back to chars / 4 and `counter_name()` says so.

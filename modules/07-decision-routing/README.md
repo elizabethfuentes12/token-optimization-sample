@@ -1,5 +1,7 @@
 # Module 07: Decide in code, not in the prompt (decision routing)
 
+> Note: OpenAI retires `gpt-4o` and `gpt-4.1` on 2027-01-14. The commands below use the replacements (`gpt-6-luna`, `gpt-6.2-sol`); the records and tables below were measured on `gpt-4o-mini` / `gpt-4o` and are kept as history.
+
 **Time: 20 minutes** (3 min idea, 5 min offline rule router, 7 min LLM router run, 5 min confidence-gate exercise)
 
 ## Prerequisites (audience: some experience)
