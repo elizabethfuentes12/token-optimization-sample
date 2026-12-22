@@ -2,7 +2,7 @@
 
 ## What this is
 
-Companion repository of the tutorial "Build a Token-Efficient, Reliable AI Agent Harness in Python". The harness (code around the model: pointers, tool filters, hooks, guards, validators, typed decisions) makes agents more correct where code can do the counting, comparing and checking, and saves tokens when it also shrinks what the model reads. It costs tokens when it adds checks or polling. Correctness first, tokens second. There are 10 modules (00 to 09), each with an offline part (pure Python, no key; module 04 needs `requirements.txt`, module 09 needs `relate-db`) and a live part (real agent). OpenAI `gpt-4o-mini` is the default and the only provider measured with the current modules.
+Companion repository of the tutorial "Build a Token-Efficient, Reliable AI Agent Harness in Python". The harness (code around the model: pointers, tool filters, hooks, guards, validators, typed decisions) makes agents more correct where code can do the counting, comparing and checking, and saves tokens when it also shrinks what the model reads. It costs tokens when it adds checks or polling. Correctness first, tokens second. There are 10 modules (00 to 09), each with an offline part (pure Python, no key; module 04 needs `requirements.txt`, module 09 needs `relate-db`) and a live part (real agent). OpenAI `gpt-6-luna` is the default model; the saved records were measured on `gpt-4o-mini` (kept as history, not re-run on `gpt-6-luna`).
 
 State plainly where the harness cost tokens (module 01 `ContextOffloader`, 04 handles, 08 verifier), lost correctness (module 02 top-k filters without the fallback) or showed no detectable benefit (03 windows 3 and 6, 07 routing, 08 rules written in the prompt). Every result follows `docs/evaluation-standard.md`.
 

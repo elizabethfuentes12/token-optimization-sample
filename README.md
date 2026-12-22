@@ -11,8 +11,8 @@ A harness is the code around the model: pointers, tool filters, hooks, validator
 ```mermaid
 flowchart LR
     U["User request"] --> R{"Router, module 07: RuleRouter or LLMRouter"}
-    R -->|small| MS["gpt-4o-mini"]
-    R -->|large| ML["gpt-4o"]
+    R -->|small| MS["gpt-6-luna"]
+    R -->|large| ML["gpt-6.2-sol"]
     subgraph H["Harness: code around the model"]
         B1["BeforeInvocationEvent: SemanticToolHook, FallbackToolHook, LLMDecisionToolHook (02), DebounceHook.reset (03)"]
         B2["BeforeToolCallEvent: DebounceHook, LimitToolCounts (03), BookingGate (08), sets event.cancel_tool"]
@@ -63,7 +63,7 @@ For the notebooks and live demos, run `pip install -r requirements.txt` (pinned 
 
 ## Which model and key does it need?
 
-OpenAI `gpt-4o-mini` is the default and the only provider measured with the current modules (module 06 also uses `gpt-4o`). The framework is model agnostic: `token_lab.get_model()` builds the model from `LLM_PROVIDER`, so Ollama, vLLM, llama.cpp, Hugging Face TGI, any OpenAI-compatible server and Amazon Bedrock work by changing `.env`. Local models are supported in code but not yet measured. Setup, context sizes and laptop model tiers: [docs/open-models.md](docs/open-models.md). Rerun costs: [token budget](docs/results.md#token-budget-of-the-records).
+OpenAI `gpt-6-luna` is the default (OpenAI retires `gpt-4o` and `gpt-4.1` on 2027-01-14). The recorded results were measured on `gpt-4o-mini` (module 06 also on `gpt-4o`) and are kept as history, not re-run. The framework is model agnostic: `token_lab.get_model()` builds the model from `LLM_PROVIDER`, so Ollama, vLLM, llama.cpp, Hugging Face TGI, any OpenAI-compatible server and Amazon Bedrock work by changing `.env`. Local models are supported in code but not yet measured. Setup, context sizes and laptop model tiers: [docs/open-models.md](docs/open-models.md). Rerun costs: [token budget](docs/results.md#token-budget-of-the-records).
 
 ## Where do I start?
 

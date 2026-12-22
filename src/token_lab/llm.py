@@ -31,7 +31,7 @@ class ProviderSpec:
 
 # Local OpenAI-compatible servers expose /v1/chat/completions on these default ports.
 PROVIDER_DEFAULTS: dict[str, ProviderSpec] = {
-    "openai": ProviderSpec(None, "gpt-4o-mini", True),
+    "openai": ProviderSpec(None, "gpt-6-luna", True),
     "ollama": ProviderSpec("http://localhost:11434/v1", "qwen2.5:3b", False),  # measured in docs/validation-plan.md; 1.9 GB download
     "vllm": ProviderSpec("http://localhost:8000/v1", "Qwen/Qwen2.5-7B-Instruct", False),
     "llamacpp": ProviderSpec("http://localhost:8080/v1", "local-model", False),
@@ -98,7 +98,7 @@ def resolve_config(env: dict[str, str] | None = None) -> dict:
 def get_model(**overrides):
     """Return a Strands model for the configured provider.
 
-    Keyword arguments override the environment (for example ``get_model(model="gpt-4o")``).
+    Keyword arguments override the environment (for example ``get_model(model="gpt-6.2-sol")``).
     """
     load_env()
     cfg = resolve_config()

@@ -16,7 +16,7 @@ def test_default_provider_is_openai_and_needs_key():
 
 def test_openai_with_key():
     cfg = resolve_config({"OPENAI_API_KEY": "sk-test"})
-    assert cfg["provider"] == "openai" and cfg["model"] == "gpt-4o-mini" and cfg["base_url"] is None
+    assert cfg["provider"] == "openai" and cfg["model"] == "gpt-6-luna" and cfg["base_url"] is None
 
 
 def test_ollama_needs_no_key_and_uses_local_endpoint():

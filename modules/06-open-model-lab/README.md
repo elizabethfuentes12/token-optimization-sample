@@ -10,7 +10,7 @@ Module 05. For an open model, a local OpenAI-compatible server with a tool-capab
 
 Module 05 gave one number per variant. This module adds no new scenario. It reruns the module 05 comparison (same tools, same prompt, same id-and-price check, via `run_comparison`) with ONE thing changed, and asks whether the saving survives:
 
-1. **A second model:** `LLM_MODEL=gpt-4o`, or an open model through Ollama.
+1. **A second model:** `LLM_MODEL=gpt-6.2-sol`, or an open model through Ollama.
 2. **Sampling on:** `--temperature 0.7` turns sampling on. This gives one run per trial, so it shows whether the module 05 result survives sampling. It does **not** measure how much answers vary from run to run: that needs repetitions of the same input, which is the determinism record of [module 05](../05-observability-and-cost/#determinism-are-the-answers-more-repeatable) (12 seeds x 5 repetitions).
 
 A claim like "lean is cheaper" counts only when the interval of the summed-token ratio is below 1, and "more correct" only when the success-difference interval is above 0 and the exact McNemar p is below 0.05 (`token_lab.stats`, `scripts/restat.py`).
@@ -34,7 +34,7 @@ flowchart LR
 cd modules/06-open-model-lab
 python ../05-observability-and-cost/run_eval.py --scenario module06_second-model --temperature 0.7   # sampling on, 36 paired trials (1 run each)
 python benchmark.py --runs 5 --temperature 0.7 --variants naive,lean,cheapest   # one route, exploratory
-LLM_MODEL=gpt-4o python ../05-observability-and-cost/run_eval.py --scenario module06_second-model   # second model, 36 paired trials
+LLM_MODEL=gpt-6.2-sol python ../05-observability-and-cost/run_eval.py --scenario module06_second-model   # second model, 36 paired trials
 LLM_MODEL=gpt-4o python benchmark.py --runs 3 --variants naive,lean,cheapest    # one route, exploratory
 # open model:  LLM_PROVIDER=ollama LLM_MODEL=qwen2.5:3b python benchmark.py --runs 5
 ```

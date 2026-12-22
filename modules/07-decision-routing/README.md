@@ -4,7 +4,7 @@
 
 ## Prerequisites (audience: some experience)
 
-Modules 05 and 06. The offline part needs only Python. The live part uses the model you already configured (`gpt-4o-mini` or a small Ollama model). The Strands Decider E2B model (10.3 GB download) is optional and not needed in the room.
+Modules 05 and 06. The offline part needs only Python. The live part uses the model you already configured (`gpt-6-luna` or a small Ollama model). The Strands Decider E2B model (10.3 GB download) is optional and not needed in the room.
 
 ## Idea
 
@@ -46,8 +46,8 @@ Run: `python run_heldout.py --save ../../docs/validation-results` (72 agent runs
 ```mermaid
 flowchart LR
     REQ["Request"] --> RT{"Router: RuleRouter offline, LLMRouter with LLMDecisionModel, LengthRule, DeciderRouter optional"}
-    RT -->|small| MS["gpt-4o-mini"]
-    RT -->|large| ML["gpt-4o"]
+    RT -->|small| MS["gpt-6-luna"]
+    RT -->|large| ML["gpt-6.2-sol"]
     MS --> CH["Grader checks the answer in code"]
     ML --> CH
     RT -.-> EV["Agreement with the labels of heldout.py, 48 requests"]
@@ -65,14 +65,14 @@ The rule router was written while looking at these 24 labels, so its 24/24 is a 
 ## Live part
 
 ```bash
-# The model you already configured (gpt-4o-mini by default): LLM decision model, N = 3
+# The model you already configured (gpt-6-luna by default): LLM decision model, N = 3
 python run_routing.py --routers llm --runs 3 --save ../../docs/validation-results
 
-# Held-out evaluation and the real branch (small -> gpt-4o-mini, large -> gpt-4o, answers checked in code)
+# Held-out evaluation and the real branch (small -> gpt-6-luna, large -> gpt-6.2-sol, answers checked in code)
 python run_heldout.py --save ../../docs/validation-results
 
 # Six-request smoke test (exploratory)
-python route_and_run.py --small gpt-4o-mini --large gpt-4o --runs 3 --save ../../docs/validation-results
+python route_and_run.py --small gpt-6-luna --large gpt-6.2-sol --runs 3 --save ../../docs/validation-results
 
 # Optional: Strands Decider E2B on CPU (pip install strands-decider pulls torch and transformers)
 python run_routing.py --routers decider --runs 3 --save results

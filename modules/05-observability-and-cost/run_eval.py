@@ -1,7 +1,7 @@
 """Module 05/06 EVALUATION (docs/evaluation-standard.md): seeded offer sets, three tool variants, paired.
 
     python run_eval.py --seeds 12 --save ../../docs/validation-results                       # module 05 record
-    LLM_MODEL=gpt-4o python run_eval.py --scenario module06_second-model ...                  # module 06 second model
+    LLM_MODEL=gpt-6.2-sol python run_eval.py --scenario module06_second-model ...                  # module 06 second model
     python run_eval.py --scenario module06_second-model --temperature 0.7 ...                # module 06 spread
 
 Each seed gives three queries (standard, near-tie, tie-or-currency-trap) on a freshly generated offer set (6 to 24

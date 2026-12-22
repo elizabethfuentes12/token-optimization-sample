@@ -1,6 +1,6 @@
 """Module 07 EVALUATION on the HELD-OUT set (docs/evaluation-standard.md). Nothing is tuned after seeing it.
 
-    python run_heldout.py --small gpt-4o-mini --large gpt-4o --save ../../docs/validation-results
+    python run_heldout.py --small gpt-6-luna --large gpt-6.2-sol --save ../../docs/validation-results
 
 Part 1, routing decisions (no answer needed): rule router, LLM router (uncertainty on, uncertain goes to large),
 "always large" and "length rule" (more than 15 words means large; the threshold was fixed before the run but AFTER the requests were written: not blind) on the
@@ -93,8 +93,8 @@ def run_tier(model_id: str, text: str) -> dict:
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--small", default="gpt-4o-mini")
-    ap.add_argument("--large", default="gpt-4o")
+    ap.add_argument("--small", default="gpt-6-luna")
+    ap.add_argument("--large", default="gpt-6.2-sol")
     ap.add_argument("--save", default=str(HERE.parent.parent / "docs" / "validation-results"))
     ap.add_argument("--skip-branch", action="store_true")
     a = ap.parse_args()
