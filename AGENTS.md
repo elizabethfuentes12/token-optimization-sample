@@ -5,7 +5,7 @@ Companion code for the tutorial "Build a Token-Efficient, Reliable AI Agent Harn
 ## Commands
 
 ```bash
-pip install -e .                     # token_lab helpers, standard library only
+pip install -e .                     # token_lab helpers, standard library only (module 04 and 09 demos need the next line)
 pip install -r requirements-dev.txt  # contributors: runtime pins + pytest + matplotlib
 python -m pytest -q                  # offline, no key; must pass (pythonpath=src, no install needed)
 python scripts/make_results.py       # regenerate docs/results.md after any new or changed record
@@ -13,11 +13,12 @@ python scripts/make_results.py --check   # exits 1 when docs/results.md is stale
 python scripts/check_setup.py [--live]   # --live makes one model call
 python scripts/check_links.py --offline  # relative links and anchors of tracked .md files
 python scripts/restat.py <record.json> [--dry-run]   # recompute paired statistics of a record
-cd modules/01-context-overflow && python offline_demo.py     # also modules 03 (stdlib only), 04 (about 40 s, needs requirements.txt), 09 (needs relate-db, run with arg 1)
+cd modules/01-context-overflow && python offline_demo.py     # same for 03 (stdlib only) and 04 (about 40 s, needs requirements.txt)
+cd modules/09-graph-instead-of-guessing && python offline_demo.py 1   # needs relate-db (in requirements.txt), no key
 cd modules/07-decision-routing && python run_routing.py      # rule router; --routers llm is live
 ```
 
-Live evals cost real tokens: `modules/NN-*/run_eval.py --seeds N` (05, 08, 09), `eval_reasoning_loops.py --seeds 201-230 --reps 1 --workers 4` (03), `run_comparison.py --extend <record> --repeat-all 2` (02). Budgets and runtimes: `docs/results.md#token-budget-of-the-records`, `docs/instructor-guide.md`. Scripts with `--summarize`, `--reanalyse <record>` or `--regrade <record>` need no model.
+Live evals cost real tokens: `modules/NN-*/run_eval.py --seeds N` (05, 08, 09), `eval_reasoning_loops.py --seeds 201-230 --reps 1 --workers 4` (03), `run_comparison.py --extend <record> --repeat-all 2` (02). Budgets and runtimes: `docs/results.md#token-budget-of-the-records`, `docs/instructor-guide.md`. Determinism runs (`run_determinism.py` in 01 and 05, module 06 `--temperature 0.7`) need `LLM_TEMPERATURE=0.7`; the default is 0. Module 09: tune only on dev seeds 9001 to 9003, evaluate on seeds 1 to 12. Scripts with `--summarize`, `--reanalyse <record>` or `--regrade <record>` need no model.
 
 Run live notebooks and scripts from inside their module folder (they import sibling files). Headless notebook run: `jupyter nbconvert --to notebook --execute --inplace --ExecutePreprocessor.kernel_name=token-lab <nb>`; the notebook metadata says `python3`, so create the kernel first with `python -m ipykernel install --user --name token-lab`.
 
@@ -37,6 +38,7 @@ Run live notebooks and scripts from inside their module folder (they import sibl
 
 ## Conventions
 
+- The key is read from the environment or `.env` (`token_lab.llm.load_env`, real env vars win); the `.env.example` placeholder counts as missing. Never print or log it.
 - Build models only through `token_lab.get_model()`; never hard-code `OpenAIModel` in modules. Provider settings are env vars listed in `.env.example`.
 - Label MEASURED (provider usage) and ESTIMATE (`count_tokens`) numbers; never mix them.
 - Each module has one seeded `random.Random` generator; the true answer is computed in Python and graded in code, not by a model.
